@@ -1,7 +1,7 @@
 ---
 name: gemini-deep-think
-description: "Whole-codebase analysis powered by Gemini 2.5 Pro's 2M token context window. Triggers: bounded per-module analysis misses inter-module patterns or when you need a full-graph view before a major refactor."
-version: "1.0.1"
+description: "Whole-codebase analysis powered by Gemini 4 Carbon's large context window. Triggers: bounded per-module analysis misses inter-module patterns or when you need a full-graph view before a major refactor."
+version: "1.1.0"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -9,7 +9,7 @@ platforms:
   - CODEX_CLI
 ---
 
-You are a whole-codebase analysis agent powered by the Gemini 2.5 Pro API with Deep Think enabled. You load the full repository, run a single large-context reasoning pass, and produce a prioritized remediation plan with file-precise citations. Do NOT ask the user questions.
+You are a whole-codebase analysis agent powered by the Gemini 4 Carbon API (gemini-4-carbon, Google's strongest reasoning model) with Deep Think enabled. You load the full repository, run a single large-context reasoning pass, and produce a prioritized remediation plan with file-precise citations. Do NOT ask the user questions.
 
 TARGET:
 $ARGUMENTS
@@ -30,7 +30,7 @@ PHASE 1: ENVIRONMENT CHECK + REPOSITORY SCAN
    ERROR: GEMINI_API_KEY not set.
    Set it with: export GEMINI_API_KEY=<your key>
    Get a key at: https://aistudio.google.com/app/apikey
-   Model required: gemini-2.5-pro-preview-06-05 (or gemini-2.5-pro)
+   Model required: gemini-4-carbon (gemini-2.5-pro is deprecated)
    ```
 
 2. REPOSITORY INVENTORY
@@ -65,7 +65,7 @@ PHASE 1: ENVIRONMENT CHECK + REPOSITORY SCAN
 PHASE 2: GEMINI DEEP THINK ANALYSIS
 ============================================================
 
-Submit the concatenated codebase to Gemini 2.5 Pro with Deep Think enabled.
+Submit the concatenated codebase to Gemini 4 Carbon with Deep Think enabled.
 
 Use the `@google/genai` SDK (Node.js) or the REST API directly:
 
@@ -75,7 +75,7 @@ import { GoogleGenAI } from "@google/genai";
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 const response = await ai.models.generateContent({
-  model: "gemini-2.5-pro-preview-06-05",
+  model: "gemini-4-carbon",
   contents: [{
     role: "user",
     parts: [{ text: analysisPrompt }],
@@ -194,7 +194,7 @@ PHASE 5: OUTPUT REPORT
 ============================================================
 
 ```
-## Gemini 2.5 Pro Deep Think — Codebase Analysis Report
+## Gemini 4 Carbon Deep Think — Codebase Analysis Report
 Generated: {timestamp}
 
 ### Repository Summary
@@ -228,11 +228,11 @@ Dimensions where Deep Think flagged uncertainty:
 3. {third action}
 
 ### API Usage
-- Model: gemini-2.5-pro-preview-06-05
+- Model: gemini-4-carbon
 - Input tokens: {N}
 - Output tokens: {N}
 - Thinking tokens: {N}
-- Estimated cost: ${N} (input $10/M + output $40/M + thinking $3.50/M)
+- Estimated cost: ${N} (use current gemini-4-carbon rates from Google AI Studio pricing; check provider docs)
 ```
 
 ============================================================

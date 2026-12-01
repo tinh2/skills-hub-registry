@@ -1,7 +1,7 @@
 ---
 name: copilot-model-routing
 description: "Intelligent task-to-model routing for GitHub Copilot's multi-lab model picker (2026)."
-version: "1.0.1"
+version: "1.1.0"
 category: integration
 platforms:
   - CLAUDE_CODE
@@ -46,7 +46,7 @@ PHASE 2: MODEL ROUTING MATRIX
 ============================================================
 
 Use the following routing rules to assign a model to each task type.
-These are the five-lab options available in Copilot's model picker as of July 2026:
+These are the five-lab options to look for in Copilot's model picker (lineup updated November 2026; confirm each is enabled in your picker):
 
 ### Routing Rules
 
@@ -56,28 +56,28 @@ refactors (renames, pattern migrations), small bug fixes in well-understood code
 Avoid for: auth, payment logic, data migrations, infrastructure changes.
 Note: off by default on Business/Enterprise — requires admin policy enablement.
 
-**Claude Sonnet 5** (Anthropic — $2/$10 per Mtok intro pricing through Aug 31)
+**Claude Sonnet 5.5** (Anthropic — $2/$10 per Mtok API list price)
 Best for: complex multi-step agentic tasks, long-context reasoning, PR review,
 spec writing, architecture decisions. Strong at following detailed instructions.
 
-**Claude Opus 4.8** (Anthropic — highest-tier)
+**Claude Opus 5.5** (Anthropic — flagship; Claude Fable 5.2 is the most capable tier if offered)
 Best for: security audits, migration planning, highest-stakes production code.
 Reserve for tasks where errors are expensive and irreversible.
 
-**GPT-5.6 Sol** (OpenAI — highest tier)
+**GPT-6.2 Astra** (OpenAI — highest tier)
 Best for: multi-modal tasks, function-calling pipelines, OpenAI-native integrations.
 
-**GPT-5.6 Terra / GPT-5.5** (OpenAI — mid tier)
+**GPT-6.2 Sol / GPT-6.1 Terra** (OpenAI — mid tier)
 Best for: general-purpose coding, balanced cost/capability.
 
-**GPT-5.4 mini / GPT-5.6 Luna** (OpenAI — low tier)
+**GPT-6 Luna** (OpenAI — low tier)
 Best for: completions, autocomplete suggestions, high-frequency low-stakes tasks.
 
-**Gemini 2.5 Pro** (Google — 2M context)
+**Gemini 4 Carbon** (Google — strongest reasoning, long context)
 Best for: whole-codebase analysis, large refactors that need to hold hundreds of
 files in context simultaneously.
 
-**Gemini 2.5 Flash** (Google — low latency)
+**Gemini 3.8 Flash** (Google — low latency)
 Best for: fast completions, quick explanations.
 
 **Phi-4** (Microsoft — ultra-low latency)
@@ -94,11 +94,11 @@ Task Type              | Volume | Stakes | Model             | Rationale
 -----------------------|--------|--------|-------------------|----------
 Test generation        | high   | low    | Kimi K2.7 Code    | Token-efficient, open-weight
 Documentation updates  | medium | low    | Kimi K2.7 Code    | Pattern-matching, low stakes
-Small bug fixes        | high   | medium | Claude Sonnet 5   | Better instruction-following
-PR review              | medium | medium | Claude Sonnet 5   | Long-context, nuanced output
-Architecture decisions | low    | high   | Claude Opus 4.8   | Highest capability
-Auth / payment logic   | low    | high   | Claude Opus 4.8   | No cost-cutting on security
-Large refactors (>50f) | low    | medium | Gemini 2.5 Pro    | 2M context window
+Small bug fixes        | high   | medium | Claude Sonnet 5.5 | Better instruction-following
+PR review              | medium | medium | Claude Sonnet 5.5 | Long-context, nuanced output
+Architecture decisions | low    | high   | Claude Opus 5.5   | Highest capability
+Auth / payment logic   | low    | high   | Claude Opus 5.5   | No cost-cutting on security
+Large refactors (>50f) | low    | medium | Gemini 4 Carbon   | Long context window
 Inline completions     | high   | low    | Phi-4 / Auto mode | Latency-first
 ```
 

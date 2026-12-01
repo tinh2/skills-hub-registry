@@ -1,7 +1,7 @@
 ---
 name: acp-agent-setup
 description: "Configure your development environment for Agent Client Protocol (ACP) Spec 1.0 — registers Claude Code, Codex, Devin Local, and OpenCode as ACP peers in Devin Desktop, Zed, or any ACP-compatible editor. Sets default skill loadouts per agent, enables Spaces context sharing, and validates the integration end-to-end."
-version: 1.0.0
+version: 1.0.1
 category: integration
 platforms:
   - CLAUDE_CODE
@@ -107,7 +107,7 @@ For each available agent, add the appropriate entry:
   "id": "claude-opus",
   "protocol": "acp",
   "command": "claude-agent-acp",
-  "args": ["--model", "claude-opus-4-8"],
+  "args": ["--model", "claude-opus-5-5"],
   "spaceContext": true,
   "skills": ["code-review", "security-audit"]
 }
@@ -119,7 +119,7 @@ For each available agent, add the appropriate entry:
   "id": "claude-sonnet",
   "protocol": "acp",
   "command": "claude-agent-acp",
-  "args": ["--model", "claude-sonnet-4-6"],
+  "args": ["--model", "claude-sonnet-5-5"],
   "spaceContext": true,
   "skills": ["unit-test", "docs"]
 }
@@ -170,12 +170,12 @@ devin agent list   # check what is already registered
 # Register each missing agent
 devin agent add claude-opus \
   --command "claude-agent-acp" \
-  --args "--model claude-opus-4-8" \
+  --args "--model claude-opus-5-5" \
   --skills code-review,security-audit
 
 devin agent add claude-sonnet \
   --command "claude-agent-acp" \
-  --args "--model claude-sonnet-4-6" \
+  --args "--model claude-sonnet-5-5" \
   --skills unit-test,docs
 ```
 

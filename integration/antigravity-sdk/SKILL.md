@@ -1,7 +1,7 @@
 ---
 name: antigravity-sdk
 description: "Scaffold, configure, and deploy custom AI agents with the Google Antigravity 2.0 SDK and agy CLI. Handles auth, AGENTS.md setup, skill installation, MCP server connections, parallel subagent workflows, and Managed Agents API calls. Use when the user wants to build or extend agents on the Antigravity 2.0 platform launched at Google I/O 2026."
-version: "1.0.0"
+version: "1.0.1"
 category: integration
 platforms:
   - CLAUDE_CODE
@@ -86,8 +86,8 @@ PHASE 2: PROJECT SCAFFOLD AND AGENTS.MD
 3. CONFIGURE MODEL (optional)
    Edit `.agents/config.yaml`:
    ```yaml
-   model: gemini-3.5-flash   # default; fastest option
-   # model: gemini-3.1-pro   # for complex reasoning tasks
+   model: gemini-3.8-flash   # default; fastest option (gemini-3.5-flash is deprecated)
+   # model: gemini-4-carbon  # for complex reasoning tasks
    temperature: 0.2           # lower = more deterministic output
    ```
 
@@ -210,7 +210,7 @@ PHASE 5: MULTI-AGENT WORKFLOWS (AI Ultra required)
 
    client = genai.Client()
    response = client.agents.run(
-       model="gemini-3.5-flash",
+       model="gemini-3.8-flash",
        instructions_file="AGENTS.md",
        task="Audit src/ for unused exports and output report.json",
        tools=["read_file", "list_files", "bash"],

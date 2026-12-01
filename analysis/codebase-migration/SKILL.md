@@ -1,7 +1,7 @@
 ---
 name: codebase-migration
-description: "Four-phase skill for planning and executing large-scale codebase migrations using full-context AI analysis. Produces an impact map, ordered batch plan, subagent execution protocol, and cross-codebase validation pass. Optimized for Fable 5's 1M-token context window."
-version: "1.0.0"
+description: "Four-phase skill for planning and executing large-scale codebase migrations using full-context AI analysis. Produces an impact map, ordered batch plan, subagent execution protocol, and cross-codebase validation pass. Optimized for Fable 5.2's 1M-token context window."
+version: "1.0.1"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -185,7 +185,7 @@ into context for a final consistency pass.
 COST OPTIMIZATION NOTES
 ============================================================
 
-This skill is designed for Fable 5's 1M-token context window.
+This skill is designed for Fable 5.2's 1M-token context window (Opus 5.5 / Sonnet 5.5 also have 1M).
 When using the API directly (not Claude Code):
 
 - Use prompt caching on the static codebase snapshot (Phase 1 + Phase 4)
@@ -193,7 +193,7 @@ When using the API directly (not Claude Code):
 - For non-interactive runs (CI, scheduled audits), use the Batch API
   for an additional 50% discount — acceptable for overnight migrations
 - Exclude lockfiles, build artifacts, and *.min.* files before loading
-  context; a pnpm-lock.yaml alone can consume 80–120K tokens on Fable 5
+  context; a pnpm-lock.yaml alone can consume 80–120K tokens on Fable 5.2
 
 Practical usable envelope in Claude Code: ~830K tokens.
 For repos above this threshold, run Phase 1 with a filtered subset

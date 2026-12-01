@@ -1,7 +1,7 @@
 ---
 name: skill-decay-audit
 description: "Semi-annual decay audit of AI scaffolding -- skills, CLAUDE.md, hooks, and memory -- deleting instructions written for older, weaker models while keeping incident post-mortems and environment facts. Triggers: 'audit my skills', 'skill decay', 'clean up CLAUDE.md'."
-version: "1.1.1"
+version: "1.1.2"
 category: meta
 platforms:
   - CLAUDE_CODE
@@ -257,7 +257,7 @@ be on a clock too. An audit that depends on the user remembering to run it will 
    forever and trains the user to ignore it:
 
    ```bash
-   jq -n --arg m "<exact model id, e.g. claude-opus-5>" --arg a "$(date +%Y-%m-%d)" \
+   jq -n --arg m "<exact model id, e.g. claude-opus-5-5>" --arg a "$(date +%Y-%m-%d)" \
      '{last_model:$m, last_audit:$a, last_notified:""}' \
      > ~/.claude/state/scaffolding-audit.json
    ```

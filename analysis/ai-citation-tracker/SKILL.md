@@ -1,7 +1,7 @@
 ---
 name: ai-citation-tracker
 description: "Track brand mentions, URL citations, and share-of-voice across the 2026 AI search surface — ChatGPT (with browsing), Perplexity, Claude (with search), Google Gemini, Google AI Overviews, Bing Copilot, You.com, Phind, and Microsoft Copilot.."
-version: "1.0.1"
+version: "1.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -63,8 +63,8 @@ class Citation:
 |---|---|---|---|---|
 | **ChatGPT (browsing)** | OpenAI API | `/v1/responses` w/ web_search_preview tool | $5-15 per 1k queries | Returns annotations[] with citation URLs |
 | **Perplexity** | Perplexity API | `/chat/completions` with `model=sonar-pro` | $5/1M input + $15/1M output | Returns `citations` array natively |
-| **Claude (with search)** | Anthropic API | `/v1/messages` w/ `tools=[web_search_20250305]` | $3/1M input + $15/1M output + $10 per 1k searches | Returns citations as part of content |
-| **Gemini** | Google AI Studio API | `gemini-2.5-pro` w/ Google Search grounding | $1.25/1M + $5/1M | Returns grounding metadata with URLs |
+| **Claude (with search)** | Anthropic API | `/v1/messages` w/ `tools=[web_search_20250305]` | $2/1M input + $10/1M output (Sonnet 5.5) + $10 per 1k searches | Returns citations as part of content |
+| **Gemini** | Google AI Studio API | `gemini-4-hydrogen` (or `gemini-3.8-flash`) w/ Google Search grounding | see AI Studio pricing | Returns grounding metadata with URLs |
 | **AI Overviews** | SerpAPI / Bright Data SERP | n/a (no first-party API) | $5-20 per 1k queries | Scrape Google SERP, extract AI Overview block + sources |
 | **Bing Copilot** | Bing Custom Search + Copilot scraper | n/a (no API) | $5-20 per 1k queries | Headless or SerpAPI |
 | **You.com** | You.com API (free tier) | `/api/search` | Free / metered | Returns sources |

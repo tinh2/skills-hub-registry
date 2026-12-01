@@ -1,7 +1,7 @@
 ---
 name: cost-analysis
 description: "Analyzes infrastructure costs at 1K-100K user scales by reading the actual codebase, auto-detecting cloud providers, modeling per-action costs, and projecting total monthly spend with optimization recommendations."
-version: "2.0.0"
+version: "2.0.1"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -242,8 +242,8 @@ instructions: |
   - Twilio SMS: $0.0079/message (US)
   - SendGrid: 100/day free, then $19.95/mo for 50K
   - AWS SES: $0.10/1K emails
-  - OpenAI GPT-4o: $2.50/1M input tokens, $10/1M output tokens
-  - Anthropic Claude Sonnet: $3/1M input, $15/1M output
+  - OpenAI gpt-6.2-sol: $2/1M input tokens, $10/1M output tokens (gpt-6-luna: $0.10/$0.50 for high volume)
+  - Anthropic Claude Sonnet 5.5: $2/1M input, $10/1M output (Haiku 5.5: $0.10/$0.50)
 
   Produce a per-action cost table:
 

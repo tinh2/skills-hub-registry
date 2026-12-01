@@ -1,7 +1,7 @@
 ---
 name: gemini-cli-migration
 description: "Migrate Gemini CLI workflows to a new AI coding tool (Claude Code, Antigravity CLI, or Codex CLI). Triggers: Gemini CLI free-tier access ends June 18 2026 or when switching AI coding CLIs."
-version: "1.0.1"
+version: "1.0.2"
 category: integration
 platforms:
   - CLAUDE_CODE
@@ -82,7 +82,7 @@ Map each discovered Gemini CLI invocation to the equivalent in the target tool.
 |-|-|
 | `gemini "prompt"` | `claude "prompt"` |
 | `gemini -p "prompt" -f file` | `claude "prompt" < file` |
-| `gemini --model gemini-pro "prompt"` | `claude --model claude-sonnet-4-6 "prompt"` |
+| `gemini --model gemini-pro "prompt"` | `claude --model claude-sonnet-5-5 "prompt"` |
 | `gemini --no-interactive "prompt"` | `claude --no-interactive "prompt"` |
 | `gemini --format json "prompt"` | `claude --output-format json "prompt"` |
 | Custom system prompt from config | Migrate to CLAUDE.md or a SKILL.md file |
@@ -93,7 +93,7 @@ Map each discovered Gemini CLI invocation to the equivalent in the target tool.
 | Gemini CLI pattern | Antigravity CLI equivalent |
 |-|-|
 | `gemini "prompt"` | `agy "prompt"` |
-| `gemini --model gemini-pro "prompt"` | `agy --model gemini-3.5-pro "prompt"` |
+| `gemini --model gemini-pro "prompt"` | `agy --model gemini-4-hydrogen "prompt"` |
 | Shell scripts calling gemini | Replace with `agy` (same arg pattern for basic calls) |
 | Custom system prompt from config | Migrate to `.agy/config.toml` |
 
@@ -129,7 +129,7 @@ If a tool allowlist existed in Gemini CLI config, note it in CLAUDE.md under a "
 ```toml
 # Migrated from Gemini CLI config
 [model]
-name = "gemini-3.5-pro"
+name = "gemini-4-hydrogen"
 
 [system_prompt]
 content = """
@@ -141,7 +141,7 @@ content = """
 
 ```json
 {
-  "model": "gpt-5.5",
+  "model": "gpt-6.2-sol",
   "systemPrompt": "<content from gemini system prompt>"
 }
 ```

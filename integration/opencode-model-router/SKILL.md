@@ -1,7 +1,7 @@
 ---
 name: opencode-model-router
 description: "Sets up and optimises an OpenCode terminal-agent project: installs the CLI, configures multi-provider routing (Claude for hard tasks, Qwen/open-weight for fast tasks, Ollama for offline/air-gap), wires LSP servers for your stack, and enforces a spending-cap policy."
-version: "1.0.1"
+version: "1.0.2"
 category: integration
 platforms:
   - CLAUDE_CODE
@@ -61,14 +61,14 @@ environment variable names as `"$ENV_VAR_NAME"` so the file is safe to commit.
 Template:
 ```json
 {
-  "model": "anthropic/claude-opus-4-7",
+  "model": "anthropic/claude-opus-5-5",
   "providers": {
     "anthropic": { "apiKey": "$ANTHROPIC_API_KEY" },
     "openrouter": { "apiKey": "$OPENROUTER_API_KEY", "baseUrl": "https://openrouter.ai/api/v1" },
     "ollama": { "baseUrl": "http://localhost:11434" }
   },
   "models": {
-    "hard": "anthropic/claude-opus-4-7",
+    "hard": "anthropic/claude-opus-5-5",
     "fast": "openrouter/qwen/qwen3-7b:free",
     "local": "ollama/codestral:22b"
   },
@@ -77,7 +77,7 @@ Template:
 ```
 
 If `OPENROUTER_API_KEY` is absent, use `openai` with `OPENAI_API_KEY` for the fast tier.
-If neither is available, set `fast` to `anthropic/claude-haiku-4-5` (lowest Anthropic cost tier).
+If neither is available, set `fast` to `anthropic/claude-haiku-5-5` (lowest Anthropic cost tier).
 
 ============================================================
 PHASE 4: WIRE LSP SERVERS
@@ -181,7 +181,7 @@ echo "print('hello')" | opencode --model fast --no-interactive "explain this cod
 
 If the command succeeds, print: `✓ OpenCode routing validated — fast tier responding`
 If it fails with an auth error, diagnose which provider key is missing.
-If it fails with a model-not-found error, fall back to `anthropic/claude-haiku-4-5` for the fast tier and re-run.
+If it fails with a model-not-found error, fall back to `anthropic/claude-haiku-5-5` for the fast tier and re-run.
 
 ============================================================
 PHASE 8: DELIVERABLE SUMMARY

@@ -1,7 +1,7 @@
 ---
 name: fable-5-codebase-migration
-description: "Autonomous large codebase migration agent optimised for Claude Fable 5 (Mythos class)."
-version: "1.0.1"
+description: "Autonomous large codebase migration agent optimised for Claude Fable 5.x (Mythos class; current: Fable 5.2)."
+version: "1.0.2"
 category: build
 platforms:
   - CLAUDE_CODE
@@ -19,7 +19,7 @@ Format: `migrate <source-path> → <destination-path>` or `upgrade <dependency> 
 BEFORE YOU START — FABLE 5 CONTEXT RULES
 ============================================================
 
-This skill is designed for Fable 5's extended context window and long-horizon autonomy.
+This skill is designed for Fable 5's extended context window and long-horizon autonomy. The current generation is Claude Fable 5.2 (`claude-fable-5-2`, 1M context, 128K output, thinking always on; set effort, start at high).
 
 Key operating principles:
 - Hold the full dependency graph in context across all phases. Do NOT re-derive it per wave.

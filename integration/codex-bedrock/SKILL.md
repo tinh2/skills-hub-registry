@@ -1,7 +1,7 @@
 ---
 name: codex-bedrock
-description: "Sets up and optimizes OpenAI Codex CLI + GPT-5.5 on Amazon Bedrock (GA June 2026). Handles AWS credential wiring (API key or SDK chain), region selection, VPC endpoint isolation, Responses API migration, IDE integration (VS Code / JetBrains / Xcode), and per-token cost modeling. Run in any repo that uses Codex on AWS."
-version: 1.0.0
+description: "Sets up and optimizes OpenAI Codex CLI + GPT-5.5 on Amazon Bedrock (GA June 2026), and newer GPT-6.x models where Bedrock lists them. Handles AWS credential wiring (API key or SDK chain), region selection, VPC endpoint isolation, Responses API migration, IDE integration (VS Code / JetBrains / Xcode), and per-token cost modeling. Run in any repo that uses Codex on AWS."
+version: 1.1.0
 category: integration
 platforms:
   - CLAUDE_CODE
@@ -31,6 +31,12 @@ Bedrock. Key facts that drive this skill's decisions:
 - Pricing: pure per-token, no seat licenses, applies to AWS EDP/cloud commitments
 - Data residency: all processing stays within selected Bedrock region
 - Queue-not-reject under high demand (design timeouts accordingly)
+- Newer generation (Nov 2026): OpenAI's current API lineup is gpt-6.2-astra
+  (flagship), gpt-6.2-sol (balanced), gpt-6.1-terra (fast) and gpt-6-luna
+  (high-volume); gpt-5.5 is no longer on OpenAI's current models page. The
+  gpt-5.5 IDs below are the Bedrock GA identifiers; before wiring, run
+  `aws bedrock list-foundation-models` in your region and substitute a gpt-6.x
+  model ID if Bedrock lists one (check AWS docs; do not guess the ID format).
 
 ============================================================
 PHASE 1: ENVIRONMENT DISCOVERY

@@ -1,7 +1,7 @@
 ---
 name: prompt-engineering
 description: "Hands-on tutor for prompting current AI coding agents, using your own codebase: specific requests, right-sized context, CLAUDE.md and memory, verification, and advanced patterns. Triggers: teach me prompting, prompt engineering, write better prompts."
-version: "1.1.0"
+version: "1.1.1"
 category: education
 platforms:
   - CLAUDE_CODE
@@ -17,7 +17,7 @@ Teach effective prompting of current AI coding agents through practice on the us
 
 ## What current models change
 
-Today's frontier models (Claude 5, GPT-5 class) plan, explore a codebase and reason on their own. Old tricks for weaker models now mostly add noise: "think step by step" magic phrases, role-play preambles ("You are a world-class..."), ALL-CAPS MUST/NEVER, threats, and long step lists for tasks the model can plan itself. Shouted rules get over-applied. What still matters, and matters more, is what the model **cannot know**: your intent, your constraints, your definition of done, and how to check it. Teach that throughout.
+Today's frontier models (Claude 5.5, GPT-6 class) plan, explore a codebase and reason on their own. Old tricks for weaker models now mostly add noise: "think step by step" magic phrases, role-play preambles ("You are a world-class..."), ALL-CAPS MUST/NEVER, threats, and long step lists for tasks the model can plan itself. Shouted rules get over-applied. What still matters, and matters more, is what the model **cannot know**: your intent, your constraints, your definition of done, and how to check it. Teach that throughout.
 
 ## Module 1: Specific beats long
 
