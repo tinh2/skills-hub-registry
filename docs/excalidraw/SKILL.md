@@ -1,7 +1,7 @@
 ---
 name: excalidraw
 description: "Generate Excalidraw architecture diagrams (.excalidraw JSON files) from your codebase. Triggers: you need whiteboard-style sketches that read as a thinking artifact rather than a polished spec — ideal for design."
-version: "1.0.1"
+version: "1.1.0"
 category: docs
 platforms:
   - CLAUDE_CODE
@@ -140,6 +140,14 @@ After producing each `.excalidraw` file, validate:
 4. Every arrow's `startBinding.elementId` and `endBinding.elementId` resolve to an existing element id.
 5. No two non-arrow shapes overlap by more than 50% of either's bounding box.
 6. No element has `x` or `y` greater than 4000 or less than -2000 (keeps the canvas reasonable).
+
+Run the bundled validator; it performs checks 1-6 plus fontFamily, duplicate ids, text containerIds and boundElements reciprocity, and prints the element counts for the output table:
+
+```bash
+python3 ~/.claude/skills/excalidraw/scripts/validate_excalidraw.py docs/diagrams/excalidraw/ [--json]
+```
+
+It exits 1 on any error; warnings (unbound arrow ends, missing boundElements back-references) are worth fixing too. A dashed system-boundary rectangle at least 4x larger than the shapes inside it is not counted as overlap. If the script is missing (the CLI installs only SKILL.md), download it from https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/docs/excalidraw/scripts/validate_excalidraw.py to a file, or run the checks by hand as listed.
 
 If validation fails, regenerate only the offending file and re-validate. Stop after 2 iterations and report which file is still failing.
 
