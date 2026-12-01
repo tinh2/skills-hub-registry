@@ -1,7 +1,7 @@
 ---
 name: audit
-description: Fast quality gate — detects stack, runs static analysis, checks cross-layer consistency, fixes issues. Run between every pipeline phase, before every commit push, after every feature batch. Lighter than /analyze but catches the same critical issues.
-version: "2.0.0"
+description: Fast quality gate — detects stack, runs static analysis, checks cross-layer consistency, fixes issues. Run between every pipeline phase, before every commit push, after every feature batch. Lighter than /analyze but catches the same critical issues. Use when the user asks for a quick audit, a consistency check between pipeline phases, or says 'check before I push' or 'run the quality gate'.
+version: "2.0.1"
 category: qa
 platforms:
   - CLAUDE_CODE
@@ -178,6 +178,15 @@ STOP when:
 IF STILL FAILING after 3 iterations:
 - Document remaining issues with full context
 - Classify as requiring manual intervention or architectural changes
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- A linter or analyzer isn't installed (e.g. `flutter`, `ruff`, `golangci-lint` missing): skip that check, list it under "Remaining Issues" as "not run: <tool> missing", and continue with the other stacks. Never report PASS for a stack whose checks didn't run.
+- The test suite fails before your changes: record the pre-existing failures, don't try to fix unrelated tests, and mark the verdict FAIL with "pre-existing" next to them.
+- A fix commit fails (pre-commit hook, dirty tree from another session): fix what the hook reports and commit again; if the tree has changes you didn't make, commit only your own files.
+- A cross-layer fix needs a design decision (e.g. which of two conflicting field names is canonical): don't guess; leave it as a Critical remaining issue and recommend `/analyze`.
 
 ============================================================
 OUTPUT

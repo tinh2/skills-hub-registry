@@ -1,7 +1,7 @@
 ---
 name: parallax-verify
 description: "Verifies your product against its Parallax obligation ledger with evidence instead of self-report: re-runs each acceptance check, captures your app's flows and screenshots, checks parity behavior flow by flow, scans the repo for anything copied from the target, and reports coverage with every 'verified' tied to a fresh evidence item. Uses REA coverage/verification and screenshot tools when installed. Triggers: 'how close is my version', 'verify parity', 'is it ready', 'check the obligations', 'did we copy anything', 'parallax verify'."
-version: "1.0.0"
+version: "1.0.1"
 category: test
 platforms:
   - CLAUDE_CODE
@@ -64,6 +64,13 @@ stale or weak evidence comes back unknown, not pass. Report their verdicts as
 given; never upgrade an unknown to a pass. For a second release of the target,
 `compare_application_versions` / `compare_web_captures` show what changed, so
 you can add new obligations.
+
+## If a step fails
+
+- `parallax/gate.md` is missing or not PASS: stop before Step 1 and tell the user to run parallax-gate first; don't verify against an ungated obligations list.
+- Your app won't start or the preview deploy is down: mark the affected rows `unverified` with the startup error as the reason. Never fall back to "built" evidence or to old captures from a previous session.
+- REA tools aren't available or return `provider_timeout`: use Playwright or a manual run for e2e/screenshot rows, and skip optional Step 4 (say so in the report).
+- A check is flaky (passes on retry): run it three times and record it as failing unless all three pass, noting the flake in the row.
 
 ## Step 5: report
 

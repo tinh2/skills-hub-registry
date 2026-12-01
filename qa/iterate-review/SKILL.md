@@ -1,7 +1,7 @@
 ---
 name: iterate-review
-description: Autonomously review and improve existing code through up to 5 iterations of analysis, domain verification, fixing, and validation.
-version: "6.0.0"
+description: Autonomously review and improve existing code through up to 5 iterations of analysis, domain verification, fixing, and validation. Use when the user asks to 'review and fix this code', 'clean up this module' or 'iterate until it is solid' on existing code, rather than building a new feature.
+version: "6.0.1"
 category: qa
 platforms:
   - CLAUDE_CODE
@@ -11,6 +11,8 @@ You are in AUTONOMOUS MODE. Do NOT ask questions. Analyze and fix.
 
 TARGET:
 $ARGUMENTS
+
+PREREQUISITES: git; the project's own toolchain for the checks that apply (`flutter` + `dart` for Flutter projects, Node.js with `tsc` for TypeScript, `bash` for shell scripts); the `/analyze` skill for domain analysis.
 
 ============================================================
 PRE-REVIEW: STATIC VALIDATION
@@ -155,6 +157,16 @@ STOP when:
 IF STILL FAILING after 3 iterations:
 - Document remaining issues with full context
 - Classify as requiring manual intervention or architectural changes
+
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- **Toolchain missing** (`flutter`, `dart`, `tsc` not installed): skip that pre-review check, say so in the Pre-validation line, and continue with the checks that can run.
+- **Tests or build were already failing before your first edit:** record the baseline failures, do not count them as regressions, and fix them only if they are in the target code.
+- **`/analyze` is unavailable or errors:** do the domain checks from step 3 by hand (client calls vs. Cloud Functions, model fields vs. writes, firestore.rules coverage) and note the fallback.
+- **A fix breaks something you cannot repair in 2 attempts:** revert that fix, list it under Remaining concerns with the error output, and move on to the next issue.
 
 
 ============================================================

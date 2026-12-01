@@ -1,7 +1,7 @@
 ---
 name: stress-test-personas
-description: "Stress-test your product through 6 adversarial decision-maker personas -- skeptical board member, activist investor, power user, churned customer, competitor CEO, and enterprise procurement officer.."
-version: "2.0.1"
+description: "Stress-test your product through 6 adversarial decision-maker personas -- skeptical board member, activist investor, power user, churned customer, competitor CEO, and enterprise procurement officer. Use when the user asks to 'poke holes in my product', 'play devil's advocate', or wants tough-audience feedback before a pitch, launch, or sales call."
+version: "2.0.2"
 category: qa
 platforms:
   - CLAUDE_CODE
@@ -66,14 +66,16 @@ Gather quantitative signals:
 - Git history summary (if available): commit count, contributor count, age
 - Open TODOs, FIXMEs, HACKs in the codebase
 
+PERSONA PROTOCOL (applies to Phases 2-7): read the codebase through that
+persona's lens and answer each question listed, then produce 3-5 specific
+findings with file references and severity ratings for that persona.
+
 ============================================================
 PHASE 2: THE SKEPTICAL BOARD MEMBER
 ============================================================
 
 Persona: A board member who has seen 50 startups fail. Asks hard questions
 about fundamentals. Not hostile -- just deeply skeptical and experienced.
-
-Read the codebase through this lens and answer:
 
 **Business Viability**
 - "What problem does this actually solve? Is it a vitamin or a painkiller?"
@@ -91,16 +93,12 @@ Read the codebase through this lens and answer:
 - "How much runway does the current architecture give you before a rewrite?"
   (Evaluate: code quality, modularity, tech debt indicators)
 
-Produce 3-5 specific findings with file references and severity ratings.
-
 ============================================================
 PHASE 3: THE ACTIVIST INVESTOR
 ============================================================
 
 Persona: An investor who bought in and now wants maximum efficiency.
 Focused on waste elimination, growth acceleration, and resource optimization.
-
-Read the codebase through this lens and answer:
 
 **Waste Identification**
 - "Where is engineering effort being wasted?"
@@ -121,8 +119,6 @@ Read the codebase through this lens and answer:
 - "What metrics should the team be watching that they're not tracking?"
   (Evaluate: analytics implementation completeness, missing business events)
 
-Produce 3-5 specific findings with file references and severity ratings.
-
 ============================================================
 PHASE 4: THE POWER USER CUSTOMER
 ============================================================
@@ -130,8 +126,6 @@ PHASE 4: THE POWER USER CUSTOMER
 Persona: The customer who uses the product 8 hours a day, knows every
 shortcut, and files detailed bug reports. Demanding but loyal -- if you
 listen to them.
-
-Read the codebase through this lens and answer:
 
 **Feature Depth**
 - "Why can't I do X?"
@@ -154,16 +148,12 @@ Read the codebase through this lens and answer:
 - "I've been asking for this feature for months."
   (Evaluate: feature request mechanisms, feedback loops, changelog/communication)
 
-Produce 3-5 specific findings with file references and severity ratings.
-
 ============================================================
 PHASE 5: THE CHURNED CUSTOMER
 ============================================================
 
 Persona: A customer who tried the product for 2 weeks and left. They're
 giving you honest exit-interview feedback -- take it seriously.
-
-Read the codebase through this lens and answer:
 
 **First Impressions**
 - "The onboarding was confusing. I didn't know where to start."
@@ -186,8 +176,6 @@ Read the codebase through this lens and answer:
   (Evaluate: pricing tiers, feature gating, perceived value vs cost,
   free tier generosity, upgrade friction)
 
-Produce 3-5 specific findings with file references and severity ratings.
-
 ============================================================
 PHASE 6: THE COMPETITOR CEO
 ============================================================
@@ -195,8 +183,6 @@ PHASE 6: THE COMPETITOR CEO
 Persona: The CEO of a well-funded competitor who is studying this product
 to figure out how to beat it. They have a team of engineers ready to
 exploit any weakness.
-
-Read the codebase through this lens and answer:
 
 **Competitive Intelligence**
 - "What's their actual technical advantage? Can we replicate it?"
@@ -220,8 +206,6 @@ Read the codebase through this lens and answer:
   (Evaluate: test coverage, CI/CD pipeline, deploy frequency indicators,
   code modularity, team velocity signals)
 
-Produce 3-5 specific findings with file references and severity ratings.
-
 ============================================================
 PHASE 7: THE ENTERPRISE PROCUREMENT OFFICER
 ============================================================
@@ -229,8 +213,6 @@ PHASE 7: THE ENTERPRISE PROCUREMENT OFFICER
 Persona: A procurement officer at a Fortune 500 company evaluating this
 product for a 10,000-seat deployment. They have a 47-page security
 questionnaire and zero tolerance for gaps.
-
-Read the codebase through this lens and answer:
 
 **Security & Compliance**
 - "Does this meet our security requirements?"
@@ -255,8 +237,6 @@ Read the codebase through this lens and answer:
 - "Can we self-host or need dedicated infrastructure?"
   (Evaluate: deployment flexibility, configuration externalization,
   Docker/K8s readiness, environment separation)
-
-Produce 3-5 specific findings with file references and severity ratings.
 
 ============================================================
 PHASE 8: CROSS-PERSONA SYNTHESIS

@@ -1,7 +1,7 @@
 ---
 name: game-qa
 description: "Run a full game QA audit on Unity, Unreal, Godot, or web game projects. Triggers: you need to QA test a game, audit game code quality, find game bugs, check game certification compliance."
-version: "2.0.1"
+version: "2.0.2"
 category: qa
 platforms:
   - CLAUDE_CODE
@@ -304,6 +304,15 @@ STOP when:
 IF STILL FAILING after 3 iterations:
 - Document remaining issues with full context
 - Classify as requiring manual intervention or architectural changes
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- The engine can't be identified (custom engine, no `project.godot`, `ProjectSettings/`, or `.uproject`): continue with the language-level checks, set Engine to "unknown/custom" in the report, and skip engine-specific certification items rather than guessing.
+- Build Verification can't resolve references (missing packages, plugins, or Git LFS assets not pulled): report Build Status as "static only: <N> unresolved references" instead of PASSES, and list what is missing.
+- Save-format or localization files are binary or encrypted: note them as "not inspectable" under the relevant section instead of marking them clean.
+- The project is too large to scan fully: prioritize save/load, scene loading, input, and platform code, and list the directories you skipped.
 
 ============================================================
 OUTPUT

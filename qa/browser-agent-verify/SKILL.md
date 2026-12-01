@@ -1,7 +1,7 @@
 ---
 name: browser-agent-verify
-description: "Verifies front-end changes by driving a real browser — spins up the local dev server, navigates to the changed route, executes the affected interaction flow, captures console output and screenshots, then reports pass/fail with structured findings."
-version: "1.0.1"
+description: "Verifies front-end changes by driving a real browser — spins up the local dev server, navigates to the changed route, executes the affected interaction flow, captures console output and screenshots, then reports pass/fail with structured findings. Use when the user asks to verify a UI change in the browser, check that a page still works after an edit, or says 'test it in the browser' or 'did that break the page'."
+version: "1.0.2"
 category: qa
 platforms:
   - CLAUDE_CODE

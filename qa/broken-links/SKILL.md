@@ -1,7 +1,7 @@
 ---
 name: broken-links
-description: "Scan a codebase for broken links — dead URLs in Markdown/HTML, broken file references, invalid import paths, stale anchor links, and broken cross-doc references — then auto-fix what it can: replace dead URLs with Wayback Machine archives, update moved file paths via git history."
-version: "1.1.1"
+description: "Scan a codebase for broken links — dead URLs in Markdown/HTML, broken file references, invalid import paths, stale anchor links, and broken cross-doc references — then auto-fix what it can: replace dead URLs with Wayback Machine archives, update moved file paths via git history. Use when the user asks to check for broken links, dead URLs, stale anchors, or bad import paths in docs or code, or before publishing documentation."
+version: "1.1.2"
 category: qa
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: migration-verify
-description: "Verify database migrations are safe before running them. Checks that migrations apply cleanly, reverse cleanly, preserve data integrity, are idempotent, and will not lock tables or cause downtime on large datasets.."
-version: "2.0.1"
+description: "Verify database migrations are safe before running them. Checks that migrations apply cleanly, reverse cleanly, preserve data integrity, are idempotent, and will not lock tables or cause downtime on large datasets. Use when the user is about to run a database migration and asks 'is this migration safe', 'will this lock the table' or 'check the down migration'."
+version: "2.0.2"
 category: qa
 platforms:
   - CLAUDE_CODE

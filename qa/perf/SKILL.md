@@ -1,7 +1,7 @@
 ---
 name: perf
 description: "Performance profiler — analyzes DB queries (any ORM), API call chains, memory usage, bundle sizes, network waterfalls, and frontend rendering. Produces ranked optimization recommendations with estimated impact. Trigger words: performance, slow, optimize, profiling, bottleneck, latency, memory leak, bundle size, network waterfall."
-version: "2.0.0"
+version: "2.0.1"
 category: qa
 platforms:
   - CLAUDE_CODE
@@ -287,6 +287,15 @@ STOP when:
 IF STILL FAILING after 3 iterations:
 - Document remaining issues with full context
 - Classify as requiring manual intervention or architectural changes
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- **Stack or ORM not detected:** fall back to grepping for raw SQL strings and HTTP client calls, and label the database section "static inspection only".
+- **Cannot run the app or a profiler** (no DB, missing env vars, no device): do the analysis statically from code and mark every number in the report as an estimate, not a measurement.
+- **Bundle analysis fails** (build errors, no analyzer plugin): report the build error, use the largest files in `node_modules` / `dist` by size as a proxy, and say so.
+- **An optimization breaks tests:** revert it, keep it in the recommendations with the failing test named, and continue with the next item.
 
 ============================================================
 OUTPUT

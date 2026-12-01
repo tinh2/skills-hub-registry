@@ -1,7 +1,7 @@
 ---
 name: qa
-description: Automated QA agent that starts the app, walks through every screen and API endpoint, verifies functionality, evaluates modern design and usability, runs domain analysis, and fixes issues found.
-version: "4.1.0"
+description: Automated QA agent that starts the app, walks through every screen and API endpoint, verifies functionality, evaluates modern design and usability, runs domain analysis, and fixes issues found. Use when the user asks to QA the app, test every screen or endpoint, or check that a feature works end to end before release.
+version: "4.1.1"
 category: qa
 platforms:
   - CLAUDE_CODE

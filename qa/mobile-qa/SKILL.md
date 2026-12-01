@@ -1,7 +1,7 @@
 ---
 name: mobile-qa
-description: "Run a comprehensive mobile app QA audit covering permission flows, deep link verification, push notification delivery, offline mode resilience, background/foreground state preservation, memory leak detection, network condition simulation, accessibility compliance."
-version: "2.0.1"
+description: "Run a comprehensive mobile app QA audit covering permission flows, deep link verification, push notification delivery, offline mode resilience, background/foreground state preservation, memory leak detection, network condition simulation, accessibility compliance. Use when the user asks to QA a mobile app before release, test deep links or push notifications, or check offline and backgrounding behavior."
+version: "2.0.2"
 category: qa
 platforms:
   - CLAUDE_CODE

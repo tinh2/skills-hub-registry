@@ -1,7 +1,7 @@
 ---
 name: dead-code
-description: "Find and safely remove dead code: unreachable paths, unused exports, unused functions, unused variables, unused CSS selectors, unused npm/pip/cargo dependencies, unused env vars, and commented-out code blocks.."
-version: "2.0.1"
+description: "Find and safely remove dead code: unreachable paths, unused exports, unused functions, unused variables, unused CSS selectors, unused npm/pip/cargo dependencies, unused env vars, and commented-out code blocks. Use when the user asks to remove unused code or dependencies, trim bloat before a refactor, or mentions unused exports, dead CSS, or orphaned env vars."
+version: "2.0.2"
 category: qa
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: scale-audit
-description: "Scalability audit — identifies performance bottlenecks, unbounded queries, N+1 patterns, missing indexes, synchronous blocking operations on hot paths, and memory pressure points. Outputs a prioritized fix list."
-version: "1.0.0"
+description: "Scalability audit — identifies performance bottlenecks, unbounded queries, N+1 patterns, missing indexes, synchronous blocking operations on hot paths, and memory pressure points. Outputs a prioritized fix list. Use when the user asks if the app will handle more traffic, reports slow queries or timeouts under load, or wants an N+1 and missing-index review."
+version: "1.0.1"
 category: qa
 platforms:
   - CLAUDE_CODE

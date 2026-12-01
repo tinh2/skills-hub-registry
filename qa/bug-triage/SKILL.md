@@ -1,7 +1,7 @@
 ---
 name: bug-triage
 description: "Turn a pile of bugs, issues, and error reports into a ranked, actionable plan with reproduction evidence. Triggers: you say \"triage these bugs\", \"prioritize the backlog\", \"which bugs should we fix first\"."
-version: "2.0.1"
+version: "2.0.2"
 category: qa
 platforms:
   - CLAUDE_CODE
@@ -15,6 +15,8 @@ TARGET: $ARGUMENTS
 If arguments contain a pasted bug list, a label/milestone filter, or a log path, triage
 exactly that input. With no arguments, ingest all sources found in Phase 1 for the current
 repository.
+
+PREREQUISITES: `git`; the GitHub CLI (`gh`) installed and authenticated (`gh auth login`) to pull issues (optional, other sources still work without it); the project's dev or test command for reproduction.
 
 === PRE-FLIGHT ===
 

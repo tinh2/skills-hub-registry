@@ -1,7 +1,7 @@
 ---
 name: chaos
-description: "Chaos engineering analysis that maps every external dependency and I/O boundary, then generates tests for timeouts, connection failures, corrupt responses, disk errors, OOM, partial failures, and rate limiting.."
-version: "2.0.1"
+description: "Chaos engineering analysis that maps every external dependency and I/O boundary, then generates tests for timeouts, connection failures, corrupt responses, disk errors, OOM, partial failures, and rate limiting. Use when the user asks 'what happens if the database goes down', wants resilience or failure-injection tests, or mentions 'chaos testing' or 'timeouts and retries'."
+version: "2.0.2"
 category: qa
 platforms:
   - CLAUDE_CODE

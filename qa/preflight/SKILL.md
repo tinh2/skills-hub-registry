@@ -1,13 +1,17 @@
 ---
 name: preflight
 description: "Read-only pre-deploy gate: git state, build, tests, migrations, lock files, secrets and commit conventions, ending in READY or NOT READY. Triggers: preflight, pre-deploy check, ready to deploy, deployment checklist."
-version: "2.1.0"
+version: "2.1.1"
 category: qa
 platforms:
   - CLAUDE_CODE
 ---
 
 Verify the current branch is safe to deploy and report. This is read-only: change nothing, including "quick fixes". Run the checks without stopping to ask; note anything you could not run.
+
+## Prerequisites
+
+`git` with a configured `origin` remote, the project's own toolchain for the build and test checks (e.g. `flutter` for Flutter, Node.js/npm for TypeScript, `go`, `cargo`, `sbt`), and the `gh` CLI, authenticated, for the PR-body check.
 
 ## Configuration
 
@@ -30,6 +34,13 @@ A deploy flag (e.g. `deploy:prod`, `ship-it`) is required in the last commit mes
    - Deploy flag present in the last commit (if configured).
    - No `Co-Authored-By` lines on branch commits: `git log <base>..HEAD --format=%b | grep -i co-authored-by`.
    - No AI attribution in the PR body: `gh pr view --json body`.
+
+## If a check cannot run
+
+- **Toolchain missing or not on PATH** (e.g. `flutter analyze: command not found`): mark that check FAIL with "could not run: <error>". An unrun build or test is never PASS.
+- **`git fetch` fails** (offline, auth): mark "Branch up to date" WARN with the error and still run the local checks.
+- **`gh` not installed or not authenticated:** mark "No AI attribution" N/A with the reason; do not block the verdict on it alone.
+- **Tests hang or need services that are not running** (DB, emulator): stop after 10 minutes, mark Tests FAIL with "timed out" or the missing service, and do not start services yourself.
 
 ## Output
 
