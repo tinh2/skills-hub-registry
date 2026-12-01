@@ -1,7 +1,7 @@
 ---
 name: i18n
 description: "Set up internationalization by extracting all hardcoded user-facing strings to locale files. Triggers: you need to add multi-language support, extract hardcoded strings, set up locale files."
-version: "2.0.2"
+version: "2.0.3"
 category: ux
 platforms:
   - CLAUDE_CODE
@@ -26,9 +26,7 @@ The user may specify:
 4. RTL support -- explicitly request Arabic/Hebrew layout handling.
 If no arguments, set up English as the base locale with extraction of all hardcoded strings.
 
-============================================================
-PHASE 1 -- FRAMEWORK AND I18N LIBRARY DETECTION
-============================================================
+## PHASE 1 -- FRAMEWORK AND I18N LIBRARY DETECTION
 
 Detect the framework and determine the appropriate i18n library:
 
@@ -52,9 +50,7 @@ If an i18n library is already configured, extend it rather than replacing it.
 
 Record: FRAMEWORK, I18N_LIBRARY, LOCALE_DIR, BASE_LOCALE, TARGET_LOCALES
 
-============================================================
-PHASE 2 -- STRING EXTRACTION SCAN
-============================================================
+## PHASE 2 -- STRING EXTRACTION SCAN
 
 Scan the entire source tree for hardcoded user-facing strings.
 
@@ -102,9 +98,7 @@ Produce the key map:
 | Key | English Value | Context | Interpolation | File |
 |-----|--------------|---------|---------------|------|
 
-============================================================
-PHASE 3 -- LOCALE FILE GENERATION
-============================================================
+## PHASE 3 -- LOCALE FILE GENERATION
 
 Step 3.1 -- Create Base Locale File
 
@@ -176,9 +170,7 @@ Example: `src/locales/es.json` with `"commonSave": "[TRANSLATE] Save"`.
 
 Commit: "feat(i18n): generate locale files with extracted strings"
 
-============================================================
-PHASE 4 -- I18N LIBRARY SETUP
-============================================================
+## PHASE 4 -- I18N LIBRARY SETUP
 
 Step 4.1 -- Install Dependencies
 
@@ -239,9 +231,7 @@ If any RTL locale is requested:
 
 Commit: "feat(i18n): configure i18n library with locale detection and formatting"
 
-============================================================
-PHASE 5 -- STRING REPLACEMENT
-============================================================
+## PHASE 5 -- STRING REPLACEMENT
 
 Replace all hardcoded strings in the codebase with translation function calls:
 
@@ -284,9 +274,7 @@ intl.formatMessage({ id: 'items.count' }, { count })
 Commit per screen or feature module:
 - "fix(i18n): extract strings from [screen/module] to locale keys"
 
-============================================================
-PHASE 6 -- VERIFICATION
-============================================================
+## PHASE 6 -- VERIFICATION
 
 Step 6.1 -- Static Analysis
 
@@ -312,10 +300,7 @@ Verify locale files:
 - ICU message syntax is valid
 - Interpolation placeholders match between locales
 
-
-============================================================
-SELF-HEALING VALIDATION (max 3 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 3 iterations)
 
 After completing fixes, re-validate:
 
@@ -338,9 +323,7 @@ IF A STEP FAILS:
 - A string can't be safely extracted (built by concatenation across lines, used in a regex, or sent to an API as a value): leave it in place and list it under intentionally skipped strings with the file:line and reason.
 - A target locale file is missing keys after Step 6.3 validation: add the missing keys with the base value and the `[TRANSLATE]` prefix, and report how many `[TRANSLATE]` entries remain per locale rather than inventing translations.
 
-============================================================
-OUTPUT
-============================================================
+## OUTPUT
 
 ```
 ## I18n Setup Complete
@@ -378,9 +361,7 @@ OUTPUT
 - Remaining hardcoded: N (with rationale)
 ```
 
-============================================================
-NEXT STEPS
-============================================================
+## NEXT STEPS
 
 After i18n setup:
 - Translate the `[TRANSLATE]`-prefixed values in each target locale file.
@@ -389,18 +370,9 @@ After i18n setup:
 - "Run `/design-system` to ensure text styles accommodate variable-length translations."
 - For professional translations, export locale files to a translation management platform (Crowdin, Lokalise, Phrase).
 
+## SELF-EVOLUTION TELEMETRY
 
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
-
-After producing output, record execution metadata for the /evolve pipeline.
-
-Check if a project memory directory exists:
-- Look for the project path in `~/.claude/projects/`
-- If found, append to `skill-telemetry.md` in that memory directory
-
-Entry format:
+If a project memory directory exists under `~/.claude/projects/`, append to its `skill-telemetry.md` (skip silently otherwise):
 ```
 ### /i18n — {{YYYY-MM-DD}}
 - Outcome: {{SUCCESS | PARTIAL | FAILED}}
@@ -409,20 +381,3 @@ Entry format:
 - Bottleneck: {{phase that struggled or "none"}}
 - Suggestion: {{one-line improvement idea for /evolve, or "none"}}
 ```
-
-Only log if the memory directory exists. Skip silently if not found.
-Keep entries concise — /evolve will parse these for skill improvement signals.
-
-============================================================
-DO NOT
-============================================================
-
-- Do NOT extract log messages, debug strings, or code-only identifiers -- these are not user-facing.
-- Do NOT use auto-translation APIs to fill in target locales -- use placeholder markers instead.
-- Do NOT create deeply nested key structures beyond 3 levels -- keep keys flat and scannable.
-- Do NOT use string concatenation for translated text -- use interpolation placeholders.
-- Do NOT hardcode locale names in conditional logic -- use the i18n library's locale detection.
-- Do NOT skip pluralization for countable items -- different languages have different plural rules.
-- Do NOT remove the original English strings from code comments -- they serve as context for translators.
-- Do NOT overwrite existing locale files without reading them first -- merge new keys into existing files.
-- Do NOT assume left-to-right layout -- use logical CSS properties and directional-aware widgets.

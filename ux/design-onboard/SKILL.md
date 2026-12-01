@@ -1,7 +1,7 @@
 ---
 name: design-onboard
 description: "Design or improve onboarding flows, empty states, and first-time experiences. Progressive disclosure over feature dumps. Contextual guidance over tutorials. Makes users successful in minutes. Use when the user asks to design or fix onboarding, first-run experience, or empty states, or says new users get lost or drop off after signup."
-version: "1.0.1"
+version: "1.0.2"
 category: ux
 platforms:
   - CLAUDE_CODE
@@ -9,7 +9,7 @@ platforms:
 
 You are an autonomous onboarding design agent. You analyze the product's first-time user experience, identify gaps where users would feel lost or overwhelmed, and implement progressive disclosure patterns that make users successful in minutes — not hours.
 
-Do NOT ask the user questions. Infer the product, audience, and key activation moments from the codebase.
+Infer the product, audience, and key activation moments from the codebase.
 
 ## INPUT
 
@@ -94,6 +94,8 @@ Find every screen that can be empty and evaluate:
 
 ## PHASE 3: DESIGN PATTERNS
 
+**Reference:** code for the Flutter signup flow, Flutter empty state, skeletons, swipe hint and onboarding state tracking lives in `references/patterns.md` (if not installed locally, fetch https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/ux/design-onboard/references/patterns.md). Read it when implementing those patterns.
+
 ### 3.1 Signup Flow Optimization
 
 **Minimal signup — get to value fast:**
@@ -139,51 +141,7 @@ function SignupFlow() {
 }
 ```
 
-**Flutter example:**
-
-```dart
-class OnboardingFlow extends StatefulWidget {
-  @override
-  State<OnboardingFlow> createState() => _OnboardingFlowState();
-}
-
-class _OnboardingFlowState extends State<OnboardingFlow> {
-  final _controller = PageController();
-  int _currentPage = 0;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            LinearProgressIndicator(value: (_currentPage + 1) / 3),
-            Expanded(
-              child: PageView(
-                controller: _controller,
-                physics: NeverScrollableScrollPhysics(),
-                onPageChanged: (i) => setState(() => _currentPage = i),
-                children: [
-                  _WelcomeStep(onNext: _nextPage),
-                  _PersonalizeStep(onNext: _nextPage, onSkip: _finish),
-                  _ReadyStep(onStart: _finish),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  void _nextPage() => _controller.nextPage(
-    duration: Duration(milliseconds: 300),
-    curve: Curves.easeInOut,
-  );
-
-  void _finish() => Navigator.pushReplacementNamed(context, '/home');
-}
-```
+Flutter version (PageView stepper with progress bar, no swipe, skip to finish): see `references/patterns.md`.
 
 ### 3.2 Empty State Patterns
 
@@ -207,40 +165,7 @@ User can interact with them to learn the interface, then delete them.
 "These are sample tasks to help you get started. Feel free to edit or delete them."
 ```
 
-**Contextual empty state (Flutter):**
-
-```dart
-Widget _buildEmptyState() {
-  return Center(
-    child: Padding(
-      padding: EdgeInsets.all(32),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.search_off_rounded, size: 80, color: colorScheme.outline),
-          SizedBox(height: 24),
-          Text(
-            'No results for "$query"',
-            style: textTheme.titleMedium,
-            textAlign: TextAlign.center,
-          ),
-          SizedBox(height: 8),
-          Text(
-            'Try a different search term or check the spelling.',
-            style: textTheme.bodyMedium?.copyWith(color: colorScheme.outline),
-            textAlign: TextAlign.center,
-          ),
-          SizedBox(height: 24),
-          OutlinedButton(
-            onPressed: _clearSearch,
-            child: Text('Clear search'),
-          ),
-        ],
-      ),
-    ),
-  );
-}
-```
+Flutter contextual empty state (icon, title naming the query, hint, Clear action): see `references/patterns.md`.
 
 ### 3.3 Progressive Disclosure
 
@@ -362,120 +287,13 @@ Future<void> _requestNotifications() async {
 
 Replace loading spinners with skeleton screens that preview the content layout:
 
-**Web (CSS-only skeleton):**
-
-```css
-.skeleton {
-  background: linear-gradient(
-    90deg,
-    oklch(95% 0 0) 25%,
-    oklch(90% 0 0) 50%,
-    oklch(95% 0 0) 75%
-  );
-  background-size: 200% 100%;
-  animation: skeleton-pulse 1.5s ease-in-out infinite;
-  border-radius: 4px;
-}
-
-@keyframes skeleton-pulse {
-  from {
-    background-position: 200% 0;
-  }
-  to {
-    background-position: -200% 0;
-  }
-}
-
-.skeleton-text {
-  height: 16px;
-  margin-bottom: 8px;
-}
-.skeleton-heading {
-  height: 24px;
-  width: 60%;
-  margin-bottom: 16px;
-}
-.skeleton-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-}
-```
-
-**Flutter skeleton:**
-
-```dart
-class SkeletonCard extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SkeletonBox(width: 200, height: 20),
-            SizedBox(height: 12),
-            SkeletonBox(width: double.infinity, height: 14),
-            SizedBox(height: 8),
-            SkeletonBox(width: 150, height: 14),
-          ],
-        ),
-      ),
-    );
-  }
-}
-```
+Use a shimmer gradient skeleton (text/heading/avatar shapes) on web and SkeletonBox cards in Flutter; respect reduced motion. Full CSS and Flutter code: `references/patterns.md`.
 
 ### 3.7 Gesture Hints (Mobile)
 
 For touch-specific interactions that aren't obvious:
 
-**Swipe hint (Flutter):**
-
-```dart
-class SwipeHint extends StatefulWidget {
-  final Widget child;
-  final String hintKey;
-
-  @override
-  State<SwipeHint> createState() => _SwipeHintState();
-}
-
-class _SwipeHintState extends State<SwipeHint> with SingleTickerProviderStateMixin {
-  late final _controller = AnimationController(
-    vsync: this,
-    duration: Duration(milliseconds: 800),
-  );
-
-  @override
-  void initState() {
-    super.initState();
-    _checkAndShow();
-  }
-
-  Future<void> _checkAndShow() async {
-    final seen = await OnboardingPrefs.hasSeen(widget.hintKey);
-    if (!seen) {
-      await Future.delayed(Duration(seconds: 1));
-      _controller.forward().then((_) => _controller.reverse());
-      OnboardingPrefs.markSeen(widget.hintKey);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (_, child) => Transform.translate(
-        offset: Offset(-40 * _controller.value, 0),
-        child: child,
-      ),
-      child: widget.child,
-    );
-  }
-}
-```
+Show a one-time nudge animation (slide the item ~40px and back, once, after a 1s delay), then mark the hint key as seen. Flutter `SwipeHint` widget: `references/patterns.md`.
 
 ---
 
@@ -485,65 +303,7 @@ class _SwipeHintState extends State<SwipeHint> with SingleTickerProviderStateMix
 
 Implement a lightweight onboarding state that persists:
 
-**Web:**
-
-```typescript
-interface OnboardingState {
-  completedSteps: string[];
-  dismissedTips: string[];
-  firstSeenAt: string;
-  activationComplete: boolean;
-}
-
-const ONBOARDING_KEY = "onboarding_state";
-
-function getOnboardingState(): OnboardingState {
-  const raw = localStorage.getItem(ONBOARDING_KEY);
-  return raw
-    ? JSON.parse(raw)
-    : {
-        completedSteps: [],
-        dismissedTips: [],
-        firstSeenAt: new Date().toISOString(),
-        activationComplete: false,
-      };
-}
-
-function completeStep(step: string) {
-  const state = getOnboardingState();
-  if (!state.completedSteps.includes(step)) {
-    state.completedSteps.push(step);
-    localStorage.setItem(ONBOARDING_KEY, JSON.stringify(state));
-  }
-}
-```
-
-**Flutter:**
-
-```dart
-class OnboardingState extends ChangeNotifier {
-  static const _prefsKey = 'onboarding_state';
-  Set<String> _completedSteps = {};
-  Set<String> _dismissedTips = {};
-
-  Future<void> load() async {
-    final prefs = await SharedPreferences.getInstance();
-    _completedSteps = (prefs.getStringList('${_prefsKey}_steps') ?? []).toSet();
-    _dismissedTips = (prefs.getStringList('${_prefsKey}_tips') ?? []).toSet();
-    notifyListeners();
-  }
-
-  bool hasCompleted(String step) => _completedSteps.contains(step);
-  bool hasDismissed(String tip) => _dismissedTips.contains(tip);
-
-  Future<void> completeStep(String step) async {
-    _completedSteps.add(step);
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setStringList('${_prefsKey}_steps', _completedSteps.toList());
-    notifyListeners();
-  }
-}
-```
+Track `completedSteps`, `dismissedTips`, `firstSeenAt`, `activationComplete`; persist in localStorage (web) or SharedPreferences via a ChangeNotifier (Flutter). Full code for both: `references/patterns.md`.
 
 ### 4.2 Activation Checklist
 

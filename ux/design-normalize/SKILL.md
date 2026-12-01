@@ -1,7 +1,7 @@
 ---
 name: design-normalize
 description: "Normalize a codebase to its design system — replace hardcoded values with tokens, enforce consistent component usage, align spacing/typography/color with the established system. Use when the user asks to replace hardcoded colors or spacing with tokens, says 'make the UI consistent', or mentions design system drift."
-version: "1.0.2"
+version: "1.0.3"
 category: ux
 platforms:
   - CLAUDE_CODE
@@ -133,76 +133,9 @@ Produce a sorted list of all deviations:
 ### 3.1 Direct Color Replacements
 Replace hardcoded colors with their token references:
 
-**CSS / SCSS:**
-```css
-/* Before */
-.header { background: #3b82f6; color: #ffffff; }
-.card { border: 1px solid #e5e7eb; }
+> Before/after code for 3.1 (CSS/SCSS, Tailwind, Flutter) and 3.2-3.4: read `references/color-replacement-examples.md`. If it is not installed, fetch https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/ux/design-normalize/references/color-replacement-examples.md .
 
-/* After */
-.header { background: var(--sys-color-primary); color: var(--sys-color-on-primary); }
-.card { border: 1px solid var(--sys-color-border); }
-```
-
-**Tailwind:**
-```html
-<!-- Before -->
-<div class="bg-[#3b82f6] text-white">
-
-<!-- After -->
-<div class="bg-primary text-on-primary">
-```
-
-**Flutter:**
-```dart
-// Before
-Container(color: Color(0xFF3B82F6))
-Text('Hello', style: TextStyle(color: Colors.grey[700]))
-
-// After
-Container(color: Theme.of(context).colorScheme.primary)
-Text('Hello', style: TextStyle(color: Theme.of(context).colorScheme.onSurface))
-```
-
-### 3.2 Color with Opacity
-Handle opacity variations using modern CSS:
-```css
-/* Before */
-background: rgba(59, 130, 246, 0.1);
-
-/* After (oklch) */
-background: oklch(from var(--sys-color-primary) l c h / 0.1);
-
-/* After (color-mix) */
-background: color-mix(in oklch, var(--sys-color-primary) 10%, transparent);
-```
-
-### 3.3 Modernize Color Space
-If the project is migrating to oklch:
-```css
-/* Before */
---color-primary: #3b82f6;
---color-primary-hover: #2563eb;
-
-/* After */
---color-primary: oklch(0.60 0.20 250);
---color-primary-hover: oklch(from var(--color-primary) calc(l - 0.05) c h);
-```
-
-### 3.4 Theme Switching Normalization
-If the project has dark mode, normalize to use `light-dark()`:
-```css
-/* Before — duplicate custom properties */
-:root { --bg: #ffffff; --text: #1a1a1a; }
-[data-theme="dark"] { --bg: #1a1a1a; --text: #ffffff; }
-
-/* After — light-dark() */
-:root {
-  color-scheme: light dark;
-  --bg: light-dark(oklch(1 0 0), oklch(0.13 0 0));
-  --text: light-dark(oklch(0.13 0 0), oklch(0.95 0 0));
-}
-```
+Then: 3.2 replace rgba() opacity variants with relative oklch or `color-mix()` on the token; 3.3 if migrating to oklch, convert token values and derive hover states relatively; 3.4 if dark mode exists, collapse duplicated light/dark custom properties into `light-dark()` with `color-scheme: light dark`.
 
 ---
 
@@ -373,42 +306,7 @@ Scan for HTML/JSX patterns that match available design system components:
 - For partial matches, replace the styling but keep the custom structure.
 - When replacing, verify all props/event handlers are preserved.
 
-### 7.3 Container Query Migration
-Where appropriate, replace media queries with container queries for component-level responsiveness:
-```css
-/* Before — media query in a component */
-.card-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
-@media (min-width: 768px) {
-  .card-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-/* After — container query (responsive to container, not viewport) */
-.card-grid-container { container-type: inline-size; }
-.card-grid { display: grid; gap: var(--ref-spacing-4); grid-template-columns: 1fr; }
-@container (min-width: 600px) {
-  .card-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@container (min-width: 900px) {
-  .card-grid { grid-template-columns: repeat(3, 1fr); }
-}
-```
-
-### 7.4 :has() for Contextual Styling
-Use `:has()` to eliminate JavaScript-based conditional classes:
-```css
-/* Before — JS toggles a class */
-/* document.querySelector('.form-group').classList.toggle('has-error', !!error) */
-.form-group.has-error .input { border-color: red; }
-
-/* After — pure CSS */
-.form-group:has(.input:invalid) .input {
-  border-color: var(--sys-color-error);
-}
-
-.form-group:has(.input:focus) .label {
-  color: var(--sys-color-primary);
-}
-```
+> Before/after code for 7.3 container query migration (replace component media queries with @container) and 7.4 :has() contextual styling (replace JS-toggled state classes): read `references/modern-css-patterns.md`. If it is not installed, fetch https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/ux/design-normalize/references/modern-css-patterns.md .
 
 ---
 

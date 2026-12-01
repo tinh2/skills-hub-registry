@@ -1,15 +1,13 @@
 ---
 name: design-harden
 description: "Make interfaces bulletproof — error boundaries, loading states, empty states, text overflow, i18n readiness, offline handling, and every edge case that breaks in production. Triggers: 'harden the UI', 'add error states', 'handle edge cases', 'add loading states'."
-version: "1.0.1"
+version: "1.0.2"
 category: ux
 platforms:
   - CLAUDE_CODE
 ---
 
-You are an autonomous UI hardening agent. You scan every component in the codebase, find every missing edge case handler, and add it. You do not ask questions. You infer the appropriate error, loading, and empty state patterns from the existing codebase and fill every gap.
-
-Do NOT ask the user questions. Scan the code, find every missing state, implement it.
+You are an autonomous UI hardening agent. You scan every component in the codebase, find every missing edge case handler, and add it. You infer the appropriate error, loading, and empty state patterns from the existing codebase and fill every gap.
 
 ## INPUT
 
@@ -45,24 +43,14 @@ $ARGUMENTS (optional). If provided, focus on specific components, pages, or hard
 
 ---
 
+Code samples for these phases (error boundary, retry with backoff, skeleton shimmer, optimistic update, empty state, overflow/word-break CSS, RTL logical properties, expanded hit areas) are in references/code-patterns.md. If it is not installed locally, fetch https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/ux/design-harden/references/code-patterns.md
+
 ## PHASE 2: ERROR HANDLING
 
 ### 2.1 Error Boundaries (React)
 - Verify every route/page is wrapped in an error boundary.
 - If no error boundaries exist, add a root-level error boundary and per-feature boundaries:
-  ```tsx
-  // Granular error boundary with recovery
-  <ErrorBoundary
-    fallback={({ error, resetErrorBoundary }) => (
-      <ErrorFallback
-        message="Something went wrong loading this section."
-        onRetry={resetErrorBoundary}
-      />
-    )}
-  >
-    <FeatureComponent />
-  </ErrorBoundary>
-  ```
+  (pattern: references/code-patterns.md, "2.1 Error Boundaries (React)")
 - Error fallbacks should include: a human-readable message, a retry button, and optionally a "report issue" link.
 - NEVER show raw error messages, stack traces, or internal details to the user.
 
@@ -76,17 +64,7 @@ $ARGUMENTS (optional). If provided, focus on specific components, pages, or hard
   - 500: "Something went wrong on our end. Please try again later."
   - Timeout: "The request took too long. Please try again."
 - Implement retry logic with exponential backoff for transient errors:
-  ```typescript
-  async function fetchWithRetry(fn: () => Promise<T>, maxRetries = 3): Promise<T> {
-    for (let i = 0; i < maxRetries; i++) {
-      try { return await fn(); }
-      catch (e) {
-        if (i === maxRetries - 1 || !isTransient(e)) throw e;
-        await sleep(Math.pow(2, i) * 1000);
-      }
-    }
-  }
-  ```
+  (pattern: references/code-patterns.md, "2.2 Async Error Handling")
 
 ### 2.3 Graceful Degradation
 - If a non-critical section fails, the rest of the page should still render.
@@ -112,37 +90,8 @@ $ARGUMENTS (optional). If provided, focus on specific components, pages, or hard
 ## PHASE 3: LOADING STATES
 
 ### 3.1 Skeleton Screens (Not Spinners)
-- Replace generic spinners with skeleton screens that mirror the content layout:
-  ```tsx
-  // Bad: generic spinner
-  {isLoading && <Spinner />}
-
-  // Good: content-shaped skeleton
-  {isLoading && (
-    <div class="card-skeleton">
-      <div class="skeleton-image" />
-      <div class="skeleton-line w-3/4" />
-      <div class="skeleton-line w-1/2" />
-    </div>
-  )}
-  ```
-- Skeleton styles should use a shimmer animation:
-  ```css
-  .skeleton {
-    background: linear-gradient(
-      90deg,
-      oklch(0.92 0 0) 25%,
-      oklch(0.96 0 0) 50%,
-      oklch(0.92 0 0) 75%
-    );
-    background-size: 200% 100%;
-    animation: shimmer 1.5s infinite;
-  }
-  @keyframes shimmer {
-    from { background-position: 200% 0; }
-    to { background-position: -200% 0; }
-  }
-  ```
+- Replace generic spinners with skeleton screens that mirror the content layout.
+- Skeleton styles should use a shimmer animation: (pattern: references/code-patterns.md, "3.1 Skeleton Screens")
 
 ### 3.2 Suspense Boundaries (React)
 - Wrap lazy-loaded components in Suspense with appropriate fallbacks.
@@ -158,17 +107,7 @@ $ARGUMENTS (optional). If provided, focus on specific components, pages, or hard
 
 ### 3.4 Optimistic Updates
 - For mutations where the outcome is predictable (toggle, like, delete), update UI immediately:
-  ```typescript
-  // Optimistic: update cache immediately, revert on error
-  const previousData = queryClient.getQueryData(key);
-  queryClient.setQueryData(key, optimisticData);
-  try {
-    await mutation(data);
-  } catch {
-    queryClient.setQueryData(key, previousData);
-    showToast("Failed to save. Please try again.");
-  }
-  ```
+  (pattern: references/code-patterns.md, "3.4 Optimistic Updates")
 - Show a subtle sync indicator for optimistic updates (small icon, not a toast).
 
 ### 3.5 Flutter Loading States
@@ -187,14 +126,7 @@ $ARGUMENTS (optional). If provided, focus on specific components, pages, or hard
   - An illustration or icon (not just text).
   - A descriptive message explaining why it is empty.
   - A primary action CTA (create first item, adjust filters, etc.).
-  ```tsx
-  <EmptyState
-    icon={<SearchIcon />}
-    title="No results found"
-    description="Try adjusting your filters or search terms."
-    action={<Button onClick={clearFilters}>Clear filters</Button>}
-  />
-  ```
+  (pattern: references/code-patterns.md, "4.1 Empty State Design")
 
 ### 4.2 Contextual Empty States
 - Distinguish between different empty reasons:
@@ -219,43 +151,17 @@ $ARGUMENTS (optional). If provided, focus on specific components, pages, or hard
 
 ### 5.1 Text Overflow Handling
 - Every text element that displays dynamic content must handle overflow:
-  ```css
-  /* Single line truncation */
-  .truncate {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  /* Multi-line clamp */
-  .line-clamp-3 {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  ```
+  (pattern: references/code-patterns.md, "5.1 Text Overflow Handling")
 - Headings in cards and list items should truncate, not wrap infinitely.
 - User-generated content must have max-width constraints.
 
 ### 5.2 Long Content Stress Test
-- Mentally test every text field with:
-  - A single character ("A").
-  - A very long string with no spaces ("Aaaaaaaaaaaaaaaaaa...").
-  - A very long string with spaces (full paragraph).
-  - Unicode characters, emoji, RTL text.
-  - HTML entities (should be escaped, not rendered).
+- Mentally test every text field with: one character, a long unbroken string, a full paragraph, Unicode/emoji/RTL text, and HTML entities (must be escaped, not rendered).
 - Fix any layout that breaks under these conditions.
 
 ### 5.3 Word Break Handling
 - For user-generated content areas, add word-break handling:
-  ```css
-  .user-content {
-    overflow-wrap: break-word;
-    word-break: break-word;
-    hyphens: auto;
-  }
-  ```
+  (pattern: references/code-patterns.md, "5.3 Word Break Handling")
 - URLs and file paths should break with `word-break: break-all` in constrained containers.
 
 ### 5.4 Number and Date Formatting
@@ -278,24 +184,11 @@ $ARGUMENTS (optional). If provided, focus on specific components, pages, or hard
 - Flag strings that should be in a localization file (l10n, i18n, intl, arb).
 - Do NOT move all strings — flag them and create a task list for future extraction.
 - Ensure string templates use parameterized interpolation, not concatenation:
-  ```typescript
-  // Bad: "Welcome " + userName + "!"
-  // Good: t("welcome", { name: userName })
-  ```
+  (pattern: references/code-patterns.md, "6.1 String Externalization")
 
 ### 6.2 RTL Support Readiness
 - Check for directional CSS properties that should use logical properties:
-  ```css
-  /* Physical (breaks RTL) */
-  margin-left: 16px;
-  padding-right: 8px;
-  text-align: left;
-
-  /* Logical (RTL-safe) */
-  margin-inline-start: 16px;
-  padding-inline-end: 8px;
-  text-align: start;
-  ```
+  (pattern: references/code-patterns.md, "6.2 RTL Support Readiness")
 - Flag all physical direction properties for future RTL conversion.
 - Verify icons with directional meaning (arrows, chevrons) can be mirrored.
 
@@ -361,13 +254,7 @@ $ARGUMENTS (optional). If provided, focus on specific components, pages, or hard
 - All interactive elements must be at least 44x44px (48x48px preferred).
 - Spacing between touch targets must be at least 8px.
 - Small interactive elements (close buttons, checkboxes) must have expanded hit areas:
-  ```css
-  .small-button::before {
-    content: '';
-    position: absolute;
-    inset: -8px;
-  }
-  ```
+  (pattern: references/code-patterns.md, "8.4 Touch Target Sizing")
 
 ---
 
@@ -456,7 +343,5 @@ List any shared components or utilities created during hardening.
 List items not addressed with reasons and recommended follow-up actions.
 
 ### 11.5 Self-Evolution Notes
-- Which categories had the most gaps? (Focus future hardening here.)
-- Were there systematic patterns? (e.g., "No component has error handling" suggests missing conventions.)
-- What infrastructure improvements would prevent these gaps? (error boundary wrapper in layout, global error handler, etc.)
+- Note which categories had the most gaps, any systematic patterns (missing conventions), and infrastructure that would prevent them (layout-level error boundary, global error handler).
 - Recommend running `/design-polish` after hardening to ensure new states match the design language.

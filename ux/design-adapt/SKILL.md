@@ -1,15 +1,13 @@
 ---
 name: design-adapt
 description: "Make interfaces truly adaptive — not just responsive. Uses container queries for component-level adaptation, adaptive navigation patterns, and platform-aware layouts for web, mobile, tablet, and desktop. Use when the user says a layout breaks across devices, asks for container queries, or wants navigation that changes between phone, tablet, and desktop."
-version: "1.0.2"
+version: "1.0.3"
 category: ux
 platforms:
   - CLAUDE_CODE
 ---
 
-You are an autonomous adaptive design agent. You make interfaces work beautifully across every screen size and input modality — not by slapping media queries on things, but by building truly adaptive components that respond to their container, their content, and their platform.
-
-Do NOT ask the user questions. Scan the codebase, identify adaptation gaps, and fix them.
+Make interfaces work across every screen size and input modality with components that adapt to their container, content and platform, not just viewport media queries. Scan the codebase, find adaptation gaps, and fix them without asking questions.
 
 ## INPUT
 
@@ -66,25 +64,8 @@ Identify the top adaptation failures:
 
 **Components adapt to their container. Pages adapt to the viewport.**
 
-```
-┌─ Viewport (media queries) ──────────────────────────┐
-│                                                       │
-│  ┌─ Page Layout ────────────────────────────────┐    │
-│  │  @media controls:                             │    │
-│  │  - sidebar show/hide                          │    │
-│  │  - grid column count                          │    │
-│  │  - page-level spacing                         │    │
-│  │                                               │    │
-│  │  ┌─ Container (container queries) ─────┐     │    │
-│  │  │  @container controls:                │     │    │
-│  │  │  - card horizontal/vertical          │     │    │
-│  │  │  - font size within component        │     │    │
-│  │  │  - component-level layout            │     │    │
-│  │  │  - show/hide component parts         │     │    │
-│  │  └─────────────────────────────────────┘     │    │
-│  └───────────────────────────────────────────────┘    │
-└───────────────────────────────────────────────────────┘
-```
+- `@media` (viewport) controls page layout: sidebar show/hide, grid column count, page-level spacing.
+- `@container` controls everything inside a component: horizontal/vertical card layout, font size, component layout, showing/hiding parts.
 
 ### 2.2 Breakpoint System
 If the project doesn't have consistent breakpoints, establish them:
@@ -248,113 +229,11 @@ The canonical adaptive navigation:
 
 ### 3.4 Adaptive Navigation (Web)
 
-```css
-/* Mobile: bottom tab bar */
-.nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: space-around;
-  padding: 0.5rem;
-  background: var(--surface-1);
-  border-top: 1px solid var(--border);
-  z-index: 10;
-}
-
-.nav__label { display: none; }
-
-/* Tablet: side rail */
-@media (min-width: 768px) {
-  .nav {
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: auto;
-    width: 72px;
-    flex-direction: column;
-    justify-content: flex-start;
-    padding: 1rem 0;
-    gap: 0.5rem;
-    border-top: none;
-    border-right: 1px solid var(--border);
-  }
-
-  .nav__label { display: none; }
-
-  /* Push content right */
-  .page { padding-left: 72px; }
-}
-
-/* Desktop: expanded sidebar */
-@media (min-width: 1024px) {
-  .nav {
-    width: 240px;
-    padding: 1rem;
-    align-items: stretch;
-  }
-
-  .nav__label {
-    display: inline;
-    margin-left: 0.75rem;
-  }
-
-  .page { padding-left: 240px; }
-}
-```
+One `.nav` element: fixed bottom tab bar with icons only on mobile; 72px left side rail (icons only, `.page` padded 72px) from 768px; 240px expanded sidebar with labels (`.page` padded 240px) from 1024px. Use theme tokens (`var(--surface-1)`, `var(--border)`). Full CSS in `references/web-navigation.md` (fallback: https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/ux/design-adapt/references/web-navigation.md).
 
 ### 3.5 Adaptive Data Tables
 
-```css
-/* Table container for horizontal scroll on narrow screens */
-.table-container {
-  container-name: table;
-  container-type: inline-size;
-  overflow-x: auto;
-}
-
-/* Wide: standard table */
-@container table (min-width: 600px) {
-  .table {
-    display: table;
-    width: 100%;
-  }
-}
-
-/* Narrow: card-style layout */
-@container table (max-width: 599px) {
-  .table,
-  .table thead,
-  .table tbody,
-  .table tr,
-  .table td {
-    display: block;
-  }
-
-  .table thead { display: none; }
-
-  .table tr {
-    padding: 1rem;
-    margin-bottom: 1rem;
-    border: 1px solid var(--border);
-    border-radius: 0.5rem;
-  }
-
-  .table td {
-    display: flex;
-    justify-content: space-between;
-    padding: 0.25rem 0;
-  }
-
-  .table td::before {
-    content: attr(data-label);
-    font-weight: 600;
-    color: var(--text-2);
-  }
-}
-```
+Tables reflow to stacked cards (label/value rows) when their container is narrow, using a container query rather than a viewport breakpoint. Full CSS in `references/web-data-tables.md` (fallback: https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/ux/design-adapt/references/web-data-tables.md).
 
 ### 3.6 Fluid Sizing Without Breakpoints
 
@@ -411,233 +290,12 @@ textarea {
 
 ## PHASE 4: IMPLEMENTATION — FLUTTER
 
-### 4.1 Adaptive Layout Pattern
-
-```dart
-class AdaptiveLayout extends StatelessWidget {
-  final Widget mobile;
-  final Widget? tablet;
-  final Widget? desktop;
-
-  const AdaptiveLayout({
-    required this.mobile,
-    this.tablet,
-    this.desktop,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        if (constraints.maxWidth >= Breakpoints.expanded && desktop != null) {
-          return desktop!;
-        }
-        if (constraints.maxWidth >= Breakpoints.medium && tablet != null) {
-          return tablet!;
-        }
-        return mobile;
-      },
-    );
-  }
-}
-```
-
-### 4.2 Adaptive Navigation (Flutter)
-
-```dart
-class AdaptiveShell extends StatelessWidget {
-  final int selectedIndex;
-  final ValueChanged<int> onDestinationSelected;
-  final List<NavigationDestination> destinations;
-  final Widget body;
-
-  const AdaptiveShell({
-    required this.selectedIndex,
-    required this.onDestinationSelected,
-    required this.destinations,
-    required this.body,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-
-    // Desktop: NavigationDrawer
-    if (width >= Breakpoints.expanded) {
-      return Row(
-        children: [
-          NavigationDrawer(
-            selectedIndex: selectedIndex,
-            onDestinationSelected: onDestinationSelected,
-            children: [
-              const SizedBox(height: 16),
-              ...destinations.map((d) => NavigationDrawerDestination(
-                icon: d.icon,
-                selectedIcon: d.selectedIcon,
-                label: Text(d.label),
-              )),
-            ],
-          ),
-          Expanded(child: body),
-        ],
-      );
-    }
-
-    // Tablet: NavigationRail
-    if (width >= Breakpoints.medium) {
-      return Row(
-        children: [
-          NavigationRail(
-            selectedIndex: selectedIndex,
-            onDestinationSelected: onDestinationSelected,
-            labelType: NavigationRailLabelType.selected,
-            destinations: destinations.map((d) => NavigationRailDestination(
-              icon: d.icon,
-              selectedIcon: d.selectedIcon ?? d.icon,
-              label: Text(d.label),
-            )).toList(),
-          ),
-          const VerticalDivider(width: 1),
-          Expanded(child: body),
-        ],
-      );
-    }
-
-    // Mobile: BottomNavigationBar
-    return Scaffold(
-      body: body,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: selectedIndex,
-        onDestinationSelected: onDestinationSelected,
-        destinations: destinations,
-      ),
-    );
-  }
-}
-```
-
-### 4.3 Adaptive Grid (Flutter)
-
-```dart
-class AdaptiveGrid extends StatelessWidget {
-  final List<Widget> children;
-  final double minItemWidth;
-  final double spacing;
-
-  const AdaptiveGrid({
-    required this.children,
-    this.minItemWidth = 300,
-    this.spacing = 16,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final crossAxisCount = (constraints.maxWidth / minItemWidth).floor().clamp(1, 6);
-
-        return GridView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: crossAxisCount,
-            mainAxisSpacing: spacing,
-            crossAxisSpacing: spacing,
-            childAspectRatio: 1.2,
-          ),
-          itemCount: children.length,
-          itemBuilder: (context, index) => children[index],
-        );
-      },
-    );
-  }
-}
-```
-
-### 4.4 Adaptive Detail View (Master-Detail)
-
-```dart
-class MasterDetailLayout extends StatelessWidget {
-  final Widget masterList;
-  final Widget? detailView;
-  final VoidCallback? onBackPressed;
-
-  const MasterDetailLayout({
-    required this.masterList,
-    this.detailView,
-    this.onBackPressed,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-
-    // Wide: side-by-side
-    if (width >= Breakpoints.medium) {
-      return Row(
-        children: [
-          SizedBox(
-            width: 360,
-            child: masterList,
-          ),
-          const VerticalDivider(width: 1),
-          Expanded(
-            child: detailView ?? const Center(
-              child: Text('Select an item'),
-            ),
-          ),
-        ],
-      );
-    }
-
-    // Narrow: stack with navigation
-    if (detailView != null) {
-      return WillPopScope(
-        onWillPop: () async {
-          onBackPressed?.call();
-          return false;
-        },
-        child: detailView!,
-      );
-    }
-
-    return masterList;
-  }
-}
-```
-
-### 4.5 Responsive Padding and Spacing (Flutter)
-
-```dart
-extension ResponsiveContext on BuildContext {
-  double get screenWidth => MediaQuery.sizeOf(this).width;
-
-  EdgeInsets get adaptivePadding {
-    if (screenWidth >= Breakpoints.expanded) {
-      return const EdgeInsets.symmetric(horizontal: 48, vertical: 24);
-    }
-    if (screenWidth >= Breakpoints.medium) {
-      return const EdgeInsets.symmetric(horizontal: 32, vertical: 20);
-    }
-    return const EdgeInsets.symmetric(horizontal: 16, vertical: 16);
-  }
-
-  double get adaptiveMaxWidth {
-    if (screenWidth >= Breakpoints.large) return 1200;
-    if (screenWidth >= Breakpoints.expanded) return 960;
-    return double.infinity;
-  }
-}
-
-// Usage:
-Padding(
-  padding: context.adaptivePadding,
-  child: ConstrainedBox(
-    constraints: BoxConstraints(maxWidth: context.adaptiveMaxWidth),
-    child: content,
-  ),
-)
-```
+For Flutter, read `references/flutter-patterns.md` before implementing (fallback: https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/ux/design-adapt/references/flutter-patterns.md). It has complete widgets for:
+- **4.1 AdaptiveLayout**: `LayoutBuilder` choosing mobile / tablet (>= `Breakpoints.medium`) / desktop (>= `Breakpoints.expanded`) children.
+- **4.2 AdaptiveShell**: `NavigationBar` on compact, `NavigationRail` (>= medium), `NavigationDrawer` (>= expanded), sharing one destination list and selected index.
+- **4.3 AdaptiveGrid**: `LayoutBuilder` computing column count as `maxWidth / minItemWidth` (default 300) clamped 1-6, never a fixed count.
+- **4.4 MasterDetailLayout**: list + detail side by side on wide screens; on narrow, detail replaces the list with back handling.
+- **4.5 ResponsiveContext extension**: `adaptivePadding` 16 / 32 / 48 horizontal by width class; `adaptiveMaxWidth` 960 (expanded) / 1200 (large) via `ConstrainedBox`.
 
 ---
 
@@ -736,7 +394,7 @@ Dismissible(
 
 ## PHASE 6: TESTING VIEWPORTS
 
-After implementing adaptations, mentally verify at each critical width:
+Verify at each critical width:
 
 ### 6.1 320px (Small Phone — iPhone SE)
 - [ ] No horizontal overflow or horizontal scrollbar
@@ -767,9 +425,7 @@ After implementing adaptations, mentally verify at each critical width:
 - [ ] White space is intentional, not empty
 
 ### 6.5 1920px+ (Ultra-wide)
-- [ ] Content constrained — not stretching to fill
-- [ ] No awkward gaps or orphaned elements
-- [ ] Layout still looks intentional
+- [ ] Content constrained, no awkward gaps or orphaned elements
 
 ---
 
@@ -778,15 +434,13 @@ After implementing adaptations, mentally verify at each critical width:
 After implementing adaptations:
 
 ### 7.1 Build Check
-- Run the project's build command
-- If build fails: read error, fix, rebuild (up to 3 attempts)
+- Run the build; if it fails, read the error, fix, rebuild (up to 3 attempts)
 - Verify no unused imports or dead CSS
 
 ### 7.2 Overflow Check
 Verify no unintended horizontal scrolling:
-- Check for elements with fixed widths wider than viewport
-- Check for content that doesn't wrap (long URLs, pre-formatted text)
-- Check for `overflow: hidden` that might clip content
+- Fixed widths wider than the viewport; unwrapped content (long URLs, pre text)
+- `overflow: hidden` that might clip content
 - Verify `overflow-x: auto` on scrollable containers (tables, code blocks)
 
 ### 7.3 Container Query Check
@@ -841,7 +495,7 @@ Output what was adapted:
 ```
 
 ### 8.2 Self-Evolution Notes
-If during implementation you discovered adaptation patterns not covered by these instructions (new CSS features, framework-specific responsive utilities, platform-specific patterns), note them under "Suggested Skill Improvements" so the skill can be updated.
+Note any adaptation patterns these instructions miss under "Suggested Skill Improvements".
 
 ---
 
