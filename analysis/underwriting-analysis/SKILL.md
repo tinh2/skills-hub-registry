@@ -1,7 +1,7 @@
 ---
 name: underwriting-analysis
-description: "Analyze insurance underwriting systems for risk assessment accuracy, pricing adequacy, and portfolio exposure management."
-version: "2.0.1"
+description: "Analyze insurance underwriting systems for risk assessment accuracy, pricing adequacy, and portfolio exposure management. Use when the user asks to review insurance underwriting or rating software, or mentions loss ratios, rate adequacy, risk scoring models or catastrophe exposure accumulation."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

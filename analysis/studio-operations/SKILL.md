@@ -1,7 +1,7 @@
 ---
 name: studio-operations
-description: "Audit a media production studio or post-production facility. Analyzes facility scheduling and utilization, equipment lifecycle tracking, editorial and VFX pipelines, color grading and finishing workflows, digital asset management (MAM/DAM), IMF/MXF format compliance."
-version: "2.0.1"
+description: "Audit a media production studio or post-production facility. Analyzes facility scheduling and utilization, equipment lifecycle tracking, editorial and VFX pipelines, color grading and finishing workflows, digital asset management (MAM/DAM), IMF/MXF format compliance. Use when auditing post-production or studio management software, or the user asks 'review our booking and utilization', 'check our VFX pipeline tracking', or 'is our IMF delivery compliant'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

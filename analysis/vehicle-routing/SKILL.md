@@ -1,7 +1,7 @@
 ---
 name: vehicle-routing
-description: "Analyze vehicle routing and fleet optimization systems for route planning algorithms, multi-stop sequencing, time window constraints, and last-mile delivery performance."
-version: "2.0.1"
+description: "Analyze vehicle routing and fleet optimization systems for route planning algorithms, multi-stop sequencing, time window constraints, and last-mile delivery performance. Use when reviewing delivery or dispatch routing code, or when the user mentions VRP solvers, route optimization, delivery time windows, or last-mile performance."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

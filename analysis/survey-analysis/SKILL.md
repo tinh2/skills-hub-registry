@@ -1,7 +1,7 @@
 ---
 name: survey-analysis
-description: "Evaluate survey data pipelines and research methodology. Analyzes response bias detection (speeders, straight-liners, bots), statistical significance testing (t-test, chi-square, ANOVA with Bonferroni correction), sentiment and theme extraction from open-ended responses."
-version: "2.0.1"
+description: "Evaluate survey data pipelines and research methodology. Analyzes response bias detection (speeders, straight-liners, bots), statistical significance testing (t-test, chi-square, ANOVA with Bonferroni correction), sentiment and theme extraction from open-ended responses. Use when reviewing survey or research data pipelines, or when the user mentions response quality, significance tests, open-ended text coding, or survey weighting."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: supply-chain-risk
-description: "Assess supply chain risk exposure and resilience posture. Analyzes supplier dependency mapping (Tier 1/2/3), geographic concentration risk, single-source vulnerability, disruption scenario modeling (pandemic, trade war, port closure), Monte Carlo simulation."
-version: "2.0.1"
+description: "Assess supply chain risk exposure and resilience posture. Analyzes supplier dependency mapping (Tier 1/2/3), geographic concentration risk, single-source vulnerability, disruption scenario modeling (pandemic, trade war, port closure), Monte Carlo simulation. Use when the user asks about supplier concentration, single-source exposure, disruption scenarios, or supply chain resilience for a product or company."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

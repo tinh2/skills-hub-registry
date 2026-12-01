@@ -1,7 +1,7 @@
 ---
 name: tech-debt
-description: "Inventory and prioritize all technical debt in a codebase. Scans for TODO/FIXME/HACK markers and stale comments, outdated and deprecated dependencies with CVE detection, high-churn files and cyclomatic complexity hotspots, duplicated code blocks."
-version: "2.0.1"
+description: "Inventory and prioritize all technical debt in a codebase. Scans for TODO/FIXME/HACK markers and stale comments, outdated and deprecated dependencies with CVE detection, high-churn files and cyclomatic complexity hotspots, duplicated code blocks. Use when the user asks to 'find our tech debt', 'what should we refactor first', 'list the TODOs and hotspots' or plan a cleanup sprint."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

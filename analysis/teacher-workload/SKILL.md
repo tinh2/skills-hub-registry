@@ -1,7 +1,7 @@
 ---
 name: teacher-workload
-description: "Evaluate edtech tools for their real impact on teacher time and administrative burden."
-version: "2.0.1"
+description: "Evaluate edtech tools for their real impact on teacher time and administrative burden. Use when the user asks whether an edtech product actually saves teachers time, or wants a grading, planning, or admin-burden review of a school tool."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

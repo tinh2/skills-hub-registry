@@ -1,7 +1,7 @@
 ---
 name: sustainability-metrics
-description: "Audit ESG reporting software and sustainability metric accuracy. Analyzes Environmental (Scope 1/2/3 emissions, water, waste, biodiversity), Social (workforce diversity, pay equity, human rights due diligence), and Governance (board composition, ethics, risk) data collection against GRI."
-version: "2.0.1"
+description: "Audit ESG reporting software and sustainability metric accuracy. Analyzes Environmental (Scope 1/2/3 emissions, water, waste, biodiversity), Social (workforce diversity, pay equity, human rights due diligence), and Governance (board composition, ethics, risk) data collection against GRI. Use when the user asks to review ESG reporting or carbon accounting software, or mentions Scope 1/2/3 emissions, GRI, CSRD, or SASB."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

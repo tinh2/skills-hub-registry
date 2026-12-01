@@ -1,7 +1,7 @@
 ---
 name: threat-triage
-description: Analyze cybersecurity threat intelligence, triage security alerts, classify IOCs, map attacks to MITRE ATT&CK kill chain, reduce false positives, and attribute threat actors. Covers SIEM tuning, threat feed quality, detection coverage gaps, Diamond Model analysis, and strategic threat assessments for SOC and incident response teams.
-version: "2.0.0"
+description: Analyze cybersecurity threat intelligence, triage security alerts, classify IOCs, map attacks to MITRE ATT&CK kill chain, reduce false positives, and attribute threat actors. Covers SIEM tuning, threat feed quality, detection coverage gaps, Diamond Model analysis, and strategic threat assessments for SOC and incident response teams. Use when the user asks to triage security alerts, enrich or classify IOCs, map an incident to MITRE ATT&CK, or assess threat feed quality and detection gaps.
+version: "2.0.1"
 category: analysis
 platforms:
   - CLAUDE_CODE

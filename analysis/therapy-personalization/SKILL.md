@@ -1,7 +1,7 @@
 ---
 name: therapy-personalization
-description: "Evaluate physical therapy personalization and adaptive treatment systems."
-version: "2.0.1"
+description: "Evaluate physical therapy personalization and adaptive treatment systems. Use when reviewing physical therapy or rehab software, or the user mentions 'home exercise programs', 'adaptive progression', or 'patient-reported outcomes'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: tax-compliance
-description: "Audit corporate tax compliance systems across jurisdictions. Analyzes tax engine configuration (Avalara, Vertex, ONESOURCE), nexus determination and Wayfair economic nexus tracking, sales/use tax calculation accuracy, federal and state income tax compliance (book-to-tax adjustments, NOL."
-version: "2.0.1"
+description: "Audit corporate tax compliance systems across jurisdictions. Analyzes tax engine configuration (Avalara, Vertex, ONESOURCE), nexus determination and Wayfair economic nexus tracking, sales/use tax calculation accuracy, federal and state income tax compliance (book-to-tax adjustments, NOL. Use when the user asks to review tax engine or sales tax code, mentions nexus, Wayfair, Avalara, or Vertex, or wants corporate tax calculations audited."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

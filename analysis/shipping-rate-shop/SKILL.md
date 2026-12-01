@@ -1,7 +1,7 @@
 ---
 name: shipping-rate-shop
-description: "Multi-carrier shipping rate comparison and label-generation pipeline — real-time quotes from USPS, UPS, FedEx, DHL via direct carrier APIs OR aggregators (Shippo / EasyPost / ShipStation / Pirate Ship).."
-version: "1.0.1"
+description: "Multi-carrier shipping rate comparison and label-generation pipeline — real-time quotes from USPS, UPS, FedEx, DHL via direct carrier APIs OR aggregators (Shippo / EasyPost / ShipStation / Pirate Ship). Use when the user asks to 'compare shipping rates', 'pick the cheapest carrier', 'print shipping labels', or integrate Shippo or EasyPost."
+version: "1.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

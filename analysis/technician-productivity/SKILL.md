@@ -1,7 +1,7 @@
 ---
 name: technician-productivity
-description: "Analyze field service technician productivity and workforce efficiency."
-version: "2.0.1"
+description: "Analyze field service technician productivity and workforce efficiency. Use when reviewing field service management software, or the user mentions technician utilization, first-time fix rate, dispatch efficiency, or wrench time."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

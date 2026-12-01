@@ -1,7 +1,7 @@
 ---
 name: treatment-outcome
-description: "Analyze behavioral health outcome tracking systems for clinical measurement validity, treatment effectiveness, and provider performance comparison."
-version: "2.0.1"
+description: "Analyze behavioral health outcome tracking systems for clinical measurement validity, treatment effectiveness, and provider performance comparison. Use when reviewing behavioral health EHR or outcomes software, or when the user mentions PHQ-9 or GAD-7 tracking, measurement-based care, or clinician outcome comparisons."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

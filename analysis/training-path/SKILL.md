@@ -1,7 +1,7 @@
 ---
 name: training-path
-description: "Analyze learning management and training pathway systems for prerequisite mapping, competency-based progression, adaptive sequencing, and credential stacking."
-version: "2.0.1"
+description: "Analyze learning management and training pathway systems for prerequisite mapping, competency-based progression, adaptive sequencing, and credential stacking. Use when auditing an LMS or training platform, or the user asks 'check our prerequisite mapping', 'review competency progression', or 'design stackable credentials'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

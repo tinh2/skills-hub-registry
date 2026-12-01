@@ -1,7 +1,7 @@
 ---
 name: skills-list
-description: Displays the full skills catalog with descriptions, autonomous build chains, recommended pipelines, and parallelization rules.
-version: "4.1.0"
+description: "Displays the full skills catalog with descriptions, autonomous build chains, recommended pipelines, and parallelization rules. Use when the user asks what skills are available, which skill to run for a task, or how to chain skills into a pipeline."
+version: "4.1.1"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -243,6 +243,14 @@ NEXT STEPS
 - Run `/research` to begin with competitive analysis and feature ideation.
 - Run `/recall` to reconstruct the dev cycle and generate pipeline improvements.
 
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- If $ARGUMENTS names a category that has no skills in the table (typo or unknown category), say so, list the valid categories, and show the full catalog instead of an empty table.
+- If the user asks about a skill that is not in this catalog, say it is not listed here and suggest running `/gen-catalog` to regenerate from SKILL.md frontmatter; do not invent a description.
+- If this catalog looks out of date against the installed skills (a skill directory exists with no row here), still print the catalog as-is and add one line naming the missing skills and recommending `/gen-catalog`.
 
 ============================================================
 SELF-EVOLUTION TELEMETRY

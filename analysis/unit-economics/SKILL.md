@@ -1,7 +1,7 @@
 ---
 name: unit-economics
-description: "Analyze franchise and multi-location unit economics including per-location P&L construction, four-wall EBITDA margins, prime cost optimization, contribution margin analysis, break-even modeling, and store-level ROI calculations."
-version: "2.0.1"
+description: "Analyze franchise and multi-location unit economics including per-location P&L construction, four-wall EBITDA margins, prime cost optimization, contribution margin analysis, break-even modeling, and store-level ROI calculations. Use when the user asks 'is this location profitable', 'what is our four-wall EBITDA', 'when does a new store break even', or audits multi-location financial software."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

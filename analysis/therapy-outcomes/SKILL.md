@@ -1,7 +1,7 @@
 ---
 name: therapy-outcomes
-description: "Evaluate therapy outcome measurement systems for rehabilitation and physical therapy."
-version: "2.0.1"
+description: "Evaluate therapy outcome measurement systems for rehabilitation and physical therapy. Use when the user asks how a therapy platform measures patient progress, wants outcome measures or MCID logic reviewed, or mentions functional outcome reporting."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: str-dynamic-pricing
-description: "Dynamic pricing engine for short-term rentals (Airbnb, VRBO, Booking.com, Direct) — sets nightly rates based on a comp set (40+ filters: bedrooms, bathrooms, amenities, location radius, rating tier), seasonality patterns (weekly + monthly + annual cycles per market)."
-version: "1.0.1"
+description: "Dynamic pricing engine for short-term rentals (Airbnb, VRBO, Booking.com, Direct) — sets nightly rates based on a comp set (40+ filters: bedrooms, bathrooms, amenities, location radius, rating tier), seasonality patterns (weekly + monthly + annual cycles per market). Use when the user asks to price an Airbnb or VRBO listing, wants nightly rates set from comps and seasonality, or mentions short-term rental revenue management."
+version: "1.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -157,6 +157,15 @@ str-pricing-{listing-id}/
 Push to PMS via API. Most channel managers accept a rate-push REST call per listing.
 
 VALIDATION: Rate calendar has exactly 365 rows, no missing dates.
+
+============================================================
+=== IF A STEP FAILS ===
+============================================================
+
+- If the comp set returns fewer than 10 listings after the Phase 1 filters, widen the radius in steps (1 mi, 3 mi, 5 mi), then relax amenity filters, and record which filters were relaxed in the output.
+- If AirDNA/Rabbu or the PMS API is unreachable, reuse the last cached market data if under 7 days old; otherwise publish no rate changes and report the outage instead of pricing on stale data.
+- If any computed nightly rate falls below the cost floor or jumps more than 50% day-over-day without an event explaining it, clamp to the floor or the prior rate and list the dates for review.
+- If pushing rates to the channel manager fails, generate the rate calendar CSV for manual import and say which dates did not sync.
 
 ============================================================
 === SELF-REVIEW ===

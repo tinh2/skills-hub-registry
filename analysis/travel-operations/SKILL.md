@@ -1,7 +1,7 @@
 ---
 name: travel-operations
-description: Analyze airline, airport, cruise, and tour operator systems for ground handling efficiency, aircraft turnaround optimization, disruption management, and GDS integration. Covers IATA/ICAO compliance, IROPS recovery, on-time performance tracking, embarkation logistics, transfer coordination, and NDC implementation for travel technology platforms.
-version: "2.0.0"
+description: Analyze airline, airport, cruise, and tour operator systems for ground handling efficiency, aircraft turnaround optimization, disruption management, and GDS integration. Covers IATA/ICAO compliance, IROPS recovery, on-time performance tracking, embarkation logistics, transfer coordination, and NDC implementation for travel technology platforms. Use when reviewing airline, airport, cruise, or tour operator software, or the user mentions aircraft turnaround, IROPS recovery, on-time performance, or NDC.
+version: "2.0.1"
 category: analysis
 platforms:
   - CLAUDE_CODE
