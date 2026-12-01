@@ -1,7 +1,7 @@
 ---
 name: public-resource-allocation
-description: "Audit public sector and government resource allocation systems for budget optimization algorithms (zero-based, incremental, performance-based), service demand forecasting (ARIMA, Prophet, regression), equity-based distribution scoring (CDC SVI, environmental justice indices."
-version: "2.0.1"
+description: "Audit public sector and government resource allocation systems for budget optimization algorithms (zero-based, incremental, performance-based), service demand forecasting (ARIMA, Prophet, regression), equity-based distribution scoring (CDC SVI, environmental justice indices. Use when the user asks to review a government budgeting or service allocation system, or mentions equity scoring, CDC SVI, or demand forecasting for public services."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

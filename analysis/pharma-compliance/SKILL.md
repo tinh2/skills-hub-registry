@@ -1,7 +1,7 @@
 ---
 name: pharma-compliance
-description: "Audit pharmaceutical regulatory compliance -- inspection readiness, CAPA system effectiveness, change control pipeline, data integrity (ALCOA+), and validation lifecycle tracking.."
-version: "2.0.1"
+description: "Audit pharmaceutical regulatory compliance -- inspection readiness, CAPA system effectiveness, change control pipeline, data integrity (ALCOA+), and validation lifecycle tracking. Use when reviewing pharma QMS or GxP software, or the user mentions FDA inspection readiness, CAPA effectiveness, change control, or ALCOA+ data integrity."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: rehab-scheduling
-description: "Audit a rehabilitation scheduling system -- evaluate therapist productivity and utilization rates, PTA/COTA supervision compliance, patient flow and no-show management, equipment and treatment room allocation, insurance authorization tracking with expiration alerts."
-version: "2.0.1"
+description: "Audit a rehabilitation scheduling system -- evaluate therapist productivity and utilization rates, PTA/COTA supervision compliance, patient flow and no-show management, equipment and treatment room allocation, insurance authorization tracking with expiration alerts. Use when the user asks to review PT/OT clinic scheduling software, or mentions therapist utilization, PTA/COTA supervision, no-shows, or authorization tracking."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

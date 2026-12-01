@@ -1,7 +1,7 @@
 ---
 name: regulatory-submissions
-description: "Audit a pharmaceutical regulatory submission system -- evaluate eCTD backbone assembly and XML validation, CTD module completeness (Modules 1-5), FDA ESG and EMA CESP gateway integration, document authoring and publishing workflows, ICH M4/M8/E3 guideline compliance."
-version: "2.0.1"
+description: "Audit a pharmaceutical regulatory submission system -- evaluate eCTD backbone assembly and XML validation, CTD module completeness (Modules 1-5), FDA ESG and EMA CESP gateway integration, document authoring and publishing workflows, ICH M4/M8/E3 guideline compliance. Use when reviewing regulatory publishing or RIM software, or when the user mentions eCTD, FDA ESG, EMA submissions, or CTD module assembly."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

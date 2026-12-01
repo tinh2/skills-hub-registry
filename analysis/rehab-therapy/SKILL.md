@@ -1,7 +1,7 @@
 ---
 name: rehab-therapy
-description: "Audit a rehabilitation or physical therapy platform end-to-end -- evaluate recovery metrics tracking (ROM, strength, balance, gait), patient-reported outcomes (DASH, LEFS, NDI, ODI, PROMIS), home exercise program personalization and compliance tracking."
-version: "2.0.1"
+description: "Audit a rehabilitation or physical therapy platform end-to-end -- evaluate recovery metrics tracking (ROM, strength, balance, gait), patient-reported outcomes (DASH, LEFS, NDI, ODI, PROMIS), home exercise program personalization and compliance tracking. Use when the user asks to review a physical therapy or rehab platform, or mentions ROM tracking, PROMs like LEFS or ODI, or home exercise program adherence."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

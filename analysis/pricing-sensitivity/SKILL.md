@@ -1,7 +1,7 @@
 ---
 name: pricing-sensitivity
-description: "Audit pricing research and sensitivity analysis systems for Van Westendorp price sensitivity meter (OPP/IDP/PMC/PME intersections), Gabor-Granger demand curves, Newton-Miller-Smith revenue extension, price elasticity econometric modeling, willingness-to-pay estimation."
-version: "2.0.1"
+description: "Audit pricing research and sensitivity analysis systems for Van Westendorp price sensitivity meter (OPP/IDP/PMC/PME intersections), Gabor-Granger demand curves, Newton-Miller-Smith revenue extension, price elasticity econometric modeling, willingness-to-pay estimation. Use when auditing pricing research tools, or the user asks 'check our Van Westendorp analysis', 'model price elasticity', or 'estimate willingness to pay'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

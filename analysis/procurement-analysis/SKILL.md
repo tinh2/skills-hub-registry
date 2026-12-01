@@ -1,7 +1,7 @@
 ---
 name: procurement-analysis
-description: "Audit procurement and procure-to-pay systems for spend analytics (Pareto analysis, tail spend visibility), supplier consolidation opportunities, Kraljic matrix category management, maverick spending detection, contract compliance and utilization tracking, three-way PO matching."
-version: "2.0.1"
+description: "Audit procurement and procure-to-pay systems for spend analytics (Pareto analysis, tail spend visibility), supplier consolidation opportunities, Kraljic matrix category management, maverick spending detection, contract compliance and utilization tracking, three-way PO matching. Use when reviewing procure-to-pay or spend software, or the user mentions spend analysis, maverick spend, supplier consolidation, or three-way matching."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

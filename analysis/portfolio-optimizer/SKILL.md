@@ -1,7 +1,7 @@
 ---
 name: portfolio-optimizer
-description: "Audit investment portfolio management software for mean-variance optimization, Black-Litterman model, risk parity allocation, VaR/CVaR risk metrics, Brinson performance attribution, tax-loss harvesting rebalancing logic, Sharpe ratio calculations, efficient frontier accuracy."
-version: "2.0.1"
+description: "Audit investment portfolio management software for mean-variance optimization, Black-Litterman model, risk parity allocation, VaR/CVaR risk metrics, Brinson performance attribution, tax-loss harvesting rebalancing logic, Sharpe ratio calculations, efficient frontier accuracy. Use when the user asks to review portfolio construction or wealth management code, or mentions mean-variance, Black-Litterman, VaR, or tax-loss harvesting."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

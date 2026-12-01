@@ -1,7 +1,7 @@
 ---
 name: production-scheduling
-description: "Audit factory production scheduling systems for finite capacity planning, Drum-Buffer-Rope (DBR) Theory of Constraints implementation, dispatching rules (EDD, SPT, critical ratio), sequence-dependent changeover optimization, MRP integration."
-version: "2.0.1"
+description: "Audit factory production scheduling systems for finite capacity planning, Drum-Buffer-Rope (DBR) Theory of Constraints implementation, dispatching rules (EDD, SPT, critical ratio), sequence-dependent changeover optimization, MRP integration. Use when reviewing MES or factory scheduling code, or the user mentions 'finite capacity', 'bottleneck scheduling', 'changeover time', or 'dispatching rules'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

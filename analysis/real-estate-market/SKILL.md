@@ -1,7 +1,7 @@
 ---
 name: real-estate-market
-description: "Audit a real estate analytics platform -- evaluate comparable sales and rental engines, automated valuation models (AVM), demographic and economic indicator pipelines, submarket scoring, gentrification detection, price forecasting accuracy, market cycle analysis, and risk modeling."
-version: "2.0.1"
+description: "Audit a real estate analytics platform -- evaluate comparable sales and rental engines, automated valuation models (AVM), demographic and economic indicator pipelines, submarket scoring, gentrification detection, price forecasting accuracy, market cycle analysis, and risk modeling. Use when the user asks to review a real estate analytics product, AVM, comps engine, or market forecasting model."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

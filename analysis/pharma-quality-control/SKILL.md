@@ -1,7 +1,7 @@
 ---
 name: pharma-quality-control
-description: "Audit pharmaceutical QC laboratory operations -- OOS/OOT investigations, stability program trending, analytical method validation status, release testing optimization, and specification compliance.."
-version: "2.0.1"
+description: "Audit pharmaceutical QC laboratory operations -- OOS/OOT investigations, stability program trending, analytical method validation status, release testing optimization, and specification compliance. Use when reviewing pharma QC lab or LIMS software, or when the user mentions OOS/OOT investigations, stability studies, method validation, or batch release testing."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

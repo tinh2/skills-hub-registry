@@ -1,7 +1,7 @@
 ---
 name: pmf-analysis
-description: Audit a codebase for product-market fit readiness -- evaluate startup PMF signals, core value loop tightness, feature scatter vs focus ratio, user activation funnel friction, retention hook infrastructure, pricing flexibility, analytics event coverage, CI/CD iteration speed, and growth-stage maturity for pre-seed through Series A products.
-version: "2.0.0"
+description: Audit a codebase for product-market fit readiness -- evaluate startup PMF signals, core value loop tightness, feature scatter vs focus ratio, user activation funnel friction, retention hook infrastructure, pricing flexibility, analytics event coverage, CI/CD iteration speed, and growth-stage maturity for pre-seed through Series A products. Use when the user asks 'do we have product-market fit', 'is this ready for a seed or Series A raise', or 'what is blocking activation and retention'.
+version: "2.0.1"
 category: analysis
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: recovery-metrics
-description: "Audit a rehabilitation recovery tracking system -- evaluate standardized outcome instruments (FIM, Barthel Index, SF-36, DASH, LEFS, PROMIS), functional assessment scoring accuracy, SMART goal and milestone tracking, regression detection with alert workflows, pain scale calibration (NRS."
-version: "2.0.1"
+description: "Audit a rehabilitation recovery tracking system -- evaluate standardized outcome instruments (FIM, Barthel Index, SF-36, DASH, LEFS, PROMIS), functional assessment scoring accuracy, SMART goal and milestone tracking, regression detection with alert workflows, pain scale calibration (NRS. Use when the user asks to review physical therapy or rehab outcome tracking software, or mentions FIM, Barthel, PROMIS scores, recovery goal tracking or regression alerts."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

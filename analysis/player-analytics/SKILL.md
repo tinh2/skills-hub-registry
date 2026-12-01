@@ -1,7 +1,7 @@
 ---
 name: player-analytics
-description: "Audit game analytics and telemetry implementation -- event tracking completeness, FTUE and monetization funnel coverage, retention metric infrastructure, A/B testing framework, heatmap data collection, churn prediction signals, and LTV modeling support.."
-version: "2.0.1"
+description: "Audit game analytics and telemetry implementation -- event tracking completeness, FTUE and monetization funnel coverage, retention metric infrastructure, A/B testing framework, heatmap data collection, churn prediction signals, and LTV modeling support. Use when the user asks to audit game telemetry, or mentions missing analytics events, FTUE funnels, D1/D7 retention tracking, A/B test setup or LTV and churn modeling."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: podcast-pipeline
-description: "Audio file → full publishing kit pipeline. From a single .mp3 or .wav per episode, generates Whisper-large-v3 transcript with word-level timestamps, automatic chapter detection (audio scene change + topic shift), two show-notes lengths (scannable summary + long-form SEO)."
-version: "1.0.1"
+description: "Audio file → full publishing kit pipeline. From a single .mp3 or .wav per episode, generates Whisper-large-v3 transcript with word-level timestamps, automatic chapter detection (audio scene change + topic shift), two show-notes lengths (scannable summary + long-form SEO). Use when the user has a podcast episode audio file and asks for a transcript, chapters, show notes, or clips for publishing."
+version: "1.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -257,6 +257,15 @@ episode-{slug}/
 ```
 
 VALIDATION: Every artifact present. README explains where each goes per CMS (WordPress media library, Ghost post HTML body, Substack import).
+
+============================================================
+=== IF A STEP FAILS ===
+============================================================
+
+- Whisper runs out of memory on a long episode: chunk the audio into ~10-minute segments with 2s overlap via `ffmpeg`, transcribe each, and merge on word timestamps; drop to `medium` only if chunking still fails, and note it.
+- pyannote diarization fails (no Hugging Face token or gated model not accepted): continue with a single-speaker transcript, label speakers UNKNOWN, and tell the user how to enable diarization.
+- `ffmpeg` errors on a short (bad timestamps or codec): re-snap start/end to sentence boundaries and retry once; skip that clip rather than shipping a broken file.
+- JSON-LD fails Rich Results validation: fix the reported property; if no public mp3 URL exists yet, leave `contentUrl` out and add it to the pre-publish checklist in README.md.
 
 ============================================================
 === SELF-REVIEW ===

@@ -1,7 +1,7 @@
 ---
 name: property-roi
-description: "Audit real estate investment software for IRR/NPV/cap rate/cash-on-cash return calculations, pro forma income modeling (GPR, vacancy, rent growth, NNN pass-throughs), equity waterfall and promote structures, debt modeling (fixed/ARM/IO/construction loans)."
-version: "2.0.1"
+description: "Audit real estate investment software for IRR/NPV/cap rate/cash-on-cash return calculations, pro forma income modeling (GPR, vacancy, rent growth, NNN pass-throughs), equity waterfall and promote structures, debt modeling (fixed/ARM/IO/construction loans). Use when reviewing real estate investment or underwriting software, or when the user mentions IRR, cap rate, pro formas, waterfalls, or loan modeling."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

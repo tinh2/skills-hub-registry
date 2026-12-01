@@ -1,7 +1,7 @@
 ---
 name: reconciliation
-description: "Audit financial reconciliation workflows -- evaluate automated transaction matching engines, intercompany balance reconciliation, suspense and clearing account health, variance root-cause investigation, and close calendar integration."
-version: "2.0.1"
+description: "Audit financial reconciliation workflows -- evaluate automated transaction matching engines, intercompany balance reconciliation, suspense and clearing account health, variance root-cause investigation, and close calendar integration. Use when reviewing finance or ERP reconciliation code, or the user mentions 'unmatched transactions', 'suspense account', 'intercompany balances', or 'close calendar'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

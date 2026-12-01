@@ -1,7 +1,7 @@
 ---
 name: production-optimizer
-description: "Audit manufacturing production optimization systems for OEE (Overall Equipment Effectiveness) calculation accuracy, Six Big Losses categorization, job shop and flow shop scheduling algorithms (LP, MIP, constraint programming, genetic algorithm), Theory of Constraints bottleneck detection."
-version: "2.0.1"
+description: "Audit manufacturing production optimization systems for OEE (Overall Equipment Effectiveness) calculation accuracy, Six Big Losses categorization, job shop and flow shop scheduling algorithms (LP, MIP, constraint programming, genetic algorithm), Theory of Constraints bottleneck detection. Use when the user asks to review MES or factory scheduling software, mentions OEE, bottlenecks, or job shop scheduling, or wants production throughput improved."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: quote-automation
-description: "Audit a quoting or estimation system -- analyze labor hour estimation accuracy, material take-off completeness, pricing rule engines, markup and margin optimization, good-better-best tiered pricing, and quote-to-close win rates."
-version: "2.0.1"
+description: "Audit a quoting or estimation system -- analyze labor hour estimation accuracy, material take-off completeness, pricing rule engines, markup and margin optimization, good-better-best tiered pricing, and quote-to-close win rates. Use when the user asks to review an estimating or quoting tool, or mentions labor hour estimates, material take-offs, markup rules, good-better-best pricing or quote win rates."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

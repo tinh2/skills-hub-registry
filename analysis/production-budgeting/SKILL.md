@@ -1,7 +1,7 @@
 ---
 name: production-budgeting
-description: "Audit film, television, and digital content production budgets for above-the-line (ATL) and below-the-line (BTL) cost accuracy, SAG-AFTRA/DGA/WGA/IATSE union rate compliance, fringe and payroll tax calculations, VFX bid variance analysis, post-production cost validation."
-version: "2.0.1"
+description: "Audit film, television, and digital content production budgets for above-the-line (ATL) and below-the-line (BTL) cost accuracy, SAG-AFTRA/DGA/WGA/IATSE union rate compliance, fringe and payroll tax calculations, VFX bid variance analysis, post-production cost validation. Use when the user asks to review a film/TV budgeting tool, check union rates or fringes, or mentions ATL/BTL costs or VFX bids."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
