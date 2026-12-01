@@ -1,7 +1,7 @@
 ---
 name: warehouse-ops
 description: "Audit warehouse management system operations -- evaluate WMS platform architecture (Manhattan, Blue Yonder, SAP EWM, Korber, Infor), inbound receiving and ASN processing, putaway rules and cross-docking logic, picking strategy selection (discrete, batch, zone, wave, cluster. Use when reviewing WMS code or configuration, or the user mentions receiving and putaway, pick strategies, wave planning, or warehouse throughput."
-version: "2.0.2"
+version: "2.1.0"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -18,9 +18,15 @@ $ARGUMENTS
 If arguments are provided, use them to focus the analysis (e.g., specific warehouse
 functions, picking methods, or integration points). If no arguments, run the full analysis.
 
-============================================================
-PHASE 1: WMS ARCHITECTURE DISCOVERY
-============================================================
+## PHASE 1: WMS ARCHITECTURE DISCOVERY
+
+Start with the bundled signal scan, which counts where each warehouse concept appears so you know which files to read and which capabilities are absent:
+
+```bash
+python3 ~/.claude/skills/warehouse-ops/scripts/wms_scan.py scan <PATH> [--json]
+```
+
+It reports hits and first files for WMS platforms, picking strategies, allocation rules (FIFO/FEFO/LIFO), receiving/putaway/cross-dock, tracking tech (GS1, RFID, LPN, lot, serial), cycle counting and adjustments, labor, integrations (EDI 940/945/856, ERP/TMS/OMS, queues, carriers) and automation (AS/RS, AMR/AGV, WCS, sortation), plus a "not found" list per group. Keyword hits are leads, not proof: confirm each in code before reporting it. If the script is missing (the CLI installs only SKILL.md), download it to a file from https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/analysis/warehouse-ops/scripts/wms_scan.py (never pipe it to a shell), or search by hand for the same terms.
 
 Step 1.1 -- Core WMS Stack
 
@@ -43,9 +49,7 @@ policies (fixed, random/chaotic, class-based, zone-based), slotting rules (veloc
 ergonomic, family grouping), capacity tracking (volume, weight, units), dynamic
 reconfiguration (seasonal slotting changes).
 
-============================================================
-PHASE 2: INBOUND OPERATIONS
-============================================================
+## PHASE 2: INBOUND OPERATIONS
 
 Step 2.1 -- Receiving: ASN processing, receiving methods (blind, ASN-matched, scan-verify),
 QC inspection (hold logic, sampling, rejection), label/barcode generation, exception
@@ -56,9 +60,7 @@ Step 2.2 -- Putaway: directed putaway (system-suggested vs. operator-chosen), pu
 utilization, partial pallet consolidation), cross-docking (flow-through identification),
 task interleaving (combining putaway with picks).
 
-============================================================
-PHASE 3: OUTBOUND OPERATIONS
-============================================================
+## PHASE 3: OUTBOUND OPERATIONS
 
 Step 3.1 -- Order Processing
 
@@ -76,6 +78,8 @@ For each, evaluate: task generation logic, path optimization (S-pattern, largest
 confirmation method (scan, voice, light), short pick handling (recount, skip, substitute),
 replenishment triggers for forward pick locations.
 
+Ground strategy advice in the order profile. If an order-lines export (CSV, one row per line) or seed/fixture data is available, run `python3 ~/.claude/skills/warehouse-ops/scripts/wms_scan.py profile lines.csv [--order COL --sku COL --qty COL]` for orders, lines/order, units/line, single-line order share and SKU ABC counts by line velocity (A = top 80% of lines). Otherwise estimate these from the data model and say so.
+
 Step 3.3 -- Packing & Shipping
 
 Evaluate: pack verification (scan, weight, image), cartonization (auto-carton selection,
@@ -83,9 +87,7 @@ packing optimization), label generation (carrier, packing slip, customs), carrie
 selection (rate shopping, service matching, manifest), staging/loading (dock assignment,
 load sequencing, trailer utilization).
 
-============================================================
-PHASE 4: INVENTORY ACCURACY & CONTROL
-============================================================
+## PHASE 4: INVENTORY ACCURACY & CONTROL
 
 Step 4.1 -- Tracking Technology
 
@@ -104,9 +106,7 @@ Step 4.3 -- Adjustment Control
 Check: predefined reason codes, authorization levels (dollar/quantity thresholds),
 audit trail (user, timestamp, reason), reconciliation with ERP/financial systems.
 
-============================================================
-PHASE 5: LABOR MANAGEMENT
-============================================================
+## PHASE 5: LABOR MANAGEMENT
 
 Step 5.1 -- Task Assignment
 
@@ -120,9 +120,7 @@ Check: engineered labor standards (time studies, MOST, MTM), performance trackin
 (units/lines/cases per hour by function), incentive calculation, coaching tools,
 fatigue/ergonomic monitoring.
 
-============================================================
-PHASE 6: INTEGRATION & AUTOMATION
-============================================================
+## PHASE 6: INTEGRATION & AUTOMATION
 
 Evaluate system integrations: ERP, TMS, OMS, carrier systems, yard management,
 e-commerce, 3PL systems, IoT/sensors. Record integration type, data flow, frequency.
@@ -131,9 +129,7 @@ Assess automation readiness: AS/RS control interface, AMR/AGV fleet management,
 conveyor sortation logic, pick-to-light/put-to-light, robotic picking, Warehouse
 Control System (WCS) orchestration layer.
 
-============================================================
-PHASE 7: WRITE REPORT
-============================================================
+## PHASE 7: WRITE REPORT
 
 Write analysis to `docs/warehouse-ops-analysis.md` (create `docs/` if needed).
 
@@ -142,9 +138,7 @@ automation level), Architecture Overview, Inbound Operations, Outbound Operation
 Inventory Accuracy, Labor Management, Integration & Automation, Recommendations.
 
 
-============================================================
-SELF-HEALING VALIDATION (max 2 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 2 iterations)
 
 After producing output, validate data quality and completeness:
 
@@ -163,9 +157,7 @@ IF STILL INCOMPLETE after 2 iterations:
 - Flag specific gaps in the output
 - Note what data would be needed to complete the analysis
 
-============================================================
-OUTPUT
-============================================================
+## OUTPUT
 
 ## Warehouse Operations Analysis Complete
 
@@ -199,9 +191,7 @@ DO NOT:
 - Propose picking strategy changes without understanding order profile (lines/order, units/line).
 
 
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
 After producing output, record execution metadata for the /evolve pipeline.
 
