@@ -1,7 +1,7 @@
 ---
 name: e2e
 description: Auto-detects any tech stack, generates and runs exhaustive end-to-end tests. Triggered by "end-to-end tests", "e2e tests", "integration tests", "test the whole app", "generate tests", "test coverage", "write e2e", "run e2e", "full test suite". Use when a feature is complete and needs full-journey coverage, or before a release when unit tests alone are not enough.
-version: "2.0.1"
+version: "2.1.0"
 category: test
 platforms:
   - CLAUDE_CODE
@@ -196,7 +196,22 @@ Execute vertical slice / cross-feature tests. These may be part of the frontend 
 
 ## Step 5.4 — Results Table
 
-Build the comprehensive results table:
+Have every runner write a machine-readable report (pytest `--junitxml`, jest-junit, vitest
+`--reporter=junit`, Playwright `--reporter=json` or junit, gotestsum `--junitfile`), then build the
+table with the bundled script instead of transcribing results by hand:
+
+```bash
+python3 ~/.claude/skills/e2e/scripts/results_table.py backend=reports/api.xml frontend=reports/playwright.json --save .e2e-results.json
+```
+
+It prints the table below sorted failures-first, per-category totals (including flaky retries), and
+the failing files to re-run; it exits 1 while anything fails. In Phase 6, re-run with
+`--previous .e2e-results.json --save .e2e-results.json` to mark tests "Fixed in iteration N" and flag
+regressions. If the script is missing (the CLI installs only SKILL.md), download it from
+https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/test/e2e/scripts/results_table.py
+or build the table by hand from the runner output.
+
+The comprehensive results table:
 
 | # | Category | Test | File | Status | Error Summary |
 |---|----------|------|------|--------|---------------|
@@ -261,7 +276,7 @@ EACH ITERATION:
 
 3. **RE-RUN** only the previously failing tests (not the full suite). Use the framework-specific run commands from `references/frameworks.md` targeting individual files.
 
-4. **UPDATE** the results table — mark fixed tests as PASS with "Fixed in iteration N".
+4. **UPDATE** the results table — mark fixed tests as PASS with "Fixed in iteration N" (`results_table.py ... --previous` does this).
 
 5. **COMMIT** all fixes before starting the next iteration.
    - App fixes: "fix: [feature] [description]"
