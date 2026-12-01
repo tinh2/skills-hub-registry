@@ -1,7 +1,7 @@
 ---
 name: monitoring
-description: "Set up application observability with Prometheus, Grafana, Datadog, or CloudWatch — instrument metrics endpoints, configure Golden Signal dashboards, define alert rules with burn-rate SLOs, and add structured logging"
-version: "2.0.0"
+description: "Set up application observability with Prometheus, Grafana, Datadog, or CloudWatch — instrument metrics endpoints, configure Golden Signal dashboards, define alert rules with burn-rate SLOs, and add structured logging. Use when the user asks to add metrics, dashboards, alerts or SLOs to an app, e.g. 'set up Prometheus and Grafana', 'add Datadog monitoring' or 'alert me when error rates spike'."
+version: "2.0.1"
 category: deploy
 platforms:
   - CLAUDE_CODE

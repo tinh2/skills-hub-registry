@@ -1,7 +1,7 @@
 ---
 name: github-actions
-description: "Detect project stack and generate GitHub Actions CI/CD workflows — PR checks with lint/test/build/security, deploy pipelines for Vercel/AWS/GCP/Fly/Docker, dependency caching, matrix testing, preview deploys, and Dependabot config"
-version: "2.0.0"
+description: "Detect project stack and generate GitHub Actions CI/CD workflows — PR checks with lint/test/build/security, deploy pipelines for Vercel/AWS/GCP/Fly/Docker, dependency caching, matrix testing, preview deploys, and Dependabot config. Use when the user asks to add CI, set up GitHub Actions, create a deploy workflow, or says 'run tests on every PR'."
+version: "2.0.1"
 category: deploy
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: secrets
-description: "Audit codebases for leaked secrets and hardcoded credentials, generate .env templates, configure secrets management with AWS Secrets Manager, Vault, Doppler, or GCP Secret Manager, set up credential rotation, and integrate secrets into CI/CD pipelines via OIDC federation"
-version: "2.0.0"
+description: "Audit codebases for leaked secrets and hardcoded credentials, generate .env templates, configure secrets management with AWS Secrets Manager, Vault, Doppler, or GCP Secret Manager, set up credential rotation, and integrate secrets into CI/CD pipelines via OIDC federation. Use when the user asks to find leaked keys or hardcoded passwords, set up a secrets manager or rotation, or mentions .env files or OIDC for CI."
+version: "2.0.1"
 category: deploy
 platforms:
   - CLAUDE_CODE

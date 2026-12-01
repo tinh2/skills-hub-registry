@@ -1,7 +1,7 @@
 ---
 name: aws
-description: Generates production-ready Terraform files for AWS infrastructure. Writes complete .tf files for any cloud architecture — no deployment, just file generation.
-version: "2.1.0"
+description: Generates production-ready Terraform files for AWS infrastructure. Writes complete .tf files for any cloud architecture — no deployment, just file generation. Use when the user asks to 'write Terraform for AWS', 'generate .tf files' or 'scaffold AWS infrastructure as code' for an architecture, without running terraform apply.
+version: "2.1.1"
 category: deploy
 platforms:
   - CLAUDE_CODE

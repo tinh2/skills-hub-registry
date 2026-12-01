@@ -1,7 +1,7 @@
 ---
 name: free-keys
-description: "Provision free LLM API keys from 20+ providers. Health-checks existing keys, opens signup pages, validates new keys, and saves them to your project."
-version: "2.1.0"
+description: "Provision free LLM API keys from 20+ providers. Health-checks existing keys, opens signup pages, validates new keys, and saves them to your project. Use when the user asks for free LLM API keys, wants to check which provider keys still work, or mentions free tiers for Groq, Gemini, OpenRouter or similar."
+version: "2.1.1"
 category: deploy
 platforms:
   - CLAUDE_CODE

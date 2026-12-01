@@ -1,7 +1,7 @@
 ---
 name: parallax-ship
 description: "Pre-launch gate for a product built with Parallax: re-checks the legal gate, runs a brand rename sweep (name, logo, colours, copy, domains, metadata) so nothing can be confused with the original, checks the trademark and domain for your new name, and writes honest comparison and launch copy grounded in verified obligations and real user pain. Refuses to ship while parallax-verify says Not ready. Triggers: 'name my version', 'rebrand before launch', 'ready to launch my clone', 'write the landing page vs X', 'parallax ship'."
-version: "1.0.0"
+version: "1.0.1"
 category: deploy
 platforms:
   - CLAUDE_CODE
@@ -52,6 +52,13 @@ Gate re-check date, chosen name and its checks, rename sweep hits (before /
 after), clean-room scan result, launch claims each mapped to an O-id, and
 anything still open. Deploying is your normal workflow; smoke a preview of
 every route before production.
+
+## If a step fails
+
+- All 5 names collide (trademark hit in the class, domain taken, store name in use): generate 5 more with a different naming approach; after two rounds, stop and ask the user for name direction.
+- Trademark office search is unavailable or ambiguous: record the name as UNCHECKED in ship.md and do not call it cleared; recommend a professional clearance search before launch.
+- The clean-room re-scan still finds the target's name or assets after the sweep: fix and re-run; any remaining non-comparison hit blocks launch.
+- The gate re-check finds new terms you cannot resolve: write ship.md with the blocking clause and verdict Not ready, then stop.
 
 Credit: inspired by replica-brand and replica-launch in the Replica pack by
 Jake Schincariol (MIT). Independent text.

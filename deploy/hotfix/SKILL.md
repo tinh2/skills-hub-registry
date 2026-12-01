@@ -1,7 +1,7 @@
 ---
 name: hotfix
-description: Emergency bug fix pipeline — diagnose, fix, test, commit, push, and PR in 2 iterations max. Speed over perfection.
-version: "2.1.0"
+description: Emergency bug fix pipeline — diagnose, fix, test, commit, push, and PR in 2 iterations max. Speed over perfection. Use when a production bug needs a fast, minimal fix, or the user says 'hotfix this', 'urgent bug', or 'patch prod now'.
+version: "2.1.1"
 category: deploy
 platforms:
   - CLAUDE_CODE

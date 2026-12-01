@@ -1,7 +1,7 @@
 ---
 name: flutter-deploy
-description: "Build and deploy Flutter apps to App Store (TestFlight) and Google Play (internal/production). Auto-detects project structure, pulls signing secrets from AWS Secrets Manager, installs certificates, bumps build numbers, and runs Fastlane. Fully autonomous."
-version: "1.0.0"
+description: "Build and deploy Flutter apps to App Store (TestFlight) and Google Play (internal/production). Auto-detects project structure, pulls signing secrets from AWS Secrets Manager, installs certificates, bumps build numbers, and runs Fastlane. Fully autonomous. Use when the user asks to ship a Flutter app to TestFlight or Google Play, says deploy the iOS or Android build, or mentions Fastlane for Flutter."
+version: "1.0.1"
 category: deploy
 platforms:
   - CLAUDE_CODE

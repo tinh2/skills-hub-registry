@@ -1,7 +1,7 @@
 ---
 name: dns
-description: "Set up DNS records, SSL/TLS certificates, subdomains, SPF/DKIM/DMARC email authentication, and health-check failover routing for Route53, Cloudflare, or GCP Cloud DNS — with optional Terraform output"
-version: "2.0.0"
+description: "Set up DNS records, SSL/TLS certificates, subdomains, SPF/DKIM/DMARC email authentication, and health-check failover routing for Route53, Cloudflare, or GCP Cloud DNS — with optional Terraform output. Use when the user asks to point a domain or subdomain at a service, set up SSL certificates, add SPF/DKIM/DMARC for email deliverability, or configure DNS failover."
+version: "2.0.1"
 category: deploy
 platforms:
   - CLAUDE_CODE

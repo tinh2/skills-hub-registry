@@ -1,7 +1,7 @@
 ---
 name: ota-updates
-description: "Configure over-the-air mobile updates — Shorebird for Flutter, CodePush or EAS Update for React Native — with update channels, staged rollout, forced vs optional update policies, rollback procedures, crash-rate monitoring, and CI integration"
-version: "2.0.0"
+description: "Configure over-the-air mobile updates — Shorebird for Flutter, CodePush or EAS Update for React Native — with update channels, staged rollout, forced vs optional update policies, rollback procedures, crash-rate monitoring, and CI integration. Use when the user asks to ship fixes without app store review, mentions 'Shorebird', 'CodePush', or 'EAS Update', or needs a rollback plan for a bad mobile release."
+version: "2.0.1"
 category: deploy
 platforms:
   - CLAUDE_CODE

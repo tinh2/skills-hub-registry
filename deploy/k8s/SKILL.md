@@ -1,7 +1,7 @@
 ---
 name: k8s
-description: "Generate production-grade Kubernetes manifests — Deployments with probes and security contexts, Services, Ingress with TLS, HPA, PDB, NetworkPolicy, ConfigMaps, Secrets — with optional Helm charts, Kustomize overlays, Istio mesh, and ArgoCD GitOps"
-version: "2.0.0"
+description: "Generate production-grade Kubernetes manifests — Deployments with probes and security contexts, Services, Ingress with TLS, HPA, PDB, NetworkPolicy, ConfigMaps, Secrets — with optional Helm charts, Kustomize overlays, Istio mesh, and ArgoCD GitOps. Use when the user asks to deploy an app to Kubernetes, write k8s manifests or a Helm chart, or mentions Kustomize, ArgoCD or an HPA."
+version: "2.0.1"
 category: deploy
 platforms:
   - CLAUDE_CODE

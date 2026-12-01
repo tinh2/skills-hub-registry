@@ -1,7 +1,7 @@
 ---
 name: devops
-description: "Audit deployment readiness across CI/CD, containers, monitoring, IaC, secrets, CDN, and DNS — score each area 0-100, identify critical gaps, and optionally auto-fix by chaining deploy sub-skills"
-version: "2.0.0"
+description: "Audit deployment readiness across CI/CD, containers, monitoring, IaC, secrets, CDN, and DNS — score each area 0-100, identify critical gaps, and optionally auto-fix by chaining deploy sub-skills. Use when the user asks if a project is ready to deploy, wants a production-readiness or infrastructure audit, or mentions gaps in CI/CD, Docker, monitoring, or secrets handling."
+version: "2.0.1"
 category: deploy
 platforms:
   - CLAUDE_CODE

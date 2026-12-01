@@ -1,7 +1,7 @@
 ---
 name: mobile-ci-cd
-description: "Set up mobile CI/CD pipelines for Flutter, React Native, or native iOS/Android — GitHub Actions workflows for testing, code signing, TestFlight/Play Store distribution, build number management, Fastlane integration, and artifact retention"
-version: "2.0.0"
+description: "Set up mobile CI/CD pipelines for Flutter, React Native, or native iOS/Android — GitHub Actions workflows for testing, code signing, TestFlight/Play Store distribution, build number management, Fastlane integration, and artifact retention. Use when the user asks to automate mobile builds or releases, set up GitHub Actions for iOS or Android, or mentions TestFlight uploads, code signing in CI, or Fastlane."
+version: "2.0.1"
 category: deploy
 platforms:
   - CLAUDE_CODE

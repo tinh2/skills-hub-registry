@@ -1,7 +1,7 @@
 ---
 name: play-store-publish
-description: "Configure the complete Google Play Store publishing pipeline — upload key generation, AAB bundle optimization, Fastlane supply lanes for internal/beta/production tracks, staged rollout strategy, store listing metadata, data safety form guidance, and content rating preparation"
-version: "2.0.0"
+description: "Configure the complete Google Play Store publishing pipeline — upload key generation, AAB bundle optimization, Fastlane supply lanes for internal/beta/production tracks, staged rollout strategy, store listing metadata, data safety form guidance, and content rating preparation. Use when the user asks to publish an Android app to Google Play, set up Fastlane supply, or mentions 'upload key', 'AAB', 'internal testing track', or 'data safety form'."
+version: "2.0.1"
 category: deploy
 platforms:
   - CLAUDE_CODE

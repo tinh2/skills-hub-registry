@@ -1,7 +1,7 @@
 ---
 name: docker
-description: "Detect project stack and generate production-ready multi-stage Dockerfiles with compose services, .dockerignore, non-root users, health checks, layer caching, and optional dev hot-reload profiles"
-version: "2.0.0"
+description: "Detect project stack and generate production-ready multi-stage Dockerfiles with compose services, .dockerignore, non-root users, health checks, layer caching, and optional dev hot-reload profiles. Use when the user asks to 'dockerize this app', 'write a Dockerfile', 'add docker compose', or 'shrink our Docker image'."
+version: "2.0.1"
 category: deploy
 platforms:
   - CLAUDE_CODE
