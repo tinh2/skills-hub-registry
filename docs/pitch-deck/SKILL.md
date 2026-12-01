@@ -1,7 +1,7 @@
 ---
 name: pitch-deck
-description: "Build an investor or product pitch deck as a real PPTX file from a written brief: extracts the fundamentals (problem, solution, market, traction, business model, ask) and flags anything missing as explicit TODO placeholders instead of inventing numbers."
-version: "2.0.1"
+description: "Build an investor or product pitch deck as a real PPTX file from a written brief: extracts the fundamentals (problem, solution, market, traction, business model, ask) and flags anything missing as explicit TODO placeholders instead of inventing numbers. Use when the user asks for a pitch deck, investor deck, or fundraising slides, or wants a brief turned into a PPTX."
+version: "2.0.2"
 category: docs
 platforms:
   - CLAUDE_CODE

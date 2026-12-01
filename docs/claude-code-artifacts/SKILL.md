@@ -1,7 +1,7 @@
 ---
 name: claude-code-artifacts
-description: "Publishes structured, actionable artifacts from Claude Code sessions — PR walkthroughs, incident timelines, system explainers, release checklists, and security audits."
-version: "1.0.1"
+description: "Publishes structured, actionable artifacts from Claude Code sessions — PR walkthroughs, incident timelines, system explainers, release checklists, and security audits. Use when the user asks to turn a session into a shareable write-up, e.g. 'make a PR walkthrough', 'write up the incident timeline', or 'publish a release checklist'."
+version: "1.0.2"
 category: docs
 platforms:
   - CLAUDE_CODE

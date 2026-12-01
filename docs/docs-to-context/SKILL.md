@@ -1,7 +1,7 @@
 ---
 name: docs-to-context
-description: "Convert any pile of documents (PDF, Word, HTML pages, wiki exports, PowerPoint slides) into clean, LLM-ready markdown context: inventories the sources, picks the right extractor per file type (pdftotext or PyMuPDF for PDF, pandoc or mammoth for docx, readability extraction for HTML."
-version: "2.0.1"
+description: "Convert any pile of documents (PDF, Word, HTML pages, wiki exports, PowerPoint slides) into clean, LLM-ready markdown context: inventories the sources, picks the right extractor per file type (pdftotext or PyMuPDF for PDF, pandoc or mammoth for docx, readability extraction for HTML. Use when the user wants to feed PDFs, Word files, slides, or wiki exports to an LLM, build a RAG or context corpus, or convert a folder of documents to markdown."
+version: "2.0.2"
 category: docs
 platforms:
   - CLAUDE_CODE

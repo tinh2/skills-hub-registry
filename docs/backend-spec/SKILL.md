@@ -1,7 +1,7 @@
 ---
 name: engineering-spec
-description: Generates structured engineering specs (backend or frontend) from feature descriptions, designs, or ticket references. Triggers on "spec", "story", "ticket", "engineering spec", "write a story for", "write a spec for", "create a ticket for".
-version: "2.0.0"
+description: Generates structured engineering specs (backend or frontend) from feature descriptions, designs, or ticket references. Triggers on "spec", "story", "ticket", "engineering spec", "write a story for", "write a spec for", "create a ticket for". Use when the user hands over a feature idea, mockup, or ticket ID and wants it turned into implementable stories with acceptance criteria.
+version: "2.0.1"
 category: docs
 platforms:
   - CLAUDE_CODE

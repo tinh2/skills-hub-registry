@@ -1,7 +1,7 @@
 ---
 name: onboarding
 description: "Generate a comprehensive developer onboarding guide from your codebase. Triggers: you need a getting started guide, developer setup docs, CONTRIBUTING."
-version: "2.0.1"
+version: "2.0.2"
 category: docs
 platforms:
   - CLAUDE_CODE
@@ -113,9 +113,7 @@ For each command in the guide:
 - Confirm file paths reference actual files
 - Confirm version numbers match config files
 
-Write files:
-- `docs/onboarding.md` -- Comprehensive developer onboarding guide
-- `CONTRIBUTING.md` -- Concise contribution guidelines (if created)
+Write `docs/onboarding.md` (the full guide) and, if Phase 2 created or merged it, `CONTRIBUTING.md`.
 
 
 ============================================================

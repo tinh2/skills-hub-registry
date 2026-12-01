@@ -1,7 +1,7 @@
 ---
 name: office-suite
-description: "Creates and edits Word (.docx), PowerPoint (.pptx), Excel (.xlsx), and PDF files programmatically: detects the available runtime and picks the right library per format (python-docx or docx.js, python-pptx, openpyxl or exceljs, reportlab or pdf-lib)."
-version: "2.0.1"
+description: "Creates and edits Word (.docx), PowerPoint (.pptx), Excel (.xlsx), and PDF files programmatically: detects the available runtime and picks the right library per format (python-docx or docx.js, python-pptx, openpyxl or exceljs, reportlab or pdf-lib). Use when the user asks to create, fill, or edit a Word document, slide deck, spreadsheet, or PDF from code or data."
+version: "2.0.2"
 category: docs
 platforms:
   - CLAUDE_CODE
