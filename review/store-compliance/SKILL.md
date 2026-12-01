@@ -1,7 +1,7 @@
 ---
 name: store-compliance
-description: "Pre-submission audit for Apple App Store and Google Play Store compliance."
-version: "2.0.1"
+description: "Pre-submission audit for Apple App Store and Google Play Store compliance. Use when the user is about to submit to the App Store or Google Play, got a review rejection, or asks to check privacy labels, permissions, or in-app purchase rules."
+version: "2.0.2"
 category: review
 platforms:
   - CLAUDE_CODE

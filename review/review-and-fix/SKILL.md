@@ -1,7 +1,7 @@
 ---
 name: review-and-fix
-description: "Turn code-review findings into verified fixes, one commit per finding, test-first where a regression test is possible, with an explicit skip ledger for anything too risky to fix blind (auth, payments, migrations).."
-version: "2.0.1"
+description: "Turn code-review findings into verified fixes, one commit per finding, test-first where a regression test is possible, with an explicit skip ledger for anything too risky to fix blind (auth, payments, migrations). Use when the user has code-review findings (from a reviewer, PR comments, or an audit report) and asks to fix them, or says 'address the review comments'."
+version: "2.0.2"
 category: review
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: therapist-documentation
-description: "Audit therapy and behavioral health documentation platforms for clinical quality and regulatory compliance."
-version: "2.0.1"
+description: "Audit therapy and behavioral health documentation platforms for clinical quality and regulatory compliance. Use when the user asks to review an EHR or therapy notes product, or mentions progress notes, treatment plans, HIPAA, or 42 CFR Part 2."
+version: "2.0.2"
 category: review
 platforms:
   - CLAUDE_CODE

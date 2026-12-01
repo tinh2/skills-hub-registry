@@ -1,7 +1,7 @@
 ---
 name: school-ops
-description: "Audit K-12 school operations, district management, and education administration software."
-version: "2.0.1"
+description: "Audit K-12 school operations, district management, and education administration software. Use when reviewing student information systems, district admin tools, or school operations software, or when the user mentions attendance, enrollment, bus routing, or FERPA."
+version: "2.0.2"
 category: review
 platforms:
   - CLAUDE_CODE

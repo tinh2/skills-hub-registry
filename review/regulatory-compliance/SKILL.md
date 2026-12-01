@@ -1,7 +1,7 @@
 ---
 name: regulatory-compliance
-description: "Audit codebases for cross-industry regulatory compliance across SOX, GDPR, HIPAA, PCI-DSS, CCPA/CPRA, FedRAMP, FISMA, COPPA, and FERPA."
-version: "2.0.1"
+description: "Audit codebases for cross-industry regulatory compliance across SOX, GDPR, HIPAA, PCI-DSS, CCPA/CPRA, FedRAMP, FISMA, COPPA, and FERPA. Use when the user asks whether a codebase meets GDPR, HIPAA, SOX, or PCI-DSS, or needs a compliance gap review before an audit or enterprise deal."
+version: "2.0.2"
 category: review
 platforms:
   - CLAUDE_CODE

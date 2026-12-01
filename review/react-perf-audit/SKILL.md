@@ -1,7 +1,7 @@
 ---
 name: react-perf-audit
-description: "Audit React and Next.js codebases against roughly 50 concrete performance rules spanning re-render hygiene, bundle size, data-fetching waterfalls, images and fonts, list virtualization, and effect discipline."
-version: "2.0.1"
+description: "Audit React and Next.js codebases against roughly 50 concrete performance rules spanning re-render hygiene, bundle size, data-fetching waterfalls, images and fonts, list virtualization, and effect discipline. Use when the user says a React or Next.js app is slow, asks to cut re-renders or bundle size, or wants a performance review before launch."
+version: "2.0.2"
 category: review
 platforms:
   - CLAUDE_CODE

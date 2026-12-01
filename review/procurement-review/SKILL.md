@@ -1,7 +1,7 @@
 ---
 name: procurement-review
-description: "Audit procurement and procure-to-pay software for sourcing, purchasing, and vendor management."
-version: "2.0.1"
+description: "Audit procurement and procure-to-pay software for sourcing, purchasing, and vendor management. Use when reviewing procure-to-pay, purchasing, or vendor management code, or when the user mentions purchase orders, approval workflows, three-way match, or supplier onboarding."
+version: "2.0.2"
 category: review
 platforms:
   - CLAUDE_CODE
