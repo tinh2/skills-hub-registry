@@ -1,7 +1,7 @@
 ---
 name: git-hooks
 description: "Set up pre-commit hooks for linting, formatting, and type-checking with commit message enforcement using conventional commits. Triggers: you want to enforce code quality on every commit, add conventional commits, prevent bad code from being committed."
-version: "2.0.1"
+version: "2.0.2"
 category: productivity
 platforms:
   - CLAUDE_CODE
@@ -275,7 +275,7 @@ NEXT STEPS
 1. Make a test commit to verify hooks run correctly
 2. Run `/linter` if lint configuration needs improvement
 3. Run `/release` to set up automated releases that consume conventional commits
-4. Consider adding `--no-verify` to your CI push commands if hooks run in CI separately
+4. If CI runs the same checks, keep local hooks fast (staged files only) instead of skipping them; set `HUSKY=0` only in CI jobs that never commit locally
 
 
 ============================================================

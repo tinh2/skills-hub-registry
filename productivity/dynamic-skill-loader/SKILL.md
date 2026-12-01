@@ -1,7 +1,7 @@
 ---
 name: dynamic-skill-loader
-description: "Auto-detects the current project's technology stack and hot-loads context-appropriate skills at session start using Claude Code's SessionStart hook with reloadSkills: true."
-version: "1.0.1"
+description: "Auto-detects the current project's technology stack and hot-loads context-appropriate skills at session start using Claude Code's SessionStart hook with reloadSkills: true. Use when the user wants skills loaded automatically per project, e.g. 'load the right skills for this stack at session start' or 'set up a SessionStart hook for skills'."
+version: "1.0.2"
 category: productivity
 platforms:
   - CLAUDE_CODE

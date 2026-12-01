@@ -1,7 +1,7 @@
 ---
 name: claude-code-hooks-setup
-description: "Autonomous Claude Code hooks configurator. Audits your project's existing .claude/settings.json hook setup, then installs a production-grade suite: PreToolUse safety enforcement (blocks rm -rf, sudo writes, secret leaks), PostToolUse auto-formatting and lint gates."
-version: "1.0.1"
+description: "Autonomous Claude Code hooks configurator. Audits your project's existing .claude/settings.json hook setup, then installs a production-grade suite: PreToolUse safety enforcement (blocks rm -rf, sudo writes, secret leaks), PostToolUse auto-formatting and lint gates. Use when the user asks to set up, audit or harden Claude Code hooks, or mentions settings.json hooks, PreToolUse or PostToolUse, or blocking dangerous commands."
+version: "1.0.2"
 category: productivity
 platforms:
   - CLAUDE_CODE
@@ -335,6 +335,13 @@ PHASE 5: VALIDATE
    echo '{"tool_name":"Bash","tool_input":{"command":"rm -rf /tmp/test"}}' | .claude/hooks/check-command.sh | jq .
    ```
    Expected: `permissionDecision: "deny"`
+
+## If a step fails
+
+- A dry-run prints a `jq` parse error: the hook script wrote non-JSON to stdout. Move debug output to stderr, rerun the same dry-run, and do not register the hook in settings.json until it passes.
+- `Permission denied` when running a hook: run `chmod +x .claude/hooks/*.sh` and retry.
+- The formatter or linter for the detected stack is not installed: skip that branch of `post-write.sh`, keep the other hooks, and list the missing tool in the report.
+- Existing hooks in `.claude/settings.json` conflict with the new ones: merge rather than overwrite; if you cannot merge cleanly, stop and report both versions instead of replacing the user's hooks.
 
 ============================================================
 PHASE 6: REPORT

@@ -1,7 +1,7 @@
 ---
 name: cursor-seat-optimizer
-description: "Audits your Cursor Teams usage data and produces a right-sized Standard vs Premium seat assignment plan, saving typical teams 20–40% vs blanket Premium upgrades."
-version: "1.0.2"
+description: "Audits your Cursor Teams usage data and produces a right-sized Standard vs Premium seat assignment plan, saving typical teams 20–40% vs blanket Premium upgrades. Use when the user shares Cursor Teams usage exports or asks 'which developers need Premium seats' or 'how do we cut our Cursor bill'."
+version: "1.0.3"
 category: productivity
 platforms:
   - CLAUDE_CODE
@@ -207,6 +207,25 @@ Alice — Third-Party API pool risk (80% of sessions use Claude Sonnet 5.5)
   → Reserve Claude for: code review, large refactors, security audits
   → Install skill: npx @skills-hub-ai/cli install claude-model-router
 ```
+
+============================================================
+PHASE 6: VERIFY THE PLAN
+============================================================
+
+Before producing the output, check:
+
+- Every engineer from the Phase 1 export appears exactly once in the Phase 2 table, and N_prem + N_std equals the current seat count (or the difference is explained as an add or removal).
+- Recompute the cost summary from the formulas with the final N_prem and N_std; Optimized cost/mo and Delta must match the table to the dollar, using $96/$32 for annual or $120/$40 for monthly.
+- Every Premium recommendation cites the decision-tree branch that triggered it (throttle hit, >300 turns/week, >50% third-party, or CI/overnight agents). Any Premium without one goes back to Standard.
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- Export file exists but is missing columns (no throttle data, no third-party call counts): classify on the columns you have, set Confidence to Medium for affected engineers, and list the missing columns in the executive summary.
+- No export and the user can't classify engineers L/M/H/P: stop after Phase 1 and give the exact export path (Settings → Billing → Usage Export) rather than guessing seat counts.
+- Billing type unknown: show both annual and monthly cost summaries side by side and ask which applies.
+- Seat Management UI paths in the checklist don't match what the admin sees (Cursor moved a menu): keep the checklist actions and tell the admin to search Cursor's admin docs for "seat type".
 
 ============================================================
 OUTPUT FORMAT

@@ -1,7 +1,7 @@
 ---
 name: copilot-credits-audit
-description: "Audits GitHub Copilot AI Credit usage patterns before the June 2026 flex-billing transition."
-version: "1.0.2"
+description: "Audits GitHub Copilot AI Credit usage patterns before the June 2026 flex-billing transition. Use when the user asks about Copilot AI Credit usage or costs, which Copilot plan to buy, or how to set per-user Copilot budget caps for a team."
+version: "1.0.3"
 category: productivity
 platforms:
   - CLAUDE_CODE
@@ -168,6 +168,16 @@ For each optimization applicable to the user's workflow, show the estimated cred
 saving per month.
 
 ============================================================
+PHASE 5b: VERIFY THE NUMBERS
+============================================================
+
+Before writing the report, check:
+- Feature-bucket credits sum to the total consumed (within 1%); bucket percentages sum to 100%.
+- The recommended plan's total pool is greater than projected monthly credits x 1.20, and no cheaper tier also clears it.
+- `enterprise_level_cap` equals the sum of the group caps x 1.1.
+Pass = all three hold. If a check fails, recompute from the Phase 1 data instead of adjusting the figures to fit.
+
+============================================================
 PHASE 6: DELIVERABLE REPORT
 ============================================================
 
@@ -219,3 +229,12 @@ NEXT STEPS
   3. {concrete action — e.g. "Scope agent sessions to specific files"}
   4. Review usage again in the week of June 8 after live billing begins.
 ```
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- GitHub API returns 401/403: the token lacks `manage_billing:copilot` or `read:org`; say which scope is missing and fall back to the CSV export or a local `.copilot-usage.*` file. Do not retry with other tokens found on the machine.
+- API returns 404 for the enterprise endpoint: the account is org-level only; use the `/orgs/{org}/copilot/usage` call.
+- Fewer than 7 days of data: still project, but label the plan recommendation "low confidence" and schedule a re-run after 30 days.
+- No usage data from any source and the user has not pasted any: stop after Phase 1 and report exactly which sources were tried.

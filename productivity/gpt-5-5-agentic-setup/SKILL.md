@@ -1,7 +1,7 @@
 ---
 name: gpt-5-5-agentic-setup
-description: "Migrates your agentic coding pipeline to GPT-6.2 Astra — audits the current model config, switches the API endpoint, validates tool-call compatibility (including parallel-call race conditions), runs Terminal-Bench-style smoke tests, and rewrites system prompts for GPT-6.2 Astra's agentic strengths. Safe to run on existing projects."
-version: 1.1.0
+description: "Migrates your agentic coding pipeline to GPT-6.2 Astra — audits the current model config, switches the API endpoint, validates tool-call compatibility (including parallel-call race conditions), runs Terminal-Bench-style smoke tests, and rewrites system prompts for GPT-6.2 Astra's agentic strengths. Safe to run on existing projects. Use when the user asks to switch their coding agent or pipeline to GPT-6.2 Astra, or reports tool-call failures after changing to that model."
+version: 1.1.1
 category: productivity
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: session-memory
-description: "Persist, summarize, and reload agent context between sessions — writes a structured session log to CLAUDE.md / AGENTS.md / .hermes.md, snapshots decisions before destructive ops, and resumes long-running goals without re-briefing. Works with any coding agent."
-version: "1.0.0"
+description: "Persist, summarize, and reload agent context between sessions — writes a structured session log to CLAUDE.md / AGENTS.md / .hermes.md, snapshots decisions before destructive ops, and resumes long-running goals without re-briefing. Works with any coding agent. Use when the user asks to save progress for later, resume work from a previous session, or keep context before a long-running or destructive operation."
+version: "1.0.1"
 category: productivity
 platforms:
   - CLAUDE_CODE

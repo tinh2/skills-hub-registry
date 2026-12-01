@@ -1,7 +1,7 @@
 ---
 name: acp-multi-agent
-description: "Sets up and orchestrates multi-agent workflows via the Agent Client Protocol (ACP) inside Devin Desktop or any ACP-compatible editor. Configures Claude Code, Codex, Devin Local, and custom agents with shared Spaces context, then validates the setup with an end-to-end smoke test."
-version: 1.0.0
+description: "Sets up and orchestrates multi-agent workflows via the Agent Client Protocol (ACP) inside Devin Desktop or any ACP-compatible editor. Configures Claude Code, Codex, Devin Local, and custom agents with shared Spaces context, then validates the setup with an end-to-end smoke test. Use when the user asks to run several coding agents together in Devin Desktop or another ACP editor, or mentions ACP, Agent Client Protocol, or shared Spaces context."
+version: 1.0.1
 category: productivity
 platforms:
   - CLAUDE_CODE

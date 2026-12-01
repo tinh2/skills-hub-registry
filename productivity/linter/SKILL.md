@@ -1,7 +1,7 @@
 ---
 name: linter
-description: "Configure linting, formatting, and editor integration for any stack. Sets up ESLint 9 or Biome for JS/TS, Ruff for Python, golangci-lint for Go, Clippy for Rust, RuboCop for Ruby, or dart analyze for Flutter.."
-version: "2.0.1"
+description: "Configure linting, formatting, and editor integration for any stack. Sets up ESLint 9 or Biome for JS/TS, Ruff for Python, golangci-lint for Go, Clippy for Rust, RuboCop for Ruby, or dart analyze for Flutter. Use when the user asks to 'set up linting', 'add a formatter', 'configure ESLint/Ruff/Biome', or 'add lint to pre-commit or CI'."
+version: "2.0.2"
 category: productivity
 platforms:
   - CLAUDE_CODE

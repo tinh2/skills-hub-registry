@@ -1,7 +1,7 @@
 ---
 name: ai-spend-optimizer
-description: "Audits your AI coding tool costs across GitHub Copilot, Claude Code, Cursor, Windsurf, and other subscriptions. Analyzes usage patterns, calculates real monthly costs under token-based billing, flags budget risk, and generates a concrete optimization plan — including when switching tools makes financial sense."
-version: 1.1.0
+description: "Audits your AI coding tool costs across GitHub Copilot, Claude Code, Cursor, Windsurf, and other subscriptions. Analyzes usage patterns, calculates real monthly costs under token-based billing, flags budget risk, and generates a concrete optimization plan — including when switching tools makes financial sense. Use when the user asks 'how much am I spending on AI tools', 'should I switch from Copilot to Cursor', or wants to cut AI coding subscription costs."
+version: 1.1.1
 category: productivity
 platforms:
   - CLAUDE_CODE
@@ -185,6 +185,24 @@ Reduction: [%]
 ```
 
 Then walk through each optimization action step-by-step with exact UI paths or commands.
+
+============================================================
+PHASE 6: VERIFY THE NUMBERS
+============================================================
+
+Before handing over the report, check it:
+
+- Recompute CURRENT MONTHLY SPEND from the Phase 3 table: subscriptions + overages must equal the stated total exactly.
+- Where the user supplied a real invoice or billing export, the estimated monthly cost for that tool must land within 15% of the billed amount. If it doesn't, adjust the session-size or sessions-per-day assumption and say which one you changed.
+- The sum of the TOP 3 estimated savings must not exceed the current spend of the tools they apply to, and AFTER OPTIMIZATION must equal current spend minus those savings.
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- No billing data or usage dashboard access: switch to low/high range estimates using the Phase 3 typical session sizes and label every figure "estimated".
+- A tool's pricing page or token rate can't be confirmed (plan renamed, rates changed after November 2026): use the last known rate, mark it "unverified rate", and tell the user where to confirm it.
+- The estimate and the invoice disagree by more than 15% after one assumption adjustment: stop, show both numbers, and ask for the usage export instead of forcing a match.
 
 ============================================================
 STRICT RULES

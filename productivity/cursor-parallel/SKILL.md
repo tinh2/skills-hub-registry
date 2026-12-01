@@ -1,7 +1,7 @@
 ---
 name: cursor-parallel
-description: "Sets up and optimizes parallel task workflows for Cursor Composer 2.5."
-version: "1.0.1"
+description: "Sets up and optimizes parallel task workflows for Cursor Composer 2.5. Use when the user asks to run several Cursor Composer tasks at once, split work across parallel Cursor agents, or mentions Composer 2.5 worktrees."
+version: "1.0.2"
 category: productivity
 platforms:
   - CLAUDE_CODE
@@ -193,6 +193,15 @@ Commits:
 
 Issues to resolve: <list, or "none">
 ```
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- If `npx @skills-hub-ai/cli install <slug>` fails (network, unknown slug), retry once, then continue without that skill and write its acceptance criteria into the sub-task prompt directly.
+- If two parallel sub-tasks touched the same file, discard the later sub-task's changes, re-run it serially on top of the first, and note the overlap in the report.
+- If tests or lint fail after merging the parallel outputs, re-run each sub-task's tests alone to find the culprit, re-prompt only that sub-task with the failing output, and stop after 2 re-prompts with the failure listed under "Issues to resolve".
+- If a protected file was modified, revert it with `git checkout -- <file>` before any commit and record it in the report.
 
 ============================================================
 STRICT RULES

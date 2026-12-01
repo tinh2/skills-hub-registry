@@ -1,7 +1,7 @@
 ---
 name: cursor-cloud-agent-workflow
-description: "Sets up and orchestrates Cursor 3 cloud agent workflows using /in-cloud for isolated VM subagents, /babysit for overnight PR preparation, Bugbot for automated pre-merge review, and reusable environment snapshots. Use after upgrading to Cursor 3.7+ or when agentic work needs to persist past your local machine."
-version: "1.0.0"
+description: "Sets up and orchestrates Cursor 3 cloud agent workflows using /in-cloud for isolated VM subagents, /babysit for overnight PR preparation, Bugbot for automated pre-merge review, and reusable environment snapshots. Use after upgrading to Cursor 3.7+ or when agentic work needs to persist past your local machine. Use when the user mentions /in-cloud, /babysit, Bugbot, or Cursor cloud agents, or asks to run Cursor agent work overnight."
+version: "1.0.1"
 category: productivity
 platforms:
   - CLAUDE_CODE
@@ -262,6 +262,15 @@ PIPELINE VERIFICATION
 Snapshot: ACTIVE | INACTIVE
 Issues to resolve: <list or "none">
 ```
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- `/in-cloud` or `/babysit` isn't recognized: the Cursor build is older than 3.7 or cloud agents aren't enabled for the account. Report the detected version and stop; don't fall back to running the task locally under the cloud workflow's name.
+- The cloud VM fails during install or tests (missing secret, private registry, native deps): read the failed step in the Agents Window, add the missing env var or install step to the snapshot config from Phase 2, rebuild the snapshot, and retry once.
+- Bugbot results don't appear within a few minutes of `/review`: confirm the Bugbot GitHub app is installed on the repo and the PR is not a draft; if still missing, mark Bugbot FAIL in the verification report rather than waiting.
+- `/babysit` keeps pushing fix commits that don't converge: stop it, revert its commits on the feature branch if they made things worse, and tighten the stop conditions before retrying.
 
 ============================================================
 STRICT RULES

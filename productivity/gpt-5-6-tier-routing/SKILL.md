@@ -1,7 +1,7 @@
 ---
 name: gpt-5-6-tier-routing
-description: "Autonomously selects the right GPT-6.x tier (Sol / Terra / Luna, with Astra for the hardest work) for each coding task based on scope, file count, and planning complexity — then applies explicit cache breakpoints for SKILL.md files and system prompts. Reduces monthly AI coding costs by 50–80% without sacrificing output quality on complex tasks."
-version: 1.1.0
+description: "Autonomously selects the right GPT-6.x tier (Sol / Terra / Luna, with Astra for the hardest work) for each coding task based on scope, file count, and planning complexity — then applies explicit cache breakpoints for SKILL.md files and system prompts. Reduces monthly AI coding costs by 50–80% without sacrificing output quality on complex tasks. Use when the user asks which GPT-6.x model to use for a coding task, wants to cut OpenAI coding costs, or asks to set up tier routing or cache breakpoints for Codex or the Responses API."
+version: 1.1.1
 category: productivity
 platforms:
   - CLAUDE_CODE
@@ -201,6 +201,15 @@ Routing decisions that saved the most:
 This report surfaces patterns — tasks you're routing to Luna that keep failing,
 or tasks you're routing to Terra that need Sol's planning depth. Use it to tune
 your routing heuristics over time.
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- **Model ID rejected** (404 / unknown model): the GPT-6.x names above may have changed. List available models from the API, map Sol/Terra/Luna to the nearest current IDs, and note the mapping in the report.
+- **`cache_control` or ultra mode rejected:** drop the parameter, rerun the request without it, and record that caching or ultra is unsupported for that model so routing does not depend on it.
+- **Luna or Terra output fails tests or review twice:** escalate one tier (Luna to Terra, Terra to Sol); escalate to Astra only after Sol fails, and log the escalation in the cost report.
+- **Scope cannot be estimated** (no file list, vague task): use Terra, as the strict rules say, and re-route after the first pass reveals the real scope.
 
 ============================================================
 STRICT RULES

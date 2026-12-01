@@ -1,7 +1,7 @@
 ---
 name: devcontainer
-description: "Generate a dev container for my project — auto-detect language, framework, and services like PostgreSQL or Redis, create devcontainer.json with VS Code extensions, port forwarding, post-create commands, Docker Compose for multi-service setups, and GitHub Codespaces compatibility"
-version: "2.0.0"
+description: "Generate a dev container for my project — auto-detect language, framework, and services like PostgreSQL or Redis, create devcontainer.json with VS Code extensions, port forwarding, post-create commands, Docker Compose for multi-service setups, and GitHub Codespaces compatibility. Use when the user asks to 'add a devcontainer', 'make this work in Codespaces', or 'set up a reproducible dev environment' for a repo."
+version: "2.0.1"
 category: productivity
 platforms:
   - CLAUDE_CODE

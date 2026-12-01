@@ -1,7 +1,7 @@
 ---
 name: background-agent-pr-driver
-description: "Configures Claude Code's July 2026 async workflow: background agents that auto-commit, push, and open draft PRs when worktree tasks finish."
-version: "1.0.2"
+description: "Configures Claude Code's July 2026 async workflow: background agents that auto-commit, push, and open draft PRs when worktree tasks finish. Use when the user wants background agents to open draft PRs automatically, asks to set up auto-commit/push for worktree tasks, or mentions 'async PR workflow'."
+version: "1.0.3"
 category: productivity
 platforms:
   - CLAUDE_CODE
@@ -275,6 +275,15 @@ PHASE 6: VALIDATE
    ```
    ls -la .claude/scripts/dispatch-agents.sh
    ```
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- `jq` merge into settings.json errors or produces invalid JSON: restore the backup copy of `.claude/settings.json` you read in Phase 3, fix the filter, and re-run; never leave a half-written settings file.
+- Dry-run of notify.sh shows no desktop notification: check the platform branch from 3a (`osascript` on macOS, `notify-send` on Linux) is installed; if it is missing, keep the log-file write and report notifications as degraded rather than failing setup.
+- `claude agents --background` is rejected (older CLI): print `claude --version`, tell the user v2.1.198+ is required, and still install the hook; do not rewrite the dispatch script around unsupported flags.
+- No git remote or `gh auth status` fails: finish the local setup, then stop and report that draft PRs cannot open until the remote and gh login exist.
 
 ============================================================
 PHASE 7: REPORT

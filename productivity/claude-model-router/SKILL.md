@@ -1,7 +1,7 @@
 ---
 name: claude-model-router
-description: "Auto-select the optimal Claude model tier (Haiku 5.5, Sonnet 5.5, or Opus 5.5) for each task based on complexity signals, latency requirements, and budget constraints — minimizes cost without sacrificing output quality."
-version: 1.1.0
+description: "Auto-select the optimal Claude model tier (Haiku 5.5, Sonnet 5.5, or Opus 5.5) for each task based on complexity signals, latency requirements, and budget constraints — minimizes cost without sacrificing output quality. Use when the user asks which Claude model to use for a task, wants to cut model spend, or is choosing model tiers for subagents in a multi-agent pipeline."
+version: 1.1.1
 category: productivity
 platforms:
   - CLAUDE_CODE
@@ -133,6 +133,24 @@ vs. all-Opus baseline:   $[range] per run (save ~[X]%)
 ```
 
 This topology section is only output when the task has 3+ distinct phases that map to different model tiers.
+
+============================================================
+PHASE 6: VERIFY THE DECISION
+============================================================
+
+Before returning, check the recommendation against the inputs:
+- The tier matches the signal counts: Opus only with 1+ high signals, Haiku never for security or adversarial review.
+- Recompute the cost line from the token estimate and the listed per-MTok rates; low and high must bracket that number.
+- The model ID in the JSON config uses the same tier as "Recommended model".
+Pass = all three hold. If any fails, correct the output and re-check before printing.
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- Task description too thin to score (no file count, no scope): route to Sonnet, set every signal count you could not judge to "unknown", and say what detail would change the decision.
+- Current pricing cannot be confirmed: use the rates above, label the estimate "based on reference rates", and tell the user to check the Anthropic pricing page before committing a budget.
+- Latency SLA and safety-critical correctness conflict: do not downgrade; output the higher tier and flag the latency risk explicitly.
 
 ============================================================
 STRICT RULES

@@ -1,7 +1,7 @@
 ---
 name: fallback-model-setup
-description: "Configures Claude Code's fallbackModel chain, --safe-mode troubleshooting protocol, and /cd workspace hygiene for production-resilient autonomous coding sessions. Audits current settings, installs the optimal three-model fallback chain, and documents a fast debugging loop. Requires Claude Code v2.1.166+."
-version: "1.1.0"
+description: "Configures Claude Code's fallbackModel chain, --safe-mode troubleshooting protocol, and /cd workspace hygiene for production-resilient autonomous coding sessions. Audits current settings, installs the optimal three-model fallback chain, and documents a fast debugging loop. Requires Claude Code v2.1.166+. Use when Claude Code sessions stall on model overload or rate limits, when the user asks to configure fallbackModel, or when debugging a broken session with --safe-mode."
+version: "1.1.1"
 category: productivity
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: plan-to-issues
-description: "Convert a plan, PRD, spec, or roadmap document into tracked GitHub issues with a dependency graph: parses the plan into atomic work items (each independently shippable, one day or less, with acceptance criteria), detects dependency cycles before creating anything."
-version: "2.0.1"
+description: "Convert a plan, PRD, spec, or roadmap document into tracked GitHub issues with a dependency graph: parses the plan into atomic work items (each independently shippable, one day or less, with acceptance criteria), detects dependency cycles before creating anything. Use when the user asks to turn a plan, PRD, or roadmap into GitHub issues, or says break this spec into tickets."
+version: "2.0.2"
 category: productivity
 platforms:
   - CLAUDE_CODE

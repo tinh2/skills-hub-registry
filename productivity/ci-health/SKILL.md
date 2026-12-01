@@ -1,7 +1,7 @@
 ---
 name: ci-health
-description: "Monitor and maintain CI runner health — check disk space, clear stale caches (Flutter, Gradle, npm, Docker), prune old worktrees, and report status. Prevents cache corruption failures."
-version: "1.0.0"
+description: "Monitor and maintain CI runner health — check disk space, clear stale caches (Flutter, Gradle, npm, Docker), prune old worktrees, and report status. Prevents cache corruption failures. Use when CI jobs fail with disk-full or corrupt-cache errors, or the user asks to 'check the CI runner', 'clear build caches' or 'prune old worktrees' on a self-hosted runner."
+version: "1.0.1"
 category: productivity
 platforms:
   - CLAUDE_CODE
