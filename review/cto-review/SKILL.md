@@ -1,7 +1,7 @@
 ---
 name: cto-review
 description: "Conduct a CTO-perspective technical strategy review of a codebase. Evaluates architecture decisions and build-vs-buy trade-offs, scaling readiness at 10x and 100x, engineering velocity and developer experience, technical debt ratio and blast radius, security posture at executive level. Use when the user asks for a CTO-level or executive technical review, a build-vs-buy assessment, or 'are we ready to scale 10x'."
-version: "2.0.2"
+version: "2.1.0"
 category: review
 platforms:
   - CLAUDE_CODE
@@ -17,9 +17,7 @@ If provided, focus on a specific concern (e.g., "scaling readiness", "hiring 5 e
 "preparing for Series A due diligence", "build vs buy for payments").
 If not provided, run the full CTO-level strategic review.
 
-============================================================
-PHASE 1: CODEBASE RECONNAISSANCE
-============================================================
+## PHASE 1: CODEBASE RECONNAISSANCE
 
 1. Identify the tech stack:
    - Read package.json, pubspec.yaml, requirements.txt, go.mod, Cargo.toml, Gemfile, pom.xml,
@@ -27,14 +25,20 @@ PHASE 1: CODEBASE RECONNAISSANCE
    - Identify: language(s), framework(s), database(s), cloud provider(s), CI/CD, monitoring.
    - Identify deployment model: monolith, microservices, serverless, hybrid.
 
-2. Measure codebase dimensions:
+2. Measure codebase dimensions. Run the bundled script first; it covers steps 2 and 3 exactly:
+
+   ```bash
+   python3 ~/.claude/skills/cto-review/scripts/codebase_stats.py <PATH> [--big 500] [--json]
+   ```
+
+   It reports files and non-blank LOC per language (skipping node_modules, .git, vendor, build dirs), files over 500 lines, top-level modules, test vs source file counts and ratio, direct dependencies per manifest (package.json, requirements.txt, go.mod, pubspec.yaml, Cargo.toml) with pinning strategy, and CI / IaC / container / monitoring signals. It reads files only. If it is missing (the CLI installs only SKILL.md), download it to a file from https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/review/cto-review/scripts/codebase_stats.py (never pipe it to a shell), or measure by hand:
    - Count total files, lines of code (exclude node_modules, .git, vendor, build dirs).
    - Identify the largest files (>500 lines) -- these are complexity hotspots.
    - Count number of distinct modules/packages/services.
    - Identify test coverage: count test files, estimate test-to-source ratio.
 
 3. Map the dependency graph:
-   - Count direct dependencies (from package manifests).
+   - Count direct dependencies (from package manifests; the script lists them).
    - Identify heavy dependencies (>5MB, or known performance concerns).
    - Flag abandoned dependencies (no updates in 2+ years, deprecated).
    - Flag dependency version pinning strategy (exact, range, latest).
@@ -45,9 +49,7 @@ PHASE 1: CODEBASE RECONNAISSANCE
    - Environment configuration (.env.example, config files, feature flags).
    - Monitoring/observability (Sentry, Datadog, Prometheus, logging setup).
 
-============================================================
-PHASE 2: ARCHITECTURE DECISION ANALYSIS
-============================================================
+## PHASE 2: ARCHITECTURE DECISION ANALYSIS
 
 Evaluate the key architecture decisions embedded in the codebase.
 
@@ -79,9 +81,7 @@ COMPLEXITY BUDGET:
 - Identify missing abstractions (complexity that will bite at the next growth stage).
 - Assess: is the architecture right-sized for the current stage and next 12 months?
 
-============================================================
-PHASE 3: SCALING READINESS
-============================================================
+## PHASE 3: SCALING READINESS
 
 Evaluate whether the system can handle 10x and 100x growth.
 
@@ -118,9 +118,7 @@ Produce a scaling assessment:
 | Compute | {estimate} | Yes/No | Yes/No | {what breaks} |
 | API | {estimate} | Yes/No | Yes/No | {what breaks} |
 
-============================================================
-PHASE 4: ENGINEERING VELOCITY ASSESSMENT
-============================================================
+## PHASE 4: ENGINEERING VELOCITY ASSESSMENT
 
 Evaluate whether the codebase is structured for fast iteration.
 
@@ -153,9 +151,7 @@ VELOCITY INDICATORS:
 - Estimate: how long to add a new CRUD resource end-to-end?
 - Estimate: how long to refactor a core domain concept?
 
-============================================================
-PHASE 5: TECHNICAL DEBT ASSESSMENT
-============================================================
+## PHASE 5: TECHNICAL DEBT ASSESSMENT
 
 Quantify and categorize technical debt.
 
@@ -178,9 +174,7 @@ DEBT-TO-VALUE RATIO:
 - Identify: what is the single biggest debt item blocking the team?
 - Assess: is debt actively growing or being managed?
 
-============================================================
-PHASE 6: SECURITY POSTURE (EXECUTIVE LEVEL)
-============================================================
+## PHASE 6: SECURITY POSTURE (EXECUTIVE LEVEL)
 
 Not a full security audit -- an executive-level risk assessment.
 
@@ -195,9 +189,7 @@ Not a full security audit -- an executive-level risk assessment.
 Risk level: Critical / High / Medium / Low
 One-line assessment: "We are {N} engineering-weeks from being {certification}-ready."
 
-============================================================
-PHASE 7: TEAM SCALABILITY
-============================================================
+## PHASE 7: TEAM SCALABILITY
 
 Evaluate: could 5 new engineers onboard and ship productively within their first week?
 
@@ -218,9 +210,7 @@ CONTRIBUTION SAFETY:
 - Are there architectural guardrails (linting rules, import restrictions)?
 - Can a new engineer break production with a single PR?
 
-============================================================
-PHASE 8: COST EFFICIENCY
-============================================================
+## PHASE 8: COST EFFICIENCY
 
 High-level infrastructure cost assessment.
 
@@ -241,9 +231,7 @@ OVER/UNDER INVESTMENT:
 - Is there monitoring on spend (billing alerts, cost dashboards)?
 
 
-============================================================
-SELF-HEALING VALIDATION (max 2 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 2 iterations)
 
 After producing the review, validate completeness and consistency:
 
@@ -257,9 +245,7 @@ IF VALIDATION FAILS:
 - Re-analyze the deficient areas
 - Repeat up to 2 iterations
 
-============================================================
-OUTPUT
-============================================================
+## OUTPUT
 
 ## CTO Technical Strategy Briefing
 
@@ -352,9 +338,7 @@ NEXT STEPS:
 - "Run `/cost-analysis` for precise infrastructure cost projections at scale."
 
 
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
 After producing output, record execution metadata for the /evolve pipeline.
 
