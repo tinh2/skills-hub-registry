@@ -1,7 +1,7 @@
 ---
 name: wedding-video
-description: "Create cinematic wedding montage videos from photos and songs using Remotion."
-version: "1.0.1"
+description: "Create cinematic wedding montage videos from photos and songs using Remotion. Use when the user wants a wedding, anniversary, or love-story slideshow or montage made from their photos and music."
+version: "1.0.2"
 category: build
 platforms:
   - CLAUDE_CODE
@@ -272,6 +272,13 @@ ffmpeg -i out/wedding.mp4 \
 # YouTube (16:9, already native -- just add faststart)
 ffmpeg -i out/wedding.mp4 -c copy -movflags +faststart out/wedding-youtube.mp4
 ```
+
+### If a step fails
+
+- **validate_config.py reports missing files**: fix the paths in `wedding-config.ts` (they are case-sensitive and relative to `public/`), then re-run validation before previewing.
+- **Beat detection errors or finds no beats**: confirm librosa installed in the same Python used to run the tool; for songs with soft intros, set the act to non-beat-synced instead of forcing beats.
+- **Render runs out of memory or crashes mid-way**: re-render with `--concurrency=2`, and downscale photos above 4K before import.
+- **HEIC photos fail to load**: convert them to JPG first (`sips -s format jpeg in.heic --out out.jpg` on macOS) and update the config.
 
 ## Asset Manifest
 

@@ -1,7 +1,7 @@
 ---
 name: ship
-description: "Fast autonomous build loop -- 4 iterations max. Ship it, quick build, fast implementation, just build it, ship fast."
-version: "2.1.0"
+description: "Fast autonomous build loop -- 4 iterations max. Ship it, quick build, fast implementation, just build it, ship fast. Use when the user wants a small feature built fast with minimal ceremony and says 'ship it', 'just build it', or 'quick build'."
+version: "2.1.1"
 category: build
 platforms:
   - CLAUDE_CODE

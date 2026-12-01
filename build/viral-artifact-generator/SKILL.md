@@ -1,7 +1,7 @@
 ---
 name: viral-artifact-generator
 description: "Generates shareable interactive widgets (custom scores, calculators, decision trees, grader quizzes) for landing pages and blog posts. Triggers: adding the missing 'why share this page' element to programmatic SEO landings, alternatives pages, or comparison pages."
-version: "1.0.1"
+version: "1.0.2"
 category: build
 platforms:
   - CLAUDE_CODE
@@ -200,6 +200,26 @@ Track:
 5. **Inbound from shares** — pageviews where referrer = social / Slack / Discord.
 
 If completion rate < 30%, cut a question. If share rate < 5%, the OG image or copy isn't compelling — iterate.
+
+============================================================
+PHASE 8: VERIFY BEFORE HANDING OFF
+============================================================
+
+Run these against the dev server (or the preview deploy) and fix anything that fails:
+
+1. Feed the scoring function every boundary input (all-lowest answers, all-highest answers, and one mixed set). Pass = each returns a defined result and tier; a perfect score must not fall off the end of the tier array (with the example above, `s=100` gives index 4, so clamp it with `Math.min(3, ...)`).
+2. `curl -sI "http://localhost:3000/api/og/score?s=0"` and again with `s=100`. Pass = HTTP 200 and `content-type: image/png`. Download one and confirm it is 1200x630 (`file og.png` or `sips -g pixelWidth -g pixelHeight og.png`).
+3. Open a share URL with answers in the params in a fresh private window. Pass = the result screen shows the same score with no re-answering.
+4. Check the page's `og:image` meta tag points at the OG endpoint with the result params, not a static image.
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- The OG endpoint errors or times out (custom fonts failing to load, unsupported CSS in `ImageResponse`): drop to system fonts and flexbox-only styles, which is what the edge renderer supports; if it still fails, serve a per-tier static image as the fallback, never one generic image for all results.
+- The project isn't Next.js: port the OG endpoint to the stack's equivalent (e.g. `@vercel/og` or Satori in a serverless function) and keep the same `?s=` param contract.
+- Deep-link params fail to hydrate on refresh (state set only in client memory): read the params on first render and treat malformed or out-of-range values as "no answers" instead of throwing.
+- The target page's data can't support a meaningful score (fewer than 3 real decision factors): stop and recommend a calculator or decision tree type from Phase 1 instead of padding questions.
 
 ============================================================
 OUTPUT

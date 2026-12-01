@@ -1,7 +1,7 @@
 ---
 name: story-implementer
 description: "Implements a story, spec, or ticket from any format (text, image, structured doc) using the repository's existing conventions. Writes tests, commits, and creates a PR. Trigger phrases: implement story, implement spec, implement ticket, code this feature, build from spec."
-version: "2.1.0"
+version: "2.1.1"
 category: build
 platforms:
   - CLAUDE_CODE
@@ -162,6 +162,13 @@ Do not wait for the user to ask — poll for the review, address it, commit, pus
    - `gh pr comment <number> --body "<response>"`
      for general PR comments.
 6. Summarize to the user what was addressed and what was intentionally skipped.
+
+IF A STEP FAILS:
+
+- The branch name has no story number (no `ABC-1234` pattern): look for it in the story text you were given; if neither has one, commit without the prefix and say so in the PR description rather than inventing an ID.
+- Type check or tests fail after your change: fix and re-run; if a failure is pre-existing on the base branch (run the same test on the base branch, e.g. in a temporary `git worktree`), leave it and list it in the PR test plan as pre-existing.
+- `gh pr create` or push fails (no auth, protected branch, no remote): stop and report the exact error with the commit SHAs that are ready locally.
+- The bot review hasn't posted after about 10 minutes of polling: stop polling, tell the user the PR is open and the review is still pending, and don't block on it.
 
 NEXT STEPS:
 

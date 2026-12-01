@@ -1,7 +1,7 @@
 ---
 name: social-clip
-description: "Create short-form social media videos for TikTok, Instagram Reels, YouTube Shorts, and more."
-version: "1.0.1"
+description: "Create short-form social media videos for TikTok, Instagram Reels, YouTube Shorts, and more. Use when the user asks to 'make a TikTok', 'turn this into a Reel or Short', or wants a vertical video from a product, clip, or script."
+version: "1.0.2"
 category: build
 platforms:
   - CLAUDE_CODE
@@ -346,6 +346,10 @@ bash ../../tools/batch_render.sh \
 ```
 
 Output: `out/tiktok/clip.mp4`, `out/instagram-reel/clip.mp4`, `out/youtube-short/clip.mp4` + thumbnails.
+
+**Verify before delivering:** for each rendered file run
+`ffprobe -v error -select_streams v:0 -show_entries stream=width,height -show_entries format=duration -of csv=p=0 out/tiktok/clip.mp4`.
+Pass = width x height matches the platform preset (1080x1920 for vertical presets), duration falls inside the Duration range in Platform Presets and within 0.5s of the config's `durationSeconds`, and an audio stream exists (`ffprobe -v error -select_streams a -show_entries stream=codec_name -of csv=p=0 <file>` prints a codec). Open `/tmp/hook.png` and confirm the hook text is readable and inside the safe zone. Re-render any file that fails.
 
 ## Repurpose Mode
 

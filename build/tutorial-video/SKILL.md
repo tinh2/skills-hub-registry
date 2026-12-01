@@ -1,7 +1,7 @@
 ---
 name: tutorial-video
-description: "Create Fireship-quality developer tutorial videos from annotated markdown and terminal recordings."
-version: "0.1.1"
+description: "Create Fireship-quality developer tutorial videos from annotated markdown and terminal recordings. Use when the user asks to turn a tutorial, README, or terminal session into a short developer video, or mentions 'Fireship-style' videos."
+version: "0.1.2"
 category: build
 platforms:
   - CLAUDE_CODE
@@ -392,6 +392,13 @@ ffmpeg -i out/tutorial-youtube.mp4 -movflags +faststart out/tutorial-youtube-web
 ```
 
 Output: `out/tutorial-youtube.mp4`
+
+### If a Step Fails
+
+- `verify_setup.py` reports missing tools or `.env` keys: fix only what it lists (install the package or add the Modal URL) and re-run it before Step 5; don't start generating audio on a half-configured toolkit.
+- A Modal endpoint times out or returns 5xx during voiceover/music generation: the first call after idle is a cold start, so retry once after ~60s. If it still fails, regenerate only the failed step's audio, not the whole tutorial; skip optional music/avatar rather than block the render.
+- `npx remotion render` fails on a missing asset: check the path is under `public/` and loaded with `staticFile()`, then re-render. If it fails on a timeout, re-run with a lower `--concurrency`.
+- The rendered MP4 is out of sync (narration overlaps the next step): recompute that step's duration from its word count (rule 6 below) instead of trimming audio.
 
 ## Layout Modes
 
