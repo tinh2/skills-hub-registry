@@ -1,7 +1,7 @@
 ---
 name: readme
 description: "Generate project documentation — README files, API docs, and changelogs. Triggers: README, documentation, generate docs, document this project, write README, API docs, changelog."
-version: "2.0.1"
+version: "2.1.0"
 category: docs
 platforms:
   - CLAUDE_CODE
@@ -52,6 +52,21 @@ PHASE 1: DEEP CODEBASE DISCOVERY
 
 Read the project thoroughly to extract documentation-worthy information.
 Do NOT guess — only document what you can confirm from the code.
+
+Start with the bundled fact collector, which reads the manifests, env templates, CI and deploy
+files and counts test files exactly:
+
+```bash
+python3 ~/.claude/skills/readme/scripts/project_facts.py <PROJECT_DIR>
+```
+
+It prints name, version, description, license, repository, runtime versions, scripts,
+dependency lists, env var names from `.env.example`-style templates (never real `.env` files),
+CI/deploy files, source files by extension and the test file count. Use its output for
+Steps 1.1, 1.2, 1.4, 1.5 and 1.6, then read the code for everything it cannot know
+(architecture, purpose, features). If the script is missing (the CLI installs only SKILL.md),
+download it from https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/docs/readme/scripts/project_facts.py
+or gather the same facts by hand with the steps below.
 
 Step 1.1 — Project Identity
 
@@ -279,7 +294,7 @@ Step 3.3 — Tone & Readability Pass
 - Use consistent formatting (all headers sentence case or title case, not mixed).
 - Ensure code blocks specify the language for syntax highlighting.
 - Remove any filler phrases ("In order to", "It should be noted that").
-- Verify the markdown renders: every table row has the header's column count, every code fence is closed, and every relative link points to an existing file.
+- Verify the markdown renders: every table row has the header's column count, every code fence is closed, and every relative link points to an existing file. `project_facts.py --check-tables README.md` checks the table rows.
 
 ============================================================
 PHASE 4: WRITE FILE
