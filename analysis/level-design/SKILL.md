@@ -1,7 +1,7 @@
 ---
 name: level-design
-description: "Audit game level design systems and procedural generation -- BSP room subdivision, Wave Function Collapse tile placement, cellular automata cave generation, Perlin noise terrain, chunk stitching, seed determinism, difficulty scaling curves, pacing rhythm (tension/rest analysis)."
-version: "2.0.1"
+description: "Audit game level design systems and procedural generation -- BSP room subdivision, Wave Function Collapse tile placement, cellular automata cave generation, Perlin noise terrain, chunk stitching, seed determinism, difficulty scaling curves, pacing rhythm (tension/rest analysis). Use when the user asks to review game levels or procedural generation code, or mentions dungeon generation, Wave Function Collapse, seed reproducibility, difficulty curves or pacing."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

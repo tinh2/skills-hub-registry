@@ -1,7 +1,7 @@
 ---
 name: lab-management
-description: "Audit laboratory management systems -- chemical inventory (SDS, GHS, CAS tracking), equipment lifecycle and calibration scheduling, safety compliance (OSHA 29 CFR 1910.1450, Chemical Hygiene Plans, biosafety levels), hazardous waste management (EPA 40 CFR 260-270)."
-version: "2.0.1"
+description: "Audit laboratory management systems -- chemical inventory (SDS, GHS, CAS tracking), equipment lifecycle and calibration scheduling, safety compliance (OSHA 29 CFR 1910.1450, Chemical Hygiene Plans, biosafety levels), hazardous waste management (EPA 40 CFR 260-270). Use when reviewing a LIMS or lab operations app, or the user mentions 'chemical inventory', 'SDS tracking', 'equipment calibration', or 'Chemical Hygiene Plan'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

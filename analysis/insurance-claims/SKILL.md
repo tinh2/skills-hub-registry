@@ -1,7 +1,7 @@
 ---
 name: insurance-claims
-description: "Analyze an insurance claims processing system for lifecycle completeness, straight-through processing automation, fraud detection coverage, reserve estimation methodology, subrogation recovery workflows, and regulatory compliance with state prompt payment laws.."
-version: "2.0.1"
+description: "Analyze an insurance claims processing system for lifecycle completeness, straight-through processing automation, fraud detection coverage, reserve estimation methodology, subrogation recovery workflows, and regulatory compliance with state prompt payment laws. Use when the user asks to review a claims system, mentions FNOL, straight-through processing, fraud scoring, reserves, or subrogation, or asks about prompt payment laws."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

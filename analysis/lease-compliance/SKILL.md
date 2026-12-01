@@ -1,7 +1,7 @@
 ---
 name: lease-compliance
-description: "Audit commercial lease compliance systems -- CAM reconciliation accuracy (pro-rata share, caps, admin fees), lease abstraction completeness, critical date tracking and deadline alerting, clause compliance monitoring (insurance certificates, permitted use, co-tenancy)."
-version: "2.0.1"
+description: "Audit commercial lease compliance systems -- CAM reconciliation accuracy (pro-rata share, caps, admin fees), lease abstraction completeness, critical date tracking and deadline alerting, clause compliance monitoring (insurance certificates, permitted use, co-tenancy). Use when reviewing commercial real estate or lease administration software, or when the user mentions CAM reconciliation, lease abstracts, critical dates, or co-tenancy clauses."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

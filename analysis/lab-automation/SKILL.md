@@ -1,7 +1,7 @@
 ---
 name: lab-automation
-description: "Audit laboratory automation systems -- LIMS architecture, instrument connectivity (SiLA 2, OPC-UA, serial drivers), sample tracking and chain of custody, protocol workflow engines, data acquisition pipelines, and regulatory compliance (21 CFR Part 11 electronic records/signatures."
-version: "2.0.1"
+description: "Audit laboratory automation systems -- LIMS architecture, instrument connectivity (SiLA 2, OPC-UA, serial drivers), sample tracking and chain of custody, protocol workflow engines, data acquisition pipelines, and regulatory compliance (21 CFR Part 11 electronic records/signatures. Use when the user asks to review a LIMS or lab instrument integration, mentions SiLA 2, sample chain of custody, or 21 CFR Part 11."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

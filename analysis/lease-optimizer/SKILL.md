@@ -1,7 +1,7 @@
 ---
 name: lease-optimizer
-description: "Audit commercial lease optimization software -- lease abstraction quality, rent optimization (market comparison, net effective rent, blend-and-extend modeling), ASC 842/IFRS 16 accounting compliance (ROU assets, lease liabilities, discount rate methodology, modification remeasurement)."
-version: "2.0.1"
+description: "Audit commercial lease optimization software -- lease abstraction quality, rent optimization (market comparison, net effective rent, blend-and-extend modeling), ASC 842/IFRS 16 accounting compliance (ROU assets, lease liabilities, discount rate methodology, modification remeasurement). Use when the user asks to review lease management or lease accounting software, or mentions ASC 842, IFRS 16, or lease abstraction."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: legal-discovery
-description: "Audit e-discovery and litigation document review systems -- data collection pipelines (PST, MBOX, SharePoint, Slack), document processing (OCR via Tesseract/ABBYY, metadata extraction, deduplication), Technology Assisted Review (TAR 1.0/2.0/CAL with recall/precision tracking)."
-version: "2.0.1"
+description: "Audit e-discovery and litigation document review systems -- data collection pipelines (PST, MBOX, SharePoint, Slack), document processing (OCR via Tesseract/ABBYY, metadata extraction, deduplication), Technology Assisted Review (TAR 1.0/2.0/CAL with recall/precision tracking). Use when reviewing e-discovery or document review platforms, or the user mentions 'TAR', 'privilege log', 'litigation hold', or 'production sets'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

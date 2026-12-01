@@ -1,7 +1,7 @@
 ---
 name: load-forecast
-description: "Analyze energy load forecasting systems including demand prediction models (ARIMA, Prophet, LSTM), weather API integration, peak shaving strategies, demand response program optimization, renewable intermittency handling, net load duck curve management."
-version: "2.0.1"
+description: "Analyze energy load forecasting systems including demand prediction models (ARIMA, Prophet, LSTM), weather API integration, peak shaving strategies, demand response program optimization, renewable intermittency handling, net load duck curve management. Use when the user asks to review utility or grid demand forecasting code, or mentions peak shaving, demand response, or the duck curve."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

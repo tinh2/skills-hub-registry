@@ -1,7 +1,7 @@
 ---
 name: legal-aid
-description: "Audit legal aid and public defense case management systems -- client intake workflows, Federal Poverty Level eligibility screening accuracy, conflict-of-interest checking, document assembly and e-filing integration, court deadline calculation with rule-based calendaring."
-version: "2.0.1"
+description: "Audit legal aid and public defense case management systems -- client intake workflows, Federal Poverty Level eligibility screening accuracy, conflict-of-interest checking, document assembly and e-filing integration, court deadline calculation with rule-based calendaring. Use when the user asks to review a legal aid or public defender case management system, or mentions FPL eligibility screening, conflict checks, or court deadline calendaring."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

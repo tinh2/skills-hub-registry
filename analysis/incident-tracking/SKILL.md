@@ -1,7 +1,7 @@
 ---
 name: incident-tracking
-description: "Analyze a workplace safety incident tracking system for incident classification accuracy, root cause analysis depth, OSHA 300 log recordkeeping compliance, trend analysis capabilities, and leading indicator identification.."
-version: "2.0.1"
+description: "Analyze a workplace safety incident tracking system for incident classification accuracy, root cause analysis depth, OSHA 300 log recordkeeping compliance, trend analysis capabilities, and leading indicator identification. Use when the user asks to review safety incident software, check OSHA 300 log compliance, or mentions root cause analysis or leading indicators."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

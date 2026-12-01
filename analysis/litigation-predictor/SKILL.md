@@ -1,7 +1,7 @@
 ---
 name: litigation-predictor
-description: "Audit litigation analytics and case outcome prediction systems -- ML outcome models (logistic regression, gradient boosting, neural nets with temporal train/test splits), settlement range modeling (Monte Carlo simulation, comparable case matching, BATNA analysis)."
-version: "2.0.1"
+description: "Audit litigation analytics and case outcome prediction systems -- ML outcome models (logistic regression, gradient boosting, neural nets with temporal train/test splits), settlement range modeling (Monte Carlo simulation, comparable case matching, BATNA analysis). Use when reviewing legal-tech code that predicts case outcomes or settlement values, or the user mentions litigation analytics, outcome models, or settlement ranges."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

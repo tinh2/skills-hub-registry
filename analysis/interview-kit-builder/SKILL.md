@@ -1,7 +1,7 @@
 ---
 name: interview-kit-builder
-description: "Generate a complete structured interview kit for a role — 3-5 role-specific competencies, one behavioral (STAR-format) question per competency, 1-5 scoring rubric with explicit behavioral anchors at each level, per-panel scorecards, interviewer debrief template."
-version: "1.0.1"
+description: "Generate a complete structured interview kit for a role — 3-5 role-specific competencies, one behavioral (STAR-format) question per competency, 1-5 scoring rubric with explicit behavioral anchors at each level, per-panel scorecards, interviewer debrief template. Use when the user asks for interview questions for a role, a scoring rubric, a structured interview plan, or a hiring panel scorecard."
+version: "1.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -230,6 +230,15 @@ Score 1–5:
 - **Hiring-credible**: Would a recruiting leader at a structured-interview-mature company (Google, Amazon, Stripe) accept this as kit-ready?
 
 Common gap: rubric anchors written as "exceeds/meets/below" rather than observable behaviors. Rewrite each anchor with specific evidence.
+
+============================================================
+=== IF A STEP FAILS ===
+============================================================
+
+- JD lists more than 5 must-haves or vague ones ("rockstar", "team player"): pick the 5 most role-critical, rewrite each as an observable behavior, and list the dropped items for the hiring manager to confirm.
+- A rubric anchor can only be written as "meets/exceeds": the competency is not observable; replace or merge it with one that is, and re-run Phase 2 for it.
+- ATS sandbox import fails in Phase 7: fall back to the Plain markdown export, note the platform and error, and do not hand-edit platform XML/JSON beyond the documented schema.
+- A question or probe could touch a protected category: cut it and write a replacement before delivering; never deliver the kit with it flagged-but-included.
 
 ============================================================
 === LEARNINGS CAPTURE ===

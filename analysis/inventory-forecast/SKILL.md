@@ -1,7 +1,7 @@
 ---
 name: inventory-forecast
-description: "Audit demand forecasting models and inventory optimization logic -- forecast accuracy (MAPE, bias), safety stock calculations, reorder point strategies (EOQ, ROP, min/max), ABC/XYZ classification, demand signal pipelines, and multi-location network optimization.."
-version: "2.0.1"
+description: "Audit demand forecasting models and inventory optimization logic -- forecast accuracy (MAPE, bias), safety stock calculations, reorder point strategies (EOQ, ROP, min/max), ABC/XYZ classification, demand signal pipelines, and multi-location network optimization. Use when the user asks to review demand forecasting or replenishment code, mentions stockouts or overstock, or asks about safety stock or reorder points."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

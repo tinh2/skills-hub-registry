@@ -1,7 +1,7 @@
 ---
 name: lease-abstraction
-description: "Extract a structured abstract from a commercial lease PDF — tenant/landlord identification, premises description + RSF/USF, lease term + commencement/expiration, renewal options (count, notice windows, fair-market rent reset), base rent schedule + escalations (fixed %, CPI-linked."
-version: "1.0.1"
+description: "Extract a structured abstract from a commercial lease PDF — tenant/landlord identification, premises description + RSF/USF, lease term + commencement/expiration, renewal options (count, notice windows, fair-market rent reset), base rent schedule + escalations (fixed %, CPI-linked. Use when the user provides a commercial lease and asks to abstract it, pull key dates and rent terms, or summarize renewal options and obligations."
+version: "1.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

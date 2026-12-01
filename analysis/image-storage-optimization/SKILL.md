@@ -1,7 +1,7 @@
 ---
 name: image-storage-optimization
-description: Audits and implements mandatory image resizing and compression for all uploaded user images to reduce storage costs while preserving visual quality.
-version: "2.1.0"
+description: Audits and implements mandatory image resizing and compression for all uploaded user images to reduce storage costs while preserving visual quality. Use when image uploads are driving up storage or bandwidth costs, or the user asks to 'compress uploaded images', 'resize images on upload', or 'cut our storage bill'.
+version: "2.1.1"
 category: analysis
 platforms:
   - CLAUDE_CODE

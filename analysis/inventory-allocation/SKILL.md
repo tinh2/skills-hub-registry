@@ -1,7 +1,7 @@
 ---
 name: inventory-allocation
-description: "Analyze an inventory allocation system for demand-driven distribution accuracy, store clustering methodology, safety stock optimization, markdown timing, replenishment logic, and omnichannel inventory visibility.."
-version: "2.0.1"
+description: "Analyze an inventory allocation system for demand-driven distribution accuracy, store clustering methodology, safety stock optimization, markdown timing, replenishment logic, and omnichannel inventory visibility. Use when reviewing retail allocation or replenishment code, or when the user mentions store clustering, safety stock, markdown timing, or omnichannel inventory."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

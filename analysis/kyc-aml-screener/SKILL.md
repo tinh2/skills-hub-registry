@@ -1,7 +1,7 @@
 ---
 name: kyc-aml-screener
 description: "Generate a production-grade KYC / AML / sanctions screening pipeline for customer onboarding, transaction monitoring, and ongoing review. Triggers: \"KYC\", \"AML\", \"OFAC\", \"sanctions screening\", \"PEP\"."
-version: "1.0.1"
+version: "1.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -189,6 +189,15 @@ When a case escalates to SAR, generate a draft of FinCEN Form 111 (CTR is Form 1
 Compliance officer reviews + files via BSA E-Filing System. Skill does NOT auto-file — narrative drafting only.
 
 VALIDATION: Narrative covers all 5W+H. Suspicious activity codes correctly selected from FinCEN's controlled vocabulary.
+
+============================================================
+=== IF A STEP FAILS ===
+============================================================
+
+- A list download fails (OFAC SDN, UN, EU, UK OFSI endpoint down or format changed): keep serving the last good snapshot, alert the compliance owner with the snapshot age, and retry on the next schedule. Never replace a list with an empty or partially parsed file; reject the refresh if the record count drops sharply versus the previous load.
+- The matching engine errors or times out during onboarding: fail closed. Route the applicant to manual review ("screening unavailable") instead of approving them.
+- Name transliteration or a non-Latin script can't be normalized: screen the raw and best-effort transliterated forms both, and flag the result for analyst review rather than scoring it as no-match.
+- Required SAR facts (amounts, dates, subject IDs) are missing from the case: leave those fields explicitly blank and list them for the compliance officer; don't draft a narrative that fills gaps.
 
 ============================================================
 === SELF-REVIEW ===

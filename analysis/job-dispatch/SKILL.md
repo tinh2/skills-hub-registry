@@ -1,7 +1,7 @@
 ---
 name: job-dispatch
-description: "Audit field service dispatch and workforce scheduling systems -- technician routing (VRP solvers, drive time modeling), skill-based job assignment, SLA priority scheduling, real-time re-dispatch on cancellations or emergencies, capacity planning, and travel time minimization.."
-version: "2.0.1"
+description: "Audit field service dispatch and workforce scheduling systems -- technician routing (VRP solvers, drive time modeling), skill-based job assignment, SLA priority scheduling, real-time re-dispatch on cancellations or emergencies, capacity planning, and travel time minimization. Use when auditing field service management software, or the user asks 'check our technician routing', 'why are we missing SLAs', or 'review our dispatch scheduling logic'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

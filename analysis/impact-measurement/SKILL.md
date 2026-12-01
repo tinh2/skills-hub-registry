@@ -1,7 +1,7 @@
 ---
 name: impact-measurement
-description: "Analyze program impact measurement software for logic model completeness, indicator tracking rigor, data collection methodology, causal attribution modeling, cost-effectiveness analysis, beneficiary feedback integration, and funder reporting accuracy.."
-version: "2.0.1"
+description: "Analyze program impact measurement software for logic model completeness, indicator tracking rigor, data collection methodology, causal attribution modeling, cost-effectiveness analysis, beneficiary feedback integration, and funder reporting accuracy. Use when reviewing nonprofit or social-impact reporting software, or the user mentions logic models, outcome indicators, theory of change, or funder impact reports."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

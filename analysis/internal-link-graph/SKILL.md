@@ -1,7 +1,7 @@
 ---
 name: internal-link-graph
-description: "Build the internal link graph for a site, run PageRank-style authority distribution, detect orphan pages, and recommend new internal links via embedding-based semantic similarity (not keyword matching).."
-version: "1.0.1"
+description: "Build the internal link graph for a site, run PageRank-style authority distribution, detect orphan pages, and recommend new internal links via embedding-based semantic similarity (not keyword matching). Use when the user asks 'find orphan pages', 'improve our internal linking', 'which pages have the most authority', or plans an SEO site-structure cleanup."
+version: "1.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -209,6 +209,15 @@ internal-link-graph/
 ```
 
 VALIDATION: All reports render. GEXF opens in Gephi correctly.
+
+============================================================
+=== IF A STEP FAILS ===
+============================================================
+
+- Crawl blocked (403/429, robots.txt disallow, Cloudflare challenge): slow down and retry once with a lower rate; if still blocked, fall back to the XML sitemap plus a static export or CMS dump, and say the graph is sitemap-based.
+- JS-rendered navigation yields almost no `<a href>` links: re-crawl those templates with a headless browser before running PageRank, otherwise orphan counts will be wrong.
+- Embedding model unavailable: skip semantic recommendations, still ship the graph, orphan and authority-sink reports, and state that Phase 4 was not run.
+- PageRank does not converge or the graph has fewer edges than nodes: check for crawl truncation or URL normalization bugs (trailing slash, query params) before reporting results.
 
 ============================================================
 === SELF-REVIEW ===
