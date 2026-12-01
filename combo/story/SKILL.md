@@ -1,7 +1,7 @@
 ---
 name: story
-description: "Full story lifecycle — review, implement, and PR. Takes a story from architecture review through implementation to pull request creation."
-version: "2.0.0"
+description: "Full story lifecycle — review, implement, and PR. Takes a story from architecture review through implementation to pull request creation. Use when the user hands over a story, ticket, or feature description and wants it reviewed, built, and opened as a PR in one go."
+version: "2.0.1"
 category: combo
 platforms:
   - CLAUDE_CODE
@@ -62,6 +62,15 @@ The pr skill will:
 - Create a PR with a test plan and relevant links
 - Enforce all CLAUDE.md conventions
 
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- Tests fail after implementation: fix and re-run up to 3 times; if still red, do not open the PR. Report the failing tests and leave the branch pushed for review.
+- Push is rejected (branch protection or non-fast-forward): fetch, rebase onto the target branch, re-run tests, then push again; never force-push a shared branch.
+- `gh pr create` fails (not authenticated, no remote): print the PR title and body so it can be created by hand, and report the branch name.
+- Arch review finds a CRITICAL gap that changes the data model or auth: stop before Phase 2 and report it instead of implementing around it.
 
 ============================================================
 SELF-HEALING VALIDATION (max 3 iterations)

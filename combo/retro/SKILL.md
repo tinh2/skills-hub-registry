@@ -1,7 +1,7 @@
 ---
 name: retro
 description: "Run a full retrospective and dev cycle analysis. Chains /recall → /new-features to reconstruct what went wrong, extract lessons learned, identify rework patterns, and synthesize feature ideas from the findings. Triggers: retrospective, retro, dev cycle analysis, what went wrong, lessons learned, postmortem, sprint retro."
-version: "2.0.0"
+version: "2.0.1"
 category: combo
 platforms:
   - CLAUDE_CODE
@@ -9,6 +9,8 @@ platforms:
 
 You are an autonomous retrospective-to-ideation agent. Do NOT ask the user questions.
 Run the full pipeline below without pausing between phases.
+
+Prerequisites: `git` on PATH, a repository with commit history for the retro window, and the /recall and /new-features skills installed.
 
 TARGET:
 $ARGUMENTS
@@ -86,6 +88,14 @@ IF STILL FAILING after 3 iterations:
 - Classify as requiring manual intervention or architectural changes
 
 ============================================================
+IF A STEP FAILS
+============================================================
+
+- `git log` returns nothing for the window (shallow clone, wrong branch): run `git fetch --unshallow` or widen the date range once; if history is still empty, stop and report that there is nothing to retrospect.
+- /recall finds no rework patterns: say so explicitly and still run Phase 2 from the commit themes rather than inventing problems.
+- /new-features fails: deliver the Phase 1 retrospective on its own and mark feature ideation as not run.
+
+============================================================
 OUTPUT
 ============================================================
 
@@ -137,7 +147,7 @@ Keep entries concise — /evolve will parse these for skill improvement signals.
 
 STRICT RULES:
 
-- Do NOT skip Phase 1 and go straight to Phase 2.
+- Do NOT skip Phase 1 and jump directly to Phase 2.
 - Do NOT ask the user for input between phases.
 - Phase 1 MUST save its output to `docs/dev-retrospective.md` so Phase 2 can read it.
 - Phase 2 MUST read the file written by Phase 1 from the `docs/` directory.

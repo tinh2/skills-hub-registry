@@ -1,7 +1,7 @@
 ---
 name: ship-pipeline
 description: "Full-stack app pipeline — build, test, review, and deploy across one or ALL repos. Scans CLAUDE.md, MEMORY.md, TODOs, open PRs, and issues for shippable work. Supports 'ship all' for multi-repo. Use when: 'build and ship', 'ship it', 'ship all', 'deploy everything', 'full pipeline', 'what needs shipping', 'end to end'."
-version: "3.1.0"
+version: "3.1.1"
 category: combo
 platforms:
   - CLAUDE_CODE
@@ -14,6 +14,8 @@ database (Firestore/PostgreSQL/Supabase), infrastructure (CI/CD, deploy, monitor
 Builds fast, then the safety net catches everything before production.
 
 Run the entire pipeline autonomously.
+
+**Prerequisites:** `git`, the GitHub CLI `gh` authenticated (`gh auth status` passes) for PR, issue, and `gh api` CI checks, plus the repo's own build/test toolchain (Flutter, Node/npm, or Firebase CLI as the project uses). Each repo needs a GitHub remote; repos without one skip the PR/CI scan.
 
 ## INPUT
 

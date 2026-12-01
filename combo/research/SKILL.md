@@ -1,7 +1,7 @@
 ---
 name: research
 description: "Full-spectrum product research pipeline. Runs competitive analysis, technology trend scouting, user feedback analysis, and feature ideation. Triggers: on: research, competitive research, market research, feature discovery, what should we build next."
-version: "2.0.1"
+version: "2.0.2"
 category: combo
 platforms:
   - CLAUDE_CODE
@@ -111,6 +111,15 @@ IMPORTANT: Features should heavily draw from ALL prior phases:
 - Top pain points and feature requests from Phase 3 → user-validated features
 - Beloved features from Phase 3 → features to protect and enhance, not disrupt
 
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- Web search is unavailable or rate-limited: complete Phases 1 and 4 from local docs and memory, mark Phases 2 and 3 "not run (no web access)", and do not fabricate reviews, trends, or quotes.
+- No public user feedback exists for the product: use competitor reviews and say the feedback is category-level, not product-level.
+- A phase's output file could not be written to `docs/`: print the content in the response so Phase 4 can still use it.
+- Competitor sites block fetching: use review sites and app store listings instead and note the competitor as partially researched.
 
 ============================================================
 SELF-HEALING VALIDATION (max 3 iterations)

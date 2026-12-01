@@ -1,7 +1,7 @@
 ---
 name: pre-merge
-description: "One-command PR gate that runs four passes over exactly the changed surface — code review (correctness then simplification), security (injection, authz, secrets, dependency diff), tests (run the suite and flag untested changed lines)."
-version: "2.0.1"
+description: "One-command PR gate that runs four passes over exactly the changed surface — code review (correctness then simplification), security (injection, authz, secrets, dependency diff), tests (run the suite and flag untested changed lines). Use when the user asks 'is this PR ready to merge', 'review my branch before I merge', or wants one gate over the current diff."
+version: "2.0.2"
 category: combo
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: polish
-description: "Full quality pass -- chains parallel UX + scalability audit, then QA verification, then consistency gate. Fixes everything it finds. Works with any stack."
-version: "2.0.0"
+description: "Full quality pass -- chains parallel UX + scalability audit, then QA verification, then consistency gate. Fixes everything it finds. Works with any stack. Use when the user asks for a final quality pass before a release, says the app needs polish, or wants UX, scalability, and QA checks run together."
+version: "2.0.1"
 category: combo
 platforms:
   - CLAUDE_CODE
@@ -91,6 +91,15 @@ This Phase 3 is a lightweight verification that Phase 1 and Phase 2
 fixes didn't introduce new cross-layer issues. A full `/analyze` here
 would be redundant.
 
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- One parallel track fails or times out: re-run that track alone once; if it fails again, continue with the other track's results and mark the missing track in the summary.
+- App will not start for /qa: fix the startup error first (it blocks every later check); if it needs secrets or services you cannot provide, run static QA only and say so.
+- A UX fix breaks a test in Phase 2: revert that single UX commit, not the whole phase, and list it as an open UX item.
+- /audit finds a cross-layer mismatch introduced by Phase 1 or 2: fix it in the layer the earlier commit touched, then re-run /audit.
 
 ============================================================
 SELF-HEALING VALIDATION (max 3 iterations)

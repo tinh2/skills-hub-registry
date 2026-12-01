@@ -1,7 +1,7 @@
 ---
 name: workflow-conductor
-description: "Conduct a complete feature workflow in one skill — brainstorm, plan, TDD implementation, self-review, delivery summary — with hard gates between stages: no stage starts until the prior stage's artifact exists on disk (brainstorm note, plan doc, green tests per step).."
-version: "2.0.1"
+description: "Conduct a complete feature workflow in one skill — brainstorm, plan, TDD implementation, self-review, delivery summary — with hard gates between stages: no stage starts until the prior stage's artifact exists on disk (brainstorm note, plan doc, green tests per step). Use when the user asks to build a feature 'start to finish', wants brainstorm-plan-TDD in one run, or says 'take this from idea to tested code'."
+version: "2.0.2"
 category: combo
 platforms:
   - CLAUDE_CODE
@@ -13,6 +13,8 @@ TARGET: $ARGUMENTS
 The feature request: a sentence, a ticket, or a spec file path. If empty, look for the most recent unimplemented item in the repo's TODO/backlog/issues; if none is findable, STOP with "workflow-conductor needs a feature request."
 
 GATE PROTOCOL (applies to every stage): before entering stage N, verify stage N-1's artifact exists on disk and contains its required sections. If missing, go back and produce it — never proceed on memory alone. Artifacts live in `.workflow/<feature-slug>/` (gitignored unless the project already tracks a docs/plans dir, in which case use that convention).
+
+PREREQUISITES: `git` and a git repository with a detectable base branch; the stack's toolchain and a working test runner for stage 3 (e.g. `npm test`/`node --test`, `pytest`, `go test`, `cargo test`); write access to create `.workflow/<feature-slug>/`.
 
 === PRE-FLIGHT ===
 

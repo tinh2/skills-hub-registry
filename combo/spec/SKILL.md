@@ -1,7 +1,7 @@
 ---
 name: spec
-description: Chains /mvp → /backend-spec — analyzes an app from video/screenshots/description, then generates implementation stories from the analysis.
-version: "2.0.0"
+description: Chains /mvp → /backend-spec — analyzes an app from video/screenshots/description, then generates implementation stories from the analysis. Use when the user shares a video, screenshots, or description of an app and asks to 'spec this out', 'turn this into stories', or 'plan how to build this'.
+version: "2.0.1"
 category: combo
 platforms:
   - CLAUDE_CODE
@@ -68,6 +68,14 @@ STOP when:
 IF STILL FAILING after 3 iterations:
 - Document remaining issues with full context
 - Classify as requiring manual intervention or architectural changes
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- Phase 1 cannot read the input (video will not decode, screenshots missing): ask for nothing; fall back to the text description and any screenshots that did load, and note which screens were inferred.
+- /mvp output is too thin to write stories from (fewer than 3 screens or no core flow): re-run Phase 1 once focused on the main user journey before starting Phase 2.
+- /backend-spec fails partway: keep the stories already written, list the features with no story yet, and do not mark the spec complete.
 
 ============================================================
 OUTPUT

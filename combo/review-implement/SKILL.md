@@ -1,7 +1,7 @@
 ---
 name: review-implement
-description: Review then build — chains architecture review into implementation. Accepts any spec format (ticket, PRD, engineering spec, feature description, screenshot) and autonomously reviews the design, resolves gaps, then implements with tests and a PR.
-version: "2.0.0"
+description: Review then build — chains architecture review into implementation. Accepts any spec format (ticket, PRD, engineering spec, feature description, screenshot) and autonomously reviews the design, resolves gaps, then implements with tests and a PR. Use when the user hands over a ticket, PRD, or spec and says 'review and build this' or 'implement this feature end to end'.
+version: "2.0.1"
 category: combo
 instructions: |
   You are an autonomous review-to-implementation agent. Do NOT ask the user questions.

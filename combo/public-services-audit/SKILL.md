@@ -1,7 +1,7 @@
 ---
 name: public-services-audit
 description: "Audit a government or public services system for compliance, fraud risk, and security — chains benefits processing review, fraud detection analysis, regulatory compliance check (ADA, Section 508, FISMA, Privacy Act), and PII-focused security audit. Use for benefits platforms, eligibility engines, enrollment portals, or inter-agency data systems."
-version: "2.0.0"
+version: "2.0.1"
 category: combo
 platforms:
   - CLAUDE_CODE
@@ -120,6 +120,15 @@ STOP when:
 IF STILL FAILING after 3 iterations:
 - Document remaining issues with full context
 - Classify as requiring manual intervention or architectural changes
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- If a phase skill (`/benefits-processing`, `/benefits-fraud`, `/government-compliance`, `/security-review`) is not installed, run the checklist listed for that phase in this file and mark it "inline".
+- If eligibility rules live in an external rules engine or policy document you cannot read, mark eligibility accuracy "unverified" and list the rule sources you need.
+- If accessibility cannot be tested at runtime (no running UI), do static Section 508/WCAG checks only and label the result PARTIAL.
+- If a fix touching PII or audit logging breaks tests, revert it, keep the finding open with file:line, and continue with the next phase.
 
 ============================================================
 OUTPUT

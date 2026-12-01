@@ -1,7 +1,7 @@
 ---
 name: mvp-spec
 description: "Chains /mvp → /spec — analyzes an app from video/screenshots/description, then generates implementation stories. Triggers: analyze and spec, product analysis to stories, app teardown to specs, full analysis pipeline, mvp to spec."
-version: "2.0.0"
+version: "2.0.1"
 category: combo
 platforms:
   - CLAUDE_CODE
@@ -77,6 +77,15 @@ instructions: |
   - Every story in Phase 2 must trace back to a feature or story candidate from Phase 1.
   - All rules from `/mvp` and `/spec` apply to their respective phases.
 
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- Video file cannot be read or decoded: extract frames with `ffmpeg -i <video> -vf fps=1 frames/%03d.png` and analyze those; if that also fails, ask for screenshots and continue with any description provided.
+- Phase 1 yields no Story Candidates (input too thin): stop before Phase 2 and report which inputs were missing instead of writing speculative stories.
+- /mvp or /spec is not installed: follow the section lists named in this file for that phase and note the substitution in the summary.
+- A story cannot be traced to a Phase 1 feature: drop it from the output and list it under "needs product input".
 
 ============================================================
 SELF-HEALING VALIDATION (max 3 iterations)

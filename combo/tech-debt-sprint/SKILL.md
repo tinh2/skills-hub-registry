@@ -1,7 +1,7 @@
 ---
 name: tech-debt-sprint
 description: "Run a focused tech debt reduction sprint — inventories all technical debt (TODOs, outdated deps, missing tests, god objects), fixes code smells, removes dead code, then hardens with a review pass. Use when a codebase feels sluggish, before a major feature push, or on a regular maintenance cadence."
-version: "2.0.0"
+version: "2.0.1"
 category: combo
 platforms:
   - CLAUDE_CODE
@@ -93,6 +93,15 @@ STOP when:
 IF STILL FAILING after 3 iterations:
 - Document remaining issues with full context
 - Classify as requiring manual intervention or architectural changes
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- Tests fail after a smell fix or dead-code removal: revert that change (not the whole phase), log it in the inventory as "attempted, reverted" with the failing test, and continue.
+- Dead-code detection flags something used via reflection, dynamic imports, or public API exports: leave it in place and list it for manual review instead of deleting.
+- No test suite exists: limit Phases 2-3 to behavior-preserving edits (renames, unused imports, unreachable branches) and flag missing tests as the top debt item.
+- /iterate-review still reports Critical issues after its iterations: stop, report them as open blockers, and do not claim the sprint complete.
 
 ============================================================
 OUTPUT
