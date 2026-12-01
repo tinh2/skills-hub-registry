@@ -1,7 +1,7 @@
 ---
 name: logistics-optimize
 description: "Optimize and stress-test a logistics system end-to-end — chains route optimization, warehouse operations review, inventory demand forecasting, supply chain risk analysis, and peak-load testing. Use for delivery platforms, warehouse management systems, fleet routing, or supply chain software."
-version: "2.0.0"
+version: "2.0.1"
 category: combo
 platforms:
   - CLAUDE_CODE
@@ -132,6 +132,12 @@ STOP when:
 IF STILL FAILING after 3 iterations:
 - Document remaining issues with full context
 - Classify as requiring manual intervention or architectural changes
+
+IF A STEP FAILS:
+- A sub-skill (`/route-optimizer`, `/warehouse-ops`, `/inventory-forecast`, `/supply-chain-risk`, `/load-test`) isn't installed: run that phase directly from the checklist written under it in this file, and note "sub-skill unavailable, inline checklist used" in the output.
+- The codebase has no component for a phase (e.g. no routing engine, or no WMS module): mark that phase NOT APPLICABLE with the evidence searched for, and continue; don't invent findings.
+- Phase 5 can't run because there is no runnable environment or the only reachable environment is production: stop Phase 5, never load-test production, and deliver the bottleneck analysis from Phases 1-4 as static estimates.
+- Load tests error out early (auth failures, 4xx on every request) rather than degrading: fix the test setup (tokens, seed data, payloads matching the order and shipment models) before reporting any throughput number.
 
 ============================================================
 OUTPUT

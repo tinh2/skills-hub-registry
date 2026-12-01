@@ -1,7 +1,7 @@
 ---
 name: marketing-refresh
-description: "Autonomous competitive analysis and feature discovery pipeline. Runs /compete and /new-features on each project, produces actionable market positioning insights. Schedule daily or weekly."
-version: "1.0.0"
+description: "Autonomous competitive analysis and feature discovery pipeline. Runs /compete and /new-features on each project, produces actionable market positioning insights. Schedule daily or weekly. Use when the user asks for a competitive or market refresh across several projects, wants new feature ideas grounded in competitors, or is setting up a recurring market review."
+version: "1.0.1"
 category: combo
 platforms:
   - CLAUDE_CODE
@@ -77,7 +77,7 @@ PHASE 2: FEATURE DISCOVERY (parallel across projects)
 
 Unless `--skip-features` was specified:
 
-For each project, using the Agent tool to run in parallel:
+Again in parallel per project (Agent tool):
 
 1. Read the full codebase structure to understand current capabilities.
 2. Search for industry trends:
@@ -98,7 +98,7 @@ For each project, using the Agent tool to run in parallel:
    - Market impact: LOW / MEDIUM / HIGH / CRITICAL
    - Competitive urgency: how many competitors already have it
 
-Store results per project for synthesis in Phase 3.
+Keep the opportunity list per project; Phase 3 merges it with the Phase 1 results.
 
 ============================================================
 PHASE 3: CROSS-PROJECT SYNTHESIS

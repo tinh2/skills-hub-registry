@@ -1,7 +1,7 @@
 ---
 name: fintech-launch
-description: "Pre-launch compliance and security gate for fintech apps: audit PCI DSS payment card handling, review financial API integrations for idempotency and error handling, evaluate fraud detection coverage, validate credit risk models for fairness, then run preflight checks."
-version: "2.0.1"
+description: "Pre-launch compliance and security gate for fintech apps: audit PCI DSS payment card handling, review financial API integrations for idempotency and error handling, evaluate fraud detection coverage, validate credit risk models for fairness, then run preflight checks. Use when a payments, lending or banking app is about to launch and the user asks for a compliance gate, e.g. 'are we PCI ready', 'pre-launch fintech audit' or 'check our payment flows before go-live'."
+version: "2.0.2"
 category: combo
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: full-deploy
-description: "Ship an app from code to production-ready infrastructure: containerize with Docker and multi-stage builds, set up GitHub Actions CI/CD with automated testing and deployment, add monitoring with health checks and alerting, then run preflight verification.."
-version: "2.0.1"
+description: "Ship an app from code to production-ready infrastructure: containerize with Docker and multi-stage builds, set up GitHub Actions CI/CD with automated testing and deployment, add monitoring with health checks and alerting, then run preflight verification. Use when the user asks to take an app to production from scratch, wants Docker plus CI/CD plus monitoring set up together, or says make this deployable."
+version: "2.0.2"
 category: combo
 platforms:
   - CLAUDE_CODE

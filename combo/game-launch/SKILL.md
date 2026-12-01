@@ -1,7 +1,7 @@
 ---
 name: game-launch
-description: "Pre-launch quality gate for games: audit rendering and memory performance against platform budgets, run QA for crash-causing defects and platform certification blockers, review accessibility for CVAA and platform compliance, test security against cheating and save tampering."
-version: "2.0.1"
+description: "Pre-launch quality gate for games: audit rendering and memory performance against platform budgets, run QA for crash-causing defects and platform certification blockers, review accessibility for CVAA and platform compliance, test security against cheating and save tampering. Use when a game is approaching release, certification submission, or early access, or the user asks 'is my game ready to ship' or 'run a pre-launch check'."
+version: "2.0.2"
 category: combo
 platforms:
   - CLAUDE_CODE

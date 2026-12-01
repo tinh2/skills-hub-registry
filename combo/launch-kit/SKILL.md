@@ -1,7 +1,7 @@
 ---
 name: launch-kit
-description: "Build a complete indie launch package for an app, tool, or library — product audit, positioning (one-liner, value props, objection answers), finished launch assets written to a launch/ directory (landing copy, App Store or Play Store or npm/directory listing text, Product Hunt draft."
-version: "2.0.1"
+description: "Build a complete indie launch package for an app, tool, or library — product audit, positioning (one-liner, value props, objection answers), finished launch assets written to a launch/ directory (landing copy, App Store or Play Store or npm/directory listing text, Product Hunt draft. Use when the user is about to launch a product and asks for 'launch copy', 'a Product Hunt draft', 'App Store listing text' or 'a launch plan'."
+version: "2.0.2"
 category: combo
 platforms:
   - CLAUDE_CODE

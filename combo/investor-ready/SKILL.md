@@ -1,7 +1,7 @@
 ---
 name: investor-ready
-description: "Prepare for fundraising due diligence — runs CTO, CFO, CPO, sales, and codebase health reviews to produce a consolidated investor brief with scorecard, red flags, and strengths. Use before Series A, seed round, acqui-hire evaluation, or board presentation."
-version: "2.0.0"
+description: "Prepare for fundraising due diligence — runs CTO, CFO, CPO, sales, and codebase health reviews to produce a consolidated investor brief with scorecard, red flags, and strengths. Use before Series A, seed round, acqui-hire evaluation, or board presentation. Also use when the user asks for a due diligence pack or says investors are going to look at the code."
+version: "2.0.1"
 category: combo
 platforms:
   - CLAUDE_CODE
@@ -176,6 +176,15 @@ STOP when:
 IF STILL FAILING after 3 iterations:
 - Document remaining issues with full context
 - Classify as requiring manual intervention or architectural changes
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- If a review skill (`/cto-review`, `/cfo-review`, `/cpo-review`, `/sales-readiness`, `/codebase-health`) is missing or errors, run its checklist from this file inline and mark the phase "inline" in the scorecard; never drop a phase from the brief.
+- If cost data is unavailable (no billing exports, no IaC), give Phase 2 cost estimates as ranges with the assumptions listed, and flag them as estimates in the brief.
+- If `docs/investor-brief.md` cannot be written (read-only repo or no `docs/`), print the full brief in the response and say where it should be saved.
+- If a phase contradicts another (for example, CTO says scalable, CFO cost model breaks at 10x), keep both findings and list the conflict under Red Flags instead of picking one.
 
 ============================================================
 OUTPUT

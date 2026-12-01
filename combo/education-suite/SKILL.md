@@ -1,7 +1,7 @@
 ---
 name: education-suite
-description: "Comprehensive K-12 or higher-ed system analysis: predict student dropout risk with early warning indicators, optimize curriculum alignment and pacing, personalize learning paths for at-risk and diverse populations, and audit school operations for resource efficiency.."
-version: "2.0.1"
+description: "Comprehensive K-12 or higher-ed system analysis: predict student dropout risk with early warning indicators, optimize curriculum alignment and pacing, personalize learning paths for at-risk and diverse populations, and audit school operations for resource efficiency. Use when the user wants a full audit of a school or university system, or mentions dropout early warning, curriculum pacing, personalized learning paths, or district resource efficiency."
+version: "2.0.2"
 category: combo
 platforms:
   - CLAUDE_CODE
@@ -78,6 +78,14 @@ Analyze operational efficiency and resource allocation:
 
 CROSS-REFERENCE WITH ALL PRIOR PHASES: Dropout prevention programs from Phase 1 need adequate counselor staffing. Curriculum improvements from Phase 2 need instructional time and materials budget. Personalization from Phase 3 depends on technology infrastructure and specialist staffing. Flag every operational constraint that limits the effectiveness of interventions identified earlier.
 
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- A sub-skill (`/dropout-risk`, `/curriculum-optimizer`, `/student-personalization`, `/school-ops`) is not installed: run that phase directly from the bullet list in this file and mark it "inline, sub-skill missing" in the phase table.
+- The repo has no student-level data model for a phase (e.g. no SIS tables, so no attendance or credit data): mark the phase NOT APPLICABLE with the evidence searched, and carry the gap into cross-phase findings instead of inventing risk factors.
+- Fixes touch student PII handling or FERPA-relevant exports and tests fail: revert that fix and list it for manual review rather than retrying a fourth time.
 
 ============================================================
 SELF-HEALING VALIDATION (max 3 iterations)

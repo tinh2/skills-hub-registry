@@ -1,7 +1,7 @@
 ---
 name: launch-readiness
-description: "Run a full pre-launch quality gate before shipping — chains product review, growth audit, UX audit, security scan, and deployment preflight into a go/no-go launch decision. Stops on critical blockers. Use before v1 launch, beta release, major version rollout, or feature launch."
-version: "2.0.0"
+description: "Run a full pre-launch quality gate before shipping — chains product review, growth audit, UX audit, security scan, and deployment preflight into a go/no-go launch decision. Stops on critical blockers. Use before v1 launch, beta release, major version rollout, or feature launch. Triggers include 'are we ready to launch', 'go/no-go check', or 'run the launch gate'."
+version: "2.0.1"
 category: combo
 platforms:
   - CLAUDE_CODE

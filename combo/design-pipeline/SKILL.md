@@ -1,7 +1,7 @@
 ---
 name: design-pipeline
-description: "Full autonomous design pipeline — builds fast, then the safety net polishes it. Chains: design-setup → design-build → (design-audit ∥ design-optimize) → design-polish → design-animate. Ships production-grade interfaces end to end."
-version: "1.1.0"
+description: "Full autonomous design pipeline — builds fast, then the safety net polishes it. Chains: design-setup → design-build → (design-audit ∥ design-optimize) → design-polish → design-animate. Ships production-grade interfaces end to end. Use when the user asks to build a new interface end to end with design, audit, polish and motion in one run, e.g. 'design and build this page' or 'run the full design pipeline'."
+version: "1.1.1"
 category: combo
 platforms:
   - CLAUDE_CODE

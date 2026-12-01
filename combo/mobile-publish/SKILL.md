@@ -1,7 +1,7 @@
 ---
 name: mobile-publish
 description: "Set up a complete mobile publishing pipeline — chains CI/CD workflow generation, iOS App Store publishing via Fastlane, Google Play Store publishing, and analytics verification into an end-to-end release automation. Use for Flutter, React Native, or native iOS/Android apps ready for store submission."
-version: "2.0.0"
+version: "2.0.1"
 category: combo
 platforms:
   - CLAUDE_CODE
@@ -81,9 +81,8 @@ Configure the complete Android publishing pipeline:
 - Content rating questionnaire guidance.
 - Staged rollout configuration (10% -> 50% -> 100%).
 
-IMPORTANT: Ensure Fastlane lanes integrate with the CI/CD workflows
-from Phase 1. The internal lane should be triggered on merge to develop.
-The release lane should be triggered on version tags.
+IMPORTANT: Wire the Android lanes into the Phase 1 workflows the same way
+as iOS: internal on merge to develop, release on version tags.
 
 Commit all Fastlane Android configuration.
 
@@ -129,6 +128,15 @@ STOP when:
 IF STILL FAILING after 3 iterations:
 - Document remaining issues with full context
 - Classify as requiring manual intervention or architectural changes
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- Signing setup fails (Fastlane match cannot reach the certs repo, keystore missing): do not generate new certificates or keystores; mark Publishing Readiness BLOCKED and list the exact credential needed under Required Secrets.
+- App Store Connect or Play Console API key is unavailable: still write the lanes and workflows, but mark the store phase as "configured, not verified".
+- A generated workflow fails `actionlint` or a dry-run lane (`fastlane ios test`, `fastlane android test`) fails: fix and retry once, then report the error output and leave the phase uncommitted.
+- Analytics events contain PII or required funnel events are missing: report it as a blocker for submission rather than publishing anyway.
 
 ============================================================
 OUTPUT

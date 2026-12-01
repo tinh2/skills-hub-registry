@@ -1,7 +1,7 @@
 ---
 name: game-design-audit
-description: "Deep game design health assessment across five dimensions: review core loop and progression systems, analyze in-game economy for inflation and sink/source balance, mathematically simulate combat balance and drop rates, audit analytics event coverage, and evaluate monetization ethics.."
-version: "2.0.1"
+description: "Deep game design health assessment across five dimensions: review core loop and progression systems, analyze in-game economy for inflation and sink/source balance, mathematically simulate combat balance and drop rates, audit analytics event coverage, and evaluate monetization ethics. Use when the user asks if their game is balanced or fun, wants the economy, progression, or drop rates checked, or mentions monetization ethics or loot boxes."
+version: "2.0.2"
 category: combo
 platforms:
   - CLAUDE_CODE
@@ -110,6 +110,15 @@ STOP when:
 IF STILL FAILING after 3 iterations:
 - Document remaining issues with full context
 - Classify as requiring manual intervention or architectural changes
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- If no balance data exists (no stat tables, drop-rate configs, or economy constants), skip the Phase 3 simulation and mark it "not simulated: no data" rather than guessing numbers.
+- If the engine format is unreadable (binary Unity/Unreal assets with no exported data), audit only scripts and design docs and list the assets you could not inspect.
+- If no analytics SDK or event calls are found, record Phase 4 as "0 events instrumented" and give the minimum event list instead of failing the run.
+- If a phase skill is not installed, apply the checklist written for that phase in this file and note "inline" in the Phase Summaries.
 
 ============================================================
 OUTPUT

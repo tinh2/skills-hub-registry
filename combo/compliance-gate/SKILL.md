@@ -1,7 +1,7 @@
 ---
 name: compliance-gate
 description: "Runs a 4-phase compliance pipeline: security scan, GDPR audit, dependency vulnerability check, and penetration test, producing a unified pass/fail compliance report. Triggers: on: \"compliance check\", \"compliance gate\", \"run compliance\", \"pre-release compliance\", \"security and compliance\"."
-version: "2.0.1"
+version: "2.0.2"
 category: combo
 platforms:
   - CLAUDE_CODE
@@ -99,6 +99,15 @@ STOP when:
 IF STILL FAILING after 3 iterations:
 - Document remaining issues with full context
 - Classify as requiring manual intervention or architectural changes
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- A chained skill (`/secure`, `/gdpr`, `/dependency-scan`, `/pentest`) isn't installed: run that phase's checklist above directly, and mark the phase "run inline, not via skill" in the report.
+- A dependency update breaks the build or tests: revert that single update, record the CVE as "unpatched: breaking upgrade", and continue with the rest. The gate verdict is FAIL if the CVE is Critical/High.
+- The app can't be started for Phase 4 (missing env, DB, secrets): do not mark pentest as passed. Report it as "not run" with the exact startup error; the overall verdict cannot be PASS.
+- A GDPR gap needs a legal or policy decision (retention period, lawful basis): document it for review instead of picking a value in code.
 
 ============================================================
 OUTPUT

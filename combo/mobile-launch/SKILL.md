@@ -1,7 +1,7 @@
 ---
 name: mobile-launch
-description: "Run a complete mobile app pre-launch verification — chains performance audit, QA testing, OWASP mobile security review, App Store and Play Store compliance checks, and store listing optimization into a single launch-ready report. Use before submitting to TestFlight, App Store, or Google Play."
-version: "2.0.0"
+description: "Run a complete mobile app pre-launch verification — chains performance audit, QA testing, OWASP mobile security review, App Store and Play Store compliance checks, and store listing optimization into a single launch-ready report. Use before submitting to TestFlight, App Store, or Google Play. Use when the user says 'we're about to submit to the App Store', 'is the app ready to launch', or asks for a pre-release mobile checklist."
+version: "2.0.1"
 category: combo
 platforms:
   - CLAUDE_CODE
@@ -136,6 +136,12 @@ STOP when:
 IF STILL FAILING after 3 iterations:
 - Document remaining issues with full context
 - Classify as requiring manual intervention or architectural changes
+
+IF A STEP FAILS:
+- The release build fails (iOS signing or provisioning profile errors, Android keystore not found): stop and report the exact error; the verdict is BLOCKED, since performance and QA results from a debug build don't count for launch.
+- No simulator, emulator, or device is available for runtime checks: run the static parts of each phase (code, manifest, Info.plist, privacy manifest review) and mark the runtime checks "not run" in their summary rather than passing them.
+- A sub-skill isn't installed: run that phase from the bullet list under its heading in this file and note it in the report.
+- Store compliance depends on information the code can't show (privacy policy URL, account deletion flow on the web, export compliance answers): list each as a launch blocker for the owner to confirm instead of assuming it's done.
 
 ============================================================
 OUTPUT

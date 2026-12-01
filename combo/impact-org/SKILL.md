@@ -1,7 +1,7 @@
 ---
 name: impact-org
-description: "Full nonprofit operational health analysis: validate impact measurement methodology and theory of change, optimize fundraising channels and campaign ROI, audit grant management for compliance and proposal quality, and assess donor retention with churn prediction and stewardship workflows.."
-version: "2.0.1"
+description: "Full nonprofit operational health analysis: validate impact measurement methodology and theory of change, optimize fundraising channels and campaign ROI, audit grant management for compliance and proposal quality, and assess donor retention with churn prediction and stewardship workflows. Use when the user asks for a full operational review of a nonprofit, or mentions impact measurement, fundraising ROI, grant compliance, and donor retention together."
+version: "2.0.2"
 category: combo
 platforms:
   - CLAUDE_CODE
@@ -84,6 +84,14 @@ Analyze donor lifecycle management:
 
 CROSS-REFERENCE WITH ALL PRIOR PHASES: Impact evidence (Phase 1) is the foundation of donor stewardship — donors who see their impact stay. Fundraising campaigns (Phase 2) drive acquisition, but retention determines sustainability. Grant funders (Phase 3) are institutional donors requiring relationship management. Flag where acquisition costs exceed projected lifetime value, or where donor communication ignores actual program results.
 
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- A phase has no data to analyze (e.g. no grant records or donor database in scope): mark that phase "not assessed" with what was missing, continue to the next phase, and skip its cross-references rather than guessing.
+- A sub-skill (/impact-measurement, /fundraising-optimizer, /grant-writer, /donor-retention) is not installed: apply the checklist written in this file for that phase and note the substitution in the report.
+- Impact claims conflict across sources (appeals vs. grant reports vs. measured outcomes): do not pick one; record both figures and their sources under Cross-Phase Findings.
 
 ============================================================
 SELF-HEALING VALIDATION (max 3 iterations)

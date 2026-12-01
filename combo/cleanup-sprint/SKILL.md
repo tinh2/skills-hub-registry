@@ -1,7 +1,7 @@
 ---
 name: "cleanup-sprint"
 description: "Behavior-preserving codebase cleanup: dead code, orphaned files, resolved TODOs, security leftovers, lint/format, TS strictness, imports and unused deps, in atomic tested commits. Triggers: clean up, dead code, unused imports, lint, technical debt cleanup."
-version: "3.1.0"
+version: "3.1.1"
 category: combo
 platforms:
   - CLAUDE_CODE
@@ -32,6 +32,13 @@ One category per commit, each passing tests on its own:
 `chore(dead-code)`, `chore(safe-delete)`, `chore(todo)`, `chore(security)`, `chore(lint)`, `chore(types)`, `chore(imports)`, `chore(deps)`. If a change breaks a test that passed at baseline, revert that change and note it.
 
 Done means: no new test failures versus baseline, build passes, lint warnings at zero or below baseline. Iterate fix-and-verify up to three times; anything still failing goes in the report as needing manual work.
+
+## If a step fails
+
+- Baseline tests or build already fail: record the failing tests, keep going, and judge every later commit against that list rather than against a clean run.
+- An auto-fixer (`eslint --fix`, `dart fix --apply`, `ruff --fix`) rewrites behavior or breaks a test: revert that tool's changes with `git checkout -- <files>` and fix those warnings by hand, or leave them as remaining.
+- A deletion breaks something ripgrep missed (dynamic import, DI registration, string-based route): restore the file, note the hidden reference in the report, and don't delete siblings with the same pattern.
+- A TS strictness flag produces a flood of errors: revert that flag, keep the flags already finished, and list it as deferred with the error count.
 
 ## Output
 

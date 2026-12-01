@@ -1,7 +1,7 @@
 ---
 name: housing-audit
-description: "End-to-end affordable housing compliance and risk audit: analyze property management and waitlist operations, predict eviction risk with early warning models, review Fair Housing Act and HUD regulatory compliance, and model rent burden and subsidy accuracy across the portfolio.."
-version: "2.0.1"
+description: "End-to-end affordable housing compliance and risk audit: analyze property management and waitlist operations, predict eviction risk with early warning models, review Fair Housing Act and HUD regulatory compliance, and model rent burden and subsidy accuracy across the portfolio. Use when the user wants a complete compliance and risk review of an affordable housing portfolio or platform, or mentions HUD audits, eviction risk, or rent burden."
+version: "2.0.2"
 category: combo
 platforms:
   - CLAUDE_CODE
@@ -83,6 +83,14 @@ Analyze rent affordability and subsidy accuracy:
 
 CROSS-REFERENCE WITH ALL PRIOR PHASES: Phase 1 housing data establishes the rent structure. Phase 2 eviction risk often stems directly from rent burden. Phase 3 compliance requires mathematically accurate rent calculations. Flag properties or populations where high rent burden, high eviction risk, and compliance gaps converge — these are the highest-priority intervention targets.
 
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- A sub-skill (`/affordable-housing`, `/eviction-risk`, `/housing-compliance`, `/rent-burden`) is not installed: run that phase directly from the bullet list in this file and mark it "inline, sub-skill missing" in the phase table.
+- HUD income limits, FMRs or utility allowances in the code cannot be checked against the current published year: flag them as UNVERIFIED with the value and source file, never overwrite them with numbers from memory.
+- A fix touches rent, HAP/TTP or eviction-notice logic and tests fail: revert it and list it for manual review; miscalculated tenant rent is worse than an open finding.
 
 ============================================================
 SELF-HEALING VALIDATION (max 3 iterations)

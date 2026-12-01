@@ -1,7 +1,7 @@
 ---
 name: compliance-suite
-description: "Runs a 5-phase enterprise compliance and security hardening pipeline: regulatory review, GDPR audit, SOC 2 evaluation, dependency scan, and penetration test with cross-framework control mapping.."
-version: "2.0.1"
+description: "Runs a 5-phase enterprise compliance and security hardening pipeline: regulatory review, GDPR audit, SOC 2 evaluation, dependency scan, and penetration test with cross-framework control mapping. Use when the user asks for a full compliance or security hardening pass, is preparing for SOC 2 or GDPR review, or wants controls mapped across frameworks."
+version: "2.0.2"
 category: combo
 platforms:
   - CLAUDE_CODE
@@ -148,6 +148,15 @@ STOP when:
 IF STILL FAILING after 3 iterations:
 - Document remaining issues with full context
 - Classify as requiring manual intervention or architectural changes
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- If a phase skill (`/regulatory-compliance`, `/gdpr`, `/soc2`, `/dependency-scan`, `/pentest`) is not installed, run its checklist from this file inline and mark the phase "inline" in the summary table.
+- If the industry cannot be auto-detected in Phase 1, assume GDPR + SOC 2 scope only and state that HIPAA/PCI/GLBA were not evaluated.
+- If `/dependency-scan` cannot run its scanner (no lockfile, `npm audit`/`pip-audit` missing or offline), list manifests scanned by hand and mark CVE coverage PARTIAL instead of PASS.
+- If a pentest fix breaks the build or tests, revert that fix, record the vulnerability as open with its file:line, and continue; never commit a red build.
 
 ============================================================
 OUTPUT

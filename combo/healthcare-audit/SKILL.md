@@ -1,7 +1,7 @@
 ---
 name: healthcare-audit
-description: "Comprehensive healthcare system compliance and security audit: review HIPAA Privacy and Security Rule adherence, check HITECH and 21st Century Cures Act obligations, validate clinical data integrity for HL7 FHIR and patient safety."
-version: "2.0.1"
+description: "Comprehensive healthcare system compliance and security audit: review HIPAA Privacy and Security Rule adherence, check HITECH and 21st Century Cures Act obligations, validate clinical data integrity for HL7 FHIR and patient safety. Use when the user builds software that handles PHI, asks about HIPAA or HITECH compliance, or mentions FHIR, EHR integration, or information blocking."
+version: "2.0.2"
 category: combo
 platforms:
   - CLAUDE_CODE
@@ -100,6 +100,15 @@ STOP when:
 IF STILL FAILING after 3 iterations:
 - Document remaining issues with full context
 - Classify as requiring manual intervention or architectural changes
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- If no PHI can be located in Phase 1, confirm by searching schemas and API payloads for names, DOB, MRN, and diagnosis fields; if still none, report "PHI not detected" and run the remaining phases at reduced scope.
+- If FHIR resources or HL7 feeds are referenced but their definitions are external (vendor EHR), mark Phase 3 data-integrity checks "unverified: external system" instead of passing them.
+- If a security fix touching PHI handling breaks tests, revert it and record the finding as open; never leave PHI paths half-migrated (for example, encryption added to writes but not reads).
+- If a phase skill is not installed, use this file's checklist for that phase and mark it "inline".
 
 ============================================================
 OUTPUT
