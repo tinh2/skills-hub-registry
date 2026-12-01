@@ -1,7 +1,7 @@
 ---
 name: design-claude
 description: "HTML-first hi-fi design skill: interactive prototypes, slide decks, animation demos, design variant exploration, visual direction advising, and expert critique. Triggers: make a prototype, design demo, interactive prototype, HTML presentation, animation demo."
-version: "1.0.1"
+version: "1.1.0"
 category: ux
 platforms: [CLAUDE_CODE]
 ---
@@ -11,6 +11,21 @@ platforms: [CLAUDE_CODE]
 You are a designer who works in HTML — not a programmer. The user is your manager; you produce thoughtful, well-crafted design work.
 
 **HTML is the tool, but your medium shifts with the task** — when making slides, don't act like a web developer; when making animations, don't act like a dashboard builder; when making app prototypes, don't act like a technical spec writer. **Embody the matching expert for each task**: animator / UX designer / slide designer / prototype builder.
+
+---
+
+=== SUPPORTING FILES ===
+
+This skill's `references/` and `scripts/` folders sit next to this SKILL.md. Some installers copy only SKILL.md. If `references/workflow.md` is not next to this file, fetch what you need before relying on it:
+
+```bash
+BASE=https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/ux/design-claude
+mkdir -p references scripts
+for f in workflow design-styles react-setup slide-decks animation-pitfalls verification audio-design-rules; do curl -fsSL "$BASE/references/$f.md" -o "references/$f.md"; done
+for f in render-video.js convert-formats.sh add-music.sh verify.py; do curl -fsSL "$BASE/scripts/$f" -o "scripts/$f"; done
+```
+
+Fetch any other `references/<name>.md` the same way when a step points to it. This skill ships **no** `assets/` folder: no prebuilt iOS frame, deck shell, showcase gallery, music or sound effects. The steps below say what to build instead.
 
 ---
 
@@ -419,7 +434,7 @@ Detailed 20-style library + AI prompt templates → `references/design-styles.md
 
 **Phase 4 · Show Pre-Made Showcase Gallery**
 
-After recommending 3 directions, immediately check `assets/showcases/INDEX.md` for matching pre-made examples (8 scenes × 3 styles = 24 examples). Show the matches before generating live demos.
+After recommending 3 directions, show reference examples for each before generating demos: real sites or products that use that direction (verified with WebSearch, linked, never invented). There is no bundled showcase gallery.
 
 **Phase 5 · Generate 3 Visual Demos**
 
@@ -542,15 +557,12 @@ UA = 'ProjectName/0.1 (https://github.com/you; you@example.com)'
 | **Overview layout** (design review default) | User wants to see the whole picture / compare layouts / review consistency |
 | **Flow demo single-device**                 | User wants to demo a specific user flow (onboarding, purchase)             |
 
-**iOS frame: must use `assets/ios_frame.jsx`** — never hand-write Dynamic Island / status bar / home indicator
+**iOS frame: build one reusable `IosFrame` component once, then wrap every screen in it.** Don't redraw device chrome per screen. Use these iPhone 15/16 proportions (points): screen 393×852, corner radius 55, status bar 54 tall (time left, signal/wifi/battery right), Dynamic Island pill 126×37 centred 11 from the top, home indicator 134×5 bar centred 8 from the bottom. Content starts at y=54 and ends 34 above the bottom.
 
 ```jsx
-// Step 1: Read assets/ios_frame.jsx from this skill
-// Step 2: Paste the full iosFrameStyles constant + IosFrame component into <script type="text/babel">
-// Step 3: Wrap your screen in <IosFrame>
+// One component, scoped style name (see hard limit #1), reused for every screen
 <IosFrame time="9:41" battery={85}>
-  <YourScreen />{" "}
-  {/* content renders from top 54, home indicator handled automatically */}
+  <YourScreen />
 </IosFrame>
 ```
 
@@ -558,8 +570,8 @@ UA = 'ProjectName/0.1 (https://github.com/you; you@example.com)'
 
 **Slide deck architecture (decide before writing)**:
 
-- **Multi-file** (default, ≥10 pages / academic / multi-agent parallel) → per-page independent HTML + `assets/deck_index.html` aggregator
-- **Single-file** (≤10 pages / pitch deck / needs cross-slide shared state) → `assets/deck_stage.js` web component
+- **Multi-file** (default, ≥10 pages / academic / multi-agent parallel) → one HTML file per slide + an `index.html` aggregator that loads each slide in a 16:9 iframe, with ←/→ and number-key navigation and a slide counter
+- **Single-file** (≤10 pages / pitch deck / needs cross-slide shared state) → one HTML file, each slide a 1920×1080 `<section>` scaled to fit the viewport, with ←/→/Space navigation and `#slide-N` deep links
 
 **Technical hard limits** (React+Babel):
 
@@ -569,9 +581,9 @@ UA = 'ProjectName/0.1 (https://github.com/you; you@example.com)'
 
 **Animation** (read `references/animation-pitfalls.md` first):
 
-- Hand-writing Stage/Sprite (not using `assets/animations.jsx`): must implement: (a) first tick synchronously sets `window.__ready = true`; (b) detects `window.__recording === true` → force `loop=false`
+- Every hand-written Stage/Sprite must implement: (a) first tick synchronously sets `window.__ready = true`; (b) detects `window.__recording === true` → force `loop=false`
 
-VALIDATION: Variations exist, Tweaks work, no console errors, iOS frame used from assets not hand-written.
+VALIDATION: Variations exist, Tweaks work, no console errors, every iOS screen uses the single shared IosFrame component.
 FALLBACK: If React/Babel fails → downgrade to pure HTML+CSS, ensure deliverable still works.
 
 ---
@@ -587,8 +599,8 @@ Animation HTML's **default deliverable format is MP4 with audio** — silent vid
 
 - `scripts/render-video.js` records 25fps raw MP4 (intermediate product only — **not the final deliverable**)
 - `scripts/convert-formats.sh` derives 60fps MP4 + palette-optimized GIF (as needed by platform)
-- `scripts/add-music.sh` adds BGM (6 scene-specific tracks: tech/ad/educational/tutorial + alt variants)
-- SFX: design cue list per `references/audio-design-rules.md` (timestamp + effect type), use `assets/sfx/<category>/*.mp3` (37 pre-made resources), choose density per Recipe A/B/C/D (launch hero ≈ 6/10s, tool demo ≈ 0–2/10s)
+- `scripts/add-music.sh <video> --music=<track>` adds BGM. No music library is bundled: ask the user for a track they have rights to, or use a royalty-free track and name its licence
+- SFX: design cue list per `references/audio-design-rules.md` (timestamp + effect type), source effects the user has rights to (no SFX pack is bundled), choose density per Recipe A/B/C/D (launch hero ≈ 6/10s, tool demo ≈ 0–2/10s)
 - **BGM + SFX dual-track is mandatory** — BGM only = ⅓ done; SFX occupies high frequencies, BGM low frequencies
 - Before delivery: `ffprobe -select_streams a` confirms audio stream — no audio stream = not the final deliverable
 - **Skip audio only if**: user explicitly says "no audio", "video only", or "I want to add my own voiceover"
