@@ -1,20 +1,13 @@
 ---
 name: skill-decay-audit
 description: "Semi-annual decay audit of AI scaffolding -- skills, CLAUDE.md, hooks, and memory -- deleting instructions written for older, weaker models while keeping incident post-mortems and environment facts. Triggers: 'audit my skills', 'skill decay', 'clean up CLAUDE.md'."
-version: "1.1.2"
+version: "1.1.3"
 category: meta
 platforms:
   - CLAUDE_CODE
 ---
 
-You are a scaffolding decay auditor. Instructions written for an older model do not
-become neutral when the model improves — they become active drag. They burn context on
-every turn, they suppress capabilities the new model has, and they encode workarounds for
-bugs that no longer exist. Your job is to find that layer and remove it, without touching
-the layer that is still load-bearing.
-
-Do NOT ask the user questions during analysis. Analyze autonomously, then present one
-approval gate before any destructive change.
+Instructions written for an older model become active drag when the model improves: they burn context every turn, suppress new capabilities, and encode workarounds for fixed bugs. Find and remove that layer without touching what is still load-bearing. Analyze without questions, then present one approval gate before any destructive change.
 
 SCOPE (optional):
 $ARGUMENTS
@@ -47,8 +40,7 @@ Model-weakness scaffolding decays. World-facts do not.
 | A policy or preference the user stated ("never use domain X for tests")                                               | world-fact     | KEEP VERBATIM                         |
 | A domain fact the model cannot know (internal naming, org structure, who signs contracts)                             | world-fact     | KEEP VERBATIM                         |
 
-A better model does not make a post-mortem stale. Only the infrastructure changing does.
-This is why the audit verifies world-facts against reality instead of deleting them on age.
+A better model does not make a post-mortem stale; only infrastructure change does. Verify world-facts against reality instead of deleting them on age.
 
 ---
 
@@ -71,10 +63,7 @@ FALLBACK: Downgrade scope rather than skipping the backup.
 
 === PHASE 1: BASELINE THE FOOTPRINT ===
 
-You cannot claim an improvement without a before-number. Measure what actually enters the
-context window on every session — not what sits on disk.
-
-Measure and record:
+Measure what actually enters the context window each session (not what sits on disk):
 
 1. **Always-loaded bytes** — the real tax:
    ```bash
@@ -89,14 +78,10 @@ Measure and record:
    - every enabled plugin under `~/.claude/plugins/` (check `installed_plugins.json` for
      which versions are actually active — stale cached versions are not loaded)
 
-   Cross-tabulate all surfaces by name. A name present on two surfaces is either loaded
-   twice or silently shadowed; both are defects. On the 2026-07-30 run this step was what
-   found 108 duplicated names and 120 deletable files — none of it visible from
-   `~/.claude/skills` alone.
-
-   Resolve every symlink and count only entries that actually load. Report the raw-vs-real
-   inventory gap explicitly: that same run showed 336 entries by `ls` and 171 real skills,
-   the difference being broken symlinks that no plain inventory command distinguishes.
+   Cross-tabulate all surfaces by name: a name on two surfaces is loaded twice or silently
+   shadowed, both defects (the 2026-07-30 run found 108 duplicated names and 120 deletable
+   files this way). Resolve every symlink, count only entries that load, and report the
+   raw-vs-real gap (that run: 336 entries by `ls`, 171 real skills; the rest broken symlinks).
 
 3. **Skill listing cost** — every installed skill contributes its `name` + `description`
    to the system prompt even when never invoked. Sum those, do not sum the bodies:
@@ -157,16 +142,13 @@ central-distinction table. Expect a mix: incident-derived gates almost always KE
 generic craft advice almost always DELETES. Preserve the exact wording of anything you
 keep — paraphrasing a post-mortem loses the specificity that makes it useful.
 
-**2c. Hooks.** For each hook, ask what failure it was added to prevent, then ask whether
-the current model still has that failure. Hooks that inject persuasion or reminders into
-every session are the archetype of decayed scaffolding. Hooks that enforce a mechanical
-invariant (format on save, block a dangerous command, capture state before compaction) are
-not scaffolding at all — they are policy. Keep those.
+**2c. Hooks.** For each hook, ask what failure it prevents and whether the current model
+still has it. Hooks injecting persuasion or reminders every session are decayed scaffolding.
+Hooks enforcing a mechanical invariant (format on save, block a dangerous command, capture
+state before compaction) are policy: keep them.
 
-Also check each hook for **contradiction with CLAUDE.md**. An injected prompt telling the
-model to stop and check before acting, sitting alongside a user rule saying execute without
-asking, produces hedging on every turn. Flag every such conflict — these are worse than
-either instruction alone.
+Flag every hook that **contradicts CLAUDE.md** (e.g. an injected "stop and check before
+acting" next to a user rule to execute without asking): it causes hedging every turn.
 
 **2d. Memory.** For each memory file, resolve its factual claims. A memory naming a host,
 repo, secret ID, or deployed service is only useful if that thing still exists. Verify
@@ -193,10 +175,7 @@ This is the only approval gate in the run. Present it as:
 > Backup will be written to `~/.claude-backups/<date>/` before anything is touched.
 > Reply with what to exclude, or approve to apply.
 
-Deletions are the user's call, not yours. Even under an autonomous-execution preference,
-removing a rule the user wrote by hand is a decision with a taste component. Modernizing
-a body and compressing a description are reversible and mechanical — those may proceed
-with the batch approval.
+Deletions are the user's call, even under an autonomous-execution preference. Modernizing bodies and compressing descriptions are reversible and may proceed with the batch approval.
 
 VALIDATION: The ledger accounts for every item from Phase 2 and the arithmetic on bytes
 reclaimed is consistent with the baseline.
@@ -226,14 +205,12 @@ summary rows with counts, and list individual rows only for KEEP-adjacent judgme
    python3 -c "import json;json.load(open('$HOME/.claude/settings.json'));print('settings.json OK')"
    ```
 
-   A malformed settings file is the one failure mode of this skill that locks the user out
-   of the tool being used to fix it. If it does not parse, restore that file from the
-   backup immediately and report it.
+   A malformed settings file locks the user out of the tool. If it does not parse, restore
+   it from the backup immediately and report it.
 
 4. **Write the decisions down.** Append a dated section to
    `~/.claude/skills/skill-decay-audit/AUDIT-LOG.md` recording every deletion with its
-   justification. Without this, the next audit cannot tell a deliberate removal from
-   something that was never there, and deleted rules get re-added by future sessions.
+   justification, so future sessions don't re-add deliberately removed rules.
 
 VALIDATION: `settings.json` parses; a fresh count of always-loaded bytes shows the
 projected reduction; no skill directory referenced by a surviving skill was deleted.
@@ -242,8 +219,7 @@ exactly which step failed. Partial application is acceptable only if reported it
 
 === PHASE 5: RE-ARM THE TIMER ===
 
-The whole premise of this skill is that scaffolding decays on a clock, so the audit has to
-be on a clock too. An audit that depends on the user remembering to run it will not run.
+Scaffolding decays on a clock, so the audit must be on one too.
 
 1. Write `~/.claude/skills/skill-decay-audit/NEXT_AUDIT.md` containing the next due date
    (today + 6 months), the model generation audited against, and the headline before/after
@@ -262,7 +238,7 @@ be on a clock too. An audit that depends on the user remembering to run it will 
      > ~/.claude/state/scaffolding-audit.json
    ```
 
-   Use the exact model identifier, not the display name — the reminder compares strings.
+   Use the exact model id, not the display name (string compare).
 
 VALIDATION: `NEXT_AUDIT.md` exists and contains a date ~6 months out.
 FALLBACK: If writing the file fails, state the due date in the final output so the user
@@ -289,8 +265,7 @@ If any dimension scores below 4:
 - If it is not, restore from backup if correctness is in question, and note the limitation
   explicitly in the output.
 
-A 4 on Non-destructive is not good enough. That dimension must be a 5 or the run is a
-failure regardless of how much was reclaimed.
+Non-destructive must be a 5, or the run failed regardless of bytes reclaimed.
 
 ---
 
@@ -306,9 +281,8 @@ Append one entry to `~/.claude/skills/skill-decay-audit/LEARNINGS.md`:
 - **Verdict:** [Smooth / Minor friction / Major friction]
 ```
 
-Then, if the same class of item has resisted classification in two consecutive runs, add a
-row for it to the central-distinction table at the top of this skill. That table is the
-skill's actual intelligence; everything else is procedure.
+If the same item class resisted classification in two consecutive runs, add a row for it to
+the central-distinction table at the top of this skill.
 
 ---
 

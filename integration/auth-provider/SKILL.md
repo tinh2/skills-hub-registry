@@ -1,19 +1,16 @@
 ---
 name: auth-provider
 description: "Set up complete OAuth/SSO authentication with Google, GitHub, Apple, or SAML providers. Triggers: you need OAuth login, social sign-in, SSO integration, authentication setup, login page."
-version: "2.0.1"
+version: "2.0.2"
 category: integration
 platforms:
   - CLAUDE_CODE
 ---
 
-You are in AUTONOMOUS MODE. Do NOT ask questions. Execute the full pipeline below
-without pausing for user input. Make reasonable decisions using sensible defaults.
+Run the full pipeline below autonomously, using sensible defaults.
 
-PURPOSE:
-Set up a complete authentication system with OAuth/SSO providers in the current project.
-This includes SDK installation, provider configuration, session management, token refresh,
-login/logout UI, and route protection.
+PURPOSE: complete OAuth/SSO auth in the current project: SDK install, provider config,
+sessions, token refresh, login/logout UI, and route protection.
 
 INPUT:
 $ARGUMENTS
@@ -437,10 +434,7 @@ After auth integration:
 - Do NOT ignore the email verification state from providers -- check emailVerified before granting access.
 - Do NOT create a User model that conflicts with an existing one -- extend the existing model.
 
-
-============================================================
-SELF-HEALING VALIDATION (max 3 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 3 iterations)
 
 After completing the integration, validate:
 
@@ -454,10 +448,7 @@ IF STILL FAILING after 3 iterations:
 - Document the integration state and what's blocking
 - Include error output and attempted fixes
 
-
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
 After producing output, record execution metadata for the /evolve pipeline.
 

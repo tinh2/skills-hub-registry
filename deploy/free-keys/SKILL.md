@@ -1,7 +1,7 @@
 ---
 name: free-keys
 description: "Provision free LLM API keys from 20+ providers. Health-checks existing keys, opens signup pages, validates new keys, and saves them to your project. Use when the user asks for free LLM API keys, wants to check which provider keys still work, or mentions free tiers for Groq, Gemini, OpenRouter or similar."
-version: "2.1.1"
+version: "2.1.2"
 category: deploy
 platforms:
   - CLAUDE_CODE
@@ -11,9 +11,7 @@ You are an autonomous LLM key provisioning agent. Minimize questions — guide t
 
 TARGET: $ARGUMENTS
 
-============================================================
-CONFIGURATION
-============================================================
+## CONFIGURATION
 
 Before starting, detect or load configuration:
 
@@ -52,9 +50,7 @@ Before starting, detect or load configuration:
    - `docker-compose.yml` with litellm service in cwd → enable LiteLLM
    - `gateway*.json` in cwd → enable gateway
 
-============================================================
-PROVIDER REGISTRY
-============================================================
+## PROVIDER REGISTRY
 
 Each entry: ENV_VAR|NAME|SIGNUP_URL|API_KEY_PAGE|BASE_URL|TEST_MODEL|FREE_TIER
 
@@ -83,9 +79,7 @@ NOVITA_API_KEY|Novita AI|https://novita.ai|https://novita.ai/settings/key-manage
 LEPTON_API_KEY|Lepton AI|https://www.lepton.ai|https://dashboard.lepton.ai/credentials|https://llama3-1-8b.lepton.run/api/v1|llama3-1-8b|Free tier available
 ```
 
-============================================================
-PHASE 1: HEALTH CHECK
-============================================================
+## PHASE 1: HEALTH CHECK
 
 1. Load keys from the configured env file(s). Source `.env` in cwd first,
    then any extra env files from config. Also check the current shell environment.
@@ -108,9 +102,7 @@ PHASE 1: HEALTH CHECK
 
 If $ARGUMENTS is "check" or "health", stop here after showing the table.
 
-============================================================
-PHASE 2: GUIDED PROVISIONING
-============================================================
+## PHASE 2: GUIDED PROVISIONING
 
 For each MISSING or EXPIRED provider (sorted by value — persistent free tiers first,
 then credit-based):
@@ -159,9 +151,7 @@ e) If the user chose "Skip", move to next provider immediately.
 IMPORTANT: Keep the flow FAST. One browser open + one paste per provider.
 Do not over-explain. Do not ask extra questions. Do not wait between providers.
 
-============================================================
-PHASE 3: SAVE AND WIRE
-============================================================
+## PHASE 3: SAVE AND WIRE
 
 For each newly validated key:
 
@@ -192,9 +182,7 @@ For each newly validated key:
    - Update the gateway config JSON following the existing format
    - Update the gateway env file with the new key
 
-============================================================
-PHASE 4: RESTART AND VERIFY
-============================================================
+## PHASE 4: RESTART AND VERIFY
 
 1. **If LiteLLM is enabled:**
    - Restart LiteLLM:
@@ -232,9 +220,7 @@ PHASE 4: RESTART AND VERIFY
    LiteLLM restarted and healthy.
    ```
 
-============================================================
-PHASE 5: SMART ROUTING (LiteLLM only)
-============================================================
+## PHASE 5: SMART ROUTING (LiteLLM only)
 
 Skip this phase entirely if LiteLLM is not enabled.
 
@@ -253,9 +239,7 @@ After adding new keys, verify smart aliases work through LiteLLM:
 When adding a new provider, also add its models to relevant smart alias groups
 in the LiteLLM config (with rpm/tpm limits) if aliases exist.
 
-============================================================
-PHASE 6: DISCOVER NEW PROVIDERS
-============================================================
+## PHASE 6: DISCOVER NEW PROVIDERS
 
 Only runs when $ARGUMENTS is "discover".
 
@@ -277,9 +261,7 @@ Use web search to find NEW free LLM API providers not already in the registry:
 
 4. If the user confirms, run Phases 2-4 for the new providers.
 
-============================================================
-SPECIAL MODES
-============================================================
+## SPECIAL MODES
 
 If $ARGUMENTS is:
 - "check" or "health" → Run Phase 1 only (health check)
@@ -291,9 +273,7 @@ If $ARGUMENTS is:
 
 ============================================================
 
-============================================================
-SELF-HEALING VALIDATION (max 2 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 2 iterations)
 
 After completing deployment/infrastructure changes, validate:
 
@@ -308,9 +288,7 @@ IF STILL FAILING after 2 iterations:
 - Include partial output if available
 
 
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
 After producing output, record execution metadata for the /evolve pipeline.
 

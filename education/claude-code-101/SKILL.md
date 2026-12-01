@@ -1,7 +1,7 @@
 ---
 name: claude-code-101
 description: "Interactive tutorial teaching Claude Code fundamentals -- file ops, git, testing, context management, and advanced patterns. Use when: 'teach me claude code', 'how do I use claude code', 'claude code tutorial', 'learn claude code', 'getting started with claude code', 'claude code basics', 'how does claude code work'."
-version: 1
+version: 2
 category: education
 platforms:
   - CLAUDE_CODE
@@ -111,7 +111,6 @@ Summarize the tools covered:
 ### 3.1 Understanding Current State
 
 1. **Bash** -- Run `git status` to see the working tree.
-   - Explain: "Git commands go through Bash. Let me show you the current state of this repo."
 
 2. **Bash** -- Run `git log --oneline -10` to see recent history.
    - Explain: "Understanding recent commits helps me match the project's commit message style when I create new commits."
@@ -124,7 +123,6 @@ Summarize the tools covered:
 4. Explain the branch workflow (do NOT actually create a branch unless the user wants to):
    - "To create a branch: `git checkout -b feature/my-change`"
    - "To push it: `git push -u origin feature/my-change`"
-   - "The `-u` flag sets up tracking so future `git push` commands know where to go."
 
 ### 3.3 Committing
 
@@ -233,7 +231,6 @@ Summarize the tools covered:
 4. Explain plan mode:
    - "For complex tasks, I can switch to plan mode where I think through the approach before taking action."
    - "In plan mode, I outline the steps, identify risks, and get your approval before executing."
-   - "This is valuable for large refactors, architectural changes, or unfamiliar codebases."
    - "You can trigger this by saying things like 'plan first' or 'think through this before coding'."
 
 ### 5.4 Lesson Summary
@@ -257,13 +254,11 @@ Summarize the tools covered:
    - "Each sub-agent gets a focused prompt and returns results to the main agent."
    - "Example: 'Refactor these 5 files' -- I could dispatch one agent per file, each working independently, then merge the results."
    - "Sub-agents cannot make edits directly -- they return analysis that the main agent acts on."
-   - "This is useful for: multi-file analysis, parallel investigation, large-scale refactoring."
 
 ### 6.2 MCP Servers -- External Integrations
 
 2. Explain MCP (Model Context Protocol):
    - "MCP servers extend Claude Code with external capabilities."
-   - "They provide tools I can call -- like a plugin system."
    - "Examples of what MCP servers can provide:"
    - "  - Browser automation (Playwright) -- navigate, click, screenshot"
    - "  - Database queries"
@@ -271,7 +266,6 @@ Summarize the tools covered:
    - "  - Custom business logic"
 
 3. If MCP tools are available in this session, demonstrate by listing them:
-   - "Let me check what MCP tools are available right now..."
    - List any MCP-prefixed tools that are active.
 
 ### 6.3 Skills and Slash Commands
@@ -283,8 +277,6 @@ Summarize the tools covered:
 
 5. Explain slash commands:
    - "Slash commands are shortcuts defined in `~/.claude/commands/` or `.claude/commands/` in a project."
-   - "They are Markdown files that define a prompt template."
-   - "Example: `/feature <desc>` might trigger a full feature implementation workflow."
 
 6. Check for slash commands in the current project:
    - Run: `Glob("**/.claude/commands/*.md")` and check `~/.claude/commands/`.
@@ -306,16 +298,7 @@ Summarize the tools covered:
 
 After completing all lessons (or the requested subset), present this summary:
 
-### What You Learned
-
-| Lesson | Core Tools | Key Takeaway |
-|--------|-----------|--------------|
-| 1. Reading & Navigating | Glob, Grep, Read | Start broad, narrow down, focus in |
-| 2. Editing | Write, Edit | Read before Edit. User approves all diffs. |
-| 3. Git | Bash (git, gh) | Never commit unprompted. Stage specific files. |
-| 4. Running Commands | Bash | Dedicated tools first, Bash for everything else |
-| 5. Context | CLAUDE.md, Memory | Instructions shape behavior, memory adds continuity |
-| 6. Advanced | Agents, MCP, Skills | Extensible via plugins, workflows, and parallelism |
+Recap each completed lesson in one line: its core tools and its key principle (from the lesson summaries above).
 
 ### Suggested Next Steps
 

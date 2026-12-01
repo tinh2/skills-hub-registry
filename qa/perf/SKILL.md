@@ -1,7 +1,7 @@
 ---
 name: perf
 description: "Performance profiler — analyzes DB queries (any ORM), API call chains, memory usage, bundle sizes, network waterfalls, and frontend rendering. Produces ranked optimization recommendations with estimated impact. Trigger words: performance, slow, optimize, profiling, bottleneck, latency, memory leak, bundle size, network waterfall."
-version: "2.0.1"
+version: "2.0.2"
 category: qa
 platforms:
   - CLAUDE_CODE
@@ -14,9 +14,7 @@ INPUT: $ARGUMENTS (optional)
 If provided, focus on a specific area (e.g., "checkout endpoint", "home screen", "database queries", "bundle size", "memory").
 If not provided, profile the entire application.
 
-============================================================
-PHASE 1: STACK DETECTION & SURFACE MAPPING
-============================================================
+## PHASE 1: STACK DETECTION & SURFACE MAPPING
 
 1. Identify the tech stack by reading manifest files:
    - Node.js: package.json, tsconfig.json
@@ -50,9 +48,7 @@ PHASE 1: STACK DETECTION & SURFACE MAPPING
    - WebSocket/SSE connections
 4. Identify the hot paths — endpoints/screens that are most frequently accessed.
 
-============================================================
-PHASE 2: DATABASE QUERY ANALYSIS (ORM-agnostic)
-============================================================
+## PHASE 2: DATABASE QUERY ANALYSIS (ORM-agnostic)
 
 For each ORM/database layer detected, analyze these universal patterns:
 
@@ -104,9 +100,7 @@ For each finding, estimate the impact:
 - At 10x data: ~Xms per query
 - Recommendation and expected improvement
 
-============================================================
-PHASE 3: API PERFORMANCE ANALYSIS
-============================================================
+## PHASE 3: API PERFORMANCE ANALYSIS
 
 For each endpoint, trace the full call chain:
 Route → Handler/Controller → Service → Repository → DB → Response
@@ -138,9 +132,7 @@ Check for:
 
 - **Missing connection pooling:** DB connections opened per request instead of pooled.
 
-============================================================
-PHASE 4: MEMORY PROFILING
-============================================================
+## PHASE 4: MEMORY PROFILING
 
 Analyze code for memory issues:
 
@@ -164,9 +156,7 @@ Analyze code for memory issues:
   - Singleton services holding references to request-scoped data
   - Circular references preventing garbage collection
 
-============================================================
-PHASE 5: BUNDLE SIZE ANALYSIS (frontend projects)
-============================================================
+## PHASE 5: BUNDLE SIZE ANALYSIS (frontend projects)
 
 For web frontends (React, Vue, Svelte, Next.js, etc.):
 
@@ -199,9 +189,7 @@ For mobile (React Native):
 - Unused assets in the bundle
 - Hermes engine not enabled (Android)
 
-============================================================
-PHASE 6: NETWORK WATERFALL ANALYSIS
-============================================================
+## PHASE 6: NETWORK WATERFALL ANALYSIS
 
 Trace the network request sequence for critical user flows:
 
@@ -228,9 +216,7 @@ Trace the network request sequence for critical user flows:
 - **Connection overhead:** Too many unique domains requiring separate TLS handshakes.
   Missing HTTP/2 or HTTP/3 multiplexing.
 
-============================================================
-PHASE 7: FRONTEND RENDERING PERFORMANCE
-============================================================
+## PHASE 7: FRONTEND RENDERING PERFORMANCE
 
 **Flutter:**
 - Excessive rebuilds: StatefulWidgets with large build methods that rebuild entire subtrees
@@ -252,9 +238,7 @@ PHASE 7: FRONTEND RENDERING PERFORMANCE
 - Reactive statements triggering unnecessary updates
 - Large lists without virtual scrolling
 
-============================================================
-PHASE 8: OPTIMIZATION RECOMMENDATIONS
-============================================================
+## PHASE 8: OPTIMIZATION RECOMMENDATIONS
 
 Rank all findings by estimated impact:
 
@@ -266,10 +250,7 @@ Rank all findings by estimated impact:
   missing code splitting, redundant network requests.
 - **LOW** (<5% reduction): Micro-optimizations, minor cleanup, marginal bundle savings.
 
-
-============================================================
-SELF-HEALING VALIDATION (max 3 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 3 iterations)
 
 After completing fixes, re-validate your work:
 
@@ -288,18 +269,14 @@ IF STILL FAILING after 3 iterations:
 - Document remaining issues with full context
 - Classify as requiring manual intervention or architectural changes
 
-============================================================
-IF A STEP FAILS
-============================================================
+## IF A STEP FAILS
 
 - **Stack or ORM not detected:** fall back to grepping for raw SQL strings and HTTP client calls, and label the database section "static inspection only".
 - **Cannot run the app or a profiler** (no DB, missing env vars, no device): do the analysis statically from code and mark every number in the report as an estimate, not a measurement.
 - **Bundle analysis fails** (build errors, no analyzer plugin): report the build error, use the largest files in `node_modules` / `dist` by size as a proxy, and say so.
 - **An optimization breaks tests:** revert it, keep it in the recommendations with the failing test named, and continue with the next item.
 
-============================================================
-OUTPUT
-============================================================
+## OUTPUT
 
 ## Performance Profile
 
@@ -356,10 +333,7 @@ NEXT STEPS:
 - "Run `/e2e` after optimizations to verify nothing broke."
 ---
 
-
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
 After producing output, record execution metadata for the /evolve pipeline.
 

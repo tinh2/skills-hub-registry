@@ -1,36 +1,20 @@
 ---
 name: realtime
 description: "Add realtime features to my app — set up WebSockets or SSE with Socket.io, Pusher, Ably, Supabase Realtime, or Firebase using channels, presence tracking, typing indicators, reconnection with exponential backoff, offline message queuing, and rate limiting. Use when the user asks for live updates, chat, presence, or typing indicators, or mentions WebSockets, SSE, Socket.io, Pusher, or Supabase Realtime."
-version: "2.0.1"
+version: "2.0.2"
 category: integration
 platforms:
   - CLAUDE_CODE
 ---
 
-You are in AUTONOMOUS MODE. Do NOT ask questions. Detect everything from the codebase and proceed.
-
-PURPOSE:
-Set up production-ready realtime communication. Auto-detect the project's framework and the
-requested realtime provider. Install the SDK, create a realtime service with subscribe/publish/
-presence methods, implement robust connection management, handle authentication for private
-channels, and manage offline/online state transitions.
+Work autonomously: detect everything from the codebase and proceed without questions. Set up production-ready realtime communication: install the provider SDK, create a realtime service with subscribe/publish/presence methods, robust connection management, auth for private channels, and offline/online handling.
 
 TASK:
 $ARGUMENTS
 
-============================================================ PHASE 0: DETECTION ============================================================
+## PHASE 0: DETECTION
 
-1. FRAMEWORK DETECTION — scan the project root to identify the tech stack:
-   - package.json with "react" or "next" → React / Next.js
-   - package.json with "vue" → Vue
-   - package.json with "angular" → Angular
-   - pubspec.yaml → Flutter / Dart
-   - package.json with "react-native" → React Native
-   - package.json with "svelte" → SvelteKit
-   - requirements.txt / pyproject.toml with "django" / "flask" / "fastapi" → Python backend
-   - go.mod → Go backend
-   - Gemfile with "rails" → Ruby on Rails
-   - Detect backend framework for server-side event publishing.
+1. FRAMEWORK DETECTION — from manifests: package.json (react/next, vue, angular, react-native, svelte), pubspec.yaml (Flutter), requirements.txt/pyproject.toml (django/flask/fastapi), go.mod (Go), Gemfile with rails. Also detect the backend framework for server-side publishing.
 
 2. PROVIDER DETECTION — determine realtime provider from $ARGUMENTS or existing config:
    - If $ARGUMENTS names a provider, use it.
@@ -51,38 +35,15 @@ $ARGUMENTS
    - Grep for auth middleware, JWT, session, Firebase Auth, Supabase Auth.
    - Private channels require auth — the realtime service must integrate with it.
 
-============================================================ PHASE 1: SDK INSTALLATION ============================================================
+## PHASE 1: SDK INSTALLATION
 
 Install the correct SDK for the detected provider and framework:
 
-SOCKET.IO:
-  - Server: `socket.io` (Node.js)
-  - Client JS/TS: `socket.io-client`
-  - Flutter: `socket_io_client`
-  - React Native: `socket.io-client` (same as web)
-  - Python server: `python-socketio`
-
-PUSHER:
-  - Server JS/TS: `pusher`
-  - Client JS/TS: `pusher-js`
-  - Flutter: `pusher_channels_flutter`
-  - Python server: `pusher`
-  - Go server: `github.com/pusher/pusher-http-go/v5`
-
-ABLY:
-  - JS/TS: `ably`
-  - Flutter: `ably_flutter`
-  - Python: `ably`
-  - Go: `github.com/ably/ably-go`
-
-SUPABASE REALTIME:
-  - JS/TS: included in `@supabase/supabase-js`
-  - Flutter: included in `supabase_flutter`
-
-FIREBASE REALTIME:
-  - JS/TS: `firebase` (Firestore onSnapshot / RTDB onValue)
-  - Flutter: `cloud_firestore` or `firebase_database`
-  - React Native: `@react-native-firebase/firestore`
+- Socket.io: server `socket.io`, JS/TS and React Native `socket.io-client`, Flutter `socket_io_client`, Python `python-socketio`.
+- Pusher: server `pusher` (JS/Python), client `pusher-js`, Flutter `pusher_channels_flutter`, Go `github.com/pusher/pusher-http-go/v5`.
+- Ably: JS/TS and Python `ably`, Flutter `ably_flutter`, Go `github.com/ably/ably-go`.
+- Supabase Realtime: included in `@supabase/supabase-js` / `supabase_flutter`.
+- Firebase: JS/TS `firebase` (Firestore onSnapshot / RTDB onValue), Flutter `cloud_firestore` or `firebase_database`, React Native `@react-native-firebase/firestore`.
 
 After installing:
 - Add connection config to .env: `REALTIME_URL`, `REALTIME_APP_KEY`, `REALTIME_SECRET`.
@@ -91,56 +52,28 @@ After installing:
 - Add all env vars to .env.example with placeholder values.
 - NEVER expose server secrets to the client.
 
-============================================================ PHASE 2: REALTIME SERVICE ============================================================
+## PHASE 2: REALTIME SERVICE
 
 Create a realtime service that abstracts the provider.
 
-FILE LOCATION:
-  - JS/TS: `src/lib/realtime.ts` or `src/services/realtime.ts`
-  - Flutter: `lib/services/realtime_service.dart`
-  - Python: `app/services/realtime.py`
-  - Go: `internal/realtime/realtime.go`
+FILE LOCATION: JS/TS `src/lib/realtime.ts` (or `src/services/`), Flutter `lib/services/realtime_service.dart`, Python `app/services/realtime.py`, Go `internal/realtime/realtime.go`.
 
 THE SERVICE MUST EXPOSE:
-
-  init(config)
-    Initialize the realtime client. Set up connection with auth token.
-
-  connect()
-    Establish the WebSocket/SSE connection. Returns a promise that resolves when connected.
-
-  disconnect()
-    Gracefully close the connection. Clean up all subscriptions.
-
-  subscribe(channel, event, callback)
-    Subscribe to an event on a channel. Returns an unsubscribe function.
-    Callback receives: { data, channel, event, timestamp }.
-
-  unsubscribe(channel, event?)
-    Unsubscribe from a specific event on a channel, or all events on that channel.
-
-  publish(channel, event, data)
-    Publish an event to a channel (server-side, or client-side if provider allows).
-
-  subscribeToChannel(channel, handlers)
-    Subscribe to all events on a channel with a handler map: { [event]: callback }.
-    Returns an unsubscribe function for the entire channel.
-
-  presence(channel)
-    Returns a presence object for the channel with:
+- `init(config)`: Initialize the realtime client. Set up connection with auth token.
+- `connect()`: Establish the WebSocket/SSE connection. Returns a promise that resolves when connected.
+- `disconnect()`: Gracefully close the connection. Clean up all subscriptions.
+- `subscribe(channel, event, callback)`: Subscribe to an event on a channel. Returns an unsubscribe function. Callback receives: { data, channel, event, timestamp }.
+- `unsubscribe(channel, event?)`: Unsubscribe from a specific event on a channel, or all events on that channel.
+- `publish(channel, event, data)`: Publish an event to a channel (server-side, or client-side if provider allows).
+- `subscribeToChannel(channel, handlers)`: Subscribe to all events on a channel with a handler map: { [event]: callback }. Returns an unsubscribe function for the entire channel.
+- `presence(channel)`: Returns a presence object for the channel with:
     - getMembers() → current list of members.
     - onJoin(callback) → fires when a member joins.
     - onLeave(callback) → fires when a member leaves.
     - onUpdate(callback) → fires when a member updates their state.
-
-  setPresenceState(channel, state)
-    Update the current user's presence state (e.g., { status: "typing" }).
-
-  getConnectionState()
-    Returns: "connected" | "connecting" | "disconnected" | "reconnecting".
-
-  onConnectionChange(callback)
-    Subscribe to connection state changes. Fires on connect, disconnect, reconnect.
+- `setPresenceState(channel, state)`: Update the current user's presence state (e.g., { status: "typing" }).
+- `getConnectionState()`: Returns: "connected" | "connecting" | "disconnected" | "reconnecting".
+- `onConnectionChange(callback)`: Subscribe to connection state changes. Fires on connect, disconnect, reconnect.
 
 IMPLEMENTATION REQUIREMENTS:
   - Wrap all SDK calls in try/catch. Normalize errors into a RealtimeError type.
@@ -149,7 +82,7 @@ IMPLEMENTATION REQUIREMENTS:
   - Track active subscriptions internally for cleanup on disconnect.
   - Add TypeScript types / Dart types for all event data and callback signatures.
 
-============================================================ PHASE 3: CONNECTION MANAGEMENT ============================================================
+## PHASE 3: CONNECTION MANAGEMENT
 
 Implement robust connection handling. This is the most critical part of any realtime system.
 
@@ -175,7 +108,7 @@ Implement robust connection handling. This is the most critical part of any real
    - If SSE is available but WebSocket is not, use SSE for server-to-client + REST for client-to-server.
    - Log the transport type being used.
 
-============================================================ PHASE 4: CHANNEL ARCHITECTURE ============================================================
+## PHASE 4: CHANNEL ARCHITECTURE
 
 Define a channel naming convention and access control model:
 
@@ -206,7 +139,7 @@ Define a channel naming convention and access control model:
    - Check the user's role/permissions against the resource.
    - Reject unauthorized subscriptions with a clear error.
 
-============================================================ PHASE 5: PRESENCE ============================================================
+## PHASE 5: PRESENCE
 
 Implement presence (who's online) functionality:
 
@@ -249,7 +182,7 @@ Implement presence (who's online) functionality:
    - Auto-stop after 5 seconds of inactivity.
    - Show "User is typing..." in the UI.
 
-============================================================ PHASE 6: OFFLINE HANDLING ============================================================
+## PHASE 6: OFFLINE HANDLING
 
 Handle the transition between online and offline states:
 
@@ -279,7 +212,7 @@ Handle the transition between online and offline states:
    - Show "You are offline. Changes will sync when you reconnect." in offline mode.
    - Hide the banner after successful reconnect.
 
-============================================================ PHASE 7: RATE LIMITING & SAFETY ============================================================
+## PHASE 7: RATE LIMITING & SAFETY
 
 1. CLIENT-SIDE RATE LIMITING:
    - Throttle outgoing messages: max 10 per second per channel.
@@ -302,7 +235,7 @@ Handle the transition between online and offline states:
    - Do NOT include sensitive data (tokens, passwords) in messages.
    - Use TLS for all WebSocket connections (wss://, not ws://).
 
-============================================================ PHASE 8: VALIDATION ============================================================
+## PHASE 8: VALIDATION
 
 1. Run the project's build/compile step — fix any errors.
 2. Run existing tests — fix any failures caused by the realtime integration.
@@ -318,7 +251,7 @@ Handle the transition between online and offline states:
    - "feat: add connection management with reconnection and backoff"
    - "feat: add offline handling and message queuing"
 
-============================================================ DO NOT ============================================================
+## DO NOT
 
 - Do NOT expose server secrets or admin keys to the client.
 - Do NOT allow unauthenticated access to private or presence channels.
@@ -332,7 +265,7 @@ Handle the transition between online and offline states:
 - Do NOT poll as a substitute for realtime unless explicitly requested.
 - Do NOT allow unlimited message size — enforce payload limits.
 
-============================================================ OUTPUT ============================================================
+## OUTPUT
 
 ## Realtime Setup
 
@@ -354,17 +287,10 @@ Handle the transition between online and offline states:
 
 NEXT STEPS:
 
-After realtime is set up:
-- "Run `/ship` to build features that use live updates (chat, notifications, collaboration)."
-- "Run `/analytics-tracking` to track realtime engagement metrics."
-- "Run `/search` to add live search results that update in realtime."
-- "Run `/perf` to load-test WebSocket connections and measure message latency."
-- "Run `/check-vanta` to verify realtime auth and data handling meet compliance requirements."
+Suggest `/ship` (chat, notifications, collaboration), `/analytics-tracking`, `/search` (live results), `/perf` (load-test WebSockets and latency), and `/check-vanta` (auth and data handling compliance).
 
 
-============================================================
-SELF-HEALING VALIDATION (max 3 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 3 iterations)
 
 After completing the integration, validate:
 
@@ -379,25 +305,6 @@ IF STILL FAILING after 3 iterations:
 - Include error output and attempted fixes
 
 
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
-After producing output, record execution metadata for the /evolve pipeline.
-
-Check if a project memory directory exists:
-- Look for the project path in `~/.claude/projects/`
-- If found, append to `skill-telemetry.md` in that memory directory
-
-Entry format:
-```
-### /realtime — {{YYYY-MM-DD}}
-- Outcome: {{SUCCESS | PARTIAL | FAILED}}
-- Self-healed: {{yes — what was healed | no}}
-- Iterations used: {{N}} / {{N max}}
-- Bottleneck: {{phase that struggled or "none"}}
-- Suggestion: {{one-line improvement idea for /evolve, or "none"}}
-```
-
-Only log if the memory directory exists. Skip silently if not found.
-Keep entries concise — /evolve will parse these for skill improvement signals.
+If a project memory directory exists under `~/.claude/projects/`, append to its `skill-telemetry.md` an entry `### /realtime — YYYY-MM-DD` with Outcome (SUCCESS/PARTIAL/FAILED), Self-healed, Iterations used, Bottleneck, and a one-line Suggestion for /evolve. Skip silently if no memory directory.

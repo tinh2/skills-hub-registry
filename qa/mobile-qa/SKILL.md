@@ -1,7 +1,7 @@
 ---
 name: mobile-qa
 description: "Run a comprehensive mobile app QA audit covering permission flows, deep link verification, push notification delivery, offline mode resilience, background/foreground state preservation, memory leak detection, network condition simulation, accessibility compliance. Use when the user asks to QA a mobile app before release, test deep links or push notifications, or check offline and backgrounding behavior."
-version: "2.0.2"
+version: "2.0.3"
 category: qa
 platforms:
   - CLAUDE_CODE
@@ -16,9 +16,7 @@ If provided, focus on specific QA areas (e.g., "offline mode", "permissions",
 "accessibility", "push notifications").
 If not provided, run the complete mobile QA suite.
 
-============================================================
-PHASE 1: APP INVENTORY & SETUP
-============================================================
+## PHASE 1: APP INVENTORY & SETUP
 
 1. Detect the mobile framework:
    - Flutter, React Native, Native iOS (Swift/ObjC), Native Android (Kotlin/Java).
@@ -40,9 +38,7 @@ PHASE 1: APP INVENTORY & SETUP
    - Test accounts created with different roles/states.
    - Test data seeded for various scenarios.
 
-============================================================
-PHASE 2: PERMISSION FLOW TESTING
-============================================================
+## PHASE 2: PERMISSION FLOW TESTING
 
 For each permission the app requests:
 
@@ -83,9 +79,7 @@ Generate permission matrix:
 | Permission | When Requested | Granted | Denied | Settings Redirect | Status |
 |-----------|---------------|---------|--------|-------------------|--------|
 
-============================================================
-PHASE 3: DEEP LINK VERIFICATION
-============================================================
+## PHASE 3: DEEP LINK VERIFICATION
 
 Test every deep link the app handles:
 
@@ -114,9 +108,7 @@ Generate deep link test matrix:
 | Link Pattern | Source | Cold Start | Warm Start | Auth Required | Parameters | Status |
 |-------------|--------|-----------|-----------|---------------|------------|--------|
 
-============================================================
-PHASE 4: PUSH NOTIFICATION TESTING
-============================================================
+## PHASE 4: PUSH NOTIFICATION TESTING
 
 NOTIFICATION DELIVERY:
 - [ ] Notification received when app is in foreground.
@@ -139,9 +131,7 @@ NOTIFICATION CHANNELS (Android):
 - [ ] Channel importance levels set correctly.
 - [ ] User can manage channel settings in system settings.
 
-============================================================
-PHASE 5: OFFLINE MODE TESTING
-============================================================
+## PHASE 5: OFFLINE MODE TESTING
 
 NETWORK DISCONNECTION:
 - [ ] App does not crash when network drops.
@@ -173,9 +163,7 @@ AIRPLANE MODE SEQUENCE:
 7. Verify queued operations complete.
 8. Verify UI updates with fresh data.
 
-============================================================
-PHASE 6: BACKGROUND/FOREGROUND TRANSITIONS
-============================================================
+## PHASE 6: BACKGROUND/FOREGROUND TRANSITIONS
 
 STATE PRESERVATION:
 - [ ] Form data preserved when app goes to background and returns.
@@ -198,9 +186,7 @@ MULTITASKING:
 - [ ] Slide-over mode works correctly (iPad).
 - [ ] Picture-in-picture works correctly (if video features exist).
 
-============================================================
-PHASE 7: MEMORY LEAK DETECTION
-============================================================
+## PHASE 7: MEMORY LEAK DETECTION
 
 Perform memory testing scenarios:
 
@@ -226,9 +212,7 @@ TOOLS:
 - iOS: Instruments > Leaks.
 - Android: LeakCanary, Android Studio Profiler.
 
-============================================================
-PHASE 8: NETWORK CONDITION SIMULATION
-============================================================
+## PHASE 8: NETWORK CONDITION SIMULATION
 
 Test under various network conditions:
 
@@ -249,9 +233,7 @@ For each condition:
 
 Use Charles Proxy or Network Link Conditioner to simulate.
 
-============================================================
-PHASE 9: ACCESSIBILITY AUDIT
-============================================================
+## PHASE 9: ACCESSIBILITY AUDIT
 
 VOICEOVER (iOS) / TALKBACK (Android):
 
@@ -281,9 +263,7 @@ MOTOR ACCESSIBILITY:
 - [ ] Switch Control (iOS) / Switch Access (Android) navigable.
 - [ ] No gesture-only interactions without button alternatives.
 
-============================================================
-PHASE 10: PLATFORM EDGE CASES
-============================================================
+## PHASE 10: PLATFORM EDGE CASES
 
 iOS-SPECIFIC:
 - [ ] Dynamic Island / notch does not obscure content.
@@ -313,9 +293,7 @@ CROSS-PLATFORM:
 - [ ] Subscription/purchase transfers between platforms (if applicable).
 
 
-============================================================
-SELF-HEALING VALIDATION (max 3 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 3 iterations)
 
 After completing fixes, re-validate your work:
 
@@ -334,9 +312,7 @@ IF STILL FAILING after 3 iterations:
 - Document remaining issues with full context
 - Classify as requiring manual intervention or architectural changes
 
-============================================================
-OUTPUT
-============================================================
+## OUTPUT
 
 ## Mobile QA Report
 
@@ -396,9 +372,7 @@ NEXT STEPS:
 - "Run `/device-matrix` to verify fixes across multiple devices."
 
 
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
 After producing output, record execution metadata for the /evolve pipeline.
 

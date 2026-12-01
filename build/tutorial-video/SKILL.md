@@ -1,7 +1,7 @@
 ---
 name: tutorial-video
 description: "Create Fireship-quality developer tutorial videos from annotated markdown and terminal recordings. Use when the user asks to turn a tutorial, README, or terminal session into a short developer video, or mentions 'Fireship-style' videos."
-version: "0.1.2"
+version: "0.1.3"
 category: build
 platforms:
   - CLAUDE_CODE
@@ -208,103 +208,7 @@ Transition types: `fade`, `slide-left`, `slide-right`, `slide-up`, `wipe`, `zoom
 
 **Duration rule for narration:** `ceil(word_count / 2.5) + 2` seconds. Terminal and code steps auto-calculate duration from content + voiceover length.
 
-## Asset Manifest
-
-Each asset gets a manifest entry telling the skill what it contains, how important it is, and where it should appear in the tutorial.
-
-```typescript
-interface TutorialAsset {
-  path: string;                    // relative path to file
-  type: 'code' | 'terminal' | 'screenshot' | 'diagram' | 'video' | 'photo';
-  description: string;             // what this asset shows — Claude uses this for placement
-  tags: string[];                  // searchable: ['setup', 'api', 'database', 'demo']
-  step?: number | string;          // which tutorial step this belongs to
-  weight: 1 | 2 | 3 | 4 | 5;     // 1=brief flash, 3=standard, 5=key concept (linger)
-  zoomRegion?: {                   // auto-zoom to this region when showing
-    x: number; y: number;
-    width: number; height: number;
-  };
-  annotations?: string[];          // callouts: ['highlight line 12', 'arrow to submit button']
-  duration?: number;               // suggested screen time in seconds
-  notes?: string;                  // special instructions
-}
-
-interface TutorialManifest {
-  assets: TutorialAsset[];
-  defaults: {
-    weight: number;
-    durationByWeight: {
-      1: number; // 2s — quick flash
-      2: number; // 4s — brief show
-      3: number; // 6s — standard explanation
-      4: number; // 8s — important concept
-      5: number; // 12s — key concept, linger for comprehension
-    };
-  };
-}
-```
-
-### How Weights Work for Tutorials
-
-| Weight | Role | Screen Time | Voiceover | Effects |
-|--------|------|-------------|-----------|---------|
-| 5 — Key Concept | Core lesson, aha moment | 10-15s | Detailed explanation | Slow zoom, highlight, pause |
-| 4 — Important | Significant step | 6-10s | Clear walkthrough | Zoom to region, annotations |
-| 3 — Standard | Normal tutorial step | 4-6s | Brief narration | Standard code transition |
-| 2 — Context | Supporting visual | 2-4s | Quick mention | Quick show, no zoom |
-| 1 — Reference | Brief flash | 1-2s | None or "as you can see" | Flash on screen |
-
-### Smart Placement Rules
-
-- Assets tagged `setup` or `install` → early in tutorial (Chapter 1)
-- Assets tagged `demo` or `result` → after the code that produces them
-- `type: 'terminal'` → played back with typing animation, paused at key outputs
-- `type: 'code'` with step numbers → ordered by step, animated transitions between steps
-- `type: 'screenshot'` with zoomRegion → auto-zoom + highlight
-- `type: 'diagram'` → shown during concept explanation, held longer
-- `weight: 5` assets get the voiceover's most detailed explanation
-- `weight: 1-2` assets appear in rapid montage sections or are skipped if runtime is tight
-
-### Example
-
-```typescript
-const manifest: TutorialManifest = {
-  assets: [
-    {
-      path: 'recordings/npm-install.cast',
-      type: 'terminal',
-      description: 'Running npm install and seeing the dependency tree',
-      tags: ['setup', 'install'],
-      step: 1,
-      weight: 2,
-      duration: 4,
-    },
-    {
-      path: 'code/api-handler.ts',
-      type: 'code',
-      description: 'The main API route handler showing the GET endpoint',
-      tags: ['api', 'core'],
-      step: 3,
-      weight: 5,
-      annotations: ['highlight lines 8-15: this is where the magic happens'],
-      notes: 'This is THE key code. Linger here, explain each line.',
-    },
-    {
-      path: 'screenshots/browser-result.png',
-      type: 'screenshot',
-      description: 'Browser showing the JSON response from our API',
-      tags: ['demo', 'result'],
-      step: 4,
-      weight: 3,
-      zoomRegion: { x: 100, y: 200, width: 600, height: 300 },
-    },
-  ],
-  defaults: {
-    weight: 3,
-    durationByWeight: { 1: 2, 2: 4, 3: 6, 4: 8, 5: 12 },
-  },
-};
-```
+> Asset manifest format, weights, placement rules and example (needed when writing the manifest): read `references/asset-manifest.md`. If it is not installed, fetch https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/build/tutorial-video/references/asset-manifest.md .
 
 ### Step 5: Parse Markdown
 
@@ -573,103 +477,7 @@ Export from the same source to multiple formats:
 
 Vertical formats auto-reflow: code gets larger font, terminal stacks above narration, PiP moves to top. See Step 10 for render commands.
 
-## Composition Patterns
-
-### Per-Step Audio (1s delay)
-
-```tsx
-<Sequence from={30}>
-  <Audio src={staticFile('audio/voiceover/01-intro.mp3')} volume={1} />
-</Sequence>
-```
-
-### Background Music (full duration)
-
-```tsx
-<Audio src={staticFile('audio/bg-music.mp3')} volume={0.08} />
-```
-
-### Narrator PiP
-
-```tsx
-<Sequence from={30}>
-  <OffthreadVideo
-    src={staticFile('webcam/avatar-01.mp4')}
-    style={{ width: 320, height: 180, objectFit: 'cover' }}
-    muted
-  />
-</Sequence>
-```
-
-ALWAYS use `<OffthreadVideo>`, NEVER `<video>`.
-
-### Transitions
-
-```tsx
-import { TransitionSeries, linearTiming } from '@remotion/transitions';
-import { fade } from '@remotion/transitions/fade';
-```
-
-Import custom transitions from `lib/transitions/presentations/` directly, never from barrel.
-
-## Cost Estimates
-
-| Step | Cost | Notes |
-|---|---|---|
-| Voiceover (Qwen3-TTS) | ~$0.01/step | ~20s warm GPU via Modal |
-| AI avatar (SadTalker) | ~$0.05-0.20/step | ~3-4 min per 10s audio |
-| Background music (MusicGen) | ~$0.02-0.05 | Duration-dependent |
-| Presenter portrait (FLUX.2) | ~$0.01 | One-time |
-| Remotion render | Free (local) | ~2-5 min for 5-min video |
-
-**Total 5-minute tutorial:** ~$0.50-2.00 with AI avatar, ~$0.10-0.50 without.
-
-## Remotion Ecosystem Packages
-
-Install the official Remotion skills for best results: `npx skills i remotion-dev/skills/skills/remotion`. This provides 35 production rules covering animations, audio, transitions, text, 3D, and more.
-
-### Core Packages
-
-| Package | What it does |
-|---------|-------------|
-| `@remotion/transitions` | fade, slide, wipe, flip, clockWipe, iris |
-| `@remotion/captions` | TikTok-style word-by-word captions |
-| `@remotion/media-utils` | `visualizeAudio()`, `getAudioData()`, `getAudioDurationInSeconds()` |
-| `@remotion/layout-utils` | `measureText()`, `fitText()`, `fillTextBox()` — use for dynamic code block sizing |
-| `@remotion/noise` | Procedural noise for film grain |
-| `@remotion/google-fonts` | Google Fonts loading |
-| `@remotion/shapes` | Geometric shape components — use for overlays in explanations |
-| `@remotion/paths` | SVG path animation — use for animated diagrams and flowcharts |
-| `remotion-animated` | Declarative `<Animated>` with `Move()`, `Scale()`, `Fade()` |
-
-### Community Packages
-
-| Package | What it does |
-|---------|-------------|
-| **Remotion Bits** (`npx remotion-bits find/fetch`) | ParticleSystem, AnimatedText (char/word/line stagger), StaggeredMotion — use AnimatedText for step titles |
-| **GL Transitions** (`remotion-gl-transitions`) | Hundreds of GLSL shader transitions from gl-transitions.com |
-| **remotion-confetti** | Canvas-based confetti with physics |
-
-### AI Services
-
-| Service | What it does | Cost |
-|---------|-------------|------|
-| **fal.ai** | Single API for video gen (Veo 3.1, Kling 3, Wan 2.2). One key, all models | $0.05-0.50/sec |
-| **whisper.cpp** | LOCAL speech-to-text, zero cost. Use for caption generation instead of cloud APIs | Free |
-| **Suno** (via KIE) | AI music with vocals. Better than MusicGen for songs with lyrics | $0.03/song |
-
-### Producer Intelligence
-
-**Audio ducking:** Auto-lower music volume when voiceover speaks. Use Remotion's `interpolate()` on volume based on voiceover audio presence.
-
-**Loudness normalization:** Target LUFS per platform: YouTube -14, TikTok -14, Instagram -14, Podcast -16. Post-process:
-```bash
-ffmpeg -i input.mp4 -af loudnorm=I=-14:TP=-1.5:LRA=11 output.mp4
-```
-
-**Film grain via `@remotion/noise`:** Use `noise2D()` or `noise3D()` for procedural film grain instead of CSS overlay.
-
-**Light leaks via `@remotion/light-leaks`:** WebGL overlays for transitions between acts/scenes.
+> Composition patterns (per-step audio, music, narrator PiP, transitions), cost estimates and Remotion packages: read `references/reference.md`. If it is not installed, fetch https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/build/tutorial-video/references/reference.md .
 
 ## Key Rules
 
