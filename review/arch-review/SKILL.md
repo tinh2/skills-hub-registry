@@ -1,7 +1,7 @@
 ---
 name: arch-review
-description: "Architect-level story review with component reuse, domain consistency, data privacy, service architecture, and infrastructure checks. Design review before coding or implementation validation after."
-version: "12.1.0"
+description: "Architect-level story review with component reuse, domain consistency, data privacy, service architecture, and infrastructure checks. Design review before coding or implementation validation after. Use when a story or design needs an architect sign-off before coding, or the user asks to 'review this story', 'check the architecture of this change', or 'validate the implementation against the design'."
+version: "12.1.1"
 category: review
 platforms:
   - CLAUDE_CODE

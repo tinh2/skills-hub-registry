@@ -1,7 +1,7 @@
 ---
 name: permit-compliance
-description: "Audit construction permit tracking, building code compliance, and inspection management software."
-version: "2.0.1"
+description: "Audit construction permit tracking, building code compliance, and inspection management software. Use when reviewing construction or municipal permitting software, or the user asks 'audit our permit tracking', 'check building code rule coverage', or 'review our inspection scheduling'."
+version: "2.0.2"
 category: review
 platforms:
   - CLAUDE_CODE

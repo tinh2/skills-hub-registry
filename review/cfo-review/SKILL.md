@@ -1,7 +1,7 @@
 ---
 name: cfo-review
-description: "Conduct a CFO-perspective financial impact review of a codebase. Analyzes infrastructure costs and scaling projections, pricing model alignment with architecture, build-vs-buy economics, technical debt as financial liability, revenue system readiness, engineering burn rate efficiency."
-version: "2.0.1"
+description: "Conduct a CFO-perspective financial impact review of a codebase. Analyzes infrastructure costs and scaling projections, pricing model alignment with architecture, build-vs-buy economics, technical debt as financial liability, revenue system readiness, engineering burn rate efficiency. Use when the user asks what their codebase costs to run, wants a CFO or finance view of the tech, or mentions burn rate, build-vs-buy, or infrastructure cost at scale."
+version: "2.0.2"
 category: review
 platforms:
   - CLAUDE_CODE

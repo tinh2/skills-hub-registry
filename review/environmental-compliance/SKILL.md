@@ -1,7 +1,7 @@
 ---
 name: environmental-compliance
-description: "Audit environmental software for EPA reporting (CEDRI, NetDMR, RCRAInfo), Clean Air Act (Title V, NESHAP, CEMS, TRI), Clean Water Act (NPDES, SWPPP, SPCC), RCRA hazardous waste tracking (manifests, biennial reports), NEPA environmental impact assessment workflows, GHG reporting."
-version: "2.0.1"
+description: "Audit environmental software for EPA reporting (CEDRI, NetDMR, RCRAInfo), Clean Air Act (Title V, NESHAP, CEMS, TRI), Clean Water Act (NPDES, SWPPP, SPCC), RCRA hazardous waste tracking (manifests, biennial reports), NEPA environmental impact assessment workflows, GHG reporting. Use when auditing EHS or environmental reporting software, or the user asks 'check our EPA e-reporting', 'are our NPDES/Title V workflows complete', or 'audit hazardous waste manifest tracking'."
+version: "2.0.2"
 category: review
 platforms:
   - CLAUDE_CODE

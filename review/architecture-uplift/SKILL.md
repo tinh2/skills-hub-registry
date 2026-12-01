@@ -1,7 +1,7 @@
 ---
 name: architecture-uplift
-description: "Assess a codebase's architecture with hard evidence — module map, dependency direction, layering breaks, coupling and cohesion hotspots weighted by git churn — then rank 3-5 improvement moves by risk-adjusted value and actually execute the lowest-risk move end to end with tests green."
-version: "2.0.1"
+description: "Assess a codebase's architecture with hard evidence — module map, dependency direction, layering breaks, coupling and cohesion hotspots weighted by git churn — then rank 3-5 improvement moves by risk-adjusted value and actually execute the lowest-risk move end to end with tests green. Use when the user asks to improve a codebase's architecture, find coupling hotspots, untangle layering, or 'what should we refactor first'."
+version: "2.0.2"
 category: review
 platforms:
   - CLAUDE_CODE

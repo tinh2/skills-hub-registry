@@ -1,7 +1,7 @@
 ---
 name: financial-compliance
-description: "Audit fintech and financial services code for KYC/AML (CIP, CDD, EDD, sanctions screening, transaction monitoring), BSA (SAR/CTR filing, FinCEN reporting, Travel Rule), Reg E (EFT error resolution, unauthorized transfer liability, provisional credit), SOX (audit trails."
-version: "2.0.1"
+description: "Audit fintech and financial services code for KYC/AML (CIP, CDD, EDD, sanctions screening, transaction monitoring), BSA (SAR/CTR filing, FinCEN reporting, Travel Rule), Reg E (EFT error resolution, unauthorized transfer liability, provisional credit), SOX (audit trails. Use when the user asks to review fintech or banking code for KYC/AML, BSA, Reg E, or SOX, or mentions sanctions screening, SAR filing, or transaction monitoring."
+version: "2.0.2"
 category: review
 platforms:
   - CLAUDE_CODE

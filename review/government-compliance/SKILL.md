@@ -1,7 +1,7 @@
 ---
 name: government-compliance
-description: "Audit government and federal software for FedRAMP authorization readiness (Low/Moderate/High), NIST 800-53 controls (AC, AU, CM, IA, SC, SI families), FISMA compliance, Section 508 / WCAG 2.1 AA accessibility, FOIA search and redaction, NARA records retention, FIPS 140-2 cryptography."
-version: "2.0.1"
+description: "Audit government and federal software for FedRAMP authorization readiness (Low/Moderate/High), NIST 800-53 controls (AC, AU, CM, IA, SC, SI families), FISMA compliance, Section 508 / WCAG 2.1 AA accessibility, FOIA search and redaction, NARA records retention, FIPS 140-2 cryptography. Use when the user is building for a federal or state agency, asks about FedRAMP, NIST 800-53, or FISMA readiness, or mentions Section 508 or FIPS 140-2."
+version: "2.0.2"
 category: review
 platforms:
   - CLAUDE_CODE

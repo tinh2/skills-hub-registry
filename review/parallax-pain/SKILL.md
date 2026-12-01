@@ -1,7 +1,7 @@
 ---
 name: parallax-pain
 description: "Finds why users of an existing product would switch: reads public reviews, forums and feature-request boards by hand or via official feeds, records each complaint verbatim with its link, clusters them into ranked pain themes, and turns the top themes into differentiation obligations for your own product. Never invents quotes or counts. Triggers: 'what do users hate about X', 'read X's reviews', 'find the gap', 'how do I make mine better', 'positioning against X', 'parallax pain'."
-version: "1.0.0"
+version: "1.0.1"
 category: analyze
 platforms:
   - CLAUDE_CODE
@@ -66,6 +66,22 @@ In `parallax/pain.md`:
 Each Fix/Add item gets a proposed obligation `P01..` with a testable
 acceptance criterion ("import a 10k-row CSV in under 5 s"), which
 parallax-spec turns into ledger rows of kind `differentiator`.
+
+## Step 5: verify
+
+Before handing off, check `reviews.csv` and `pain.md` against each other:
+every quote in `pain.md` appears verbatim in `reviews.csv`, every row has a
+URL and date, each theme's count matches its rows, and every Fix/Add item has
+an obligation with a measurable criterion. Pass means zero mismatches; fix any
+mismatch before reporting.
+
+## If a step fails
+
+- A source blocks access or needs login: skip it, record it as unreachable in
+  `pain.md`, and use another source type; do not switch to scraping.
+- Fewer than 60 items or 3 source types after a full pass: report the real
+  totals and mark the affected themes **thin** instead of padding.
+- `parallax/gate.md` is missing or not PASS: stop and run the gate first.
 
 Credit: inspired by replica-entrepreneur in the Replica pack by Jake
 Schincariol (MIT). Independent text.

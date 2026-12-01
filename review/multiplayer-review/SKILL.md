@@ -1,7 +1,7 @@
 ---
 name: multiplayer-review
-description: "Audit multiplayer netcode, online game networking, and real-time synchronization."
-version: "2.0.1"
+description: "Audit multiplayer netcode, online game networking, and real-time synchronization. Use when the user asks 'review my netcode', 'why do players rubber-band', 'is my game cheat-proof', or is building or debugging online multiplayer sync."
+version: "2.0.2"
 category: review
 platforms:
   - CLAUDE_CODE

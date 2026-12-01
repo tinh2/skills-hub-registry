@@ -1,7 +1,7 @@
 ---
 name: game-code-review
-description: "Review game code architecture for component coupling, ECS vs OOP design, update loop organization (deltaTime, fixed timestep, frame budget), state machine quality (boolean soup, string states), save/load serialization (versioning, migration, corruption handling)."
-version: "2.0.1"
+description: "Review game code architecture for component coupling, ECS vs OOP design, update loop organization (deltaTime, fixed timestep, frame budget), state machine quality (boolean soup, string states), save/load serialization (versioning, migration, corruption handling). Use when the user asks to review Unity, Godot, Unreal, or custom engine code, or mentions game loop, ECS, state machine, or save system problems."
+version: "2.0.2"
 category: review
 platforms:
   - CLAUDE_CODE

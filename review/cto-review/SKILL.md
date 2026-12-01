@@ -1,7 +1,7 @@
 ---
 name: cto-review
-description: "Conduct a CTO-perspective technical strategy review of a codebase. Evaluates architecture decisions and build-vs-buy trade-offs, scaling readiness at 10x and 100x, engineering velocity and developer experience, technical debt ratio and blast radius, security posture at executive level."
-version: "2.0.1"
+description: "Conduct a CTO-perspective technical strategy review of a codebase. Evaluates architecture decisions and build-vs-buy trade-offs, scaling readiness at 10x and 100x, engineering velocity and developer experience, technical debt ratio and blast radius, security posture at executive level. Use when the user asks for a CTO-level or executive technical review, a build-vs-buy assessment, or 'are we ready to scale 10x'."
+version: "2.0.2"
 category: review
 platforms:
   - CLAUDE_CODE

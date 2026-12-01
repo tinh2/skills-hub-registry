@@ -1,7 +1,7 @@
 ---
 name: healthcare-ops
-description: "Review healthcare software for operational efficiency: appointment scheduling and resource allocation, clinical workflow burden (order entry clicks, documentation templates, alert fatigue), EHR/LIS/pharmacy/PACS integrations (HL7v2, FHIR, NCPDP SCRIPT, EDI 837/835), patient flow (ADT."
-version: "2.0.1"
+description: "Review healthcare software for operational efficiency: appointment scheduling and resource allocation, clinical workflow burden (order entry clicks, documentation templates, alert fatigue), EHR/LIS/pharmacy/PACS integrations (HL7v2, FHIR, NCPDP SCRIPT, EDI 837/835), patient flow (ADT. Use when the user asks to review clinical or hospital software for efficiency, or mentions scheduling no-shows, EHR click burden, alert fatigue, HL7/FHIR interfaces or patient throughput."
+version: "2.0.2"
 category: review
 platforms:
   - CLAUDE_CODE

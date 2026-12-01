@@ -1,7 +1,7 @@
 ---
 name: game-accessibility
-description: "Audit game projects for accessibility across visual (colorblind modes, contrast, font scaling, photosensitivity), audio (subtitles, captions, visual sound indicators, mono audio), motor (remappable controls, one-handed play, hold-to-toggle, QTE alternatives)."
-version: "2.0.1"
+description: "Audit game projects for accessibility across visual (colorblind modes, contrast, font scaling, photosensitivity), audio (subtitles, captions, visual sound indicators, mono audio), motor (remappable controls, one-handed play, hold-to-toggle, QTE alternatives). Use when the user asks to check a game for accessibility, prepare for platform accessibility certification, or add colorblind modes, subtitles, or remappable controls."
+version: "2.0.2"
 category: review
 platforms:
   - CLAUDE_CODE

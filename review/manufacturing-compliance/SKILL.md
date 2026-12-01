@@ -1,7 +1,7 @@
 ---
 name: manufacturing-compliance
-description: "Audit manufacturing software for FDA 21 CFR Part 11 (electronic records, e-signatures, audit trails), ISO 9001/13485/14001/45001 quality management (document control, CAPA, nonconformance), GMP batch records and cleaning validation, lot/serial traceability (forward, backward, process."
-version: "2.0.1"
+description: "Audit manufacturing software for FDA 21 CFR Part 11 (electronic records, e-signatures, audit trails), ISO 9001/13485/14001/45001 quality management (document control, CAPA, nonconformance), GMP batch records and cleaning validation, lot/serial traceability (forward, backward, process. Use when reviewing MES, QMS, or batch record software, or the user mentions 21 CFR Part 11, ISO 13485, CAPA, GMP, or lot traceability."
+version: "2.0.2"
 category: review
 platforms:
   - CLAUDE_CODE

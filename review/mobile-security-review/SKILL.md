@@ -1,7 +1,7 @@
 ---
 name: mobile-security-review
-description: "Audit mobile apps against OWASP Mobile Top 10 (M1-M10): credential hardcoding, supply chain dependencies, insecure auth/token storage (Keychain/Keystore), input validation (deep links, WebView XSS), certificate pinning (OkHttp, TrustKit, Alamofire), privacy (PII in logs, clipboard."
-version: "2.0.1"
+description: "Audit mobile apps against OWASP Mobile Top 10 (M1-M10): credential hardcoding, supply chain dependencies, insecure auth/token storage (Keychain/Keystore), input validation (deep links, WebView XSS), certificate pinning (OkHttp, TrustKit, Alamofire), privacy (PII in logs, clipboard. Use when the user asks for a security review of an iOS, Android, Flutter or React Native app, or mentions OWASP Mobile Top 10, certificate pinning or insecure token storage."
+version: "2.0.2"
 category: review
 platforms:
   - CLAUDE_CODE

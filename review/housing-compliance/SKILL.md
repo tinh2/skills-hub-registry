@@ -1,7 +1,7 @@
 ---
 name: housing-compliance
-description: "Audit affordable housing and property management software for Fair Housing Act (protected classes, disparate impact screening, AFFH), Section 504/ADA accessibility (5% mobility units, reasonable accommodations), HUD reporting (HUD-50058, PHAS, SEMAP)."
-version: "2.0.1"
+description: "Audit affordable housing and property management software for Fair Housing Act (protected classes, disparate impact screening, AFFH), Section 504/ADA accessibility (5% mobility units, reasonable accommodations), HUD reporting (HUD-50058, PHAS, SEMAP). Use when reviewing affordable housing, PHA, or property management software, or when the user mentions Fair Housing, tenant screening, HUD reporting, Section 504, or LIHTC compliance."
+version: "2.0.2"
 category: review
 platforms:
   - CLAUDE_CODE

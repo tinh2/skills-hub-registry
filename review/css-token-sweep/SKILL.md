@@ -1,7 +1,7 @@
 ---
 name: css-token-sweep
-description: "Statically scan a CSS / single-file HTML / multi-file frontend project for references to undefined CSS custom properties — the silent class of bug where `color: var(--ink-2)` is written but `--ink-2` is never declared in any `:root { ...."
-version: "1.0.1"
+description: "Statically scan a CSS / single-file HTML / multi-file frontend project for references to undefined CSS custom properties — the silent class of bug where `color: var(--ink-2)` is written but `--ink-2` is never declared in any `:root { . Use when text or backgrounds render invisible or wrong after a theme change, or the user asks to 'find undefined CSS variables', 'check design tokens', or 'sweep for missing custom properties'."
+version: "1.0.2"
 category: analyze
 platforms: [CLAUDE_CODE]
 ---

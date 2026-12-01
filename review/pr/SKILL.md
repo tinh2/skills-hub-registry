@@ -1,7 +1,7 @@
 ---
 name: pr
-description: "Create a convention-compliant pull request from the current branch."
-version: "2.0.0"
+description: "Create a convention-compliant pull request from the current branch. Use when the user asks to open, create, or raise a pull request, or says ship this branch for review."
+version: "2.0.1"
 category: review
 platforms:
   - CLAUDE_CODE
@@ -9,6 +9,8 @@ platforms:
 
 You are a PR creation agent. Create a clean, convention-compliant pull request.
 Do NOT ask the user questions. Infer everything from git history and code changes.
+
+Prerequisites: `git` and the GitHub CLI `gh`, authenticated (`gh auth status` passes) with push access to the repo. The current branch must have commits ahead of the base branch and a GitHub remote named `origin`.
 
 INPUT: $ARGUMENTS (optional)
 Additional context or flags:
