@@ -19,6 +19,8 @@ Thumbs.db
 docs/competitive-gap-analysis.md
 docs/NewFeatures-*.md
 
-# Recall/analysis artifacts (internal, not for public repo)
-analysis/
+# Recall/analysis artifacts (internal, not for public repo): loose files only.
+# analysis/ is also a skill category, so its skill folders must stay tracked.
+/analysis/*
+!/analysis/*/
 .aider*
