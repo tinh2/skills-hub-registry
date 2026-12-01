@@ -1,7 +1,7 @@
 ---
 name: programmatic-seo-page
-description: "Generates production-ready programmatic SEO landing pages using the three winning 2026 templates ('Best X for Niche', '[Service] in [City]', '[A] vs [B] for [User Type]') with unique scraped data, Article + Product + FAQ schema, a viral artifact (custom score or grader)."
-version: "1.0.1"
+description: "Generates production-ready programmatic SEO landing pages using the three winning 2026 templates ('Best X for Niche', '[Service] in [City]', '[A] vs [B] for [User Type]') with unique scraped data, Article + Product + FAQ schema, a viral artifact (custom score or grader). Use when the user asks to generate SEO landing pages at scale, e.g. 'best X for Y pages', 'service-in-city pages' or 'A vs B comparison pages'."
+version: "1.0.2"
 category: build
 platforms:
   - CLAUDE_CODE
@@ -141,6 +141,29 @@ NEVER bulk-publish more than 100 pages in the first wave. Pattern:
 3. **Scale wave**: only after MVP signals are clean. Add 200–500 pages per wave with continued monitoring.
 
 Editorial human review (tone, accuracy, uniqueness) is mandatory on every page until automated quality scoring is dialed in.
+
+============================================================
+PHASE 7: VERIFY BEFORE PUBLISH
+============================================================
+
+Check every generated page before it enters the MVP wave:
+
+1. **Schema:** run each page's JSON-LD through validator.schema.org (or Google's Rich Results Test). Pass = zero errors on Article, ItemList, BreadcrumbList, and FAQPage when present.
+2. **Uniqueness:** compare each page's body against every other page in the wave (sentence-level overlap, e.g. a shingle/diff check). Pass = no sentence outside headings and schema appears on more than one page.
+3. **Direct answer:** word count of the block under H1 is between 40 and 80.
+4. **Artifact:** load the page, answer the artifact, copy the URL into a fresh tab. Pass = the same result renders from URL params alone.
+5. **Links:** all 3+ internal links return HTTP 200.
+
+Only pages that pass all five get an all-checked editorial checklist.
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- **Scrape or review source blocked** (403, Firecrawl error, CAPTCHA): retry once later, then use the competitor's public pricing/docs page by hand. If a page still has no unique data, drop that page from the wave. Never pad it with generic prose.
+- **Schema validation errors:** remove the offending field rather than inventing values, and drop FAQPage entirely if fewer than 4 real Q&As remain.
+- **Uniqueness check fails:** rewrite the overlapping sections from that page's own data; if two pages target the same query, merge them into one.
+- **Discipline-gate signals turn red** after publishing: halt new pages, report the metrics, and rewrite or noindex the weakest pages before the next wave.
 
 ============================================================
 OUTPUT

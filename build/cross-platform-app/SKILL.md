@@ -1,7 +1,7 @@
 ---
 name: cross-platform-app
-description: "Scaffold a production-ready cross-platform mobile app -- auto-detect or select framework (Flutter with Riverpod and GoRouter, React Native with Redux Toolkit and React Navigation 7, Kotlin Multiplatform with Ktor and SQLDelight."
-version: "2.0.1"
+description: "Scaffold a production-ready cross-platform mobile app -- auto-detect or select framework (Flutter with Riverpod and GoRouter, React Native with Redux Toolkit and React Navigation 7, Kotlin Multiplatform with Ktor and SQLDelight. Use when the user asks to start a new mobile app for iOS and Android, e.g. 'scaffold a Flutter app', 'set up a React Native project' or 'create a Kotlin Multiplatform app'."
+version: "2.0.2"
 category: build
 platforms:
   - CLAUDE_CODE

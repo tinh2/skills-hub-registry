@@ -1,7 +1,7 @@
 ---
 name: cli-tool
-description: "Generate a production-ready command-line tool -- scaffold a complete CLI application with subcommand parsing, interactive prompts with validation, colored and structured output (tables, spinners, progress bars), JSON output mode for scripting, XDG-compliant config management."
-version: "2.0.1"
+description: "Generate a production-ready command-line tool -- scaffold a complete CLI application with subcommand parsing, interactive prompts with validation, colored and structured output (tables, spinners, progress bars), JSON output mode for scripting, XDG-compliant config management. Use when the user asks to build a command-line tool, scaffold a CLI with subcommands, or mentions argument parsing, spinners, or a --json output mode."
+version: "2.0.2"
 category: build
 platforms:
   - CLAUDE_CODE

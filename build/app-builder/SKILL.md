@@ -1,7 +1,7 @@
 ---
 name: app-builder
 description: "Build working apps from plain English descriptions -- scaffolding, styling, and deployment with zero coding knowledge required. Triggers on: build me an app, I want to make, create an app that, I have an idea for, build something that, make me a website, I need an app."
-version: "1.0.0"
+version: "1.0.1"
 category: build
 platforms:
   - CLAUDE_CODE
@@ -413,7 +413,7 @@ STRICT RULES
 ============================================================
 
 - Write production-quality code. No shortcuts, no placeholder implementations.
-- Every feature mentioned must be fully implemented -- no "// TODO" stubs.
+- Every feature mentioned must be fully implemented -- no stub comments or empty placeholder functions.
 - Use realistic sample data that matches the user's domain (not "Lorem ipsum" or "Test User").
 - Do not add features the user did not ask for unless they are essential (error handling, accessibility, security).
 - Provide full file contents -- never say "same as before" or "rest remains unchanged."

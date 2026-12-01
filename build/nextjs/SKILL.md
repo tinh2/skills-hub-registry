@@ -1,7 +1,7 @@
 ---
 name: nextjs
-description: "Builds a production-ready Next.js 15 app with App Router, Server Components, authentication, Prisma database, and a full dashboard UI from a description or brief."
-version: "2.0.1"
+description: "Builds a production-ready Next.js 15 app with App Router, Server Components, authentication, Prisma database, and a full dashboard UI from a description or brief. Use when the user asks to 'build a Next.js app', 'scaffold a dashboard with auth and a database', or describes a new web app to start from scratch."
+version: "2.0.2"
 category: build
 platforms:
   - CLAUDE_CODE

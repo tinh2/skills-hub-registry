@@ -1,7 +1,7 @@
 ---
 name: fable-5-codebase-migration
-description: "Autonomous large codebase migration agent optimised for Claude Fable 5.x (Mythos class; current: Fable 5.2)."
-version: "1.0.2"
+description: "Autonomous large codebase migration agent optimised for Claude Fable 5.x (Mythos class; current: Fable 5.2). Use when the user asks to migrate a large codebase, e.g. a framework major-version upgrade, a language port or replacing a library across hundreds of files, and Claude Fable 5.x is available."
+version: "1.0.3"
 category: build
 platforms:
   - CLAUDE_CODE

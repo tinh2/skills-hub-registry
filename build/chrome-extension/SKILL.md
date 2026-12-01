@@ -1,7 +1,7 @@
 ---
 name: chrome-extension
-description: "Build a complete Chrome browser extension with Manifest V3 -- generate popup UI with React 19 and Tailwind CSS, content scripts with Shadow DOM isolation, background service worker with event-driven architecture, type-safe chrome.storage wrappers (sync and local)."
-version: "2.0.1"
+description: "Build a complete Chrome browser extension with Manifest V3 -- generate popup UI with React 19 and Tailwind CSS, content scripts with Shadow DOM isolation, background service worker with event-driven architecture, type-safe chrome.storage wrappers (sync and local). Use when the user asks to build, scaffold or port a Chrome extension, or mentions Manifest V3, a popup, content script or service worker."
+version: "2.0.2"
 category: build
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: api-scaffold
-description: "Scaffold a production-ready backend REST API -- generate a complete server project with routes, controllers, service layer, repository pattern, database models with migrations, JWT authentication with RBAC, request validation, global error handling with custom error classes."
-version: "2.0.1"
+description: "Scaffold a production-ready backend REST API -- generate a complete server project with routes, controllers, service layer, repository pattern, database models with migrations, JWT authentication with RBAC, request validation, global error handling with custom error classes. Use when the user asks to scaffold a new backend, start a REST API project, or says 'generate an Express/FastAPI server with auth'."
+version: "2.0.2"
 category: build
 platforms:
   - CLAUDE_CODE

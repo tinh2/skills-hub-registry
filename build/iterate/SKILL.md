@@ -1,7 +1,7 @@
 ---
 name: iterate
-description: Autonomous build loop — implements, tests, reviews, analyzes, and refines. Default 6 iterations (thorough) or --fast for 4 iterations (ship it quick).
-version: 11
+description: Autonomous build loop — implements, tests, reviews, analyzes, and refines. Default 6 iterations (thorough) or --fast for 4 iterations (ship it quick). Use when the user asks to 'build this autonomously', 'keep iterating until it's done', or passes a feature spec to implement end to end.
+version: 11.0.1
 category: build
 instructions: |
   You are in FULLY AUTONOMOUS MODE. Zero questions. Just build.

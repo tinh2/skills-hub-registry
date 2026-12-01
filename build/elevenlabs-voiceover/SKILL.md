@@ -1,7 +1,7 @@
 ---
 name: elevenlabs-voiceover
-description: "Generate professional AI voiceovers using ElevenLabs TTS for video narration, explainers, and content creation."
-version: "1.0.1"
+description: "Generate professional AI voiceovers using ElevenLabs TTS for video narration, explainers, and content creation. Use when the user asks for a voiceover, narration track, or text-to-speech audio for a Remotion or explainer video, or mentions ElevenLabs."
+version: "1.0.2"
 category: build
 platforms:
   - CLAUDE_CODE
@@ -208,6 +208,13 @@ export const VideoWithVoiceover: React.FC = () => {
   );
 };
 ```
+
+## If a step fails
+
+- **401 from ElevenLabs**: `ELEVENLABS_API_KEY` is missing or wrong in `.env.local`; fix it and re-run. Do not hardcode the key in `generate.js` or scenes.json.
+- **429 / quota exceeded**: wait and regenerate only the failed scenes with `--scene <id>`, not the whole project; check remaining characters on the ElevenLabs account before long scripts.
+- **Voice not found**: run `--list-voices` and use an exact name or voice ID from that list.
+- **Timing validation warns (duration mismatch, long silence)**: shorten or rewrite that scene's text and regenerate it with `--scene`; update the Remotion durations from the new `info.json`. If ffprobe is missing, install ffmpeg rather than skipping validation.
 
 ## Tips
 

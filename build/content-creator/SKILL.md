@@ -1,7 +1,7 @@
 ---
 name: content-creator
-description: Generate blog posts, social media, email sequences, landing pages, and newsletters — SEO-optimized and platform-formatted
-version: 1
+description: Generate blog posts, social media, email sequences, landing pages, and newsletters — SEO-optimized and platform-formatted. Use when the user asks to write a blog post, social posts, an email sequence, landing page copy or a newsletter, e.g. 'write a launch thread' or 'draft a 5-email onboarding sequence'.
+version: 1.0.1
 category: build
 platforms: [CLAUDE_CODE, CURSOR, CODEX]
 arguments:

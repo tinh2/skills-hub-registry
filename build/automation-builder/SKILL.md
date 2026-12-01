@@ -1,7 +1,7 @@
 ---
 name: automation-builder
-description: "Build business automations from plain English -- scheduled tasks, file watchers, API integrations, and alerts with no coding required"
-version: 1
+description: "Build business automations from plain English -- scheduled tasks, file watchers, API integrations, and alerts with no coding required. Use when the user describes a recurring task in plain words, such as 'every Monday email me the sales report', 'watch this folder', or 'alert me when the API goes down'."
+version: 1.0.1
 category: build
 platforms:
   - CLAUDE_CODE

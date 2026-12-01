@@ -1,7 +1,7 @@
 ---
 name: fintech-api
-description: "Scaffold a production-ready financial services API -- generate a complete fintech backend with Plaid bank account linking and transaction sync, ACH/wire/card payment processing with payment orchestration, double-entry bookkeeping ledger with immutable entries and balance caching."
-version: "2.0.1"
+description: "Scaffold a production-ready financial services API -- generate a complete fintech backend with Plaid bank account linking and transaction sync, ACH/wire/card payment processing with payment orchestration, double-entry bookkeeping ledger with immutable entries and balance caching. Use when the user asks to build a payments, banking, or lending backend, or mentions 'Plaid integration', 'ACH payments', or 'double-entry ledger'."
+version: "2.0.2"
 category: build
 platforms:
   - CLAUDE_CODE

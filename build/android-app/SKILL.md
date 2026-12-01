@@ -1,7 +1,7 @@
 ---
 name: android-app
-description: "Scaffold a production-ready native Android app -- generate a complete Kotlin project with Jetpack Compose UI, MVVM architecture, Hilt dependency injection, Room database with offline-first caching, Retrofit and OkHttp networking with auth interceptors."
-version: "2.0.1"
+description: "Scaffold a production-ready native Android app -- generate a complete Kotlin project with Jetpack Compose UI, MVVM architecture, Hilt dependency injection, Room database with offline-first caching, Retrofit and OkHttp networking with auth interceptors. Use when the user asks to 'create an Android app', 'scaffold a Kotlin Compose project', or 'start a native Android app with Room and Retrofit'."
+version: "2.0.2"
 category: build
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: ad-video
-description: Generate platform-optimized video ads from a product brief. Supports brand kits, 6 ad types, 6 platform formats (TikTok, Instagram, YouTube, Facebook, LinkedIn), batch personalization, A/B variants, stock footage, screen recordings, and AI voiceover. ~$1-5/video.
-version: 1.0.0
+description: Generate platform-optimized video ads from a product brief. Supports brand kits, 6 ad types, 6 platform formats (TikTok, Instagram, YouTube, Facebook, LinkedIn), batch personalization, A/B variants, stock footage, screen recordings, and AI voiceover. ~$1-5/video. Use when the user wants a short video ad rendered for TikTok, Reels, YouTube pre-roll, Facebook or LinkedIn, or asks to 'make a video ad', 'render ad variants for A/B testing' or 'personalize ads from a CSV'.
+version: 1.0.1
 category: build
 platforms:
   - CLAUDE_CODE
@@ -390,6 +390,13 @@ python3 tools/batch_render.py \
 ```
 
 Output: `out/batch/{platform}/{id}.mp4` — one video per row per platform.
+
+### If a Step Fails
+
+- **Brand kit or config invalid:** if brand.json is missing colors, fonts or a logo path, stop and ask for them before composing; do not invent brand values.
+- **Remotion render errors:** a missing asset usually means it was not placed under `public/` or was loaded without `staticFile()`. Fix the path and re-render only the failed platform, not all five.
+- **Cloud tools fail** (`--cloud modal`, fal.ai, voiceover API): retry once, then fall back to stock footage, a music preset without generation, or text-only scenes, and note the substitution in the delivery summary.
+- **Batch or Lambda render fails part way:** re-run `batch_render.py` for the failed rows only; if Lambda keeps failing, switch to local rendering with `--parallelism 2` and report it.
 
 ## Platform Specs
 

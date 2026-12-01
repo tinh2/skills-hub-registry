@@ -1,7 +1,7 @@
 ---
 name: flutter
 description: "Build a complete Flutter app from a video, screenshots, description or /mvp output, matching the observed UI and flows, with tests. Triggers: flutter app, build a mobile app, build from video/screenshots, clone this app, make an app like, recreate this UI."
-version: "2.1.0"
+version: "2.1.1"
 category: build
 platforms:
   - CLAUDE_CODE
@@ -53,11 +53,13 @@ Add only the packages the app actually needs (typical: flutter_riverpod, go_rout
 
 `flutter analyze` reports 0 issues and `flutter test` passes. On failure, make a minimal targeted fix and re-run (up to 3 attempts); if still failing, report the error output for manual follow-up.
 
+Then verify parity: launch with `flutter run -d chrome` (or a simulator), open every route in the screen inventory, and check each one against its source frame or screenshot, including its loading, empty and error states and dark mode. Pass = every inventory row is marked matched, or listed under known gaps with the reason.
+
 ## Output
 
 1. Screen inventory table.
 2. Architecture overview (structure, state, routing).
-3. Every file in full: no placeholders, TODO stubs or "unchanged" references.
+3. Every file in full: no placeholders, stub comments or "unchanged" references.
 4. Tests for every screen and shared widget.
 5. Complete `pubspec.yaml`.
 6. Run instructions, including any web/desktop steps.

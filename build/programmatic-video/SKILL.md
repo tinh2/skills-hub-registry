@@ -1,7 +1,7 @@
 ---
 name: programmatic-video
-description: "Builds programmatic videos (product demos, explainer clips, social videos, launch teasers) with Remotion: verifies node/ffmpeg/Remotion pre-flight, writes a timed storyboard (scene list with durations, on-screen text, and motion notes) as a hard gate before any code."
-version: "2.0.1"
+description: "Builds programmatic videos (product demos, explainer clips, social videos, launch teasers) with Remotion: verifies node/ffmpeg/Remotion pre-flight, writes a timed storyboard (scene list with durations, on-screen text, and motion notes) as a hard gate before any code. Use when the user asks to 'make a product demo video', 'build a video with Remotion', or 'create a launch teaser in code'."
+version: "2.0.2"
 category: build
 platforms:
   - CLAUDE_CODE

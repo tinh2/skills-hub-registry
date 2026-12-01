@@ -1,7 +1,7 @@
 ---
 name: esp32-desk-robot
 description: "Build a tiny desk robot with an ESP32 and a 1.3 inch OLED face, then add features one prompt at a time: blinking eyes, a 25-minute focus timer, a to-do list you edit from your phone, a drink-water reminder. Ships tested starter firmware, the 4-wire wiring, flashing and troubleshooting. Triggers: 'ESP32 desk robot', 'OLED face robot', 'build a desk robot', 'Tabbie', 'make my ESP32 show eyes', 'ESP32 focus timer'."
-version: "1.0.1"
+version: "1.0.2"
 category: build
 platforms:
   - CLAUDE_CODE
@@ -91,6 +91,14 @@ or use the PlatformIO IDE extension in VS Code.)
 The serial monitor prints the to-do page address. The eyes should appear within
 a second and blink every 3 to 5 seconds.
 
+Verify before moving on (all three must pass):
+
+1. `pio run -t upload` ends with `[SUCCESS]` and the monitor shows the boot log, not a reset loop.
+2. The face appears within a second and blinks within 5 seconds; press BOOT once and the 25:00 countdown starts.
+3. Open the printed address (or join the `desk-robot` Wi-Fi and browse to it) from a phone, add a to-do, and see it under the eyes; power-cycle the board and it is still there.
+
+If any check fails, go to Troubleshooting before adding features.
+
 ## Step 5: Add features one at a time
 
 The starter already has all four; if the user wants to build up gradually (or
@@ -120,6 +128,13 @@ or a servo to nod (add a 5V servo on a PWM pin with its own power).
 | No serial port appears                           | Install the CP210x or CH340 driver; try a different USB port                        |
 | Eyes freeze during Wi-Fi                         | Something blocks `loop()`: remove `delay()`, keep handlers short                    |
 | Board resets when the screen flashes             | Power from a better USB port/cable; add a 10 µF capacitor across the OLED's VDD/GND |
+
+## If a step fails
+
+- Compile error after adding a feature: revert to the last version that flashed (flash after every feature is the rule for this reason) and re-add the change in smaller pieces.
+- Upload or port problems persist after the Troubleshooting fixes (driver, BOOT button, data cable): try `pio run -t upload --upload-port <port>` from `pio device list`; if no port ever appears on two cables, suspect the board and stop rather than reflashing blind.
+- The curl download in Step 3 fails: check the registry URL in a browser; if the files are gone, write `platformio.ini` (esp32dev, U8g2) by hand and rebuild main.cpp from Step 5, starting with the face only.
+- Screen stays black after the I2C scan finds no device: recheck wiring by label with power off; do not try 5V on VDD.
 
 ## Rules
 

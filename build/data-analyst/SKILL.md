@@ -1,7 +1,7 @@
 ---
 name: data-analyst
-description: "Analyze CSV, Excel, or JSON data — summaries, trends, charts, and plain-English insights with no coding required"
-version: 1
+description: "Analyze CSV, Excel, or JSON data — summaries, trends, charts, and plain-English insights with no coding required. Use when the user shares a CSV, Excel, or JSON file and asks what the data shows, wants a summary, trend, or chart, or asks a plain-language question about the numbers."
+version: 1.0.1
 category: build
 platforms: [CLAUDE_CODE]
 permissions:
