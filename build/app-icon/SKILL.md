@@ -1,7 +1,7 @@
 ---
 name: app-icon
 description: Generates professional app icons and applies them to any project. Triggers on mentions of icon, logo, branding, launcher icon, favicon, app icon, PWA icon, splash icon, or store listing graphics. Supports Flutter, React Native, native iOS/Android, web apps, Electron, macOS, and Windows.
-version: "2.0.0"
+version: "2.1.0"
 category: build
 platforms:
   - CLAUDE_CODE
@@ -219,7 +219,7 @@ sips -s format png --resampleWidth 1024 app_icon.svg --out app_icon.png
 
 Try each in order. If none work, tell the user which to install and provide the exact command.
 
-Verify the PNG: `file app_icon.png` -- should report 1024x1024 PNG.
+Verify the PNG: `file app_icon.png` (or `check_icons.py --size app_icon.png`) -- should report 1024x1024 PNG.
 
 Also convert adaptive/dark variants if generated:
 - `app_icon_foreground.png` (1024x1024, transparent background)
@@ -390,7 +390,17 @@ Apply icons for every detected platform. Run all applicable sections.
 
 After applying icons:
 
-1. **Check generated files exist** at expected paths for each platform.
+1. **Check generated files exist and have the right pixel sizes** with the bundled checker:
+   ```bash
+   python3 ~/.claude/skills/app-icon/scripts/check_icons.py <PROJECT_DIR>
+   ```
+   It reads PNG/ICO headers directly and verifies every iOS `Contents.json` entry (size x scale,
+   no alpha on the 1024 App Store icon), Android mipmap densities (48-192 px, adaptive layers
+   108-432 px) and adaptive XML references, web manifest icons vs declared sizes, `favicon.ico`,
+   `apple-touch-icon.png`, and any `icon-NNN.png` whose name states a size. It exits 1 on any
+   problem; fix and re-run. If the script is missing (the CLI installs only SKILL.md), download it
+   from https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/build/app-icon/scripts/check_icons.py
+   or check each file with `file <png>` / `sips -g pixelWidth -g pixelHeight <png>` against the size tables above.
 2. **Verify no build errors:**
    - Flutter: `flutter analyze`
    - React Native: `npx react-native doctor` or quick build check
