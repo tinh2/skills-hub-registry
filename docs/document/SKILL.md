@@ -1,7 +1,7 @@
 ---
 name: document
 description: "Audit your project's documentation health and identify gaps. Scans for README, changelog, API docs, ADRs, runbooks, onboarding guides, and diagrams. Triggers: you need a documentation audit, want to check doc coverage, find missing documentation, or assess documentation quality."
-version: "2.0.1"
+version: "2.1.0"
 category: docs
 platforms:
   - CLAUDE_CODE
@@ -22,6 +22,21 @@ PHASE 1: AUTO-DETECT PROJECT CONTEXT
 ============================================================
 
 Detect the project's tech stack and maturity level:
+
+Run the bundled inventory first; it does Phases 1-3 mechanically:
+
+```bash
+python3 ~/.claude/skills/document/scripts/doc_inventory.py [REPO_DIR] [--tier "Mature"] [--json]
+```
+
+It detects the stack, counts commits, checks for tests, CI, deploy and monitoring config, picks the
+maturity tier, finds every doc type in the checklists below with its last git change date, assigns
+PASS / STALE (90+ days) / MISSING / N/A per the scoring matrix, prints the coverage score and maps
+each gap to its sub-skill. It runs read-only git commands and never uses the network. You still judge
+whether a PASS doc actually matches the code and fill in quality notes. If the script is missing (the
+CLI installs only SKILL.md), download it to a file from
+https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/docs/document/scripts/doc_inventory.py
+or follow the steps by hand.
 
 Step 1.1 -- Tech Stack Detection
 
