@@ -1,7 +1,7 @@
 ---
 name: storage
-description: "Add file uploads and object storage to my app — set up AWS S3, Google Cloud Storage, Cloudflare R2, or Supabase Storage with presigned URLs, direct browser uploads, multipart chunked uploads, file type validation, lifecycle policies, CORS configuration, and CDN integration"
-version: "2.0.0"
+description: "Add file uploads and object storage to my app — set up AWS S3, Google Cloud Storage, Cloudflare R2, or Supabase Storage with presigned URLs, direct browser uploads, multipart chunked uploads, file type validation, lifecycle policies, CORS configuration, and CDN integration. Use when the user asks to add file uploads, image uploads or object storage, or mentions S3, R2, GCS, Supabase Storage or presigned URLs."
+version: "2.0.1"
 category: integration
 platforms:
   - CLAUDE_CODE

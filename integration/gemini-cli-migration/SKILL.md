@@ -1,7 +1,7 @@
 ---
 name: gemini-cli-migration
 description: "Migrate Gemini CLI workflows to a new AI coding tool (Claude Code, Antigravity CLI, or Codex CLI). Triggers: Gemini CLI free-tier access ends June 18 2026 or when switching AI coding CLIs."
-version: "1.0.2"
+version: "1.0.3"
 category: integration
 platforms:
   - CLAUDE_CODE
@@ -209,6 +209,15 @@ PHASE 5: VALIDATION
    ```
 
    Remaining matches that are documentation references (not command invocations) are acceptable. Update these to reflect the migration for accuracy.
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- New CLI not installed or `claude --version` fails: stop file rewrites, report the install command for the chosen tool, and leave the original Gemini invocations untouched.
+- Smoke test fails with an auth error: the user must log in to the new tool interactively; record this as a manual step rather than adding an API key to shell config.
+- Shell config fails to source after alias changes: comment out the new aliases (or restore from a `.gemini.bak` copy if one was made), then re-apply aliases one at a time.
+- `actionlint` reports errors in a rewritten workflow: revert that workflow file and list it in the report for manual migration.
 
 ============================================================
 PHASE 6: MIGRATION REPORT

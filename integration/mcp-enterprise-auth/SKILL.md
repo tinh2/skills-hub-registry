@@ -1,7 +1,7 @@
 ---
 name: mcp-enterprise-auth
-description: "Audit and configure enterprise-managed MCP authorization (EMA) for organizations using Okta and Claude Team/Enterprise. Inventories current connector state, generates Okta provisioning configuration, validates scope assignments by IdP group, and produces a per-connector access report. Works across Claude Chat, Claude Code, and Cowork."
-version: 1.0.0
+description: "Audit and configure enterprise-managed MCP authorization (EMA) for organizations using Okta and Claude Team/Enterprise. Inventories current connector state, generates Okta provisioning configuration, validates scope assignments by IdP group, and produces a per-connector access report. Works across Claude Chat, Claude Code, and Cowork. Use when the user asks to roll out MCP connectors through Okta, restrict connectors by IdP group, or audit who can access which Claude connector."
+version: 1.0.1
 category: integration
 platforms:
   - CLAUDE_CODE
@@ -182,6 +182,16 @@ NEXT STEPS
 4. Post-rollout: run Phase 3 validation with one test user before full deployment
 ──────────────────────────────────────────────────────────
 ```
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- No MCP config files found in Phase 1: ask the admin for an export of the connector list from the enterprise admin console instead of reporting zero connectors.
+- Token provenance check shows a non-Okta issuer, or group claims are missing after EMA is enabled: stop rollout, keep personal OAuth in place, and report the issuer and missing claims for IT to fix the Okta app's group claim mapping before retrying.
+- A connector shows "not connected" in one product but works in another: have the user sign out and back in to that product once; if it persists, record it as a cross-product gap in the report rather than re-provisioning.
+- The revocation test doesn't cut access on the next session: re-add the test user immediately, mark revocation UNVERIFIED as a security finding, and don't proceed to full deployment.
+- A read-only connector accepts a write in the scope check: delete the test artifact (e.g. the test Jira issue), flag it Critical, and narrow the scope in Okta before rollout.
 
 ============================================================
 STRICT RULES

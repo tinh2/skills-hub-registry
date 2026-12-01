@@ -1,7 +1,7 @@
 ---
 name: stripe
-description: "Add Stripe payments to my app — set up checkout sessions, payment intents, webhook handling with signature verification, subscription billing with plan management, customer portal, and idempotent event processing for any backend framework"
-version: "2.0.0"
+description: "Add Stripe payments to my app — set up checkout sessions, payment intents, webhook handling with signature verification, subscription billing with plan management, customer portal, and idempotent event processing for any backend framework. Use when the user asks to 'add payments', 'set up Stripe checkout', 'handle Stripe webhooks' or 'add subscriptions and a billing portal'."
+version: "2.0.1"
 category: integration
 platforms:
   - CLAUDE_CODE

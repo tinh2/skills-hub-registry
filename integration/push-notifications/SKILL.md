@@ -1,7 +1,7 @@
 ---
 name: push-notifications
-description: "Add push notifications to my app — set up FCM, APNs, or OneSignal for Flutter, React Native, Expo, or web with permission flows, foreground and background handlers, notification channels, topic subscriptions, deep link routing, and device token management"
-version: "2.0.0"
+description: "Add push notifications to my app — set up FCM, APNs, or OneSignal for Flutter, React Native, Expo, or web with permission flows, foreground and background handlers, notification channels, topic subscriptions, deep link routing, and device token management. Use when the user asks to 'add push notifications', 'set up FCM' or 'APNs', or reports notifications not arriving or not opening the right screen."
+version: "2.0.1"
 category: integration
 platforms:
   - CLAUDE_CODE

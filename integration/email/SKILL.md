@@ -1,7 +1,7 @@
 ---
 name: email
-description: "Add transactional email to my app — set up Resend, SendGrid, SES, Postmark, or Mailgun with HTML templates for welcome, password reset, and notification emails, delivery webhooks, bounce handling, and suppression lists"
-version: "2.0.0"
+description: "Add transactional email to my app — set up Resend, SendGrid, SES, Postmark, or Mailgun with HTML templates for welcome, password reset, and notification emails, delivery webhooks, bounce handling, and suppression lists. Use when the user asks to send welcome or password reset emails, add transactional email, or mentions Resend, SendGrid, SES, Postmark, or Mailgun."
+version: "2.0.1"
 category: integration
 platforms:
   - CLAUDE_CODE

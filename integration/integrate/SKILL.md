@@ -1,7 +1,7 @@
 ---
 name: integrate
-description: "Audit my project's third-party integrations or set up multiple at once — scans for payments, auth, email, push, analytics, storage, search, and realtime, calculates a production-readiness health score, identifies gaps, and chains sub-skills to fill them"
-version: "2.0.0"
+description: "Audit my project's third-party integrations or set up multiple at once — scans for payments, auth, email, push, analytics, storage, search, and realtime, calculates a production-readiness health score, identifies gaps, and chains sub-skills to fill them. Use when the user asks 'what integrations am I missing', 'is my Stripe/auth/email setup production-ready', or wants several third-party services set up at once."
+version: "2.0.1"
 category: integration
 platforms:
   - CLAUDE_CODE

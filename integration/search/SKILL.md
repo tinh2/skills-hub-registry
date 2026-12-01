@@ -1,7 +1,7 @@
 ---
 name: search
-description: "Add full-text search to my app — set up Algolia, Meilisearch, Typesense, or Elasticsearch with index configuration, typo tolerance, faceted filtering, real-time sync from database mutations, a search UI component with instant results, and a bulk reindex script"
-version: "2.0.0"
+description: "Add full-text search to my app — set up Algolia, Meilisearch, Typesense, or Elasticsearch with index configuration, typo tolerance, faceted filtering, real-time sync from database mutations, a search UI component with instant results, and a bulk reindex script. Use when the user asks to add a search bar or full-text search, or mentions Algolia, Meilisearch, Typesense, or Elasticsearch."
+version: "2.0.1"
 category: integration
 platforms:
   - CLAUDE_CODE

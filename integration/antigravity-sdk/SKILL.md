@@ -1,7 +1,7 @@
 ---
 name: antigravity-sdk
 description: "Scaffold, configure, and deploy custom AI agents with the Google Antigravity 2.0 SDK and agy CLI. Handles auth, AGENTS.md setup, skill installation, MCP server connections, parallel subagent workflows, and Managed Agents API calls. Use when the user wants to build or extend agents on the Antigravity 2.0 platform launched at Google I/O 2026."
-version: "1.0.1"
+version: "1.0.2"
 category: integration
 platforms:
   - CLAUDE_CODE
@@ -24,11 +24,15 @@ PHASE 1: INSTALL AND AUTHENTICATE
    If not installed, install the CLI:
 
    ```bash
-   # macOS / Linux
-   curl -fsSL https://antigravity.google/cli/install.sh | bash
+   # macOS / Linux: download, read the script, then run it
+   curl -fsSL https://antigravity.google/cli/install.sh -o agy-install.sh
+   less agy-install.sh
+   bash agy-install.sh && rm agy-install.sh
 
-   # Windows PowerShell
-   irm https://antigravity.google/cli/install.ps1 | iex
+   # Windows PowerShell: download, read the script, then run it
+   irm https://antigravity.google/cli/install.ps1 -OutFile agy-install.ps1
+   notepad agy-install.ps1
+   .\agy-install.ps1
    ```
 
 2. AUTHENTICATE

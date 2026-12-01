@@ -1,7 +1,7 @@
 ---
 name: acp-agent-setup
-description: "Configure your development environment for Agent Client Protocol (ACP) Spec 1.0 — registers Claude Code, Codex, Devin Local, and OpenCode as ACP peers in Devin Desktop, Zed, or any ACP-compatible editor. Sets default skill loadouts per agent, enables Spaces context sharing, and validates the integration end-to-end."
-version: 1.0.1
+description: "Configure your development environment for Agent Client Protocol (ACP) Spec 1.0 — registers Claude Code, Codex, Devin Local, and OpenCode as ACP peers in Devin Desktop, Zed, or any ACP-compatible editor. Sets default skill loadouts per agent, enables Spaces context sharing, and validates the integration end-to-end. Use when the user asks to set up ACP agents, register Claude Code or Codex in Zed or Devin Desktop, or mentions 'Agent Client Protocol' or 'ACP peers'."
+version: 1.0.2
 category: integration
 platforms:
   - CLAUDE_CODE

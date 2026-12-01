@@ -1,7 +1,7 @@
 ---
 name: x-mcp
-description: "Safely connect X (formerly Twitter) data to Claude Code, Codex, Cursor, or Windsurf through MCP. Preserve existing providers, compare the official self-hosted XMCP server with an opt-in hosted Xquik connection, disclose data flow, and run bounded tweet search, trend, competitor, or bookmark workflows."
-version: "2.0.0"
+description: "Safely connect X (formerly Twitter) data to Claude Code, Codex, Cursor, or Windsurf through MCP. Preserve existing providers, compare the official self-hosted XMCP server with an opt-in hosted Xquik connection, disclose data flow, and run bounded tweet search, trend, competitor, or bookmark workflows. Use when the user asks to connect X or Twitter to their coding agent, or mentions XMCP, Xquik, tweet search or bookmarks through MCP."
+version: "2.0.1"
 category: integration
 platforms:
   - CLAUDE_CODE

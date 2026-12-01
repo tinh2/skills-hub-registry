@@ -1,7 +1,7 @@
 ---
 name: codex-bedrock
-description: "Sets up and optimizes OpenAI Codex CLI + GPT-5.5 on Amazon Bedrock (GA June 2026), and newer GPT-6.x models where Bedrock lists them. Handles AWS credential wiring (API key or SDK chain), region selection, VPC endpoint isolation, Responses API migration, IDE integration (VS Code / JetBrains / Xcode), and per-token cost modeling. Run in any repo that uses Codex on AWS."
-version: 1.1.0
+description: "Sets up and optimizes OpenAI Codex CLI + GPT-5.5 on Amazon Bedrock (GA June 2026), and newer GPT-6.x models where Bedrock lists them. Handles AWS credential wiring (API key or SDK chain), region selection, VPC endpoint isolation, Responses API migration, IDE integration (VS Code / JetBrains / Xcode), and per-token cost modeling. Run in any repo that uses Codex on AWS. Use when the user asks to run Codex CLI on Bedrock, mentions GPT-5.5 on AWS, Bedrock credentials for Codex, or migrating Codex off the OpenAI API."
+version: 1.1.1
 category: integration
 platforms:
   - CLAUDE_CODE
@@ -45,7 +45,7 @@ PHASE 1: ENVIRONMENT DISCOVERY
 1. CHECK EXISTING AWS CREDENTIALS
    - Run `aws sts get-caller-identity` to verify active credentials
    - If it fails, check for AWS_BEARER_TOKEN_BEDROCK env var instead
-   - Inspect ~/.aws/credentials and ~/.aws/config for profile names
+   - List profile names with `aws configure list-profiles` (do not open or print credential files)
    - Check if running in EC2/ECS/Lambda (instance profile may be active)
    - Check for existing Codex config at ~/.codex/config.json or .codex/ in repo
 
@@ -58,7 +58,7 @@ PHASE 1: ENVIRONMENT DISCOVERY
 3. ASSESS NETWORK PATH
    - Check if VPC endpoint exists: `aws ec2 describe-vpc-endpoints --filters Name=service-name,Values=com.amazonaws.*.bedrock`
    - If no VPC endpoint found, recommend creating one (instructions in Phase 3)
-   - Check /etc/hosts and proxy env vars for any OpenAI endpoint overrides
+   - Check proxy env vars (HTTPS_PROXY, NO_PROXY) and resolve the Bedrock and OpenAI endpoints with `nslookup` to spot local overrides
 
 4. IDENTIFY EXISTING OPENAI USAGE
    - Grep for OPENAI_API_KEY, openai.com, /chat/completions, createCompletion

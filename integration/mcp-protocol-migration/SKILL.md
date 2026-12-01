@@ -1,7 +1,7 @@
 ---
 name: mcp-protocol-migration
-description: "Migrates an MCP server from the original session-oriented protocol to the 2026 stateless spec (finalising July 28, 2026). Upgrades tool schemas to JSON Schema 2020-12, adds cloud-native routing headers, hardens OAuth 2.0/OIDC wiring, and wires W3C Trace Context for observability. Works on TypeScript and Python MCP SDK projects."
-version: "1.0.0"
+description: "Migrates an MCP server from the original session-oriented protocol to the 2026 stateless spec (finalising July 28, 2026). Upgrades tool schemas to JSON Schema 2020-12, adds cloud-native routing headers, hardens OAuth 2.0/OIDC wiring, and wires W3C Trace Context for observability. Works on TypeScript and Python MCP SDK projects. Use when the user asks to upgrade an MCP server to the 2026 stateless spec, or mentions MCP session removal, JSON Schema 2020-12 tool schemas or MCP OAuth and tracing changes."
+version: "1.0.1"
 category: integration
 platforms:
   - CLAUDE_CODE

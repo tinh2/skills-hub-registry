@@ -1,7 +1,7 @@
 ---
 name: copilot-model-routing
-description: "Intelligent task-to-model routing for GitHub Copilot's multi-lab model picker (2026)."
-version: "1.1.0"
+description: "Intelligent task-to-model routing for GitHub Copilot's multi-lab model picker (2026). Use when the user asks which Copilot model to pick for a task, wants to cut Copilot premium request usage, or mentions 'Copilot model picker' or 'model routing'."
+version: "1.1.1"
 category: integration
 platforms:
   - CLAUDE_CODE
@@ -197,6 +197,18 @@ Red-team:   [ ] Download weights from Hugging Face
 ```
 
 ============================================================
+PHASE 5b: VERIFY BEFORE COMMITTING
+============================================================
+
+Check the artifacts before staging them:
+
+1. `.vscode/settings.json` parses as JSONC: open it in VS Code with no "Problems" entries, or strip `//` comments and run `python3 -m json.tool`. Pass = no parse error and existing keys preserved.
+2. Every task type in the TASK INVENTORY appears exactly once in the routing matrix, and no auth, payment, migration, or infrastructure row is routed to Kimi K2.7 Code.
+3. Each model named in the matrix is actually listed in the user's Copilot model picker (or flagged "confirm availability" in `docs/copilot-routing.md` if you can't see the picker).
+
+Only proceed to Phase 6 when all three pass.
+
+============================================================
 PHASE 6: COMMIT AND COMMUNICATE
 ============================================================
 
@@ -211,6 +223,15 @@ Post a summary to the team channel (Slack/Linear/GitHub Discussions):
 - Which task types are routed to Kimi K2.7 Code
 - How to enable it (admins) and how to select it (developers)
 - Pilot timeline and success criteria
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- A model or settings key (e.g. `github.copilot.chat.testGeneration.model`) isn't recognized by the installed VS Code/Copilot version: drop that key, keep `"auto"` as the default, and document the manual picker choice in `docs/copilot-routing.md` instead.
+- The repo has no clear task signals (tiny repo, no tests or CI): produce the matrix from the default rows above, mark volume/stakes as "assumed", and say so in the summary.
+- `git commit` fails (hooks, protected branch): fix what the hook reports or commit to a new branch and open a PR; never skip the hooks.
+- Org policy blocks Kimi K2.7 Code and the user isn't an admin: route those rows to Claude Sonnet 5.5 or Auto and leave the admin checklist as the hand-off.
 
 ============================================================
 STRICT RULES

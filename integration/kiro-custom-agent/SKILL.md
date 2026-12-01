@@ -1,7 +1,7 @@
 ---
 name: kiro-custom-agent
-description: "Design, configure, and iterate on custom Kiro agents using the 1.0 Markdown agent format. Covers tool-access tags (read | write | shell | web), capability-based permissions.yaml, Natural Language Hooks, and inline MCP server declarations. Produces production-ready .kiro/agents/*.md files ready to commit."
-version: "1.0.0"
+description: "Design, configure, and iterate on custom Kiro agents using the 1.0 Markdown agent format. Covers tool-access tags (read | write | shell | web), capability-based permissions.yaml, Natural Language Hooks, and inline MCP server declarations. Produces production-ready .kiro/agents/*.md files ready to commit. Use when the user asks to create or debug a Kiro agent, write .kiro/agents files, or set Kiro tool permissions or hooks."
+version: "1.0.1"
 category: integration
 platforms:
   - CLAUDE_CODE
@@ -15,6 +15,10 @@ tool surface, write the agent file and supporting config, then validate.
 
 TARGET TASK / AGENT DESCRIPTION:
 $ARGUMENTS
+
+Prerequisites: the Kiro IDE or CLI (1.0+, which reads `.kiro/agents/*.md`) and a git repo to
+write into. The package manager the agent's shell rules allow (npm or pnpm) must match the one in
+the repo's lockfile; any MCP server you declare must be installable on this machine.
 
 ============================================================
 PHASE 1: UNDERSTAND THE TASK AND SCOPE THE AGENT
@@ -181,6 +185,15 @@ PHASE 5: VALIDATE AND SELF-CHECK
    - What command or message triggers the agent
    - What the expected output is
    - What the acceptance criteria check
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- Kiro rejects the agent file (unknown tool tag, bad frontmatter): fix it to the four valid tags read/write/shell/web and re-validate; don't add tags the 1.0 format doesn't define.
+- A permissions rule is too narrow and the agent hits `prompt` on its normal commands: widen that one rule to the exact command glob seen, not to `capability: shell` allow-all.
+- A hook misfires or blocks normal work: set its `on_fail` back to `warn` (or remove it) and report the trigger condition that was unreliable.
+- An inline MCP server fails to start: remove the declaration from the agent, keep the rest, and tell the user the install command it needs.
 
 ============================================================
 OUTPUT

@@ -1,7 +1,7 @@
 ---
 name: north-mini-code
-description: "Wires Cohere's North Mini Code 1.0 (30B MoE, Apache 2.0) into your coding workflow: detects your hardware tier, selects the right quantization (BF16 / FP8 / W4A16), starts a vLLM or TGI server, configures OpenCode or Claude Code to route through it, and sets token-limit guardrails."
-version: "1.0.1"
+description: "Wires Cohere's North Mini Code 1.0 (30B MoE, Apache 2.0) into your coding workflow: detects your hardware tier, selects the right quantization (BF16 / FP8 / W4A16), starts a vLLM or TGI server, configures OpenCode or Claude Code to route through it, and sets token-limit guardrails. Use when the user wants to run North Mini Code locally, asks 'serve a local coding model with vLLM', or 'point Claude Code or OpenCode at a self-hosted model'."
+version: "1.0.2"
 category: integration
 platforms:
   - CLAUDE_CODE

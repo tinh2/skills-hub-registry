@@ -1,7 +1,7 @@
 ---
 name: figma-mcp
-description: "Connect the Figma Dev Mode MCP server to your AI coding agent and implement designs against your real component library. Covers MCP setup, Code Connect annotation, design-to-code implementation, and design token sync — all in one autonomous workflow."
-version: "1.0.0"
+description: "Connect the Figma Dev Mode MCP server to your AI coding agent and implement designs against your real component library. Covers MCP setup, Code Connect annotation, design-to-code implementation, and design token sync — all in one autonomous workflow. Use when the user shares a Figma link to implement, asks to connect the Figma MCP server, or mentions Code Connect or syncing Figma tokens."
+version: "1.0.1"
 category: integration
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: realtime
-description: "Add realtime features to my app — set up WebSockets or SSE with Socket.io, Pusher, Ably, Supabase Realtime, or Firebase using channels, presence tracking, typing indicators, reconnection with exponential backoff, offline message queuing, and rate limiting"
-version: "2.0.0"
+description: "Add realtime features to my app — set up WebSockets or SSE with Socket.io, Pusher, Ably, Supabase Realtime, or Firebase using channels, presence tracking, typing indicators, reconnection with exponential backoff, offline message queuing, and rate limiting. Use when the user asks for live updates, chat, presence, or typing indicators, or mentions WebSockets, SSE, Socket.io, Pusher, or Supabase Realtime."
+version: "2.0.1"
 category: integration
 platforms:
   - CLAUDE_CODE

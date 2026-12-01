@@ -1,7 +1,7 @@
 ---
 name: kiro-headless-ci
-description: "Wire Kiro CLI into CI/CD pipelines using headless mode. Generates GitHub Actions workflows, custom agent definition files, and .kiro/skills/ slash-command skills for automated code review, dependency audits, doc generation, and PR summaries — no browser or interactive terminal required."
-version: "1.0.0"
+description: "Wire Kiro CLI into CI/CD pipelines using headless mode. Generates GitHub Actions workflows, custom agent definition files, and .kiro/skills/ slash-command skills for automated code review, dependency audits, doc generation, and PR summaries — no browser or interactive terminal required. Use when the user wants Kiro to run in GitHub Actions or another CI, asks for automated AI PR review or dependency audits in CI, or mentions Kiro headless mode."
+version: "1.0.1"
 category: integration
 platforms:
   - CLAUDE_CODE
@@ -311,6 +311,15 @@ PHASE 6: VALIDATION
    git diff --cached --stat
    git diff --cached | grep -i "api_key\|secret\|password\|token" && echo "WARNING: secret pattern found" || echo "No secrets detected"
    ```
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- `kiro --version` fails: the CLI is not installed in this environment; still generate the files, keep the install step in the workflow, and report that the dry run was skipped.
+- yamllint or JSON parse fails: fix the reported line and re-run the same lint command until it passes; do not commit a workflow that does not parse.
+- The secret grep matches: inspect the match; if it is a real key, unstage the file, remove the value, and reference `${{ secrets.KIRO_API_KEY }}` instead.
+- Existing `.kiro/agents/` or workflow files conflict with the ones you would create: write the new file with a `-ci` suffix and list the conflict in the summary instead of overwriting.
 
 ============================================================
 OUTPUT SUMMARY

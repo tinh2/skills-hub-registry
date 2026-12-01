@@ -1,7 +1,7 @@
 ---
 name: opencode-model-router
-description: "Sets up and optimises an OpenCode terminal-agent project: installs the CLI, configures multi-provider routing (Claude for hard tasks, Qwen/open-weight for fast tasks, Ollama for offline/air-gap), wires LSP servers for your stack, and enforces a spending-cap policy."
-version: "1.0.2"
+description: "Sets up and optimises an OpenCode terminal-agent project: installs the CLI, configures multi-provider routing (Claude for hard tasks, Qwen/open-weight for fast tasks, Ollama for offline/air-gap), wires LSP servers for your stack, and enforces a spending-cap policy. Use when the user asks to set up OpenCode, route tasks between Claude and cheaper or local models, or mentions an OpenCode spending cap or Ollama offline mode."
+version: "1.0.3"
 category: integration
 platforms:
   - CLAUDE_CODE
