@@ -1,7 +1,7 @@
 ---
 name: broken-links
 description: "Scan a codebase for broken links — dead URLs in Markdown/HTML, broken file references, invalid import paths, stale anchor links, and broken cross-doc references — then auto-fix what it can: replace dead URLs with Wayback Machine archives, update moved file paths via git history. Use when the user asks to check for broken links, dead URLs, stale anchors, or bad import paths in docs or code, or before publishing documentation."
-version: "1.1.2"
+version: "1.2.0"
 category: qa
 platforms:
   - CLAUDE_CODE
@@ -69,7 +69,22 @@ Link types: {enabled types}
 PHASE 2: LINK EXTRACTION
 ============================================================
 
-Extract all links and references from scanned files. For each link, record:
+Run the bundled checker first. It does the extraction and local resolution for Markdown links,
+reference definitions, HTML href/src/srcset, same- and cross-file anchors (GitHub heading slugs
+and id attributes), and relative or tsconfig-aliased JS/TS imports, with closest-match suggestions:
+
+```bash
+python3 ~/.claude/skills/broken-links/scripts/check_links.py <PATH> --include-external [--json]
+```
+
+Statuses map directly to Phase 3: EXISTS, FILE_MISSING, ANCHOR_MISSING, BROKEN (imports) and
+UNCHECKED (external URLs; it never fetches). It exits 1 while anything is broken. Use the patterns
+below for what it does not cover (Python/Go/Rust/Dart imports, native platform references, config
+paths). If the script is missing (the CLI installs only SKILL.md), download it from
+https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/qa/broken-links/scripts/check_links.py
+or extract by hand with the patterns below.
+
+For each link, record:
 - Source file and line number
 - Link type (url, anchor, cross-doc, import, asset, config-ref)
 - Target (the URL, path, or reference)
