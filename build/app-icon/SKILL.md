@@ -1,7 +1,7 @@
 ---
 name: app-icon
 description: Generates professional app icons and applies them to any project. Triggers on mentions of icon, logo, branding, launcher icon, favicon, app icon, PWA icon, splash icon, or store listing graphics. Supports Flutter, React Native, native iOS/Android, web apps, Electron, macOS, and Windows.
-version: "2.1.0"
+version: "2.1.1"
 category: build
 platforms:
   - CLAUDE_CODE
@@ -24,8 +24,6 @@ The user provides one or more of:
 6. A request to use AI image generation (DALL-E, etc.) instead of SVG.
 
 If no explicit description is provided, infer the app's purpose, name, and brand colors from the project files (see platform detection below).
-
----
 
 ## PHASE 0: PLATFORM DETECTION
 
@@ -54,8 +52,6 @@ Also scan for brand context:
 - **Native iOS:** `Info.plist` (bundle name), `*.xcassets`
 - **Native Android:** `AndroidManifest.xml`, `res/values/colors.xml`, `res/values/strings.xml`
 - **Any:** `README.md`, `.env` (app name vars), existing icon files
-
----
 
 ## PHASE 1: ICON CONCEPT
 
@@ -105,8 +101,6 @@ Present the concept before generating:
 - **Style:** [flat / semi-flat / gradient]
 - **Composition:** [brief layout description]
 - **Dark mode variant:** [how the icon adapts for dark mode, if applicable]
-
----
 
 ## PHASE 2: GENERATE THE ICON
 
@@ -187,35 +181,7 @@ Save to the appropriate assets directory based on platform:
 
 Convert to 1024x1024 PNG. Try these in order of preference:
 
-**Option A -- rsvg-convert (best quality):**
-```bash
-rsvg-convert -w 1024 -h 1024 app_icon.svg -o app_icon.png
-```
-
-**Option B -- ImageMagick:**
-```bash
-magick -background none -size 1024x1024 app_icon.svg app_icon.png
-# or older ImageMagick:
-convert -background none -size 1024x1024 app_icon.svg app_icon.png
-```
-
-**Option C -- Inkscape CLI:**
-```bash
-inkscape --export-type=png --export-width=1024 --export-height=1024 app_icon.svg -o app_icon.png
-```
-
-**Option D -- Python cairosvg:**
-```bash
-python3 -c "import cairosvg; cairosvg.svg2png(url='app_icon.svg', write_to='app_icon.png', output_width=1024, output_height=1024)"
-```
-
-**Option E -- Chrome/Chromium headless:**
-Create a minimal HTML wrapper and screenshot at 1024x1024.
-
-**Option F -- sips (macOS only, limited SVG support):**
-```bash
-sips -s format png --resampleWidth 1024 app_icon.svg --out app_icon.png
-```
+Options in order of preference: A rsvg-convert, B ImageMagick (`magick` or older `convert`), C Inkscape CLI, D Python cairosvg, E headless Chrome screenshot of an HTML wrapper, F `sips` (macOS, limited SVG support). Exact commands are in `references/svg-to-png.md` (fallback: download https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/build/app-icon/references/svg-to-png.md to a file and read it).
 
 Try each in order. If none work, tell the user which to install and provide the exact command.
 
@@ -225,8 +191,6 @@ Also convert adaptive/dark variants if generated:
 - `app_icon_foreground.png` (1024x1024, transparent background)
 - `app_icon_dark.png` (1024x1024)
 - `app_icon_tinted.png` (1024x1024, transparent background)
-
----
 
 ## PHASE 3: APPLY ICONS PER PLATFORM
 
@@ -256,135 +220,9 @@ Apply icons for every detected platform. Run all applicable sections.
 3. Run: `flutter pub get && dart run flutter_launcher_icons`
 4. Verify generated files in `android/app/src/main/res/mipmap-*/` and `ios/Runner/Assets.xcassets/AppIcon.appiconset/`.
 
-### 3B -- React Native
+### 3B-3H -- Other Platforms
 
-1. Generate required sizes. Android needs mipmap densities, iOS needs asset catalog sizes.
-2. **Android:** Generate and place PNGs in `android/app/src/main/res/`:
-   - `mipmap-mdpi/ic_launcher.png` (48x48)
-   - `mipmap-hdpi/ic_launcher.png` (72x72)
-   - `mipmap-xhdpi/ic_launcher.png` (96x96)
-   - `mipmap-xxhdpi/ic_launcher.png` (144x144)
-   - `mipmap-xxxhdpi/ic_launcher.png` (192x192)
-   For adaptive icons, also generate `ic_launcher_foreground.png` at each density and create `mipmap-anydpi-v26/ic_launcher.xml`.
-3. **iOS:** Generate and place PNGs in `ios/<AppName>/Images.xcassets/AppIcon.appiconset/`:
-   - 1024x1024 (App Store), 180x180 (60pt@3x), 120x120 (60pt@2x, 40pt@3x), 87x87 (29pt@3x), 80x80 (40pt@2x), 76x76 (76pt@1x), 152x152 (76pt@2x), 167x167 (83.5pt@2x), 58x58 (29pt@2x), 40x40 (20pt@2x), 60x60 (20pt@3x)
-   Update `Contents.json` to reference the new files.
-4. Alternatively, use `react-native-bootsplash` or `@bam.tech/react-native-make` if already in the project.
-
-### 3C -- Native iOS (Xcode Asset Catalog)
-
-1. Locate the `.xcassets/AppIcon.appiconset/` directory.
-2. Generate all required icon sizes (see iOS sizes above).
-3. Update `Contents.json` with the correct filenames and size specs.
-4. For iOS 18+ dark mode support, add dark and tinted variants to the asset catalog:
-   ```json
-   {
-     "appearances": [{ "appearance": "luminosity", "value": "dark" }],
-     "filename": "icon_dark_1024.png",
-     "idiom": "universal",
-     "platform": "ios",
-     "size": "1024x1024"
-   }
-   ```
-
-### 3D -- Native Android (Mipmap Resources)
-
-1. Generate PNGs at all densities (see sizes in 3B).
-2. Place in `app/src/main/res/mipmap-*/`.
-3. For adaptive icons (API 26+), create:
-   - `mipmap-anydpi-v26/ic_launcher.xml`:
-     ```xml
-     <?xml version="1.0" encoding="utf-8"?>
-     <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-       <background android:drawable="@color/ic_launcher_background"/>
-       <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
-     </adaptive-icon>
-     ```
-   - `values/ic_launcher_background.xml` with the background color.
-   - Foreground PNGs at each density in `mipmap-*/ic_launcher_foreground.png`.
-
-### 3E -- Web App (Favicon + PWA)
-
-1. Generate from the 1024x1024 source:
-   - `favicon.ico` (multi-size: 16x16, 32x32, 48x48) -- use ImageMagick:
-     ```bash
-     magick app_icon.png -resize 16x16 icon-16.png
-     magick app_icon.png -resize 32x32 icon-32.png
-     magick app_icon.png -resize 48x48 icon-48.png
-     magick icon-16.png icon-32.png icon-48.png favicon.ico
-     ```
-   - `icon-192.png` (192x192, for PWA manifest)
-   - `icon-512.png` (512x512, for PWA manifest)
-   - `apple-touch-icon.png` (180x180)
-2. Place in `public/` (or project web root).
-3. Update `index.html` `<head>`:
-   ```html
-   <link rel="icon" href="/favicon.ico" sizes="48x48">
-   <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
-   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-   ```
-4. Update `manifest.json` / `site.webmanifest` if it exists:
-   ```json
-   {
-     "icons": [
-       { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
-       { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
-     ]
-   }
-   ```
-
-### 3F -- Electron
-
-1. Generate platform-specific icon files:
-   - **macOS:** `icon.icns` (use `iconutil` on macOS or `png2icns`):
-     ```bash
-     mkdir icon.iconset
-     sips -z 16 16 app_icon.png --out icon.iconset/icon_16x16.png
-     sips -z 32 32 app_icon.png --out icon.iconset/icon_16x16@2x.png
-     sips -z 32 32 app_icon.png --out icon.iconset/icon_32x32.png
-     sips -z 64 64 app_icon.png --out icon.iconset/icon_32x32@2x.png
-     sips -z 128 128 app_icon.png --out icon.iconset/icon_128x128.png
-     sips -z 256 256 app_icon.png --out icon.iconset/icon_128x128@2x.png
-     sips -z 256 256 app_icon.png --out icon.iconset/icon_256x256.png
-     sips -z 512 512 app_icon.png --out icon.iconset/icon_256x256@2x.png
-     sips -z 512 512 app_icon.png --out icon.iconset/icon_512x512.png
-     sips -z 1024 1024 app_icon.png --out icon.iconset/icon_512x512@2x.png
-     iconutil -c icns icon.iconset -o build/icon.icns
-     ```
-   - **Windows:** `icon.ico` (multi-resolution, 256x256 max):
-     ```bash
-     magick app_icon.png -resize 256x256 -define icon:auto-resize=256,128,64,48,32,16 build/icon.ico
-     ```
-   - **Linux:** `icon.png` (512x512)
-2. Place in `build/` directory.
-3. Reference in Electron's `main.js` / `electron-builder` config:
-   ```json
-   {
-     "build": {
-       "icon": "build/icon"
-     }
-   }
-   ```
-4. Alternatively, use `electron-icon-builder` if available:
-   ```bash
-   npx electron-icon-builder --input=app_icon.png --output=build/
-   ```
-
-### 3G -- Tauri
-
-1. Use the Tauri icon command:
-   ```bash
-   npx tauri icon app_icon.png
-   ```
-   This generates all platform icons automatically in `src-tauri/icons/`.
-
-### 3H -- Windows (.NET / Generic)
-
-1. Generate `icon.ico` with multiple sizes (see Electron Windows section).
-2. Place in project root or resources directory.
-3. Reference in `.csproj` or resource file as appropriate.
-
----
+For React Native (3B), native iOS asset catalogs (3C), native Android mipmaps (3D), web favicon + PWA manifest (3E), Electron (3F), Tauri (3G) and Windows (3H), read `references/platforms.md` before applying; it has the exact file lists, sizes, densities and commands for each (fallback: download https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/build/app-icon/references/platforms.md to a file and read it). Always resize from the 1024x1024 source.
 
 ## PHASE 4: VERIFY
 
@@ -407,8 +245,6 @@ After applying icons:
    - Web: verify `index.html` references are correct
    - Native: check Xcode/Gradle project parses correctly
 3. **Warn if overwriting:** If the project already has a custom icon (not a default/placeholder), warn the user before overwriting and ask for confirmation.
-
----
 
 ## PHASE 5: REPORT
 
@@ -442,8 +278,6 @@ It represents [what the symbol conveys about the app].
 - To change the icon, run `/app-icon` again with different preferences.
 ```
 
----
-
 ## STRICT RULES
 
 - The SVG must be production quality -- no rough shapes, no placeholders.
@@ -459,10 +293,7 @@ It represents [what the symbol conveys about the app].
 - For cross-platform projects (Flutter, React Native), handle all target platforms in a single run.
 - When resizing PNGs for different densities, always resize from the 1024x1024 source -- never upscale from a smaller version.
 
-
-============================================================
-SELF-HEALING VALIDATION (max 3 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 3 iterations)
 
 After completing the main phases, validate your work:
 
@@ -478,18 +309,9 @@ IF STILL FAILING after 3 iterations:
 - Include the error output in the final report
 - Flag for manual intervention
 
+## SELF-EVOLUTION TELEMETRY
 
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
-
-After producing output, record execution metadata for the /evolve pipeline.
-
-Check if a project memory directory exists:
-- Look for the project path in `~/.claude/projects/`
-- If found, append to `skill-telemetry.md` in that memory directory
-
-Entry format:
+If a memory directory for this project exists under `~/.claude/projects/`, append this entry to its `skill-telemetry.md` for the /evolve pipeline (skip silently otherwise):
 ```
 ### /app-icon — {{YYYY-MM-DD}}
 - Outcome: {{SUCCESS | PARTIAL | FAILED}}
@@ -498,6 +320,3 @@ Entry format:
 - Bottleneck: {{phase that struggled or "none"}}
 - Suggestion: {{one-line improvement idea for /evolve, or "none"}}
 ```
-
-Only log if the memory directory exists. Skip silently if not found.
-Keep entries concise — /evolve will parse these for skill improvement signals.
