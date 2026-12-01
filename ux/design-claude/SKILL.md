@@ -1,7 +1,7 @@
 ---
 name: design-claude
 description: "HTML-first hi-fi design skill: interactive prototypes, slide decks, animation demos, design variant exploration, visual direction advising, and expert critique. Triggers: make a prototype, design demo, interactive prototype, HTML presentation, animation demo."
-version: "1.1.0"
+version: "1.1.1"
 category: ux
 platforms: [CLAUDE_CODE]
 ---
@@ -269,10 +269,10 @@ By priority:
 
 ### Color Palette
 
-- Primary: #XXXXXX <source note>
-- Background: #XXXXXX
-- Ink: #XXXXXX
-- Accent: #XXXXXX
+- Primary: #RRGGBB <source note>
+- Background: #RRGGBB
+- Ink: #RRGGBB
+- Accent: #RRGGBB
 - Prohibited colors: <brand explicitly avoids these color families>
 
 ### Typography

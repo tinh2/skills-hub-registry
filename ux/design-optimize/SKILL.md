@@ -1,7 +1,7 @@
 ---
 name: design-optimize
-description: "Autonomous performance optimization for interfaces — content-visibility, CSS containment, scroll-driven animations replacing JS, view transitions replacing SPA transitions, image optimization, and bundle trimming.."
-version: "1.0.1"
+description: "Autonomous performance optimization for interfaces — content-visibility, CSS containment, scroll-driven animations replacing JS, view transitions replacing SPA transitions, image optimization, and bundle trimming. Use when the user reports a slow or janky interface, asks to improve Lighthouse or Core Web Vitals scores, or wants to replace JS animations with CSS."
+version: "1.0.2"
 category: ux
 platforms:
   - CLAUDE_CODE

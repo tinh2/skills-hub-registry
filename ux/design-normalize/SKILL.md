@@ -1,7 +1,7 @@
 ---
 name: design-normalize
-description: "Normalize a codebase to its design system — replace hardcoded values with tokens, enforce consistent component usage, align spacing/typography/color with the established system.."
-version: "1.0.1"
+description: "Normalize a codebase to its design system — replace hardcoded values with tokens, enforce consistent component usage, align spacing/typography/color with the established system. Use when the user asks to replace hardcoded colors or spacing with tokens, says 'make the UI consistent', or mentions design system drift."
+version: "1.0.2"
 category: ux
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: design-amplify
-description: "Amplify safe, boring designs into visually confident interfaces. Increases contrast, adds dramatic typography, introduces bold color, and creates visual tension. Makes designs impossible to ignore."
-version: "1.0.0"
+description: "Amplify safe, boring designs into visually confident interfaces. Increases contrast, adds dramatic typography, introduces bold color, and creates visual tension. Makes designs impossible to ignore. Use when the user says a UI looks bland, generic, or forgettable, or asks to make a design bolder, more striking, or higher contrast."
+version: "1.0.1"
 category: ux
 platforms:
   - CLAUDE_CODE
@@ -414,6 +414,15 @@ After all changes are applied:
 5. **Dark mode check**: If dark mode exists, verify amplified colors work in both modes.
 6. **Build check**: Run the build command to verify no compile errors.
 7. If any issue is found, fix it immediately before reporting.
+
+---
+
+## If a step fails
+
+- **Amplified color fails WCAG AA**: darken/lighten it in oklch (change L only, keep hue and chroma) until text reaches 4.5:1; if the brand hue cannot reach it, use it for large display text or non-text accents only.
+- **Build breaks after token changes**: revert the last token file edit, re-run the build, then reapply one token group at a time to find the bad value.
+- **No central theme or token file exists**: amplify only the hero section and primary buttons in place, and list "introduce tokens" under remaining recommendations instead of rewriting every component.
+- **Heading overflows at 320px**: lower the `clamp()` minimum, not the maximum, so the desktop drama is kept.
 
 ---
 

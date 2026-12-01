@@ -1,7 +1,7 @@
 ---
 name: design-sync
-description: "Orchestrates the Claude Design ↔ Claude Code /design-sync handoff loop — imports your design system into the active project, validates generated UI components against design tokens, and round-trips edits back to Claude Design so prototypes always start from real components rather than approximations."
-version: "1.0.0"
+description: "Orchestrates the Claude Design ↔ Claude Code /design-sync handoff loop — imports your design system into the active project, validates generated UI components against design tokens, and round-trips edits back to Claude Design so prototypes always start from real components rather than approximations. Use when the user runs /design-sync, asks to import a Claude Design system into code, or wants generated components checked against design tokens."
+version: "1.0.1"
 category: ux
 platforms:
   - CLAUDE_CODE

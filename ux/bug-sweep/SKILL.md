@@ -1,7 +1,7 @@
 ---
 name: bug-sweep
-description: "Methodically walks a running app — every public route, every interactive control, every state (empty/loading/error/auth/un-auth) — to find real bugs, then root-causes, fixes, adds a regression test, and verifies each one before moving to the next.."
-version: "1.0.1"
+description: "Methodically walks a running app — every public route, every interactive control, every state (empty/loading/error/auth/un-auth) — to find real bugs, then root-causes, fixes, adds a regression test, and verifies each one before moving to the next. Use when the user asks to 'find bugs in the app', 'sweep for regressions', 'audit user flows', or reports broken buttons, forms, or links in a running app."
+version: "1.0.2"
 category: ux
 platforms:
   - CLAUDE_CODE
@@ -13,6 +13,8 @@ TARGET:
 $ARGUMENTS
 
 If `$ARGUMENTS` is empty, sweep the entire app. If a route, component, or area is provided, scope the sweep to that surface.
+
+PREREQUISITES: Node.js with the project's package manager (`pnpm`, `npm`, or `bun`) installed and dependencies already installed (`pnpm install` done), `git`, and `curl`. Playwright (`npx playwright install chromium`) is needed for the interactive walk in Phase 2; without it the sweep runs curl-only. Any database or env file the dev server needs must already be in place.
 
 ============================================================
 === PRE-FLIGHT ===

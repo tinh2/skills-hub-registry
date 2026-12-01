@@ -1,7 +1,7 @@
 ---
 name: design-simplify
-description: "Strip interfaces to their essence — remove unnecessary complexity, reduce visual noise, simplify navigation, and eliminate redundant UI elements. Great design is simple, powerful, and clean."
-version: "1.0.0"
+description: "Strip interfaces to their essence — remove unnecessary complexity, reduce visual noise, simplify navigation, and eliminate redundant UI elements. Great design is simple, powerful, and clean. Use when the user says a UI feels cluttered, busy, or overwhelming, or asks to declutter screens, reduce visual noise, or simplify navigation or forms."
+version: "1.0.1"
 category: ux
 platforms:
   - CLAUDE_CODE
@@ -365,6 +365,15 @@ After all changes are applied:
 5. **Dead code cleanup**: Remove any CSS classes/styles no longer referenced after simplification.
 6. **Build check**: Run the build command to verify no compile errors.
 7. If any issue is found, fix it immediately before reporting.
+
+---
+
+## If a step fails
+
+- **A removed control had no other path to its action**: restore it, then try consolidating it into an overflow menu or the destination screen instead.
+- **Tests fail on removed elements**: if a test asserts on purely decorative markup, update the selector; if it covers a user action, the removal was wrong; revert it.
+- **Color consolidation drops contrast below 4.5:1**: map that use to the next darker/lighter token instead of the nearest one.
+- **Build breaks after deleting unused CSS**: the class is referenced dynamically (string concatenation, CMS content); restore it and note it rather than deleting further.
 
 ---
 

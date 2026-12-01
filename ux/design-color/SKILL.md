@@ -1,7 +1,7 @@
 ---
 name: design-color
-description: "Add strategic color to monochromatic or dull interfaces using oklch for perceptually uniform palettes. Generates harmonious color systems with automatic light/dark variants and accessible contrast ratios."
-version: "1.0.0"
+description: "Add strategic color to monochromatic or dull interfaces using oklch for perceptually uniform palettes. Generates harmonious color systems with automatic light/dark variants and accessible contrast ratios. Use when the user says the UI looks 'bland', 'gray', or 'washed out', asks for a color palette or accent colors, or wants oklch light/dark color tokens."
+version: "1.0.1"
 category: ux
 platforms:
   - CLAUDE_CODE
@@ -389,6 +389,15 @@ After all changes are applied:
 5. **Consistency check**: Verify semantic colors are used consistently (all errors use --error, not random reds).
 6. **Build check**: Run the build command to verify no compile errors from color changes.
 7. If any issue is found, fix it immediately before reporting.
+
+---
+
+## If a step fails
+
+- **Target browsers lack oklch / color-mix() / relative color syntax** (e.g. Safari < 16.4 in the browserslist): emit hex or rgb fallbacks for each token first, then the oklch value in an `@supports (color: oklch(0 0 0))` block.
+- **A brand hue can't reach 4.5:1 contrast at the needed lightness**: keep the hue for fills and borders only, and use a darker (light mode) or lighter (dark mode) step of the same hue for text; never ship a failing text pair.
+- **The build breaks after migration** (Tailwind config or Flutter `ColorScheme` type errors): revert that file to its pre-change state, migrate it again one token group at a time, and rebuild after each group.
+- **Colors come from a design tool or CMS you can't edit**: leave those values alone, list them in the summary as "external, not migrated", and stop rather than overriding them in CSS.
 
 ---
 

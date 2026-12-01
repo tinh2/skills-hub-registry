@@ -1,7 +1,7 @@
 ---
 name: design-audit
 description: "Read-only design quality audit (WCAG 2.2 accessibility, performance, theming, responsive, anti-patterns) with scored, prioritized fixes. Triggers: 'audit design', 'check accessibility', 'a11y audit', 'design review', 'UI quality check'."
-version: "1.1.0"
+version: "1.1.1"
 category: ux
 platforms:
   - CLAUDE_CODE
@@ -12,6 +12,10 @@ Audit the UI of this codebase and produce a scored, prioritized report. This is 
 ## Input
 
 `$ARGUMENTS` (optional): a focus area (`accessibility`/`a11y`, `performance`, `theming`, `responsive`/`mobile`, `anti-patterns`, `modern`) or a file/directory path. With a focus, go deep there and still do a lighter pass on the other categories. Without one, audit everything.
+
+## Prerequisites
+
+Read access to the UI source is all that's required. Tool-backed checks are optional and used only if already installed: axe-core (`@axe-core/cli` or a Playwright axe integration) and Lighthouse need Node.js plus a running dev server URL; `flutter analyze` needs the Flutter SDK. If a tool is missing, fall back to code inspection and mark those findings "inspected, not measured".
 
 ## Approach
 

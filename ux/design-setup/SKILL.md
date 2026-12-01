@@ -1,7 +1,7 @@
 ---
 name: design-setup
-description: "One-time autonomous design context discovery. Scans the codebase to extract design tokens, typography, colors, spacing, brand patterns, and tech stack, then writes a Design Context section to CLAUDE.md.."
-version: "1.0.1"
+description: "One-time autonomous design context discovery. Scans the codebase to extract design tokens, typography, colors, spacing, brand patterns, and tech stack, then writes a Design Context section to CLAUDE.md. Use when starting design work in an unfamiliar repo, before other design skills run, or when the user asks to 'capture our design system in CLAUDE.md'."
+version: "1.0.2"
 category: ux
 platforms:
   - CLAUDE_CODE

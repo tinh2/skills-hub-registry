@@ -1,7 +1,7 @@
 ---
 name: design-extract
-description: "Extracts a complete design system from a screenshot, live URL, or existing app codebase — palette, type scale, spacing, radii, shadows, component inventory — normalized into deduplicated tokens and emitted in the target stack's format (CSS custom properties, Tailwind, Flutter ThemeData)."
-version: "2.0.1"
+description: "Extracts a complete design system from a screenshot, live URL, or existing app codebase — palette, type scale, spacing, radii, shadows, component inventory — normalized into deduplicated tokens and emitted in the target stack's format (CSS custom properties, Tailwind, Flutter ThemeData). Use when the user wants to pull design tokens out of a screenshot, website, or existing app, or asks to recreate or formalize another product's look as a theme."
+version: "2.0.2"
 category: ux
 platforms:
   - CLAUDE_CODE

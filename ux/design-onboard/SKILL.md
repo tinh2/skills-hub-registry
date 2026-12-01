@@ -1,7 +1,7 @@
 ---
 name: design-onboard
-description: "Design or improve onboarding flows, empty states, and first-time experiences. Progressive disclosure over feature dumps. Contextual guidance over tutorials. Makes users successful in minutes."
-version: "1.0.0"
+description: "Design or improve onboarding flows, empty states, and first-time experiences. Progressive disclosure over feature dumps. Contextual guidance over tutorials. Makes users successful in minutes. Use when the user asks to design or fix onboarding, first-run experience, or empty states, or says new users get lost or drop off after signup."
+version: "1.0.1"
 category: ux
 platforms:
   - CLAUDE_CODE
@@ -20,18 +20,22 @@ $ARGUMENTS (optional). If provided, focus on specific flows (e.g., "signup flow"
 ## PHASE 1: PRODUCT UNDERSTANDING
 
 ### 1.1 Detect Stack and Platform
+
 - Read package.json, pubspec.yaml, build.gradle, Podfile, Cargo.toml, etc.
 - Identify: web framework, mobile platform, routing library, state management, auth provider.
 - Find the entry point: main app component, main.dart, App.swift, MainActivity.kt.
 
 ### 1.2 Map the User Journey
+
 - Trace the flow from first visit/launch to the product's "aha moment."
 - Identify: landing page or splash screen, signup/login flow, first authenticated screen, first meaningful action.
 - Catalog every screen the user sees before they get value from the product.
 - Count the steps. If it's more than 3 screens before value, flag it.
 
 ### 1.3 Identify the Aha Moment
+
 Every product has one moment where the user "gets it":
+
 - **Task manager**: creating and completing their first task
 - **Social app**: seeing their first feed content
 - **Analytics tool**: seeing their first dashboard with data
@@ -41,7 +45,9 @@ Every product has one moment where the user "gets it":
 Identify this moment. Everything in onboarding exists to get the user there faster.
 
 ### 1.4 Audit Existing Onboarding
+
 Look for:
+
 - Welcome screens, intro carousels, feature tours
 - Empty state components, placeholder content
 - Tutorial overlays, coach marks, tooltips
@@ -54,20 +60,23 @@ Look for:
 ## PHASE 2: GAP ANALYSIS
 
 ### 2.1 First-Launch Experience
+
 **Check for these gaps:**
 
-| Gap | Symptom | Fix |
-|-----|---------|-----|
-| Cold start | User sees empty dashboard with no guidance | Add empty state with CTA |
-| Feature dump | All features shown at once on first screen | Progressive disclosure |
-| No context | Permission requested without explaining why | Pre-permission screen |
-| Dead end | User completes signup but doesn't know what to do next | Post-signup nudge |
-| Overwhelming form | 10+ fields on signup | Split into steps, defer optional fields |
-| No social proof | New user has no confidence the product works | Show sample data or testimonials |
-| Stale onboarding | Tour shows features that have changed | Update or remove |
+| Gap               | Symptom                                                | Fix                                     |
+| ----------------- | ------------------------------------------------------ | --------------------------------------- |
+| Cold start        | User sees empty dashboard with no guidance             | Add empty state with CTA                |
+| Feature dump      | All features shown at once on first screen             | Progressive disclosure                  |
+| No context        | Permission requested without explaining why            | Pre-permission screen                   |
+| Dead end          | User completes signup but doesn't know what to do next | Post-signup nudge                       |
+| Overwhelming form | 10+ fields on signup                                   | Split into steps, defer optional fields |
+| No social proof   | New user has no confidence the product works           | Show sample data or testimonials        |
+| Stale onboarding  | Tour shows features that have changed                  | Update or remove                        |
 
 ### 2.2 Empty States Audit
+
 Find every screen that can be empty and evaluate:
+
 - Does it explain what will appear here?
 - Does it tell the user how to populate it?
 - Does it provide a clear CTA?
@@ -75,6 +84,7 @@ Find every screen that can be empty and evaluate:
 - Does it feel encouraging rather than barren?
 
 ### 2.3 Progressive Disclosure Assessment
+
 - Are advanced features hidden until needed?
 - Are settings revealed contextually?
 - Can the user accomplish basic tasks without seeing power-user features?
@@ -87,6 +97,7 @@ Find every screen that can be empty and evaluate:
 ### 3.1 Signup Flow Optimization
 
 **Minimal signup — get to value fast:**
+
 ```
 Step 1: Email + password (or OAuth — one tap)
 Step 2: One question that personalizes the experience
@@ -94,6 +105,7 @@ Step 3: Immediately show the product with sample data
 ```
 
 **Web (React example):**
+
 ```tsx
 function SignupFlow() {
   const [step, setStep] = useState(1);
@@ -117,9 +129,7 @@ function SignupFlow() {
           <h2>What brings you here?</h2>
           <p>This helps us set up your workspace</p>
           <ChoiceCards options={useCases} />
-          <SkipLink onClick={() => setStep(3)}>
-            I'll explore on my own
-          </SkipLink>
+          <SkipLink onClick={() => setStep(3)}>I'll explore on my own</SkipLink>
         </PersonalizeStep>
       )}
 
@@ -130,6 +140,7 @@ function SignupFlow() {
 ```
 
 **Flutter example:**
+
 ```dart
 class OnboardingFlow extends StatefulWidget {
   @override
@@ -177,6 +188,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
 ### 3.2 Empty State Patterns
 
 **Actionable empty state (web):**
+
 ```html
 <div class="empty-state">
   <img src="/illustrations/empty-projects.svg" alt="" width="200" />
@@ -188,6 +200,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
 ```
 
 **Sample data empty state:**
+
 ```
 Instead of empty, show 2-3 sample items clearly marked as examples.
 User can interact with them to learn the interface, then delete them.
@@ -195,6 +208,7 @@ User can interact with them to learn the interface, then delete them.
 ```
 
 **Contextual empty state (Flutter):**
+
 ```dart
 Widget _buildEmptyState() {
   return Center(
@@ -235,6 +249,7 @@ Widget _buildEmptyState() {
 **Level 3 — Power user:** Expose advanced settings, keyboard shortcuts, bulk actions.
 
 **Implementation pattern (web):**
+
 ```tsx
 function FeatureGate({ feature, children, fallback }) {
   const { hasUsedFeature, markSeen } = useOnboardingState();
@@ -247,10 +262,7 @@ function FeatureGate({ feature, children, fallback }) {
   // Show with tooltip hint on first appearance
   if (!hasUsedFeature(feature.id)) {
     return (
-      <TooltipHint
-        text={feature.hint}
-        onDismiss={() => markSeen(feature.id)}
-      >
+      <TooltipHint text={feature.hint} onDismiss={() => markSeen(feature.id)}>
         {children}
       </TooltipHint>
     );
@@ -263,6 +275,7 @@ function FeatureGate({ feature, children, fallback }) {
 ### 3.4 Contextual Tooltips and Coach Marks
 
 **Rules for contextual guidance:**
+
 1. Show ONE tip at a time, never a cascade
 2. Trigger contextually (user reaches the relevant screen), not on a timer
 3. Provide a clear dismiss action
@@ -270,6 +283,7 @@ function FeatureGate({ feature, children, fallback }) {
 5. Allow "skip all tips" globally
 
 **Web implementation:**
+
 ```css
 .coach-mark {
   position: absolute;
@@ -290,7 +304,7 @@ function FeatureGate({ feature, children, fallback }) {
 }
 
 .coach-mark::after {
-  content: '';
+  content: "";
   position: absolute;
   /* Arrow pointing to target element */
   border: 8px solid transparent;
@@ -305,15 +319,16 @@ function FeatureGate({ feature, children, fallback }) {
 
 **Never ask at launch.** Ask when the feature is relevant.
 
-| Permission | When to ask |
-|------------|-------------|
+| Permission    | When to ask                                                     |
+| ------------- | --------------------------------------------------------------- |
 | Notifications | After user completes an action they'd want to be notified about |
-| Camera | When user taps a camera/photo action for the first time |
-| Location | When user accesses a location-dependent feature |
-| Contacts | When user tries to invite someone |
-| Biometrics | After first successful login, offer as convenience |
+| Camera        | When user taps a camera/photo action for the first time         |
+| Location      | When user accesses a location-dependent feature                 |
+| Contacts      | When user tries to invite someone                               |
+| Biometrics    | After first successful login, offer as convenience              |
 
 **Pre-permission screen pattern (Flutter):**
+
 ```dart
 Future<void> _requestNotifications() async {
   final shouldAsk = await showDialog<bool>(
@@ -348,6 +363,7 @@ Future<void> _requestNotifications() async {
 Replace loading spinners with skeleton screens that preview the content layout:
 
 **Web (CSS-only skeleton):**
+
 ```css
 .skeleton {
   background: linear-gradient(
@@ -362,16 +378,32 @@ Replace loading spinners with skeleton screens that preview the content layout:
 }
 
 @keyframes skeleton-pulse {
-  from { background-position: 200% 0; }
-  to { background-position: -200% 0; }
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
 }
 
-.skeleton-text { height: 16px; margin-bottom: 8px; }
-.skeleton-heading { height: 24px; width: 60%; margin-bottom: 16px; }
-.skeleton-avatar { width: 40px; height: 40px; border-radius: 50%; }
+.skeleton-text {
+  height: 16px;
+  margin-bottom: 8px;
+}
+.skeleton-heading {
+  height: 24px;
+  width: 60%;
+  margin-bottom: 16px;
+}
+.skeleton-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
 ```
 
 **Flutter skeleton:**
+
 ```dart
 class SkeletonCard extends StatelessWidget {
   @override
@@ -400,6 +432,7 @@ class SkeletonCard extends StatelessWidget {
 For touch-specific interactions that aren't obvious:
 
 **Swipe hint (Flutter):**
+
 ```dart
 class SwipeHint extends StatefulWidget {
   final Widget child;
@@ -449,9 +482,11 @@ class _SwipeHintState extends State<SwipeHint> with SingleTickerProviderStateMix
 ## PHASE 4: ONBOARDING STATE MANAGEMENT
 
 ### 4.1 Track Onboarding Progress
+
 Implement a lightweight onboarding state that persists:
 
 **Web:**
+
 ```typescript
 interface OnboardingState {
   completedSteps: string[];
@@ -460,16 +495,18 @@ interface OnboardingState {
   activationComplete: boolean;
 }
 
-const ONBOARDING_KEY = 'onboarding_state';
+const ONBOARDING_KEY = "onboarding_state";
 
 function getOnboardingState(): OnboardingState {
   const raw = localStorage.getItem(ONBOARDING_KEY);
-  return raw ? JSON.parse(raw) : {
-    completedSteps: [],
-    dismissedTips: [],
-    firstSeenAt: new Date().toISOString(),
-    activationComplete: false,
-  };
+  return raw
+    ? JSON.parse(raw)
+    : {
+        completedSteps: [],
+        dismissedTips: [],
+        firstSeenAt: new Date().toISOString(),
+        activationComplete: false,
+      };
 }
 
 function completeStep(step: string) {
@@ -482,6 +519,7 @@ function completeStep(step: string) {
 ```
 
 **Flutter:**
+
 ```dart
 class OnboardingState extends ChangeNotifier {
   static const _prefsKey = 'onboarding_state';
@@ -508,6 +546,7 @@ class OnboardingState extends ChangeNotifier {
 ```
 
 ### 4.2 Activation Checklist
+
 If the product benefits from it, add a visible progress checklist:
 
 ```
@@ -528,6 +567,7 @@ Keep it to 3-5 items max. Celebrate completion. Auto-dismiss after all done.
 ## PHASE 5: IMPLEMENTATION
 
 ### 5.1 Create Missing Components
+
 - Build empty state components for every screen that can be empty
 - Add skeleton screens for every async data load
 - Implement onboarding state tracking if none exists
@@ -535,6 +575,7 @@ Keep it to 3-5 items max. Celebrate completion. Auto-dismiss after all done.
 - Optimize permission request flows
 
 ### 5.2 Apply Changes
+
 - Wire up new components to existing screens
 - Add onboarding state checks at appropriate points
 - Ensure "skip" paths exist for every optional onboarding element
@@ -553,6 +594,15 @@ After all changes are applied:
 5. **Empty state coverage**: Verify every list/grid/table screen has an empty state component.
 6. **Build check**: Run the build command to verify no compile errors.
 7. If any issue is found, fix it immediately before reporting.
+
+---
+
+## If a step fails
+
+- If the aha moment cannot be identified from code or docs (Phase 1.3), pick the first action that creates user-owned data (first project, first post, first saved item) and state that assumption in the report.
+- If onboarding state has no persistence layer to hook into (no local storage, user profile field, or settings table), store completion in local storage/shared preferences and flag server-side sync as follow-up work.
+- If the build fails after adding components, revert the last component added, rebuild, and re-add it alone until the failing one is isolated; stop after 3 attempts and report the compile error.
+- If a permission prompt or tooltip library is not already a dependency, implement the pattern with existing UI primitives instead of adding a package.
 
 ---
 

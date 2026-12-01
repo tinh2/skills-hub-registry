@@ -1,7 +1,7 @@
 ---
 name: design-tone-down
-description: "Reduce visual intensity without losing design quality. Softens aggressive colors, calms excessive animations, balances overwhelming layouts, and restores visual breathing room."
-version: "1.0.0"
+description: "Reduce visual intensity without losing design quality. Softens aggressive colors, calms excessive animations, balances overwhelming layouts, and restores visual breathing room. Use when the user says the UI is too loud, busy or flashy, e.g. 'tone down the design', 'calm the animations', 'the colors are too aggressive' or 'it feels cluttered'."
+version: "1.0.1"
 category: ux
 platforms:
   - CLAUDE_CODE
@@ -365,6 +365,15 @@ After all changes are applied:
 5. **Focus indicators**: Verify keyboard focus styles are still clearly visible.
 6. **Build check**: Run the build command to verify no compile errors.
 7. If any issue is found, fix it immediately before reporting.
+
+---
+
+## IF A STEP FAILS
+
+- **No theme or token layer found:** apply calmed values at the component level and recommend extracting tokens in the summary; do not create a full design system unasked.
+- **Softened colors fail WCAG AA contrast:** darken the text or lighten the background step by step until it passes 4.5:1 (3:1 for large text), rather than restoring the original saturated color.
+- **Build fails after animation edits:** revert the last file changed, re-apply the change with the framework's own reduced-motion API, and re-run the build.
+- **Hierarchy collapses** (primary and secondary actions look the same): restore emphasis on the primary CTA only, then re-check; stop and report if the brand color itself is the problem.
 
 ---
 

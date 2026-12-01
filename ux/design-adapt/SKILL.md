@@ -1,7 +1,7 @@
 ---
 name: design-adapt
-description: "Make interfaces truly adaptive — not just responsive. Uses container queries for component-level adaptation, adaptive navigation patterns, and platform-aware layouts for web, mobile, tablet, and desktop.."
-version: "1.0.1"
+description: "Make interfaces truly adaptive — not just responsive. Uses container queries for component-level adaptation, adaptive navigation patterns, and platform-aware layouts for web, mobile, tablet, and desktop. Use when the user says a layout breaks across devices, asks for container queries, or wants navigation that changes between phone, tablet, and desktop."
+version: "1.0.2"
 category: ux
 platforms:
   - CLAUDE_CODE

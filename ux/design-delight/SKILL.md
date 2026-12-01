@@ -1,7 +1,7 @@
 ---
 name: design-delight
-description: "Add moments of joy — success celebrations, subtle hover reactions, personality in empty states, easter eggs, and contextual surprises. Elevates functional to memorable without being annoying."
-version: "1.0.0"
+description: "Add moments of joy — success celebrations, subtle hover reactions, personality in empty states, easter eggs, and contextual surprises. Elevates functional to memorable without being annoying. Use when the user asks to make the UI more fun or memorable, add a success animation or confetti, or give empty states personality."
+version: "1.0.1"
 category: ux
 platforms:
   - CLAUDE_CODE
@@ -548,6 +548,15 @@ After all changes are applied:
 4. **Memory leaks**: Verify all animation controllers, timers, and requestAnimationFrame loops are cleaned up on component unmount/dispose.
 5. **Build check**: Run the build command to verify no compile errors.
 6. If any issue is found, fix it immediately before reporting.
+
+---
+
+## If a step fails
+
+- Build breaks after adding an animation (missing package such as `canvas-confetti` or a Flutter dependency): prefer the CSS-only or built-in version from Phase 3.1/4 instead of adding the dependency; revert that one change if no built-in equivalent exists.
+- A delight effect drops frames or animates layout properties: rewrite it to `transform`/`opacity`, and if it still janks on mobile, remove it; a missing celebration beats a stuttering one.
+- Phase 1 rates the product low-tolerance (banking, health, enterprise admin): skip easter eggs and confetti and limit changes to micro-interactions; report what was skipped and why.
+- Unsure whether reduced motion is honored for an effect: disable that effect under `prefers-reduced-motion: reduce` rather than shipping it unverified.
 
 ---
 

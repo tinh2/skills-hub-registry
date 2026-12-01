@@ -1,7 +1,7 @@
 ---
 name: design-copy
-description: "Autonomous UX copy improvement — rewrites unclear labels, error messages, microcopy, CTAs, tooltips, and onboarding text. Makes every word earn its place. Supports web and mobile."
-version: "1.0.0"
+description: "Autonomous UX copy improvement — rewrites unclear labels, error messages, microcopy, CTAs, tooltips, and onboarding text. Makes every word earn its place. Supports web and mobile. Use when the user asks to improve UI wording, e.g. 'rewrite our error messages', 'fix confusing button labels', 'improve empty states' or 'review the microcopy'."
+version: "1.0.1"
 category: ux
 platforms:
   - CLAUDE_CODE
@@ -320,6 +320,15 @@ After all changes are applied:
 4. **Accessibility check**: Verify no empty `alt`, `aria-label`, `Semantics`, `contentDescription` attributes were introduced.
 5. **Length check**: Verify no rewritten string is so long it would overflow its UI container (flag strings > 60 chars in buttons, > 120 chars in toasts).
 6. If any issue is found, fix it immediately before reporting.
+
+---
+
+## IF A STEP FAILS
+
+- **No string files found:** if Phase 1.3 finds no i18n/constants files, search component files for JSX text, `Text(...)`, `title:` and `label:` props; if still nothing, report "no user-facing strings located" and list the paths searched.
+- **Build breaks after rewrites:** revert the last batch of string edits file by file until the build passes, then re-apply them one at a time to find the bad edit (usually an unescaped quote or a renamed key).
+- **Brand voice unclear:** fall back to the neutral tone rules in 5.3 and flag in the summary that voice was assumed.
+- **Rewritten string overflows its container:** shorten it to the length limits in the validation step rather than changing layout code.
 
 ---
 

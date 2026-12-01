@@ -1,7 +1,7 @@
 ---
 name: design-system
-description: "Extract and formalize a design system from existing UI code. Scans for every hardcoded color, font size, spacing value, border radius, and shadow across the codebase, deduplicates near-identical values, generates framework-appropriate tokens (CSS custom properties, Tailwind config."
-version: "2.0.1"
+description: "Extract and formalize a design system from existing UI code. Scans for every hardcoded color, font size, spacing value, border radius, and shadow across the codebase, deduplicates near-identical values, generates framework-appropriate tokens (CSS custom properties, Tailwind config. Use when the user asks to 'extract a design system', 'create design tokens', 'consolidate our colors and spacing', or mentions inconsistent hardcoded styles."
+version: "2.0.2"
 category: ux
 platforms:
   - CLAUDE_CODE
@@ -24,6 +24,11 @@ The user may specify:
 2. A token format preference (CSS custom properties, Tailwind config, Flutter ThemeData, SCSS variables).
 3. An existing design system to extend rather than create from scratch.
 If no arguments, scan the entire project and auto-detect the best token format.
+
+PREREQUISITES:
+- A frontend codebase with UI source files (CSS/SCSS, JSX/TSX, Vue, Svelte, or Dart) and a manifest Phase 1 can read (package.json, pubspec.yaml, or a tailwind.config.*).
+- `rg` (ripgrep) or `grep` for the extraction scan.
+- The project's own build toolchain installed (Node + its package manager, or the Flutter SDK) so the validation phase can run the build and tests.
 
 ============================================================
 PHASE 1 -- FRAMEWORK DETECTION
@@ -283,6 +288,12 @@ STOP when:
 
 IF STILL FAILING after 3 iterations:
 - Document remaining issues with full context
+
+IF A STEP FAILS:
+- Framework detection is ambiguous (e.g. Tailwind plus CSS Modules, or a monorepo with Flutter and web): pick the format used by the most UI files, generate tokens for it, and list the other stack as out of scope in the output.
+- The extraction scan returns thousands of hits from vendored or generated files: exclude node_modules, build/, dist/, .dart_tool/, *.min.css and generated theme files, then rescan.
+- Replacing a hardcoded value with a token breaks the build or a visual test: revert that file, keep the value hardcoded, and list it under "Remaining Hardcoded Values" with the error.
+- An existing design system's token names conflict with the generated ones: keep the existing names, map the new values onto them, and do not rename tokens other code already imports.
 
 ============================================================
 OUTPUT

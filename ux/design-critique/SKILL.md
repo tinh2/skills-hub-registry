@@ -1,7 +1,7 @@
 ---
 name: design-critique
-description: "Autonomous design effectiveness evaluation — visual hierarchy, information architecture, emotional resonance, and craft quality. Produces actionable feedback with specific before/after recommendations."
-version: "1.0.0"
+description: "Autonomous design effectiveness evaluation — visual hierarchy, information architecture, emotional resonance, and craft quality. Produces actionable feedback with specific before/after recommendations. Use when the user asks 'critique this design', 'is this UI any good', 'why does this page feel off', or wants scored design feedback before a redesign or launch."
+version: "1.0.1"
 category: ux
 platforms:
   - CLAUDE_CODE
@@ -107,7 +107,7 @@ For each screen, answer:
 - **Breadth**: How many top-level items? (7+ = cognitive overload)
 - **Labels**: Are navigation labels clear and distinct? (No jargon, no overlap)
 - **Current location**: Can the user always tell where they are? (Active states, breadcrumbs)
-- **Back navigation**: Can users easily go back? (Back buttons, breadcrumbs, browser back)
+- **Back navigation**: Can users easily return to the previous screen? (Back buttons, breadcrumbs, browser back)
 
 ### 3.2 Content Organization
 - Are related items grouped together?
@@ -279,9 +279,15 @@ After producing the critique:
 3. **Actionability check**: Verify every recommendation tells the developer exactly what to do.
 4. **Balance check**: Verify the report includes strengths, not just criticisms. Good design work should be acknowledged.
 5. **Consistency check**: Verify scores are consistent with findings — don't give a 4/5 on hierarchy if you listed 5 hierarchy issues.
-6. If any section is thin, go back and analyze more deeply before finalizing.
+6. If any section is thin, return to that phase and analyze more deeply before finalizing.
 
 ---
+
+## If a Step Fails
+
+- No UI files found in Phase 1 (API-only repo, or UI lives in another package): report that and stop instead of critiquing config files.
+- The app cannot be run or screenshotted: critique from source only, and mark responsive, dark mode and motion findings as "not visually verified".
+- No design tokens or theme file exists: score Consistency from the inventory of raw values found in 1.3 and make "introduce tokens" a Critical issue rather than guessing intended values.
 
 ## SELF-EVOLUTION TELEMETRY
 

@@ -1,7 +1,7 @@
 ---
 name: game-ux
-description: "Audit game user experience across HUD clarity, menu navigation, tutorial effectiveness, control responsiveness, camera systems, feedback loops, loading screens, and settings completeness.."
-version: "2.0.1"
+description: "Audit game user experience across HUD clarity, menu navigation, tutorial effectiveness, control responsiveness, camera systems, feedback loops, loading screens, and settings completeness. Use when the user asks to review a game's HUD, menus, tutorial, controls, or settings, or reports that players find the game confusing or unresponsive."
+version: "2.0.2"
 category: ux
 platforms:
   - CLAUDE_CODE
@@ -346,6 +346,12 @@ STOP when:
 
 IF STILL FAILING after 3 iterations:
 - Document remaining issues with full context
+
+IF A STEP FAILS:
+- UI is defined in binary or editor-only assets (Unity .prefab/.unity scenes in binary serialization, Unreal .uasset Widget Blueprints): audit what is readable (C#/C++/GDScript UI code, text-serialized scenes, input mapping files), and list the unreadable screens under "Not audited" instead of guessing their layout.
+- The engine or UI framework can't be identified from project files: say so in the Engine field, audit the screens you can trace from code, and skip engine-specific checks.
+- The project won't build or launch for runtime checks (control latency, loading screen timing): mark those checks "static review only" and keep the code-level findings.
+- No settings menu or tutorial exists at all: record it as a single Critical gap rather than scoring each missing option separately.
 
 ============================================================
 OUTPUT

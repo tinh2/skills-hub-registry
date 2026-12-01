@@ -1,7 +1,7 @@
 ---
 name: distinct-ui
-description: "Builds distinctive, production-grade UI by committing to one of 12 named visual directions (editorial, brutalist, luxury-minimal, terminal/dev-native, playful-geometric, glassmorphic, retro-futurist, swiss-grid, organic-soft, data-dense, art-deco-revival, neo-memphis)."
-version: "2.0.1"
+description: "Builds distinctive, production-grade UI by committing to one of 12 named visual directions (editorial, brutalist, luxury-minimal, terminal/dev-native, playful-geometric, glassmorphic, retro-futurist, swiss-grid, organic-soft, data-dense, art-deco-revival, neo-memphis). Use when the user asks for a UI that 'doesn't look generic', 'doesn't look AI-generated', or names a visual style such as brutalist, editorial, or swiss-grid."
+version: "2.0.2"
 category: ux
 platforms:
   - CLAUDE_CODE
