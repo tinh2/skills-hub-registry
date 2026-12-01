@@ -1,7 +1,7 @@
 ---
 name: credit-risk
-description: "Audit credit risk modeling software for scoring algorithm accuracy, regulatory compliance (ECOA, FCRA, SR 11-7), bias and disparate impact testing, model governance lifecycle, and explainability.."
-version: "2.0.1"
+description: "Audit credit risk modeling software for scoring algorithm accuracy, regulatory compliance (ECOA, FCRA, SR 11-7), bias and disparate impact testing, model governance lifecycle, and explainability. Use when reviewing lending or credit scoring code, or when the user mentions credit models, adverse action notices, fair lending (ECOA/FCRA), SR 11-7 model risk, or disparate impact testing."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: cost-overrun-predictor
-description: "Audit construction project management software for budget tracking accuracy, earned value management (EVM) formula correctness, risk factor modeling, schedule-cost integration, change order workflow completeness, and early warning detection.."
-version: "2.0.1"
+description: "Audit construction project management software for budget tracking accuracy, earned value management (EVM) formula correctness, risk factor modeling, schedule-cost integration, change order workflow completeness, and early warning detection. Use when reviewing construction project or job-costing software, or the user mentions 'earned value', 'CPI/SPI', 'change orders', or 'budget overrun alerts'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

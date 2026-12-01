@@ -1,7 +1,7 @@
 ---
 name: caregiver-coordination
-description: "Analyze caregiver coordination platforms for scheduling optimization, task assignment, handoff communication, family/professional caregiver integration, care plan compliance, burnout prevention, and documentation workflows.."
-version: "2.0.1"
+description: "Analyze caregiver coordination platforms for scheduling optimization, task assignment, handoff communication, family/professional caregiver integration, care plan compliance, burnout prevention, and documentation workflows. Use when reviewing home care or family caregiving software, or when the user mentions caregiver scheduling, shift handoffs, care plan compliance, or caregiver burnout."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

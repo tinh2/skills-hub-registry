@@ -1,7 +1,7 @@
 ---
 name: alert-prioritization
-description: "Analyzes SIEM alert pipelines for rule optimization, alert fatigue reduction, criticality scoring, asset-based prioritization, and correlation rule design using NIST CSF and detection engineering principles.."
-version: "2.0.1"
+description: "Analyzes SIEM alert pipelines for rule optimization, alert fatigue reduction, criticality scoring, asset-based prioritization, and correlation rule design using NIST CSF and detection engineering principles. Use when the user asks to reduce alert fatigue, tune or score SIEM detection rules, prioritize alerts by asset criticality, or mentions 'too many false positives' or 'correlation rules'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

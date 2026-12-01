@@ -1,7 +1,7 @@
 ---
 name: cost-analysis
-description: "Analyzes infrastructure costs at 1K-100K user scales by reading the actual codebase, auto-detecting cloud providers, modeling per-action costs, and projecting total monthly spend with optimization recommendations."
-version: "2.0.1"
+description: "Analyzes infrastructure costs at 1K-100K user scales by reading the actual codebase, auto-detecting cloud providers, modeling per-action costs, and projecting total monthly spend with optimization recommendations. Use when the user asks how much their app will cost to run, wants a cloud spend projection at 1K to 100K users, or mentions infrastructure pricing or cost optimization."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

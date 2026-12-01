@@ -1,7 +1,7 @@
 ---
 name: benefits-processing
-description: "Analyze government benefits processing software for eligibility determination, application workflow efficiency, document verification, error rates, appeal tracking, multi-program coordination, and ADA/Section 508 compliance.."
-version: "2.0.1"
+description: "Analyze government benefits processing software for eligibility determination, application workflow efficiency, document verification, error rates, appeal tracking, multi-program coordination, and ADA/Section 508 compliance. Use when the user asks to review a benefits eligibility or application system, mentions SNAP, Medicaid, or unemployment workflows, or asks about appeal tracking or Section 508 in a benefits portal."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

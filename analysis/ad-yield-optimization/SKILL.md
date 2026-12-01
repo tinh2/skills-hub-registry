@@ -1,7 +1,7 @@
 ---
 name: ad-yield-optimization
-description: "Analyzes advertising yield across programmatic and direct-sold inventory including CPM/CPC/CPA performance, header bidding efficiency, fill rate optimization, inventory monetization strategies, and compliance with IAB standards and OpenRTB protocols.."
-version: "2.0.1"
+description: "Analyzes advertising yield across programmatic and direct-sold inventory including CPM/CPC/CPA performance, header bidding efficiency, fill rate optimization, inventory monetization strategies, and compliance with IAB standards and OpenRTB protocols. Use when reviewing an ad-tech or publisher monetization codebase, or the user asks 'why is our fill rate low', 'audit our header bidding setup', or 'check OpenRTB compliance'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

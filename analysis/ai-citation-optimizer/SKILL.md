@@ -1,7 +1,7 @@
 ---
 name: ai-citation-optimizer
 description: "Rewrites existing landing pages, blog posts, and documentation so AI search engines (Google AI Overviews, ChatGPT, Perplexity, Claude, Gemini) cite them. Triggers: an existing page underperforms in AI answers despite ranking well in classic SERPs."
-version: "1.0.1"
+version: "1.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -178,6 +178,15 @@ NEXT STEPS:
 - Submit to IndexNow for Bing / Yandex / Perplexity.
 - Monitor AI Overview / ChatGPT / Perplexity citations over the next 7-14 days.
 ```
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- `curl` returns 403/blocked or a JS-only shell with no body text: ask the user for the page source or a saved HTML file, and note in the audit that schema was checked from the provided copy, not the live URL.
+- JSON-LD block fails to parse: report the exact parse error in the audit table and rewrite the block from scratch from visible content instead of patching it.
+- No real author or credentials can be found: attribute to the org with a named editor (per the rules below) and flag "author signals" as still weak; do not invent a bio.
+- The page genuinely serves two intents that can't be split (e.g. the user refuses a new page): stop after the audit and report the conflict instead of producing a blended rewrite.
 
 ============================================================
 STRICT RULES

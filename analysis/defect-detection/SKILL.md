@@ -1,7 +1,7 @@
 ---
 name: defect-detection
-description: "Analyze manufacturing defect detection and quality control systems — computer vision inspection pipelines, SPC control charts, Six Sigma process capability (Cp/Cpk), defect classification taxonomies, root cause analysis tooling, and measurement system analysis."
-version: "2.0.1"
+description: "Analyze manufacturing defect detection and quality control systems — computer vision inspection pipelines, SPC control charts, Six Sigma process capability (Cp/Cpk), defect classification taxonomies, root cause analysis tooling, and measurement system analysis. Use when auditing manufacturing QC or vision-inspection software, or the user asks 'check our SPC charts', 'is our Cpk calculation right', or 'review our defect classification pipeline'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: debt-payoff
-description: "Analyze debt payoff software — avalanche vs snowball strategy engines, interest calculation accuracy, amortization schedules, payment scheduling automation, credit score impact modeling, hardship accommodation workflows, and progress visualization."
-version: "2.0.1"
+description: "Analyze debt payoff software — avalanche vs snowball strategy engines, interest calculation accuracy, amortization schedules, payment scheduling automation, credit score impact modeling, hardship accommodation workflows, and progress visualization. Use when reviewing a personal finance or debt management app, or the user mentions 'avalanche vs snowball', 'amortization schedule', or 'payoff calculator'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

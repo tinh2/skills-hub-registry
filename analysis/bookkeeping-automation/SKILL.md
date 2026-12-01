@@ -1,7 +1,7 @@
 ---
 name: bookkeeping-automation
-description: "Analyze bookkeeping automation systems for transaction categorization, bank reconciliation, AP/AR efficiency, chart of accounts optimization, and month-end close using GAAP and double-entry accounting patterns.."
-version: "2.0.1"
+description: "Analyze bookkeeping automation systems for transaction categorization, bank reconciliation, AP/AR efficiency, chart of accounts optimization, and month-end close using GAAP and double-entry accounting patterns. Use when reviewing accounting or ledger code, or the user mentions 'auto-categorize transactions', 'bank rec', 'AP/AR', or 'speed up month-end close'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

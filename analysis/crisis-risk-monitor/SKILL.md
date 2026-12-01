@@ -1,7 +1,7 @@
 ---
 name: crisis-risk-monitor
-description: "Audit mental health crisis monitoring systems for risk signal detection accuracy, escalation protocol completeness, safety planning integration, crisis team coordination, and ethical guardrail enforcement.."
-version: "2.0.1"
+description: "Audit mental health crisis monitoring systems for risk signal detection accuracy, escalation protocol completeness, safety planning integration, crisis team coordination, and ethical guardrail enforcement. Use when the user asks to review a mental health app's crisis detection, suicide risk escalation flow, or safety plan features."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

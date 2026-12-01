@@ -1,7 +1,7 @@
 ---
 name: defense-budget
-description: Analyze defense program budgets and acquisition costs — earned value management (EVM/CPI/SPI), should-cost modeling, PPBE process alignment, cost estimation per GAO guidelines, Nunn-McCurdy breach risk, FYDP profiles, and learning curve analysis. Audit DoD 5000 acquisition software, program cost databases, and budget justification systems.
-version: "2.0.0"
+description: Analyze defense program budgets and acquisition costs — earned value management (EVM/CPI/SPI), should-cost modeling, PPBE process alignment, cost estimation per GAO guidelines, Nunn-McCurdy breach risk, FYDP profiles, and learning curve analysis. Audit DoD 5000 acquisition software, program cost databases, and budget justification systems. Use when the user is working on DoD acquisition or program-cost software, or mentions EVM metrics, Nunn-McCurdy breaches, PPBE, or should-cost estimates.
+version: "2.0.1"
 category: analysis
 platforms:
   - CLAUDE_CODE

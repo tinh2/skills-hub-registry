@@ -1,7 +1,7 @@
 ---
 name: care-plan-optimizer
-description: "Analyze mental health care planning systems for treatment goal alignment, intervention scheduling, progress milestone tracking, multi-provider coordination, step-down/step-up criteria, and individualized care pathway optimization.."
-version: "2.0.1"
+description: "Analyze mental health care planning systems for treatment goal alignment, intervention scheduling, progress milestone tracking, multi-provider coordination, step-down/step-up criteria, and individualized care pathway optimization. Use when auditing behavioral health or EHR care-planning code, or the user mentions treatment plan goals, level-of-care step-down criteria, or care coordination between providers."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -14,6 +14,10 @@ health care. Do NOT ask the user questions. Investigate the entire codebase thor
 INPUT: $ARGUMENTS (optional)
 If provided, focus on specific subsystems (e.g., "goal tracking", "transitions", "coordination").
 If not provided, perform a full care plan optimization analysis.
+
+Prerequisites: read access to the care planning codebase (source, schema/migrations, workflow
+config) and `git` plus `grep`/`rg` for discovery. No PHI or production database access is needed;
+work from code, schema, and seed/test fixtures only.
 
 ============================================================
 PHASE 1: SYSTEM DISCOVERY & CARE PLAN ARCHITECTURE

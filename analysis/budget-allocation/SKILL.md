@@ -1,7 +1,7 @@
 ---
 name: budget-allocation
-description: "Analyze budget allocation systems for departmental budgeting, variance analysis, rolling forecasts, zero-based budgeting, and capital allocation using FP&A frameworks and driver-based planning methodologies.."
-version: "2.0.1"
+description: "Analyze budget allocation systems for departmental budgeting, variance analysis, rolling forecasts, zero-based budgeting, and capital allocation using FP&A frameworks and driver-based planning methodologies. Use when the user asks to review budgeting or FP&A software, mentions variance analysis, rolling forecasts, or zero-based budgeting, or wants capital allocation logic audited."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

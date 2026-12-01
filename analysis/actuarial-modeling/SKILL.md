@@ -1,7 +1,7 @@
 ---
 name: actuarial-modeling
-description: "Analyzes actuarial modeling systems for loss reserving accuracy, premium pricing methodology, mortality/morbidity tables, stochastic modeling, and capital adequacy per SOA and Solvency II standards.."
-version: "2.0.1"
+description: "Analyzes actuarial modeling systems for loss reserving accuracy, premium pricing methodology, mortality/morbidity tables, stochastic modeling, and capital adequacy per SOA and Solvency II standards. Use when reviewing insurance or pension code that computes reserves, premiums, or capital, or the user mentions 'chain-ladder', 'mortality table', 'IBNR', or 'Solvency II SCR'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: apparel-demand
-description: "Analyzes apparel demand prediction systems for trend forecasting, size curve optimization, color and style analytics, sell-through rate tracking, and markdown optimization following CPFR collaborative planning and GTIN product identification standards.."
-version: "2.0.1"
+description: "Analyzes apparel demand prediction systems for trend forecasting, size curve optimization, color and style analytics, sell-through rate tracking, and markdown optimization following CPFR collaborative planning and GTIN product identification standards. Use when the user asks to review an apparel or fashion retail forecasting system, or mentions size curves, sell-through rates, markdown timing or seasonal trend forecasting."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -17,6 +17,8 @@ $ARGUMENTS
 
 If arguments are provided, use them to focus the analysis (e.g., specific product categories,
 seasons, or channels). If no arguments, run the full analysis.
+
+PREREQUISITES: read access to the demand planning codebase or its exports (forecast configs, POS and inventory schemas, markdown rules). No extra CLI tools are needed; if sell-through or size-level data is not in the repo, the analysis covers the logic only and says so.
 
 ============================================================
 PHASE 1: DEMAND SYSTEM DISCOVERY

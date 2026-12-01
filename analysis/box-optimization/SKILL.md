@@ -1,7 +1,7 @@
 ---
 name: box-optimization
-description: "Analyze packaging configurations for carton size selection, void fill minimization, palletization efficiency, sustainable materials, and total packaging cost reduction aligned with ISTA and ASTM D4169 standards.."
-version: "2.0.1"
+description: "Analyze packaging configurations for carton size selection, void fill minimization, palletization efficiency, sustainable materials, and total packaging cost reduction aligned with ISTA and ASTM D4169 standards. Use when reviewing packaging or fulfillment software, or the user asks 'are we shipping too much air', 'optimize carton selection', or 'audit our palletization logic'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

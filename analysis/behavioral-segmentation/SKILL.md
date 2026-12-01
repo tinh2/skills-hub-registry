@@ -1,7 +1,7 @@
 ---
 name: behavioral-segmentation
-description: "Analyze behavioral segmentation systems for RFM scoring, cohort tracking, churn propensity, engagement scoring, persona clustering, and journey mapping using behavioral economics frameworks.."
-version: "2.0.1"
+description: "Analyze behavioral segmentation systems for RFM scoring, cohort tracking, churn propensity, engagement scoring, persona clustering, and journey mapping using behavioral economics frameworks. Use when auditing code that segments users by behavior, or when the user mentions RFM scores, cohort analysis, churn propensity models, engagement scoring, or persona clustering."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: content-cannibalization
-description: "Detect content cannibalization on a site — multiple URLs ranking (or impressing) for the same query, splitting click-through, diluting authority, and confusing Google about which URL is canonical for the intent.."
-version: "1.0.1"
+description: "Detect content cannibalization on a site — multiple URLs ranking (or impressing) for the same query, splitting click-through, diluting authority, and confusing Google about which URL is canonical for the intent. Use when the user reports pages competing for the same keyword, falling rankings after publishing similar posts, or asks for a 'keyword cannibalization audit'."
+version: "1.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

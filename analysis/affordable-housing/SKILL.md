@@ -1,7 +1,7 @@
 ---
 name: affordable-housing
-description: "Analyzes affordable housing management software for unit allocation algorithms, waitlist management, income verification workflows, Fair Housing compliance, LIHTC and Section 8 program tracking, inspection scheduling, and tenant reporting.."
-version: "2.0.1"
+description: "Analyzes affordable housing management software for unit allocation algorithms, waitlist management, income verification workflows, Fair Housing compliance, LIHTC and Section 8 program tracking, inspection scheduling, and tenant reporting. Use when reviewing affordable housing or property management code, or the user mentions LIHTC compliance, Section 8 waitlists, income certification, or Fair Housing checks."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: audit-support
-description: "Analyzes audit readiness systems for internal control testing, evidence collection workflows, statistical sampling methodology, audit finding documentation, and remediation tracking using PCAOB, ISA, and SOX compliance frameworks.."
-version: "2.0.1"
+description: "Analyzes audit readiness systems for internal control testing, evidence collection workflows, statistical sampling methodology, audit finding documentation, and remediation tracking using PCAOB, ISA, and SOX compliance frameworks. Use when the user is preparing for a SOX or external audit, asks to review control testing or evidence collection code, or mentions PCAOB, ISA, or audit sampling."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

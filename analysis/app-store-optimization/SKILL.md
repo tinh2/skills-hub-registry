@@ -1,7 +1,7 @@
 ---
 name: app-store-optimization
-description: "Analyzes App Store and Play Store listing optimization -- keyword research, title optimization, screenshot conversion analysis, A/B testing setup, review sentiment analysis, competitor gaps, and localization coverage.."
-version: "2.0.1"
+description: "Analyzes App Store and Play Store listing optimization -- keyword research, title optimization, screenshot conversion analysis, A/B testing setup, review sentiment analysis, competitor gaps, and localization coverage. Use when the user asks to improve app store rankings or conversion, mentions 'ASO', 'app keywords', or 'store screenshots', or is preparing a store listing update."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

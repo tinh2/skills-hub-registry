@@ -1,7 +1,7 @@
 ---
 name: asset-lifecycle
-description: "Analyzes asset lifecycle planning systems for capital expenditure forecasting, replacement scheduling, total cost of ownership modeling, depreciation tracking, and facility condition assessments using IFMA standards and Facility Condition Index scoring.."
-version: "2.0.1"
+description: "Analyzes asset lifecycle planning systems for capital expenditure forecasting, replacement scheduling, total cost of ownership modeling, depreciation tracking, and facility condition assessments using IFMA standards and Facility Condition Index scoring. Use when reviewing facility or asset management software that forecasts capex, schedules replacements, or computes FCI and TCO, or when the user mentions capital planning, depreciation tracking, or facility condition assessments."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: damage-prediction
-description: "Audit transit damage prediction and prevention systems for packaging failure mode analysis, handling chain risk assessment, claims pattern detection, and protection level optimization.."
-version: "2.0.1"
+description: "Audit transit damage prediction and prevention systems for packaging failure mode analysis, handling chain risk assessment, claims pattern detection, and protection level optimization. Use when reviewing shipping, logistics, or claims software that predicts in-transit damage, or the user mentions packaging failures, damage claims trends, or protective packaging levels."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

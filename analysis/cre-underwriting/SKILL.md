@@ -1,7 +1,7 @@
 ---
 name: cre-underwriting
-description: "Generate an institutional-grade commercial real estate underwriting model — input schema (T-12 income, T-3 trailing, rent roll, debt terms, exit assumptions), calc engine (Cap Rate, NOI, Cash-on-Cash, IRR, DSCR, Debt Yield, ROI, Equity Multiple, levered & unlevered returns)."
-version: "1.0.1"
+description: "Generate an institutional-grade commercial real estate underwriting model — input schema (T-12 income, T-3 trailing, rent roll, debt terms, exit assumptions), calc engine (Cap Rate, NOI, Cash-on-Cash, IRR, DSCR, Debt Yield, ROI, Equity Multiple, levered & unlevered returns). Use when the user asks to underwrite a commercial property, build a deal model from a T-12 and rent roll, or calculate IRR, DSCR, or cap rate for an acquisition."
+version: "1.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

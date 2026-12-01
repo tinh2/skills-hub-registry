@@ -1,7 +1,7 @@
 ---
 name: app-size-optimizer
-description: "Analyzes mobile app binary size -- asset audit for unused images and font subsetting, code stripping with ProGuard and tree-shaking, on-demand resources, dynamic feature modules, and app thinning strategies.."
-version: "2.0.1"
+description: "Analyzes mobile app binary size -- asset audit for unused images and font subsetting, code stripping with ProGuard and tree-shaking, on-demand resources, dynamic feature modules, and app thinning strategies. Use when the user says their APK, AAB, or IPA is too big, asks to reduce app download size, or mentions ProGuard, app thinning, or unused assets."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

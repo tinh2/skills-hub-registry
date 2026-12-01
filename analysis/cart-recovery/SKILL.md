@@ -1,7 +1,7 @@
 ---
 name: cart-recovery
-description: "Generate a multi-channel abandoned cart recovery sequence — SMS at 15 min (98% open rate, 25-40% conversion) followed by email cadence at 1hr / 24hr / 72hr, plus optional push and retargeting touchpoints.."
-version: "1.0.1"
+description: "Generate a multi-channel abandoned cart recovery sequence — SMS at 15 min (98% open rate, 25-40% conversion) followed by email cadence at 1hr / 24hr / 72hr, plus optional push and retargeting touchpoints. Use when the user asks to build abandoned cart flows, recover lost checkouts, or mentions 'cart abandonment SMS' or 'win back abandoned carts'."
+version: "1.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

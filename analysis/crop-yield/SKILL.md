@@ -1,7 +1,7 @@
 ---
 name: crop-yield
-description: "Audit precision agriculture and crop management software for yield prediction model accuracy, soil analysis integration, irrigation optimization algorithms, pest and disease detection pipelines, satellite and drone imagery processing, weather data integration."
-version: "2.0.1"
+description: "Audit precision agriculture and crop management software for yield prediction model accuracy, soil analysis integration, irrigation optimization algorithms, pest and disease detection pipelines, satellite and drone imagery processing, weather data integration. Use when reviewing agtech or farm management code, or the user mentions 'yield prediction', 'NDVI', 'soil sensors', or 'irrigation scheduling'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

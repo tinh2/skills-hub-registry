@@ -1,7 +1,7 @@
 ---
 name: cyber-risk-modeling
-description: "Quantify cyber risk using FAIR methodology with Monte Carlo simulation, assess control effectiveness against NIST CSF/CIS/ISO 27001 frameworks, evaluate risk appetite alignment, and analyze cyber insurance coverage adequacy.."
-version: "2.0.1"
+description: "Quantify cyber risk using FAIR methodology with Monte Carlo simulation, assess control effectiveness against NIST CSF/CIS/ISO 27001 frameworks, evaluate risk appetite alignment, and analyze cyber insurance coverage adequacy. Use when the user asks to quantify cyber risk in dollars, run a FAIR analysis, size cyber insurance coverage, or mentions 'annualized loss expectancy' or 'risk appetite'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: codebase-migration
-description: "Four-phase skill for planning and executing large-scale codebase migrations using full-context AI analysis. Produces an impact map, ordered batch plan, subagent execution protocol, and cross-codebase validation pass. Optimized for Fable 5.2's 1M-token context window."
-version: "1.0.1"
+description: "Four-phase skill for planning and executing large-scale codebase migrations using full-context AI analysis. Produces an impact map, ordered batch plan, subagent execution protocol, and cross-codebase validation pass. Optimized for Fable 5.2's 1M-token context window. Use when the user plans a framework, language, or major-version migration across many files, or asks to 'migrate this codebase to X', 'plan a large refactor', or 'batch this upgrade safely'."
+version: "1.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

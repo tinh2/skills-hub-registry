@@ -1,7 +1,7 @@
 ---
 name: crisis-triage
-description: "Audit emergency and crisis triage systems for call prioritization accuracy, resource dispatching algorithm quality, severity classification model evaluation, response time optimization, geographic coverage analysis, mutual aid protocol readiness, and post-incident review workflows.."
-version: "2.0.1"
+description: "Audit emergency and crisis triage systems for call prioritization accuracy, resource dispatching algorithm quality, severity classification model evaluation, response time optimization, geographic coverage analysis, mutual aid protocol readiness, and post-incident review workflows. Use when the user asks to review a 911, CAD, or crisis line system, mentions call prioritization or dispatch algorithms, or wants response time and coverage analyzed."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

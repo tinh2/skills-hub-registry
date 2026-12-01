@@ -1,7 +1,7 @@
 ---
 name: deep-research
-description: "Run multi-source web research with adversarial verification and produce a cited report: decomposes the question into 3-6 distinct queries (broad, specific, comparative, recency-anchored), searches and ranks sources by authority, recency, and specificity."
-version: "2.0.1"
+description: "Run multi-source web research with adversarial verification and produce a cited report: decomposes the question into 3-6 distinct queries (broad, specific, comparative, recency-anchored), searches and ranks sources by authority, recency, and specificity. Use when the user asks a question that needs several cross-checked web sources, e.g. 'research X in depth', 'find sources on Y' or 'give me a cited report on Z'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

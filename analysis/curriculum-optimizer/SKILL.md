@@ -1,7 +1,7 @@
 ---
 name: curriculum-optimizer
-description: "Audit curriculum management software for learning outcome alignment, pacing guide optimization, standards coverage mapping (Common Core, NGSS, state standards), differentiation support, assessment design quality, and content gap detection across grade levels and subjects.."
-version: "2.0.1"
+description: "Audit curriculum management software for learning outcome alignment, pacing guide optimization, standards coverage mapping (Common Core, NGSS, state standards), differentiation support, assessment design quality, and content gap detection across grade levels and subjects. Use when reviewing K-12 or higher-ed curriculum software, or when the user mentions standards alignment, pacing guides, Common Core or NGSS coverage, or curriculum gap analysis."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

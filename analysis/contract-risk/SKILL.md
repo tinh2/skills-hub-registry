@@ -1,7 +1,7 @@
 ---
 name: contract-risk
-description: "Audit contract management codebases for clause extraction accuracy, obligation tracking completeness, risk scoring model quality, renewal management, SLA monitoring, liability exposure, force majeure handling, and IP assignment detection.."
-version: "2.0.1"
+description: "Audit contract management codebases for clause extraction accuracy, obligation tracking completeness, risk scoring model quality, renewal management, SLA monitoring, liability exposure, force majeure handling, and IP assignment detection. Use when reviewing a contract lifecycle or CLM codebase, or the user asks 'audit our clause extraction', 'are we tracking obligations and renewals correctly', or 'check our contract risk scoring'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

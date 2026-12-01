@@ -1,7 +1,7 @@
 ---
 name: carbon-accounting
-description: "Analyze carbon accounting and emissions tracking software for Scope 1/2/3 calculation accuracy, GHG Protocol compliance, offset verification, supply chain emissions, reporting standards (CDP, TCFD, GRI, SASB, SEC), reduction target tracking, and audit trail integrity.."
-version: "2.0.1"
+description: "Analyze carbon accounting and emissions tracking software for Scope 1/2/3 calculation accuracy, GHG Protocol compliance, offset verification, supply chain emissions, reporting standards (CDP, TCFD, GRI, SASB, SEC), reduction target tracking, and audit trail integrity. Use when auditing an emissions or ESG reporting platform, or the user asks 'check our Scope 3 calculations', 'are we GHG Protocol compliant', or 'review our CDP/TCFD reporting code'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

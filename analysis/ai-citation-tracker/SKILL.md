@@ -1,7 +1,7 @@
 ---
 name: ai-citation-tracker
-description: "Track brand mentions, URL citations, and share-of-voice across the 2026 AI search surface — ChatGPT (with browsing), Perplexity, Claude (with search), Google Gemini, Google AI Overviews, Bing Copilot, You.com, Phind, and Microsoft Copilot.."
-version: "1.0.2"
+description: "Track brand mentions, URL citations, and share-of-voice across the 2026 AI search surface — ChatGPT (with browsing), Perplexity, Claude (with search), Google Gemini, Google AI Overviews, Bing Copilot, You.com, Phind, and Microsoft Copilot. Use when the user asks whether ChatGPT, Perplexity, or AI Overviews cite their brand, wants AI share-of-voice, or mentions GEO or AI search visibility."
+version: "1.0.3"
 category: analysis
 platforms:
   - CLAUDE_CODE

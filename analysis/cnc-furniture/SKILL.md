@@ -1,7 +1,7 @@
 ---
 name: cnc-furniture
-description: "Design CNC-ready modular, interlocking, flat-pack furniture and functional objects from sheet materials (plywood, MDF, acrylic) with slot/tab joinery, precise tolerances, full parts lists, cut layouts, assembly instructions, and CAD export guidance — no fasteners required."
-version: "1.0.1"
+description: "Design CNC-ready modular, interlocking, flat-pack furniture and functional objects from sheet materials (plywood, MDF, acrylic) with slot/tab joinery, precise tolerances, full parts lists, cut layouts, assembly instructions, and CAD export guidance — no fasteners required. Use when the user asks to design flat-pack or CNC-cut furniture, a slot-and-tab plywood or acrylic object, or mentions 'CNC router', 'cut sheet layout' or 'fastener-free joinery'."
+version: "1.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -231,6 +231,15 @@ Provide:
 - Depth per pass: max 50% of bit diameter for hardwood, 100% for MDF
 - Hold-down method: vacuum table, mechanical clamps, or sacrificial spoilboard with screw-tabs
 - Recommended cut order: pockets first, then internal cutouts, then perimeter last
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- **Material or thickness unknown:** default to 18 mm Baltic birch and say so in the Design Overview; never leave slot widths unspecified.
+- **Span or load check fails** (a panel exceeds the material's unsupported span): add a stretcher or rib, or move to thicker stock, then redo Steps 1.2 to 2.2 before continuing.
+- **Parts do not nest in the planned sheet count:** re-nest with rotated or split parts; if it still does not fit, raise the sheet count and update the parts list rather than shrinking parts.
+- **Assembly needs backtracking or a joint cannot lock:** redesign that joint in Step 3 and re-number the assembly steps; do not ship an assembly sequence that requires disassembly.
 
 ============================================================
 OUTPUT

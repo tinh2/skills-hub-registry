@@ -1,7 +1,7 @@
 ---
 name: compete
-description: "Competitive intelligence and market positioning analysis. Researches competitors, compares features, pricing, and tech stacks, then produces a prioritized gap analysis with actionable roadmap.."
-version: "2.0.1"
+description: "Competitive intelligence and market positioning analysis. Researches competitors, compares features, pricing, and tech stacks, then produces a prioritized gap analysis with actionable roadmap. Use when the user asks who the competitors are, wants a feature or pricing comparison against rival products, or asks for a gap analysis to plan the roadmap."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: api-surface
-description: "Maps the entire API surface of a codebase -- route definitions, middleware chains, auth requirements, request/response types, deprecated endpoints, orphaned endpoints, and cross-endpoint inconsistencies.."
-version: "2.0.1"
+description: "Maps the entire API surface of a codebase -- route definitions, middleware chains, auth requirements, request/response types, deprecated endpoints, orphaned endpoints, and cross-endpoint inconsistencies. Use when the user asks to map or inventory API endpoints, find unauthenticated, deprecated or orphaned routes, or audit an API for inconsistencies before a release or refactor."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
