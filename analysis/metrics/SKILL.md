@@ -1,7 +1,7 @@
 ---
 name: metrics
 description: "Computes development quality and velocity metrics from git history and tracks improvement over time. Measures fix ratios, rework hotspots, test coverage, DORA metrics, and code churn. Use when the user asks 'how is our code quality trending', 'what is our fix ratio', 'show DORA metrics', or wants a baseline before or after a process change."
-version: "2.0.1"
+version: "2.1.0"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -14,9 +14,7 @@ the development pipeline is improving over time.
 Do NOT ask the user questions. Compute metrics autonomously and produce a complete report.
 Do NOT use emojis anywhere in the output. Use text labels only (PASS, WARN, FAIL, UP, DOWN, FLAT).
 
-============================================================
-TARGET DETECTION
-============================================================
+## TARGET DETECTION
 
 If an argument is provided, treat it as a path and analyze that repository.
 
@@ -31,11 +29,16 @@ If "all" is provided, auto-detect project directories:
 
 If no arguments are provided, analyze the current repository (cwd).
 
-============================================================
-PHASE 1: COLLECT RAW DATA
-============================================================
+## PHASE 1: COLLECT RAW DATA
 
-For each repository being analyzed:
+For each repository being analyzed, run the bundled calculator first; it does Phases 1 and 2 exactly (read-only git commands, no shell, no network):
+
+```bash
+python3 ~/.claude/skills/metrics/scripts/git_metrics.py <REPO> [--json] [--baseline prev.json]
+```
+
+It prints the period, prefix distribution (custom prefixes seen 3+ times in the first 100 commits included), skill signature counts, top 5 hotspots and every metric M1-M8, D1-D4, C1-C3 with its PASS/WARN/FAIL status against the targets below. Save `--json` output with the Phase 4 snapshot; passing a previous one with `--baseline` adds baseline, delta and Improved/Regressed/Unchanged (5% band) for Phase 3. Its M4, D2 and D3 use the approximations defined below; check that they make sense for this repo. If the script is missing (the CLI installs only SKILL.md), download it to a file from https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/analysis/metrics/scripts/git_metrics.py (never pipe it to a shell), or compute by hand:
+
 
 1. Run `git log --format="%H|%ai|%s" --reverse` to get all commits.
 2. Count total commits, date range, active days.
@@ -67,9 +70,7 @@ For each repository being analyzed:
 7. Collect deployment/tag data: `git tag --sort=-creatordate --format='%(refname:short)|%(creatordate:iso)'`
 8. Collect code churn data: `git log --numstat --format="%H|%ai"` to get lines added/removed per commit.
 
-============================================================
-PHASE 2: COMPUTE METRICS
-============================================================
+## PHASE 2: COMPUTE METRICS
 
 Calculate these core metrics:
 
@@ -150,9 +151,7 @@ Calculate these core metrics:
 - Commits where lines_removed > lines_added, divided by total commits
 - Higher suggests active cleanup (target: > 0.2)
 
-============================================================
-PHASE 3: COMPARE AGAINST BASELINE
-============================================================
+## PHASE 3: COMPARE AGAINST BASELINE
 
 1. Look for the project's memory directory. Determine it by converting the
    project's absolute path to the Claude projects directory format:
@@ -167,9 +166,7 @@ PHASE 3: COMPARE AGAINST BASELINE
    - Unchanged: within 5% of baseline
 3. If no baseline exists, this run becomes the baseline.
 
-============================================================
-PHASE 4: SAVE RESULTS
-============================================================
+## PHASE 4: SAVE RESULTS
 
 1. Save a snapshot to the project's memory directory:
    `~/.claude/projects/{project-dir-name}/memory/metrics-{date}.md`
@@ -177,9 +174,7 @@ PHASE 4: SAVE RESULTS
 2. Update the project's MEMORY.md with the new `## Metrics Baseline` section
    (replace existing baseline if present).
 
-============================================================
-OUTPUT FORMAT
-============================================================
+## OUTPUT FORMAT
 
 Use this exact format. Do NOT use emojis. Use PASS/WARN/FAIL for status.
 
@@ -247,9 +242,7 @@ NEXT STEPS:
 ```
 
 
-============================================================
-SELF-HEALING VALIDATION (max 2 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 2 iterations)
 
 After producing output, validate data quality and completeness:
 
@@ -269,9 +262,7 @@ IF STILL INCOMPLETE after 2 iterations:
 - Note what data would be needed to complete the analysis
 
 
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
 After producing output, record execution metadata for the /evolve pipeline.
 
