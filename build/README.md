@@ -2,10 +2,18 @@
 
 Project scaffolding and full build pipelines -- from competitor analysis to production-ready applications, including industry-specific API scaffolds.
 
-## Skills (33)
+## Skills (41)
 
 | Skill | Version | Description |
 |-------|---------|-------------|
+| [studio-character-loop](studio-character-loop/) | 1.0.0 | Design and verify a looping character animation using independent motion channels and a shared phase. |
+| [studio-environment-lighting](studio-environment-lighting/) | 1.0.0 | Plan and review a small stylized environment using layered silhouettes, practical lights and a controlled palette. |
+| [studio-isometric-blockout](studio-isometric-blockout/) | 1.0.0 | Block out a low-poly scene with isometric composition and clean geometry for import into Blender. |
+| [studio-kinetic-captions](studio-kinetic-captions/) | 1.0.0 | Design time-aligned, readable animated captions for short videos and keep a separate editable subtitle track. |
+| [studio-motion-graphics](studio-motion-graphics/) | 1.0.0 | Animate an orbital or radial motion graphic with consistent phase offsets and an inspectable loop boundary. |
+| [studio-pixel-tilemaps](studio-pixel-tilemaps/) | 1.0.0 | Create a small reusable tile atlas and verify its seams by composing a finished pixel-art environment. |
+| [studio-pixel-walk-cycle](studio-pixel-walk-cycle/) | 1.0.0 | Create a small transparent sprite sheet with a readable character silhouette and a repeatable walk cycle. |
+| [studio-title-sequence](studio-title-sequence/) | 1.0.0 | Design a short title sequence with a readable title, layered scenery and a clean video export. |
 | [build](build/) | 3.1.0 | Master orchestrator -- takes a competitor app and builds a better, cheaper, modern clone end-to-end with Node.js backend and Flutter frontend |
 | [ship](ship/) | 8.1.0 | Fast autonomous build loop -- 4 iterations max. Build it, make it work, analyze it, ship it |
 | [iterate](iterate/) | 4.0.0 | Self-iterating build loop -- implements, tests, reviews, analyzes, and refines up to 6 iterations |
