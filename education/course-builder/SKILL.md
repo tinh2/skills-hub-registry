@@ -1,7 +1,7 @@
 ---
 name: course-builder
-description: Generate complete self-paced course content — modules, exercises, projects, and assessments from a topic description
-version: 1
+description: Generate complete self-paced course content — modules, exercises, projects, and assessments from a topic description. Use when the user asks to turn a topic into an online course, e.g. 'build a course on X', 'create course modules with exercises' or 'write quizzes and a capstone project'.
+version: 1.0.1
 category: education
 platforms:
   - CLAUDE_CODE

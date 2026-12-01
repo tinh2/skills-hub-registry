@@ -1,7 +1,7 @@
 ---
 name: repo-onboarding
-description: "Generate a new-developer onboarding guide for any repository: detects the stack, entry points, and run/test/deploy commands from package scripts and CI config, maps the architecture of top-level modules, extracts conventions from linter configs and CLAUDE.md."
-version: "2.0.1"
+description: "Generate a new-developer onboarding guide for any repository: detects the stack, entry points, and run/test/deploy commands from package scripts and CI config, maps the architecture of top-level modules, extracts conventions from linter configs and CLAUDE.md. Use when someone new joins a project, or the user asks 'write an onboarding guide', 'explain how this repo works', or 'how do I run and test this'."
+version: "2.0.2"
 category: education
 platforms:
   - CLAUDE_CODE

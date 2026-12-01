@@ -1,7 +1,7 @@
 ---
 name: getting-started
-description: "Interactive onboarding — detects your project, recommends skills, and walks you through your first install"
-version: "1.0.0"
+description: "Interactive onboarding — detects your project, recommends skills, and walks you through your first install. Use when a user is new to Skills Hub, asks which skills to install for their project, or asks how to install their first skill."
+version: "1.0.1"
 category: education
 platforms:
   - CLAUDE_CODE

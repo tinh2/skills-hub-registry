@@ -1,7 +1,7 @@
 ---
 name: workshop-generator
-description: "Generate complete workshop materials for teaching AI skills -- outlines, exercises, slides, and facilitator guides."
-version: 1
+description: "Generate complete workshop materials for teaching AI skills -- outlines, exercises, slides, and facilitator guides. Use when the user asks to 'create a workshop on X', 'build training materials for an AI skill', or 'write a facilitator guide'."
+version: "1.0.1"
 category: education
 platforms:
   - CLAUDE_CODE

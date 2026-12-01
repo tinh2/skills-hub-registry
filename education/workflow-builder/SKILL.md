@@ -1,7 +1,7 @@
 ---
 name: workflow-builder
-description: "Map your goal to a multi-skill workflow -- suggests Combo chains, generates custom pipelines, and explains each step"
-version: 1
+description: "Map your goal to a multi-skill workflow -- suggests Combo chains, generates custom pipelines, and explains each step. Use when the user asks which skills to chain for a goal, wants a custom multi-skill pipeline, or says I want to do X, what workflow should I use."
+version: 1.0.1
 category: education
 platforms:
   - CLAUDE_CODE
