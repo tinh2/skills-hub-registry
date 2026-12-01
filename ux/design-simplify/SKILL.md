@@ -1,7 +1,7 @@
 ---
 name: design-simplify
 description: "Strip interfaces to their essence — remove unnecessary complexity, reduce visual noise, simplify navigation, and eliminate redundant UI elements. Great design is simple, powerful, and clean. Use when the user says a UI feels cluttered, busy, or overwhelming, or asks to declutter screens, reduce visual noise, or simplify navigation or forms."
-version: "1.0.1"
+version: "1.1.0"
 category: ux
 platforms:
   - CLAUDE_CODE
@@ -25,6 +25,14 @@ $ARGUMENTS (optional). If provided, focus on specific areas (e.g., "settings pag
 - Locate: theme files, color definitions, typography scale, spacing values.
 
 ### 1.2 Measure Visual Complexity
+
+Run the bundled census first; it does the counting in Sections 1.2 and 1.3 deterministically:
+
+```bash
+python3 ~/.claude/skills/design-simplify/scripts/complexity_census.py <PATH> [--json] [--top N]
+```
+
+It counts unique colors, font sizes, radii, spacing values and shadows (CSS, inline styles, Tailwind classes, Flutter `Color`/`fontSize`/`EdgeInsets`/`BorderRadius`) against the thresholds below, lists single-use colors, font sizes under 2px apart and off-4px-scale spacing, and per file counts interactive elements, fields per form and modal/drawer/dialog usages, flagging screens over the limits. Your job is the judgment: which values serve the same purpose, navigation depth, and what to cut. If the script is missing (the CLI installs only SKILL.md), download it from https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/ux/design-simplify/scripts/complexity_census.py to a file, or count by hand as below.
 
 **Color inventory:**
 - Count every unique color value (hex, rgb, hsl, oklch, Tailwind classes, theme tokens).
