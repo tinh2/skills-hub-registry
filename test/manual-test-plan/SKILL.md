@@ -1,7 +1,7 @@
 ---
 name: manual-test-plan
-description: Generates a manual test plan, QA plan, test scenarios, testing checklist, or guidance on how to test changes. Works from branch diffs, stories, specs, or requirements.
-version: "2.0.0"
+description: Generates a manual test plan, QA plan, test scenarios, testing checklist, or guidance on how to test changes. Works from branch diffs, stories, specs, or requirements. Use when the user asks 'how do I test this', 'write a QA plan', or 'give me test scenarios for this branch' before handing off to QA or merging.
+version: "2.0.1"
 category: test
 platforms:
   - CLAUDE_CODE

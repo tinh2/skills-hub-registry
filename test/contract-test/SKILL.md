@@ -1,7 +1,7 @@
 ---
 name: contract-test
-description: "Generate consumer-driven contract tests for APIs. Auto-detects framework (Express, Fastify, NestJS, Django, FastAPI, Go), selects Pact, OpenAPI validation, or schema snapshots, verifies backward compatibility, catches breaking changes before deploy, and configures CI verification.."
-version: "2.0.1"
+description: "Generate consumer-driven contract tests for APIs. Auto-detects framework (Express, Fastify, NestJS, Django, FastAPI, Go), selects Pact, OpenAPI validation, or schema snapshots, verifies backward compatibility, catches breaking changes before deploy, and configures CI verification. Use when the user asks to add Pact or contract tests, check an API change for breaking consumers, or set up provider verification in CI."
+version: "2.0.2"
 category: test
 platforms:
   - CLAUDE_CODE
@@ -302,6 +302,15 @@ If a Pact Broker is configured:
 - Publish consumer contracts: npx pact-broker publish
 - Tag with the branch name and version
 - Verify can-i-deploy before merge
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- Provider cannot start for verification (port in use, missing env or DB): fix the startup once; if it still fails, run OpenAPI/schema validation only and mark provider verification NOT RUN in the report.
+- Self-healing loop hits 3 iterations with contracts still failing: stop, list each failing interaction with the request, expected vs actual body, and leave the tests failing; never loosen matchers or delete interactions to get green.
+- `npx pact-broker publish` fails (no broker URL or token): keep pact files in `pacts/` locally, skip publish and can-i-deploy, and note the missing `PACT_BROKER_BASE_URL`/token in NEXT STEPS.
+- No spec and framework not detected: fall back to schema snapshots recorded from the running API rather than guessing a spec.
 
 ============================================================
 OUTPUT

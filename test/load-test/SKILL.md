@@ -1,7 +1,7 @@
 ---
 name: load-test
-description: "Generate and run load tests with k6, Locust, or Artillery. Auto-detects API framework, creates realistic user behavior flows (browsing, authenticated CRUD, search-heavy), runs ramp-up, sustained, spike, and stress test profiles with defined latency and error-rate thresholds."
-version: "2.0.1"
+description: "Generate and run load tests with k6, Locust, or Artillery. Auto-detects API framework, creates realistic user behavior flows (browsing, authenticated CRUD, search-heavy), runs ramp-up, sustained, spike, and stress test profiles with defined latency and error-rate thresholds. Use when the user asks if their API can handle traffic, wants a load, stress, or spike test, or mentions k6, Locust, Artillery, or latency under load."
+version: "2.0.2"
 category: test
 platforms:
   - CLAUDE_CODE

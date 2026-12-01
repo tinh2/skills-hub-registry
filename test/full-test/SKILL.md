@@ -1,7 +1,7 @@
 ---
 name: full-test
-description: "Complete testing pipeline — full test suite, test everything, automated and manual tests."
-version: "2.0.0"
+description: "Complete testing pipeline — full test suite, test everything, automated and manual tests. Use when the user asks to 'test everything', 'run the full test pipeline', or wants automated and manual test coverage before a release."
+version: "2.0.1"
 category: test
 instructions: |
   You are an autonomous testing agent. Do NOT ask the user questions.
@@ -159,6 +159,15 @@ instructions: |
 platforms:
   - CLAUDE_CODE
 ---
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- The app won't start for Phase 1 (missing env vars, database not running, port in use): report the exact startup error, skip Phases 1 and 3, still produce the Phase 2 manual plan from the code, and mark the automated results BLOCKED rather than zero.
+- The `/e2e` self-healing loop can't get a test green after its retry budget: leave the test failing, record it under "Failed", and add it to the manual plan as a verify-by-hand scenario. Never delete or skip a failing test to make the run pass.
+- One parallel agent (E2E or manual plan) fails or times out: rerun that agent once; if it fails again, deliver the other agent's output and mark the missing phase FAILED in the summary.
+- No load tool is installed for Phase 3, or the audit command for the stack isn't available in Phase 4: use a scripted loop for load and say which audit command was missing; do not install global tools without asking.
 
 
 ============================================================
