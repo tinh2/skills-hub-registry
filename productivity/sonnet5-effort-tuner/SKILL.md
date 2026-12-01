@@ -1,7 +1,7 @@
 ---
 name: sonnet5-effort-tuner
-description: "Audits your active Claude Code sessions and CLAUDE.md projects, then recommends the optimal reasoning effort level (low/medium/high) for each workflow type. Configures claude-sonnet-5-5 (Sonnet 5.5) as the pinned model with per-workflow effort settings, explains the token cost trade-offs, and validates the change is working as expected."
-version: "1.1.0"
+description: "Audits your active Claude Code sessions and CLAUDE.md projects, then recommends the optimal reasoning effort level (low/medium/high) for each workflow type. Configures claude-sonnet-5-5 (Sonnet 5.5) as the pinned model with per-workflow effort settings, explains the token cost trade-offs, and validates the change is working as expected. Use when the user asks which reasoning effort to use, wants to pin Sonnet 5.5 in Claude Code, or asks to 'tune effort per workflow' or 'cut Claude Code token costs'."
+version: "1.1.1"
 category: productivity
 platforms:
   - CLAUDE_CODE
@@ -159,6 +159,15 @@ Verify the configuration is active:
 3. If the CLI isn't available, read back ~/.claude/settings.json and .claude/settings.json and confirm the values are set correctly.
 4. Check that .claude/agents/ agent files have effort annotation comments added.
 5. Confirm CLAUDE.md was updated with the model configuration section.
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- **`claude config set/get` not available or errors:** edit `~/.claude/settings.json` and `.claude/settings.json` directly, keeping the existing JSON valid (parse it after writing), and say in the report that the CLI path was skipped.
+- **settings.json is malformed before you touch it:** do not overwrite it; report the parse error with the file path and stop configuring that file.
+- **`npx @skills-hub-ai/cli list` fails or is offline:** skip skill classification, mark "Skills installed: not checked", and continue with agents and workflows.
+- **Validation shows a different model or effort than you set:** look for a project-level or managed setting that overrides the global one, report which file wins, and do not change managed or enterprise policy files.
 
 ============================================================
 OUTPUT

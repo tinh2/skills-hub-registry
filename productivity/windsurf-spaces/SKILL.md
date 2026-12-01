@@ -1,7 +1,7 @@
 ---
 name: windsurf-spaces
-description: "Sets up and manages Windsurf Spaces for multi-agent workflows — discovers project context, creates properly-scoped Space configs, seeds shared context for agent sessions, and generates structured Devin handoff specs so cloud execution starts with complete, unambiguous requirements."
-version: "1.0.0"
+description: "Sets up and manages Windsurf Spaces for multi-agent workflows — discovers project context, creates properly-scoped Space configs, seeds shared context for agent sessions, and generates structured Devin handoff specs so cloud execution starts with complete, unambiguous requirements. Use when the user asks to set up Windsurf Spaces, share context across Windsurf agents, or hand work off to Devin."
+version: "1.0.1"
 category: productivity
 platforms:
   - CLAUDE_CODE
@@ -183,6 +183,15 @@ After creating all configs, seeds, and specs:
    git add .windsurf/
    git commit -m "feat(windsurf): add spaces config for <N> active workstreams"
    ```
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- A Space config fails validation because a listed file doesn't exist: remove the path (or replace it with the file it was renamed to via `git log --follow`), then re-run the Phase 5 checks.
+- No active workstreams can be found (no feature branches, open PRs, or TODO plans): stop and report that, rather than creating a Space for main.
+- A context seed won't fit under 400 words: move file-level detail into the Space's file list and keep only decisions, scope, and acceptance criteria in the seed.
+- Windsurf 2.0 isn't installed or Spaces don't appear in the Agent Command Center: leave the generated files in `.windsurf/spaces/` and report the gap; don't change the format to guess at an older schema.
 
 ============================================================
 OUTPUT FORMAT

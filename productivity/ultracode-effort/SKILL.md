@@ -1,7 +1,7 @@
 ---
 name: ultracode-effort
 description: "Structured guide for deciding when to invoke Claude Code's ultracode mode, how to run a slice-first pilot, set token budgets, and switch effort levels per task. Prevents surprise token bills on wide codebase operations."
-version: "1.0.0"
+version: "1.0.1"
 category: productivity
 platforms:
   - CLAUDE_CODE
@@ -207,6 +207,15 @@ Expansion plan (after pilot passes):
 ```
 
 Then execute the plan.
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- The pilot hits its `/budget` cap before finishing: don't raise the budget and rerun blind. Look at which lane consumed the most, narrow that lane's scope or split it, then rerun the pilot at the same budget.
+- The pilot's output fails its acceptance criteria (wrong findings, lanes edited the same files): stop, fix the workflow plan from Step 5, and rerun the pilot; never expand scope off a failed pilot.
+- `/effort ultracode` or `/budget` isn't recognized in this Claude Code version: fall back to `/effort xhigh` with the `ultrathink` keyword on the hard turns, run the slices one at a time yourself, and tell the user which command was missing.
+- Token spend for the full run is trending past the planned budget at the halfway mark: pause, report spend so far and remaining modules, and ask before continuing.
 
 ============================================================
 STRICT RULES
