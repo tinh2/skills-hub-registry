@@ -1,7 +1,7 @@
 ---
 name: daily-standup
 description: "Cross-repo morning briefing -- recent commits, PR status, CI health, blockers, and suggested priorities for today. Use when: 'morning standup', 'what happened yesterday', 'daily briefing', 'repo status', 'what should I work on today', 'standup report', 'team update', 'cross-repo summary', 'CI health check'."
-version: "2.0.1"
+version: "2.1.0"
 category: productivity
 platforms:
   - CLAUDE_CODE
@@ -55,6 +55,22 @@ PHASE 1: REPO DISCOVERY
 ============================================================
 PHASE 2: PER-REPO DATA GATHERING
 ============================================================
+
+Run the bundled gatherer first; it covers Phase 1 and the git parts of Phase 2 (2.1, 2.4, 2.5):
+
+```bash
+python3 ~/.claude/skills/daily-standup/scripts/standup_scan.py [REPO_OR_PARENT ...] --since 24h [--json]
+```
+
+It discovers repos, groups commits in the window by author (flagging deploy/release subjects), lists
+stale branches (long-lived ones excluded) and splits uncommitted work into staged, unstaged and
+untracked, then drafts up to 5 priorities. It runs read-only git and never the network. For 2.2 and
+2.3, save the `gh pr list --json ...` and `gh run list --json ...` output below to files and pass them
+for one repo with `--prs prs.json --runs runs.json`; it classifies each PR (CI passing/failing/pending,
+review state, age, stale) and each failing or running workflow. If the script is missing (the CLI
+installs only SKILL.md), download it to a file from
+https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/productivity/daily-standup/scripts/standup_scan.py
+or run the commands below by hand.
 
 For each discovered repo, collect the following. Use `git -C <repo>` to avoid
 changing directories. Capture errors gracefully -- if a command fails for one
