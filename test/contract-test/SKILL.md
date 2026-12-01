@@ -1,7 +1,7 @@
 ---
 name: contract-test
 description: "Generate consumer-driven contract tests for APIs. Auto-detects framework (Express, Fastify, NestJS, Django, FastAPI, Go), selects Pact, OpenAPI validation, or schema snapshots, verifies backward compatibility, catches breaking changes before deploy, and configures CI verification. Use when the user asks to add Pact or contract tests, check an API change for breaking consumers, or set up provider verification in CI."
-version: "2.0.2"
+version: "2.1.0"
 category: test
 platforms:
   - CLAUDE_CODE
@@ -53,6 +53,22 @@ Check for existing API documentation:
 | pact/ directory, pact-config.* | Pact contracts |
 | dredd.yml | Dredd API testing |
 | .spectral.yaml | Spectral linting |
+
+If an OpenAPI/Swagger spec exists, run the bundled checker first:
+
+```bash
+python3 ~/.claude/skills/contract-test/scripts/spec_diff.py <SPEC> [--base <PREVIOUS_SPEC>] [--json]
+```
+
+It lists every operation (method, path, auth, response codes) and counts the spec-quality gaps used
+in the report (missing descriptions, missing 4xx/5xx responses, missing operationIds, mixed path
+naming). With `--base` (e.g. the spec from `git show main:openapi.json > /tmp/base.json`) it also
+classifies every change for Step 3.4: removed operations, status codes and response fields, field
+type changes, new required request fields or parameters, and auth newly required. It exits 1 when a
+change is breaking. JSON specs work out of the box; YAML needs PyYAML or a JSON conversion. If the
+script is missing (the CLI installs only SKILL.md), download it to a file from
+https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/test/contract-test/scripts/spec_diff.py
+or do the inventory by hand as below. Code-only APIs without a spec still need the manual scan.
 
 Step 1.3 -- Discover All Endpoints
 
@@ -257,6 +273,8 @@ STATUS CODE CHANGE:
 URL CHANGE:
 - Verify no endpoint URLs changed
 - Renaming /api/users to /api/v2/users breaks consumers unless both work
+
+When a spec exists, `spec_diff.py --base` fills this table; confirm each BREAKING row against real consumer usage (Step 1.4).
 
 Generate a compatibility report:
 
