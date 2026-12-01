@@ -1,7 +1,7 @@
 ---
 name: test-suite
 description: "Analyze and score test coverage across all testing dimensions -- unit, integration, E2E, load, visual regression, contract, and accessibility. Triggers: you need a test health overview, want to find coverage gaps, need to prioritize which tests to write next."
-version: "2.0.1"
+version: "2.1.0"
 category: test
 platforms:
   - CLAUDE_CODE
@@ -65,6 +65,22 @@ CONFIG FILES to check:
 TEST SCRIPTS in package.json (or equivalent):
 - test, test:unit, test:integration, test:e2e, test:load, test:visual, test:a11y
 - coverage, lint, typecheck
+
+Run the bundled inventory script first; it does the counting in Steps 1.2, 1.3 and 2.2
+and the weighted average in Step 3.1 deterministically:
+
+```bash
+python3 ~/.claude/skills/test-suite/scripts/test_inventory.py <PATH> [--json] [--scores unit=6,integration=3,e2e=2,...]
+```
+
+It lists test directories and test-tool configs, classifies every test file into a category
+(path first, then content indicators such as supertest, @playwright/test, k6, axe-core, pact,
+toHaveScreenshot), counts test cases per category, counts source files, lists source files with
+no matching test file, and with `--scores` computes the weighted overall score (missing categories
+are forced to 0). Your job is the judgment: confirm classifications, assess edge-case depth, and
+assign the 0-10 scores. If the script is missing (the CLI installs only SKILL.md), download it from
+https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/test/test-suite/scripts/test_inventory.py
+to a file, or inventory by hand as below.
 
 Build a complete inventory table:
 
