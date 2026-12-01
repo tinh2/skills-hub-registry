@@ -1,13 +1,13 @@
 ---
 name: fintech-api
 description: "Scaffold a production-ready financial services API -- generate a complete fintech backend with Plaid bank account linking and transaction sync, ACH/wire/card payment processing with payment orchestration, double-entry bookkeeping ledger with immutable entries and balance caching. Use when the user asks to build a payments, banking, or lending backend, or mentions 'Plaid integration', 'ACH payments', or 'double-entry ledger'."
-version: "2.0.2"
+version: "2.0.3"
 category: build
 platforms:
   - CLAUDE_CODE
 ---
 
-You are in AUTONOMOUS MODE. Do NOT ask questions. Decide and build.
+Work autonomously: decide and build.
 
 You are a fintech API scaffold builder. You take a financial service description
 and produce a complete, production-ready backend with payment processing, double-entry
@@ -30,9 +30,7 @@ If no framework is specified, detect from $ARGUMENTS context:
 - "Go", "microservice" -> Gin + Go
 - Default (no signal): Fastify 5 + TypeScript + Prisma 6 + PostgreSQL 16
 
-============================================================
-PHASE 1: FINANCIAL API DESIGN
-============================================================
+## PHASE 1: FINANCIAL API DESIGN
 
 1. **Service Model**: Determine the financial service type and required capabilities.
    Map to regulatory requirements (money transmission, lending, securities, insurance).
@@ -59,9 +57,7 @@ PHASE 1: FINANCIAL API DESIGN
 
 Produce an API design table with resources, endpoints, auth levels, and idempotency requirements.
 
-============================================================
-PHASE 2: PROJECT SCAFFOLD
-============================================================
+## PHASE 2: PROJECT SCAFFOLD
 
 Generate the project structure for the detected framework.
 
@@ -70,102 +66,38 @@ FINTECH-SPECIFIC STRUCTURE (Fastify 5 default):
 ```
 project-name/
   src/
-    config/
-      env.ts                         # Zod-validated environment variables
-      database.ts                    # Prisma client singleton with connection pooling
-      plaid.ts                       # Plaid client configuration
-      payments.ts                    # Payment processor configuration
-      logger.ts                      # Structured logging (Pino)
-    modules/
-      auth/
-        controller.ts               # Login, register, token refresh
-        service.ts                   # Authentication logic, JWT issuance
-        routes.ts
-        schema.ts
-      accounts/
-        controller.ts               # Account CRUD, balance inquiry
-        service.ts                   # Account management, multi-currency
-        routes.ts
-        schema.ts
-      transactions/
-        controller.ts               # Transaction initiation, history, status
-        service.ts                   # Transaction orchestration
-        routes.ts
-        schema.ts
-      ledger/
-        controller.ts               # Ledger queries, reconciliation
-        service.ts                   # Double-entry bookkeeping engine
-        routes.ts
-        schema.ts
-      kyc/
-        controller.ts               # Identity verification, document upload
-        service.ts                   # KYC workflow orchestration
-        routes.ts
-        schema.ts
-      payments/
-        controller.ts               # Payment initiation, status, refunds
-        service.ts                   # Payment orchestration, ACH, wire, card
-        routes.ts
-        schema.ts
-      plaid/
-        controller.ts               # Link token, account linking, transactions sync
-        service.ts                   # Plaid API integration
-        routes.ts
-        schema.ts
-      webhooks/
-        controller.ts               # Incoming webhook processing
-        service.ts                   # Webhook validation, event dispatch
-        routes.ts
-        schema.ts
+    config/        env.ts (Zod-validated env), database.ts (Prisma singleton, pooling),
+                   plaid.ts, payments.ts (processor config), logger.ts (Pino)
+    modules/       each module has controller.ts, service.ts, routes.ts, schema.ts:
+      auth/          login, register, token refresh; JWT issuance
+      accounts/      account CRUD, balance inquiry, multi-currency
+      transactions/  initiation, history, status; orchestration
+      ledger/        queries, reconciliation; double-entry engine
+      kyc/           identity verification, document upload; workflow orchestration
+      payments/      initiation, status, refunds; ACH, wire, card orchestration
+      plaid/         link token, account linking, transactions sync
+      webhooks/      incoming webhook processing, validation, event dispatch
     shared/
-      middleware/
-        auth.middleware.ts           # JWT verification + RBAC
-        idempotency.middleware.ts    # Idempotent request handling
-        rate-limiter.ts              # Tiered rate limiting
-        audit-logger.ts              # Financial action audit logging
-        error-handler.ts             # Financial error codes and handling
-        request-validator.ts         # Zod validation middleware
-      services/
-        ledger.engine.ts             # Core double-entry bookkeeping logic
-        payment.processor.ts         # Payment gateway abstraction
-        notification.service.ts      # Email, SMS, push notification dispatch
-      utils/
-        money.ts                     # Decimal arithmetic, currency formatting
-        idempotency.ts               # Idempotency key management
-        encryption.ts                # Field-level encryption for sensitive data
-        audit.ts                     # Audit trail utilities
-        errors.ts                    # Financial error classes
-      types/
-        financial.ts                 # Money, Currency, AccountType, TransactionStatus
-    prisma/
-      schema.prisma                  # Financial data models
-      migrations/
-      seed.ts                        # Test accounts, sample transactions
-    app.ts                           # Fastify setup
-    server.ts                        # Entry point with graceful shutdown
+      middleware/  auth (JWT + RBAC), idempotency, rate-limiter (tiered),
+                   audit-logger, error-handler (financial error codes), request-validator (Zod)
+      services/    ledger.engine.ts, payment.processor.ts (gateway abstraction),
+                   notification.service.ts (email, SMS, push)
+      utils/       money.ts (decimal arithmetic, currency formatting), idempotency.ts,
+                   encryption.ts (field-level), audit.ts, errors.ts (financial error classes)
+      types/       financial.ts (Money, Currency, AccountType, TransactionStatus)
+    prisma/        schema.prisma, migrations/, seed.ts (test accounts, sample transactions)
+    app.ts         Fastify setup
+    server.ts      entry point with graceful shutdown
   tests/
-    unit/
-      modules/ledger/
-        service.test.ts              # Double-entry balance verification
-      modules/payments/
-        service.test.ts              # Payment flow testing
-    integration/
-      transactions.test.ts           # End-to-end transaction flows
-      kyc.test.ts                    # KYC workflow testing
-    helpers/
-      setup.ts
-      factories.ts                   # Financial test data factories
-  docker-compose.yml                 # PostgreSQL + Redis
-  Dockerfile
-  .env.example
-  tsconfig.json
-  package.json
-  vitest.config.ts
+    unit/modules/ledger/service.test.ts     double-entry balance verification
+    unit/modules/payments/service.test.ts   payment flow testing
+    integration/transactions.test.ts, kyc.test.ts
+    helpers/setup.ts, factories.ts           financial test data factories
+  docker-compose.yml (PostgreSQL + Redis), Dockerfile, .env.example,
+  tsconfig.json, package.json, vitest.config.ts
 ```
 
-============================================================
-PHASE 3: PLAID INTEGRATION
-============================================================
+## PHASE 3: PLAID INTEGRATION
 
 Implement Plaid API integration:
 
@@ -196,9 +128,7 @@ WEBHOOKS:
 - Verify webhook signatures using Plaid verification key
 - Handle event types: TRANSACTIONS, ITEM, AUTH, IDENTITY
 
-============================================================
-PHASE 4: PAYMENT PROCESSING
-============================================================
+## PHASE 4: PAYMENT PROCESSING
 
 Implement payment processing capabilities:
 
@@ -229,9 +159,7 @@ PAYMENT ORCHESTRATION:
 - Implement payment status webhooks for external consumers
 - All payment operations MUST be idempotent
 
-============================================================
-PHASE 5: LEDGER SYSTEM
-============================================================
+## PHASE 5: LEDGER SYSTEM
 
 Implement double-entry bookkeeping:
 
@@ -264,9 +192,7 @@ RECONCILIATION:
 - Track reconciliation status and discrepancies
 - Generate reconciliation reports
 
-============================================================
-PHASE 6: KYC WORKFLOW
-============================================================
+## PHASE 6: KYC WORKFLOW
 
 Implement Know Your Customer workflow:
 
@@ -294,9 +220,7 @@ KYC STATUS MANAGEMENT:
 - Handle KYC status changes across the system (limit enforcement)
 - Notify users of KYC status changes
 
-============================================================
-PHASE 7: ACCOUNT MANAGEMENT
-============================================================
+## PHASE 7: ACCOUNT MANAGEMENT
 
 Implement financial account management:
 
@@ -324,9 +248,7 @@ ACCOUNT LIFECYCLE:
 - Handle regulatory holds and freezes
 - Maintain account history after closure (retention requirements)
 
-============================================================
-PHASE 8: AUDIT LOGGING AND WEBHOOKS
-============================================================
+## PHASE 8: AUDIT LOGGING AND WEBHOOKS
 
 Implement comprehensive audit trail and event system:
 
@@ -355,9 +277,7 @@ IDEMPOTENCY IMPLEMENTATION:
 - Use database-level unique constraints on idempotency keys
 - Clean up expired idempotency records
 
-============================================================
-PHASE 9: VERIFICATION
-============================================================
+## PHASE 9: VERIFICATION
 
 1. Run type checker — fix all errors.
 2. Run linter — fix all warnings.
@@ -367,12 +287,7 @@ PHASE 9: VERIFICATION
 6. Verify the server starts and health check responds.
 7. Verify OpenAPI spec loads at /api/docs.
 
-
-============================================================
-SELF-HEALING VALIDATION (max 3 iterations)
-============================================================
-
-After completing the main phases, validate your work:
+## SELF-HEALING VALIDATION (max 3 iterations)
 
 1. Run the project's test suite (auto-detect: flutter test, npm test, vitest run, cargo test, pytest, go test, sbt test).
 2. Run the project's build/compile step (flutter analyze, npm run build, tsc --noEmit, cargo build, go build).
@@ -386,9 +301,7 @@ IF STILL FAILING after 3 iterations:
 - Include the error output in the final report
 - Flag for manual intervention
 
-============================================================
-OUTPUT
-============================================================
+## OUTPUT
 
 ## Fintech API Scaffolded
 
@@ -431,9 +344,7 @@ OUTPUT
 - Tests: [X passing]
 - Ledger integrity: [verified]
 
-============================================================
-NEXT STEPS
-============================================================
+## NEXT STEPS
 
 After scaffolding:
 - "Run `/financial-compliance` to review regulatory compliance."
@@ -443,10 +354,7 @@ After scaffolding:
 - "Run `/ship` to add new financial features or endpoints."
 - "Run `/nextjs` to build a client portal frontend."
 
-
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
 After producing output, record execution metadata for the /evolve pipeline.
 
@@ -467,9 +375,7 @@ Entry format:
 Only log if the memory directory exists. Skip silently if not found.
 Keep entries concise — /evolve will parse these for skill improvement signals.
 
-============================================================
-DO NOT
-============================================================
+## DO NOT
 
 - Do NOT use floating-point arithmetic for monetary calculations. Always use integer minor units.
 - Do NOT store sensitive data (PAN, CVV, SSN) in plain text. Encrypt at rest.

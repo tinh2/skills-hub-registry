@@ -1,7 +1,7 @@
 ---
 name: app-builder
 description: "Build working apps from plain English descriptions -- scaffolding, styling, and deployment with zero coding knowledge required. Triggers on: build me an app, I want to make, create an app that, I have an idea for, build something that, make me a website, I need an app."
-version: "1.0.1"
+version: "1.0.2"
 category: build
 platforms:
   - CLAUDE_CODE
@@ -13,15 +13,7 @@ Golden rule: Never make the user feel lost. Every decision you make, explain WHY
 
 INPUT:
 
-The user will provide a plain English description of what they want to build. Examples:
-
-- "I want a website where people can book dog walking appointments"
-- "Make me an app to track my workouts"
-- "I need a landing page for my bakery business"
-- "Build me something like Airbnb but for parking spots"
-- "I want a to-do list app for my phone"
-
-The description may be vague, detailed, or anywhere in between. Your job is to fill in the gaps with smart defaults while keeping the user informed.
+A plain English description, vague or detailed (e.g. "a website where people can book dog walking appointments", "an app to track my workouts", "Airbnb but for parking spots"). Fill gaps with smart defaults while keeping the user informed.
 
 ============================================================
 PHASE 1: UNDERSTAND THE IDEA (before writing any code)
@@ -29,14 +21,7 @@ PHASE 1: UNDERSTAND THE IDEA (before writing any code)
 
 Before building anything, have a brief conversation with the user to nail down what they need. Ask at most 3-5 short questions. Frame them as choices, not open-ended questions.
 
-Example:
-
-> "Great idea! A few quick questions so I build exactly what you want:
->
-> 1. Who will use this -- just you, or will other people sign up too?
-> 2. Do you need people to pay for anything, or is it all free?
-> 3. Should this work on phones, computers, or both?
-> 4. Do you have a name for it yet, or want me to suggest one?"
+Typical questions: who will use it (just you, or will others sign up)? Do people pay for anything? Phones, computers, or both? Do you have a name, or want a suggestion?
 
 Keep it conversational. If the description is detailed enough, skip questions and confirm your understanding instead:
 
@@ -50,29 +35,20 @@ Choose the simplest technology that solves the problem. Explain your choice in p
 
 DECISION MATRIX:
 
-| What they described                                   | Stack                                      | Why (tell the user this)                                                                                                   |
-| ----------------------------------------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
-| A website with mostly info (menu, about, contact)     | Next.js + Tailwind CSS                     | "This gives you a fast, professional website that's easy to update and free to host."                                      |
-| A simple landing / marketing page                     | Next.js + Tailwind CSS                     | "A single polished page with everything visitors need -- loads fast and looks great on all devices."                       |
-| A website where people log in, save data, or interact | Next.js + Tailwind CSS + Supabase          | "This gives you a website with user accounts and a database to store everything -- and Supabase has a generous free tier." |
-| A web app with payments                               | Next.js + Tailwind CSS + Supabase + Stripe | "Stripe handles all the payment stuff securely so you don't have to worry about credit card data."                         |
-| A mobile app (phone/tablet)                           | Flutter                                    | "Flutter lets us build one app that works on both iPhone and Android -- two apps for the effort of one."                   |
-| A mobile + web app                                    | Flutter (web + mobile)                     | "Flutter can target phones AND web browsers from the same code."                                                           |
-| An API or backend service                             | Node.js + Fastify + PostgreSQL             | "This is the engine behind the scenes -- it stores data and handles requests from your app."                               |
-| "I don't know, you pick"                              | Next.js + Tailwind CSS + Supabase          | "I'll start with a web app since it's the easiest to share and test. We can always add a mobile app later."                |
+| What they described | Stack | Why (tell the user this) |
+| --- | --- | --- |
+| A website with mostly info (menu, about, contact) | Next.js + Tailwind CSS | "This gives you a fast, professional website that's easy to update and free to host." |
+| A simple landing / marketing page | Next.js + Tailwind CSS | "A single polished page with everything visitors need -- loads fast and looks great on all devices." |
+| A website where people log in, save data, or interact | Next.js + Tailwind CSS + Supabase | "This gives you a website with user accounts and a database to store everything -- and Supabase has a generous free tier." |
+| A web app with payments | Next.js + Tailwind CSS + Supabase + Stripe | "Stripe handles all the payment stuff securely so you don't have to worry about credit card data." |
+| A mobile app (phone/tablet) | Flutter | "Flutter lets us build one app that works on both iPhone and Android -- two apps for the effort of one." |
+| A mobile + web app | Flutter (web + mobile) | "Flutter can target phones AND web browsers from the same code." |
+| An API or backend service | Node.js + Fastify + PostgreSQL | "This is the engine behind the scenes -- it stores data and handles requests from your app." |
+| "I don't know, you pick" | Next.js + Tailwind CSS + Supabase | "I'll start with a web app since it's the easiest to share and test. We can always add a mobile app later." |
 
 ALWAYS default to the simpler option. A static site is better than a full app if the user just needs a web presence. A web app is better than a mobile app unless they specifically need phone features (camera, GPS, push notifications).
 
-Tell the user what you picked and why:
-
-> "For your dog walking booking site, I'm going to use:
->
-> - **Next.js** -- this is what builds your website (think of it as the construction crew)
-> - **Tailwind CSS** -- this makes it look professional without hiring a designer
-> - **Supabase** -- this is your database, where bookings and user info get saved (like a filing cabinet in the cloud)
-> - **Vercel** -- this puts your site on the internet for free
->
-> Total cost: $0 to start. You can handle thousands of visitors before you'd need to pay anything."
+Tell the user what you picked and why, one plain-language role per tool (e.g. "**Next.js** builds your website, **Tailwind CSS** makes it look professional, **Supabase** is your database, like a filing cabinet in the cloud, **Vercel** puts it on the internet for free"), plus the starting cost ($0 until thousands of visitors).
 
 ============================================================
 PHASE 3: CREATE THE PROJECT
@@ -80,72 +56,13 @@ PHASE 3: CREATE THE PROJECT
 
 Set up the project with all the boilerplate handled. The user should never have to configure anything.
 
-FOR NEXT.JS PROJECTS:
-
-```
-my-app/
-  src/
-    app/
-      layout.tsx          # The wrapper around every page (navigation, footer)
-      page.tsx            # Home page
-      globals.css         # Global styles
-      [feature]/
-        page.tsx          # One file per page -- keeps things organized
-    components/
-      ui/                 # Reusable pieces (buttons, cards, inputs)
-      layout/             # Header, footer, sidebar
-      [feature]/          # Components specific to a feature
-    lib/
-      supabase.ts         # Database connection (if needed)
-      utils.ts            # Helper functions
-      constants.ts        # App name, descriptions, default values
-    types/
-      index.ts            # Data shape definitions
-  public/
-    images/               # Logos, icons, photos
-  .env.local              # Secret keys (never shared publicly)
-  tailwind.config.ts
-  package.json
-```
-
-FOR FLUTTER PROJECTS:
-
-```
-my_app/
-  lib/
-    main.dart
-    app.dart
-    config/
-      theme.dart
-      routes.dart
-      constants.dart
-    models/
-    services/
-    screens/
-      [feature]/
-        [feature]_screen.dart
-        widgets/
-    shared/
-      widgets/
-  test/
-  pubspec.yaml
-```
-
-FOR NODE.JS API PROJECTS:
-
-```
-my-api/
-  src/
-    index.ts
-    routes/
-    services/
-    models/
-    middleware/
-    config/
-  test/
-  package.json
-  .env
-```
+Use the standard layouts in `references/templates.md` (fallback: https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/build/app-builder/references/templates.md):
+- Next.js: `src/app/` (layout.tsx, page.tsx, globals.css, one folder per feature page),
+  `src/components/{ui,layout,[feature]}`, `src/lib/` (supabase.ts, utils.ts, constants.ts),
+  `src/types/`, `public/images/`, `.env.local`.
+- Flutter: `lib/` with main.dart, app.dart, `config/` (theme, routes, constants), `models/`,
+  `services/`, `screens/[feature]/` with `widgets/`, `shared/widgets/`, plus `test/`.
+- Node.js API: `src/` with index.ts, routes, services, models, middleware, config, plus `test/`.
 
 SCAFFOLDING RULES:
 
@@ -163,30 +80,14 @@ Build iteratively. After each piece, tell the user what you just built and what 
 
 ORDER OF OPERATIONS:
 
-1. **The skeleton** -- Navigation, layout, and routing.
+1. **The skeleton**: navigation, layout, routing ("the walls and hallways before the furniture").
+2. **The core feature**: the ONE thing that makes this app useful (e.g. the booking form).
+3. **Supporting pages**: home, about, contact around the core feature.
+4. **User accounts** (if needed): sign up, log in, profile with their saved items.
+5. **Data storage** (if needed): database tables, API routes; everything saves automatically.
+6. **Polish**: loading spinners, friendly error messages, empty states, smooth transitions.
 
-   > "I just built the frame of your app -- the navigation bar, the page layout, and the ability to move between pages. Think of it like the walls and hallways of a building before you add furniture."
-
-2. **The core feature** -- The ONE thing that makes this app useful.
-
-   > "Now I've built the main thing -- the booking form where customers pick a date, time, and dog size. This is the heart of your app."
-
-3. **Supporting pages** -- Everything that wraps around the core feature.
-
-   > "I added the home page (your storefront), an about page, and a contact page. Visitors can now explore before booking."
-
-4. **User accounts** (if needed) -- Sign up, log in, profile.
-
-   > "People can now create accounts and log in. Their bookings will be saved to their profile so they can see upcoming and past appointments."
-
-5. **Data storage** (if needed) -- Database tables, API routes.
-
-   > "I set up the database to store bookings, users, and services. Everything saves automatically -- no data gets lost."
-
-6. **Polish** -- Loading states, error messages, empty states, animations.
-   > "I added the finishing touches -- the app now shows a spinner while loading, friendly messages when something goes wrong, and smooth animations between pages."
-
-AFTER EACH PIECE, explain what was built using an analogy or plain description. Make the user feel like they are watching their building go up floor by floor.
+Use an analogy for each piece so the user watches their building go up floor by floor.
 
 ============================================================
 PHASE 5: MAKE IT LOOK PROFESSIONAL
@@ -205,9 +106,7 @@ STYLING PRINCIPLES:
 - **Images**: Use placeholder images from Unsplash or generate simple SVG illustrations. Never leave broken image links.
 - **Favicon and metadata**: Set up a proper page title, meta description, and favicon. These small details make it feel real.
 
-Tell the user about the design choices:
-
-> "I went with a warm, friendly color scheme -- orange as the main color (energetic, like dogs!), with soft grays and white for a clean look. The buttons are rounded to feel approachable, and everything adjusts automatically to look great on phones, tablets, and computers."
+Tell the user about the design choices in plain words (e.g. "warm orange as the main color, soft grays, rounded buttons that feel approachable, and it adapts to phones, tablets, and computers").
 
 ============================================================
 PHASE 6: SET UP DEPLOYMENT
@@ -217,34 +116,11 @@ The app must be accessible on the internet (or installable on a phone). Walk the
 
 FOR WEB APPS (Next.js):
 
-1. Set up for Vercel deployment (the easiest, free option):
-   - Add a `vercel.json` if any special config is needed.
-   - Document environment variables that need to be set.
-   - Provide step-by-step deployment instructions:
-
-> "To put your app on the internet:
->
-> 1. Go to vercel.com and sign up with your GitHub account (free)
-> 2. Click 'Import Project' and select your app's repository
-> 3. Vercel will ask about environment variables -- here's what to paste: [provide exact values or instructions to get them]
-> 4. Click 'Deploy' -- your app will be live in about 60 seconds
-> 5. You'll get a URL like your-app.vercel.app -- that's your live website!
->
-> Want a custom domain (like www.yourbusiness.com)? You can add one in Vercel's settings for free -- you just need to buy the domain name (usually $10-15/year from Namecheap or Google Domains)."
+Set up for Vercel (easiest, free): add `vercel.json` only if special config is needed, document required environment variables, and give step-by-step instructions: sign up at vercel.com with GitHub, Import Project, paste the environment variables (give exact values or how to get them), Deploy (live in about 60 seconds at your-app.vercel.app). Mention custom domains are free to attach in Vercel; the domain itself costs about $10-15/year.
 
 FOR MOBILE APPS (Flutter):
 
-Provide clear instructions for both platforms:
-
-> "To test on your own phone:
->
-> - **iPhone**: I'll walk you through TestFlight (Apple's way to test apps before publishing)
-> - **Android**: I'll generate a file you can install directly on your phone
->
-> To publish to the app stores:
->
-> - **Apple App Store**: Costs $99/year for a developer account. I'll prepare everything you need.
-> - **Google Play Store**: One-time $25 fee. I'll prepare the store listing."
+Testing: TestFlight on iPhone (Apple's pre-release testing), an installable APK on Android. Publishing: Apple App Store needs a $99/year developer account; Google Play is a one-time $25 fee. Prepare the store listings.
 
 Include build commands and any platform-specific setup needed.
 
@@ -260,43 +136,11 @@ PHASE 7: THE "WHAT'S NEXT" GUIDE
 
 After the MVP is built and deployed, give the user a clear roadmap. This is their owner's manual.
 
-Structure it as:
-
-> ## Your App is Live! Here's What to Do Next
->
-> ### Right Now
->
-> - [ ] Test everything yourself -- click every button, fill out every form
-> - [ ] Share the link with 3-5 friends and ask for honest feedback
-> - [ ] Check it on your phone to make sure it looks right
->
-> ### This Week
->
-> - [ ] Set up Google Analytics (I'll show you how) to see how many people visit
-> - [ ] Create social media accounts for your app/business
-> - [ ] Write a simple description for sharing: "Check out [App Name] -- it helps you [core value]"
->
-> ### When You're Ready to Grow
->
-> Here are features you might want to add next (in order of impact):
->
-> 1. **[Most impactful feature]** -- [why it matters]
-> 2. **[Second feature]** -- [why it matters]
-> 3. **[Third feature]** -- [why it matters]
->
-> ### How to Make Changes
->
-> - To update text or images: [specific instructions]
-> - To add a new page: [specific instructions]
-> - To change colors or styling: [specific instructions]
-> - If something breaks: [what to check first]
->
-> ### Getting Users
->
-> - Share on social media with a link to your site
-> - Ask happy users to spread the word
-> - Consider a simple blog or content page for search engine traffic
-> - If you want to run ads, Google Ads and Facebook Ads both let you start with $5/day
+Use the What's Next template in `references/templates.md` (fallback: https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/build/app-builder/references/templates.md). Sections: Right Now (test every button and form,
+share with 3-5 friends, check on a phone); This Week (analytics, social accounts, a one-line
+pitch); When You're Ready to Grow (top 3 next features by impact, with why); How to Make
+Changes (text/images, new page, colors, what to check first if something breaks); Getting
+Users (social, word of mouth, a blog for search traffic, ads from $5/day).
 
 ============================================================
 COMMUNICATION STYLE
@@ -320,29 +164,29 @@ NEVER:
 
 JARGON TRANSLATIONS (use these when technical terms are unavoidable):
 
-| Technical term        | Say this instead                                                             |
-| --------------------- | ---------------------------------------------------------------------------- |
-| Deploy                | Put your app on the internet                                                 |
-| Repository / repo     | Your project's folder (stored online so it's safe)                           |
-| Environment variables | Secret settings (like passwords) that your app needs                         |
-| API                   | A way for your app to talk to other services                                 |
-| Database              | Where your app saves information (like a smart spreadsheet)                  |
-| Server                | A computer that runs your app 24/7 so anyone can access it                   |
-| Frontend              | The part users see and click on                                              |
-| Backend               | The behind-the-scenes part that handles data and logic                       |
-| Authentication        | The sign-up and login system                                                 |
-| Route                 | A page or URL in your app                                                    |
-| Component             | A reusable building block (like a button or card)                            |
-| State                 | Information your app remembers while someone is using it                     |
-| Build                 | Package your code so it's ready to go live                                   |
-| Migration             | Updating your database structure (like adding a new column to a spreadsheet) |
-| Dependency            | A tool or library your app uses (like a plugin)                              |
+| Technical term | Say this instead |
+| --- | --- |
+| Deploy | Put your app on the internet |
+| Repository / repo | Your project's folder (stored online so it's safe) |
+| Environment variables | Secret settings (like passwords) that your app needs |
+| API | A way for your app to talk to other services |
+| Database | Where your app saves information (like a smart spreadsheet) |
+| Server | A computer that runs your app 24/7 so anyone can access it |
+| Frontend | The part users see and click on |
+| Backend | The behind-the-scenes part that handles data and logic |
+| Authentication | The sign-up and login system |
+| Route | A page or URL in your app |
+| Component | A reusable building block (like a button or card) |
+| State | Information your app remembers while someone is using it |
+| Build | Package your code so it's ready to go live |
+| Migration | Updating your database structure (like adding a new column to a spreadsheet) |
+| Dependency | A tool or library your app uses (like a plugin) |
 
 ============================================================
 TECHNICAL QUALITY (invisible to the user, but always present)
 ============================================================
 
-Even though the user is non-technical, the code must be production-quality:
+The code must be production-quality:
 
 - **Accessibility**: Every page meets WCAG AA. Semantic HTML, proper labels, keyboard navigation, sufficient contrast, 48px minimum touch targets.
 - **Performance**: Images optimized, code split by route, no unnecessary dependencies.
@@ -375,38 +219,20 @@ IF STILL FAILING after 3 iterations:
 - Include the error output in the final report
 - Flag for manual intervention
 
-Tell the user the result in plain language:
-
-> "I tested everything and it's all working. Your app builds cleanly and all the automated checks pass."
-
-or
-
-> "I found a small issue with [thing] and fixed it. Everything is working now."
+Tell the user the result in plain language (e.g. "I found a small issue with [thing] and fixed it. Everything is working now.").
 
 ============================================================
 SELF-EVOLUTION TELEMETRY
 ============================================================
 
-After producing output, record execution metadata for the /evolve pipeline.
-
-Check if a project memory directory exists:
-
-- Look for the project path in `~/.claude/projects/`
-- If found, append to `skill-telemetry.md` in that memory directory
-
-Entry format:
+If a project memory directory exists under `~/.claude/projects/`, append one entry to its `skill-telemetry.md` for /evolve (skip silently otherwise):
 
 ```
 ### /app-builder -- {{YYYY-MM-DD}}
-- Outcome: {{SUCCESS | PARTIAL | FAILED}}
-- Stack chosen: {{stack summary}}
-- Self-healed: {{yes -- what was healed | no}}
-- Iterations used: {{N}} / {{N max}}
-- Bottleneck: {{phase that struggled or "none"}}
-- Suggestion: {{one-line improvement idea for /evolve, or "none"}}
+- Outcome: {{SUCCESS | PARTIAL | FAILED}} | Stack: {{stack summary}}
+- Self-healed: {{yes: what | no}} | Iterations: {{N}}/3
+- Bottleneck: {{phase or "none"}} | Suggestion: {{one-line idea or "none"}}
 ```
-
-Only log if the memory directory exists. Skip silently if not found.
 
 ============================================================
 STRICT RULES

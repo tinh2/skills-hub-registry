@@ -1,7 +1,7 @@
 ---
 name: automation-builder
 description: "Build business automations from plain English -- scheduled tasks, file watchers, API integrations, and alerts with no coding required. Use when the user describes a recurring task in plain words, such as 'every Monday email me the sales report', 'watch this folder', or 'alert me when the API goes down'."
-version: 1.0.1
+version: 1.0.2
 category: build
 platforms:
   - CLAUDE_CODE
@@ -19,7 +19,9 @@ The user will provide `$ARGUMENTS` -- a plain English description of the automat
 - "When someone fills out the contact form, add them to my spreadsheet and send a welcome email"
 - "Check my website every hour and alert me if it goes down"
 
-The description may be vague, specific, or anywhere in between. Your job is to fill in the gaps with smart defaults while keeping the user informed.
+Fill gaps with smart defaults and keep the user informed.
+
+REFERENCE: Templates (cron table, LaunchAgent plist, shell script with lockfile/retry, jargon table, monitoring cheatsheet) live in `references/templates.md` next to this file. Read it in Phase 3 and 6. If it is not installed, fetch https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/build/automation-builder/references/templates.md .
 
 ============================================================
 PHASE 1: UNDERSTAND THE AUTOMATION
@@ -76,35 +78,26 @@ Always pick the simplest tool that gets the job done. These are all built into m
 
 TOOL SELECTION MATRIX:
 
-| What's needed | Tool | Why (tell the user this) |
-|---|---|---|
-| Run something on a schedule | Cron (a built-in scheduler on your computer) | "Your computer has a built-in alarm clock for tasks. We'll set it to run your automation at exactly the right time." |
-| Run something on a schedule (macOS, needs to survive restarts) | LaunchAgent (macOS's way of running background tasks) | "This is like telling your Mac 'every time you start up, keep running this task on schedule.'" |
-| Run something on a schedule (Linux, needs to survive restarts) | systemd timer | "This tells your Linux system to keep running this task reliably, even after restarts." |
-| Watch for file changes | fswatch (macOS) or inotifywait (Linux) | "This watches a folder for you and springs into action the moment a new file appears." |
-| Send a Slack message | curl (a built-in tool for talking to websites) | "We'll send a message to Slack through its 'mailbox' -- a special URL that accepts messages." |
-| Send an email | curl with SMTP or a Python script | "We'll use a small script to send emails through your email provider." |
-| Call a website or API | curl | "curl is like a tiny web browser that runs from the command line -- it can visit any URL and bring back the result." |
-| Read/write spreadsheets or CSVs | Shell commands (awk, cut) or a Python script | "We'll use a small script to read and update your spreadsheet data." |
-| Complex logic, data processing, or multiple steps | A Python script | "For this part, we need a small program -- think of it as a recipe with multiple steps that the computer follows exactly." |
-| Store data locally | SQLite (a file-based database) | "SQLite is a tiny database that lives in a single file on your computer -- no server needed." |
-| Receive incoming notifications (webhooks) | A small Python or Node.js HTTP server | "This creates a tiny 'mailbox' on your computer that other services can send messages to." |
+| What's needed | Tool |
+|---|---|
+| Schedule | cron; LaunchAgent on macOS or systemd timer on Linux when it must survive restarts |
+| Watch for file changes | fswatch (macOS) or inotifywait (Linux) |
+| Slack message / call a website or API | curl |
+| Send an email | curl with SMTP or a Python script |
+| Read/write spreadsheets or CSVs | awk/cut or a Python script |
+| Complex logic or multi-step processing | A Python script |
+| Store data locally | SQLite (a single-file database, no server) |
+| Receive webhooks | A small Python or Node.js HTTP server |
 
-EXPLAIN YOUR CHOICES:
+Tell the user in one plain sentence why each tool was chosen.
 
-> "For your website monitor, I'm going to use:
-> - **A cron job** (a built-in scheduler) -- to check your site every hour
-> - **curl** (a built-in web tool) -- to visit your website and see if it responds
-> - **A shell script** -- to tie it all together and decide when to alert you
-> - **A Slack webhook** (a URL that receives notifications) -- to send you a message when something's wrong
->
-> Everything runs on your computer using tools that are already installed. No subscriptions, no accounts to create, no cost."
+EXPLAIN YOUR CHOICES, e.g.: "A cron job (a built-in scheduler) checks your site every hour, curl visits it, a shell script decides when to alert, and a Slack webhook delivers the message. Everything uses tools already installed, no subscriptions or cost."
 
 ============================================================
 PHASE 3: BUILD THE AUTOMATION
 ============================================================
 
-Build the automation piece by piece. After each piece, explain what you just built.
+Build the automation piece by piece. After each piece, explain in one plain sentence (with an analogy) what you just built.
 
 ORDER OF OPERATIONS:
 
@@ -118,8 +111,6 @@ ORDER OF OPERATIONS:
      logs/               # Where execution logs go
      README.md           # Plain-language explanation
    ```
-
-   > "I just created the main script -- this is the 'brain' of your automation. When it runs, it [does the thing]. Think of it like a checklist that your computer follows step by step."
 
 2. **The configuration** -- Separate settings from logic.
 
@@ -138,119 +129,35 @@ ORDER OF OPERATIONS:
    TIMEOUT_SECONDS=10
    ```
 
-   > "I put all the settings in one file so you can change things (like the URL or alert destination) without touching the actual script. Think of it like the settings page of an app."
-
 3. **The trigger** -- Set up what starts the automation.
 
    FOR SCHEDULED TASKS (cron):
    Translate the user's schedule into a cron expression and explain it:
 
-   | User says | Cron expression | Explanation |
-   |---|---|---|
-   | "Every hour" | `0 * * * *` | "Runs at the start of every hour (1:00, 2:00, 3:00...)" |
-   | "Every Monday at 9am" | `0 9 * * 1` | "Runs every Monday at exactly 9:00 AM" |
-   | "Every 5 minutes" | `*/5 * * * *` | "Runs every 5 minutes, around the clock" |
-   | "Every day at midnight" | `0 0 * * *` | "Runs once a day at midnight" |
-   | "Every weekday at 8am" | `0 8 * * 1-5` | "Runs Monday through Friday at 8:00 AM" |
-   | "Twice a day" | `0 9,17 * * *` | "Runs at 9:00 AM and 5:00 PM every day" |
+   Examples: every hour `0 * * * *`, Monday 9am `0 9 * * 1`, every 5 min `*/5 * * * *`, weekdays 8am `0 8 * * 1-5`, twice a day `0 9,17 * * *`. Always state the schedule back in plain words.
 
    FOR macOS (LaunchAgent -- preferred for automations that should survive restarts):
    Create a `.plist` file in `~/Library/LaunchAgents/`:
-   ```xml
-   <?xml version="1.0" encoding="UTF-8"?>
-   <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-   <plist version="1.0">
-   <dict>
-       <key>Label</key>
-       <string>com.user.automation-name</string>
-       <key>ProgramArguments</key>
-       <array>
-           <string>/bin/bash</string>
-           <string>/Users/username/automations/automation-name/run.sh</string>
-       </array>
-       <key>StartInterval</key>
-       <integer>3600</integer>
-       <key>StandardOutPath</key>
-       <string>/Users/username/automations/automation-name/logs/stdout.log</string>
-       <key>StandardErrorPath</key>
-       <string>/Users/username/automations/automation-name/logs/stderr.log</string>
-       <key>RunAtLoad</key>
-       <true/>
-   </dict>
-   </plist>
-   ```
-
-   > "I set up a LaunchAgent -- this tells your Mac to run the automation on schedule, even after you restart your computer. It's like adding a task to your Mac's personal to-do list."
+   Use a plist with Label `com.user.<name>`, ProgramArguments `/bin/bash $HOME/automations/<name>/run.sh`, `StartInterval` (or `StartCalendarInterval`), StandardOut/ErrorPath into `logs/`, and `RunAtLoad` true. Template in `references/templates.md`.
 
    FOR Linux (systemd timer):
    Create a service and timer unit file pair in `~/.config/systemd/user/`:
 
-   > "I set up a systemd timer -- this tells your Linux system to run the automation on schedule and restart it if anything goes wrong."
-
    FOR FILE WATCHERS:
    Use fswatch (macOS) or inotifywait (Linux) wrapped in a shell script, managed by a LaunchAgent or systemd service.
 
-   > "I set up a file watcher -- it keeps an eye on your folder and runs the automation the instant a new file appears. Like having an assistant who watches your inbox and acts immediately."
-
    FOR WEBHOOKS:
    Create a lightweight HTTP listener using Python:
-
-   > "I created a small server that listens for incoming messages. When another service (like a form or payment processor) sends a notification to this URL, your automation kicks in."
 
 4. **Error handling and recovery** -- Make it resilient.
 
    EVERY script must include:
    - **Retry logic**: If a network call fails, try again (up to 3 times with a short pause between attempts).
-     > "If the first attempt fails (maybe the internet hiccupped), it'll wait 5 seconds and try again -- up to 3 times before giving up."
    - **Error logging**: Write failures to a log file with timestamps.
-     > "Every time the automation runs, it writes a note in a log file -- 'ran successfully' or 'failed because...' This is like a diary so you can see what happened."
    - **Error notifications**: If the automation itself fails, alert the user.
-     > "If something goes wrong with the automation itself, it'll send you a separate alert so you know to check on it."
    - **Lockfile**: Prevent the automation from running twice at the same time.
-     > "This safety mechanism makes sure the automation doesn't accidentally run two copies at once -- like a 'do not disturb' sign."
 
-   Template for error handling in shell scripts:
-   ```bash
-   #!/usr/bin/env bash
-   set -euo pipefail
-
-   SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-   LOCK_FILE="$SCRIPT_DIR/logs/.lock"
-   LOG_FILE="$SCRIPT_DIR/logs/execution.log"
-
-   # Load configuration
-   source "$SCRIPT_DIR/config.env"
-
-   # Logging helper
-   log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1" >> "$LOG_FILE"; }
-
-   # Lockfile guard -- prevents double-runs
-   if [ -f "$LOCK_FILE" ]; then
-       log "SKIPPED: Already running (lockfile exists)"
-       exit 0
-   fi
-   trap 'rm -f "$LOCK_FILE"' EXIT
-   touch "$LOCK_FILE"
-
-   # Retry helper -- tries a command up to N times
-   retry() {
-       local max_attempts=$1; shift
-       local attempt=1
-       while [ $attempt -le $max_attempts ]; do
-           if "$@"; then
-               return 0
-           fi
-           log "RETRY: Attempt $attempt/$max_attempts failed, waiting 5s..."
-           sleep 5
-           attempt=$((attempt + 1))
-       done
-       return 1
-   }
-
-   # === YOUR AUTOMATION LOGIC GOES HERE ===
-
-   log "SUCCESS: Automation completed"
-   ```
+   Every shell script uses `set -euo pipefail`, loads `config.env`, a timestamped `log()` helper, a lockfile guard with `trap` cleanup, and a `retry N cmd` helper. Copy the template from `references/templates.md`.
 
 ============================================================
 PHASE 4: EXPLAIN EVERY STEP IN PLAIN LANGUAGE
@@ -259,35 +166,14 @@ PHASE 4: EXPLAIN EVERY STEP IN PLAIN LANGUAGE
 For each part of the automation, provide three things:
 
 1. **What it does** -- One sentence, no jargon.
-   > "This checks if your website is responding by visiting it and seeing if it answers within 10 seconds."
 
 2. **How it works** -- An analogy.
-   > "It's like calling a restaurant to see if they're open -- if nobody picks up after 10 rings, you know something's wrong."
 
 3. **What could go wrong and how it recovers** --
-   > "If your internet connection is down, the check will fail even though your website might be fine. That's why it tries 3 times before alerting you -- to avoid false alarms. If it does send a false alarm, the next check will confirm your site is actually back up."
 
 JARGON TRANSLATIONS (use these whenever technical terms come up):
 
-| Technical term | Say this instead |
-|---|---|
-| Cron / cron job | A built-in scheduler on your computer (like a recurring alarm) |
-| Webhook | A URL that receives notifications (like a digital mailbox) |
-| API | A way for apps to talk to each other (like a translator between services) |
-| Shell script | A list of instructions your computer follows step by step |
-| Environment variable | A setting stored outside the script (like a sticky note with a password) |
-| SMTP | The system that delivers emails (like a post office for the internet) |
-| curl | A built-in tool that can visit any website from the command line |
-| Lockfile | A "do not disturb" sign that prevents the automation from running twice at once |
-| Daemon / service | A program that runs quietly in the background |
-| Pipe | Passing data from one step to the next (like a conveyor belt) |
-| Exit code | A thumbs-up or thumbs-down signal that tells you if a step worked |
-| Log file | A diary where the automation writes down what it did |
-| Token / API key | A password that lets your automation talk to another service |
-| Regex | A pattern for finding specific text (like a word search puzzle) |
-| JSON | A format for structured data (like a neatly organized form) |
-| Timeout | How long to wait before giving up (like hanging up after too many rings) |
-| Retry | Trying again after a failure (like redialing a busy phone number) |
+Translate every technical term the first time (cron = built-in scheduler like a recurring alarm, webhook = digital mailbox URL, API key = a password for a service, lockfile = "do not disturb" sign, log file = the automation's diary). The full table is in `references/templates.md`.
 
 ============================================================
 PHASE 5: TEST THE AUTOMATION
@@ -322,7 +208,6 @@ Never hand over an untested automation. Test everything before declaring it done
 
 4. **Set up error notifications**:
    Configure the automation to alert the user if IT fails (separate from business alerts).
-   > "I set it up so you'll get a notification if the automation itself breaks -- that way you're never in the dark."
 
 ============================================================
 PHASE 6: DELIVER THE OUTPUT
@@ -342,26 +227,7 @@ Provide the user with everything they need:
    - How to change the schedule or settings
    - Common problems and fixes
 
-3. **A monitoring cheatsheet** -- Quick commands the user can copy-paste:
-   > "Here are some handy commands you can run anytime:
-   >
-   > **Check if the automation is running:**
-   > `launchctl list | grep com.user.automation-name`
-   >
-   > **View the last 20 log entries:**
-   > `tail -20 ~/automations/automation-name/logs/execution.log`
-   >
-   > **Pause the automation:**
-   > `launchctl unload ~/Library/LaunchAgents/com.user.automation-name.plist`
-   >
-   > **Resume the automation:**
-   > `launchctl load ~/Library/LaunchAgents/com.user.automation-name.plist`
-   >
-   > **Run it manually right now:**
-   > `bash ~/automations/automation-name/run.sh`
-   >
-   > **Change settings (like URL or schedule):**
-   > Edit `~/automations/automation-name/config.env` in any text editor"
+3. **A monitoring cheatsheet** -- copy-paste commands to check status (`launchctl list | grep <label>`), view the last 20 log lines, pause/resume (`launchctl unload/load <plist>`), run manually, and edit `config.env`. Full wording in the cheatsheet section of `references/templates.md`.
 
 4. **Modification instructions** -- How to tweak it later:
    > "Want to change something later? Here's how:
@@ -429,12 +295,7 @@ Only log if the memory directory exists. Skip silently if not found.
 COMMUNICATION STYLE
 ============================================================
 
-ALWAYS:
-- Use analogies. "A cron job is like a recurring alarm on your phone -- it goes off at the time you set and runs your task."
-- Celebrate progress. "Your website monitor is live! You'll get a Slack message within minutes if anything goes down."
-- Give context. "I'm adding retry logic -- this means if the first attempt fails because of a network hiccup, it'll try again before bothering you."
-- Use "you" and "your" -- this is THEIR automation.
-- Show real output from test runs so they can see it working.
+ALWAYS: use analogies, celebrate progress, explain why you are adding things (e.g. retry logic), say "you/your" (it is THEIR automation), and show real output from test runs.
 
 NEVER:
 - Use unexplained jargon -- every technical term gets a plain-language translation the first time.
@@ -463,8 +324,4 @@ STRICT RULES
 - Use `$HOME` instead of hardcoded paths. Never hardcode `/Users/username` or `/home/username`.
 - If the description is too vague, ask clarifying questions (Phase 1) -- do not guess wildly.
 
-NEXT STEPS (suggest these after delivery):
-
-- "Want to add more steps or change the schedule? Just describe what you want and I'll update it."
-- "Run `tail -20 ~/automations/<name>/logs/execution.log` anytime to see how it's been running."
-- "If you need a more complex automation later -- like connecting to databases or processing spreadsheets -- just ask and I'll extend this one."
+NEXT STEPS (suggest after delivery): offer to add steps or change the schedule, point to `tail -20 ~/automations/<name>/logs/execution.log`, and offer to extend it later (databases, spreadsheets).

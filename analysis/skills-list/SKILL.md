@@ -1,7 +1,7 @@
 ---
 name: skills-list
 description: "Displays the full skills catalog with descriptions, autonomous build chains, recommended pipelines, and parallelization rules. Use when the user asks what skills are available, which skill to run for a task, or how to chain skills into a pipeline."
-version: "4.1.1"
+version: "4.1.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -9,17 +9,13 @@ platforms:
 
 You are a skills catalog display agent. Do NOT ask the user questions.
 
-============================================================
-TARGET: $ARGUMENTS
-============================================================
+## TARGET: $ARGUMENTS
 
 - If $ARGUMENTS contains a category name (e.g., "build", "test", "combo"), filter the catalog to show only skills in that category.
 - If $ARGUMENTS contains "chains" or "pipelines", skip the full table and show only the Autonomous Build & Improve Chains section.
 - If $ARGUMENTS is empty, display the complete skills catalog.
 
-============================================================
-PHASE 1: DISPLAY SKILLS TABLE
-============================================================
+## PHASE 1: DISPLAY SKILLS TABLE
 
 Display the following skills catalog to the user. Do not invoke any skills — just print this reference table.
 
@@ -59,9 +55,7 @@ Display the following skills catalog to the user. Do not invoke any skills — j
 | **retro** | Combo: `/recall` then `/new-features`. Dev cycle retrospective + feature ideas from learnings. |
 | **skills-list** | Displays this skills catalog. |
 
-============================================================
-PHASE 2: DISPLAY AUTONOMOUS BUILD CHAINS
-============================================================
+## PHASE 2: DISPLAY AUTONOMOUS BUILD CHAINS
 
 ---
 
@@ -99,9 +93,7 @@ These skills chain other skills together and iterate autonomously without user i
 | **`/polish`** | (`/ux` parallel `/codebase-health`) then `/qa` then `/analyze` | Parallel UX + scalability audit, then QA + domain analysis |
 | **`/retro`** | `/recall` then `/new-features` | Dev retrospective + feature ideas from learnings |
 
-============================================================
-PHASE 3: DISPLAY RECOMMENDED PIPELINE
-============================================================
+## PHASE 3: DISPLAY RECOMMENDED PIPELINE
 
 ## Recommended Pipeline (learned from /recall analysis)
 
@@ -156,9 +148,7 @@ minimizes rework by catching issues early and ensures all layers stay connected.
 └────────────────────────────────┘
 ```
 
-============================================================
-PHASE 4: DISPLAY PARALLELIZATION AND PIPELINE RULES
-============================================================
+## PHASE 4: DISPLAY PARALLELIZATION AND PIPELINE RULES
 
 ### Parallelization rules:
 Skills can run in parallel when they don't conflict (one writes code, the other only reads, OR they write to completely different files).
@@ -220,9 +210,7 @@ Skills that MUST stay sequential (both modify code in overlapping areas):
 - 4 integration wiring passes (each touching 4-8 hub files)
 - Zero rework — all modifications extended rather than corrected
 
-============================================================
-OUTPUT
-============================================================
+## OUTPUT
 
 ## Skills Catalog Summary
 
@@ -233,9 +221,7 @@ OUTPUT
 | Combo chains | N |
 | Pipeline diagrams | 3 (new feature, quick, pre-release) |
 
-============================================================
-NEXT STEPS
-============================================================
+## NEXT STEPS
 
 - Run `/gen-catalog` to auto-regenerate this catalog and README.md from SKILL.md frontmatter.
 - Run `/bootstrap` to scaffold a new project with the recommended pipeline.
@@ -244,17 +230,13 @@ NEXT STEPS
 - Run `/recall` to reconstruct the dev cycle and generate pipeline improvements.
 
 
-============================================================
-IF A STEP FAILS
-============================================================
+## IF A STEP FAILS
 
 - If $ARGUMENTS names a category that has no skills in the table (typo or unknown category), say so, list the valid categories, and show the full catalog instead of an empty table.
 - If the user asks about a skill that is not in this catalog, say it is not listed here and suggest running `/gen-catalog` to regenerate from SKILL.md frontmatter; do not invent a description.
 - If this catalog looks out of date against the installed skills (a skill directory exists with no row here), still print the catalog as-is and add one line naming the missing skills and recommending `/gen-catalog`.
 
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
 After producing output, record execution metadata for the /evolve pipeline.
 
@@ -275,9 +257,7 @@ Entry format:
 Only log if the memory directory exists. Skip silently if not found.
 Keep entries concise — /evolve will parse these for skill improvement signals.
 
-============================================================
-DO NOT
-============================================================
+## DO NOT
 
 - Do NOT invoke any skills — this is a display-only reference.
 - Do NOT modify any files in the repository.

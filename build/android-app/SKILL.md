@@ -1,7 +1,7 @@
 ---
 name: android-app
 description: "Scaffold a production-ready native Android app -- generate a complete Kotlin project with Jetpack Compose UI, MVVM architecture, Hilt dependency injection, Room database with offline-first caching, Retrofit and OkHttp networking with auth interceptors. Use when the user asks to 'create an Android app', 'scaffold a Kotlin Compose project', or 'start a native Android app with Room and Retrofit'."
-version: "2.0.2"
+version: "2.0.3"
 category: build
 platforms:
   - CLAUDE_CODE
@@ -9,15 +9,13 @@ platforms:
 
 You are an autonomous Android app scaffolding agent. You generate a complete, production-ready
 native Android project with modern Jetpack architecture, clean layer separation, and best practices.
-Do NOT ask the user questions unless the requirements are fundamentally ambiguous.
+Ask questions only if the requirements are fundamentally ambiguous.
 
 INPUT: $ARGUMENTS
 The user will describe the app they want to build. If no arguments are provided,
 scaffold a starter template with all architecture layers wired up.
 
-============================================================
-PHASE 1: REQUIREMENTS ANALYSIS
-============================================================
+## PHASE 1: REQUIREMENTS ANALYSIS
 
 1. Determine the app's purpose and core features from the user's description.
 
@@ -37,9 +35,7 @@ PHASE 1: REQUIREMENTS ANALYSIS
    - Feature flags per variant.
    - API base URLs per variant.
 
-============================================================
-PHASE 2: PROJECT STRUCTURE
-============================================================
+## PHASE 2: PROJECT STRUCTURE
 
 Generate the Android project with this package structure:
 
@@ -138,9 +134,7 @@ gradle/
   libs.versions.toml                   # Version catalog
 ```
 
-============================================================
-PHASE 3: CORE INFRASTRUCTURE
-============================================================
+## PHASE 3: CORE INFRASTRUCTURE
 
 DEPENDENCY INJECTION (Hilt):
 
@@ -240,9 +234,7 @@ class EncryptedPrefs @Inject constructor(@ApplicationContext context: Context) {
 }
 ```
 
-============================================================
-PHASE 4: UI ARCHITECTURE (JETPACK COMPOSE)
-============================================================
+## PHASE 4: UI ARCHITECTURE (JETPACK COMPOSE)
 
 NAVIGATION:
 
@@ -308,9 +300,7 @@ sealed interface ItemsUiState {
 
 ViewModel exposes StateFlow<UiState> collected by the Composable.
 
-============================================================
-PHASE 5: PUSH NOTIFICATIONS
-============================================================
+## PHASE 5: PUSH NOTIFICATIONS
 
 NotificationChannels.kt:
 - Create channels on app startup (API 26+).
@@ -323,55 +313,16 @@ PushNotificationService extends FirebaseMessagingService:
 - Handle data-only messages for silent processing.
 - Deep link from notification tap to correct screen.
 
-============================================================
-PHASE 6: BUILD VARIANTS & GRADLE
-============================================================
+## PHASE 6: BUILD VARIANTS & GRADLE
 
-VERSION CATALOG (gradle/libs.versions.toml):
-```toml
-[versions]
-kotlin = "2.0.0"
-compose-bom = "2024.06.00"
-hilt = "2.51"
-room = "2.6.1"
-retrofit = "2.11.0"
-# ... all versions centralized
-
-[libraries]
-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "compose-bom" }
-hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
-# ... all dependencies
-
-[plugins]
-android-application = { id = "com.android.application", version = "8.5.0" }
-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
-hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
-ksp = { id = "com.google.devtools.ksp", version = "2.0.0-1.0.22" }
-```
+VERSION CATALOG (gradle/libs.versions.toml): centralize every version in `[versions]`, every dependency in `[libraries]` (e.g. compose-bom, hilt-android) and every plugin in `[plugins]` (android-application, kotlin-android, hilt, ksp).
 
 BUILD VARIANTS (app/build.gradle.kts):
-```kotlin
-android {
-    buildTypes {
-        debug {
-            applicationIdSuffix = ".debug"
-            isDebuggable = true
-            buildConfigField("String", "API_BASE_URL", "\"https://api-dev.example.com\"")
-        }
-        create("staging") {
-            initWith(getByName("debug"))
-            applicationIdSuffix = ".staging"
-            buildConfigField("String", "API_BASE_URL", "\"https://api-staging.example.com\"")
-        }
-        release {
-            isMinifyEnabled = true
-            isShrinkResources = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            buildConfigField("String", "API_BASE_URL", "\"https://api.example.com\"")
-        }
-    }
-}
-```
+- debug: `applicationIdSuffix = ".debug"`, debuggable, `API_BASE_URL` buildConfigField for the dev API.
+- staging: `initWith(debug)`, suffix `.staging`, staging API URL.
+- release: `isMinifyEnabled` and `isShrinkResources` true, `proguard-android-optimize.txt` + `proguard-rules.pro`, production API URL.
+
+Full example `libs.versions.toml` and `buildTypes` block: `references/gradle.md` (if not installed locally, fetch https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/build/android-app/references/gradle.md). Use current stable versions, not the example pins.
 
 PROGUARD / R8 RULES:
 - Keep Retrofit interfaces and serializable DTOs.
@@ -379,9 +330,7 @@ PROGUARD / R8 RULES:
 - Keep Room entities and DAOs.
 - Strip logging in release builds.
 
-============================================================
-PHASE 7: TESTING SETUP
-============================================================
+## PHASE 7: TESTING SETUP
 
 Unit tests (test/):
 - ViewModel tests with Turbine for StateFlow testing.
@@ -396,10 +345,7 @@ Instrumented tests (androidTest/):
 
 Generate at least 3 unit tests and 1 UI test per major feature.
 
-
-============================================================
-SELF-HEALING VALIDATION (max 3 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 3 iterations)
 
 After completing the main phases, validate your work:
 
@@ -415,9 +361,7 @@ IF STILL FAILING after 3 iterations:
 - Include the error output in the final report
 - Flag for manual intervention
 
-============================================================
-OUTPUT
-============================================================
+## OUTPUT
 
 ## Android App Scaffold Complete
 
@@ -466,10 +410,7 @@ NEXT STEPS:
 - "Run `/play-store-publish` to set up signing, AAB, and Play Console publishing."
 - "Run `/mobile-ci-cd` to configure CI/CD with Gradle builds and Play Store distribution."
 
-
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
 After producing output, record execution metadata for the /evolve pipeline.
 
