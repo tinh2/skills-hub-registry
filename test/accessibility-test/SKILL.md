@@ -1,7 +1,7 @@
 ---
 name: accessibility-test
 description: "Automated WCAG 2.1 AA accessibility testing with axe-core and Lighthouse CI. Triggers: adding a11y testing, auditing accessibility compliance, fixing contrast issues."
-version: "2.0.1"
+version: "2.0.2"
 category: test
 platforms:
   - CLAUDE_CODE
@@ -326,19 +326,9 @@ OUTPUT
 
 ### Violations by Severity
 
-#### Critical (must fix immediately)
-| # | Rule | WCAG Criterion | Page | Element | Description | Fix |
-|---|------|---------------|------|---------|-------------|-----|
+One table per severity, in this order, each with these columns; omit empty ones:
+Critical (must fix immediately), Serious (should fix before release), Moderate (fix in next sprint), Minor (improvement opportunity).
 
-#### Serious (should fix before release)
-| # | Rule | WCAG Criterion | Page | Element | Description | Fix |
-|---|------|---------------|------|---------|-------------|-----|
-
-#### Moderate (fix in next sprint)
-| # | Rule | WCAG Criterion | Page | Element | Description | Fix |
-|---|------|---------------|------|---------|-------------|-----|
-
-#### Minor (improvement opportunity)
 | # | Rule | WCAG Criterion | Page | Element | Description | Fix |
 |---|------|---------------|------|---------|-------------|-----|
 

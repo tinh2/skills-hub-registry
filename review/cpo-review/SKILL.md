@@ -1,7 +1,7 @@
 ---
 name: cpo-review
 description: "Conduct a CPO-perspective product strategy review of a codebase. Evaluates feature completeness against core value proposition, time-to-value for new users, user journey quality, retention architecture (notifications, personalization, network effects), growth levers (viral mechanics, SEO. Use when the user asks 'review this as a CPO', 'is this product ready for users', 'where are our retention and growth gaps', or wants a product strategy read of the code before a launch or roadmap planning."
-version: "2.0.2"
+version: "2.0.3"
 category: review
 platforms:
   - CLAUDE_CODE
@@ -335,12 +335,10 @@ product insight. Frame in terms of user value and market opportunity.}
 1. {feature/improvement} -- {why it matters, impact estimate}
 
 **Should-have (accelerates growth):**
-2. {feature/improvement} -- {why it matters, impact estimate}
-3. {feature/improvement} -- {why it matters, impact estimate}
+2-3. {feature/improvement} -- {why it matters, impact estimate} (one line each)
 
 **Nice-to-have (compounds over time):**
-4. {feature/improvement} -- {why it matters, impact estimate}
-5. {feature/improvement} -- {why it matters, impact estimate}
+4-5. {feature/improvement} -- {why it matters, impact estimate} (one line each)
 
 ### What NOT to Build Right Now
 

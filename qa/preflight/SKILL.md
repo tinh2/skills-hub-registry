@@ -1,7 +1,7 @@
 ---
 name: preflight
 description: "Read-only pre-deploy gate: git state, build, tests, migrations, lock files, secrets and commit conventions, ending in READY or NOT READY. Triggers: preflight, pre-deploy check, ready to deploy, deployment checklist."
-version: "2.1.1"
+version: "2.1.2"
 category: qa
 platforms:
   - CLAUDE_CODE
@@ -35,7 +35,7 @@ A deploy flag (e.g. `deploy:prod`, `ship-it`) is required in the last commit mes
    - No `Co-Authored-By` lines on branch commits: `git log <base>..HEAD --format=%b | grep -i co-authored-by`.
    - No AI attribution in the PR body: `gh pr view --json body`.
 
-## If a check cannot run
+## If a check fails to run
 
 - **Toolchain missing or not on PATH** (e.g. `flutter analyze: command not found`): mark that check FAIL with "could not run: <error>". An unrun build or test is never PASS.
 - **`git fetch` fails** (offline, auth): mark "Branch up to date" WARN with the error and still run the local checks.

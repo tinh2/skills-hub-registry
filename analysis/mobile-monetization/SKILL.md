@@ -1,7 +1,7 @@
 ---
 name: mobile-monetization
 description: "Audit mobile app revenue implementation -- in-app purchases, subscriptions, ad SDKs, paywall design, trial conversion funnels, and store billing compliance. Triggers: reviewing IAP flows, optimizing subscription conversion, checking ad mediation setup."
-version: "2.0.1"
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -271,8 +271,7 @@ OUTPUT
 
 ### Revenue Optimization Recommendations
 1. **{Recommendation}** -- Est. impact: {revenue impact estimate}
-2. **{Recommendation}** -- Est. impact: {revenue impact estimate}
-3. **{Recommendation}** -- Est. impact: {revenue impact estimate}
+(List the top 3, ranked by estimated impact.)
 
 DO NOT:
 - Recommend dark patterns, manipulative purchase flows, or hidden cancellation paths.

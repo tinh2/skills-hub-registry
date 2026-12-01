@@ -18,7 +18,7 @@ TARGET: $ARGUMENTS
 
 1. Python 3 available (`python3 --version`) and `python-pptx` importable (`python3 -c "import pptx"`).
    - Recovery: create a venv in the scratchpad and `pip install python-pptx`. Never install into system Python.
-2. Brief located and readable; it must state at minimum WHAT is being pitched. Everything else may be TODO-flagged.
+2. Brief located and readable; it must state at minimum WHAT is being pitched. Everything else may be left as a TODO placeholder.
    - Recovery: if even the "what" is absent, stop as described above.
 3. Output path decided: `out:` token, else `./pitch-deck-<slug>-<YYYY-MM-DD>.pptx`. Confirm the directory is writable.
 4. Audience decided: `audience:` token, else infer from the brief ("raise", "round", "ask" -> investor; "launch", "demo", "users" -> product; "customers", "ROI", "buyers" -> sales). Default: investor.
@@ -93,7 +93,7 @@ Verification: slide count OK, notes OK, zero invented numbers
 
 Score 1-5; if any below 4, fix in-run or state as a known limitation in the output:
 
-- Complete: all fundamentals covered or TODO-flagged, notes on every slide, file verified.
+- Complete: all fundamentals covered or flagged as TODO placeholders, notes on every slide, file verified.
 - Robust: render fallback available, verification re-opened the real artifact.
 - Clean: assertion headlines, one idea per slide, typographic restraint held.
 

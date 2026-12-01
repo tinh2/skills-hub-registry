@@ -1,7 +1,7 @@
 ---
 name: mobile-performance
 description: "Profile and audit mobile app performance -- cold/warm/hot startup time, memory leaks, battery drain, network efficiency, frame rate jank, and binary size. Triggers: diagnosing slow launches, investigating ANRs, reducing app size, or benchmarking rendering performance."
-version: "2.0.1"
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -312,8 +312,7 @@ OUTPUT
 
 ### Priority Optimizations (ranked by user-perceived impact)
 1. **{Issue}** -- {impact description} -- {estimated improvement}
-2. **{Issue}** -- {impact description} -- {estimated improvement}
-3. **{Issue}** -- {impact description} -- {estimated improvement}
+(List the top 3, ranked by impact.)
 
 ### Performance Score: {score}/100
 
