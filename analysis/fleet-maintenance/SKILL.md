@@ -1,7 +1,7 @@
 ---
 name: fleet-maintenance
-description: "Analyze fleet maintenance programs for preventive maintenance scheduling effectiveness, parts inventory forecasting, vehicle downtime minimization, total cost of ownership modeling, and telematics integration."
-version: "2.0.1"
+description: "Analyze fleet maintenance programs for preventive maintenance scheduling effectiveness, parts inventory forecasting, vehicle downtime minimization, total cost of ownership modeling, and telematics integration. Use when reviewing fleet management or telematics software, or the user mentions PM schedules, vehicle downtime, parts forecasting, or fleet TCO."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: demand-forecasting
-description: "Analyze demand forecasting systems — time-series decomposition (ARIMA, Prophet, ETS), seasonal and event-driven demand modeling, booking curve and pickup analysis, cancellation prediction, forecast accuracy metrics (MAPE, bias), and model retraining pipelines."
-version: "2.0.1"
+description: "Analyze demand forecasting systems — time-series decomposition (ARIMA, Prophet, ETS), seasonal and event-driven demand modeling, booking curve and pickup analysis, cancellation prediction, forecast accuracy metrics (MAPE, bias), and model retraining pipelines. Use when the user asks to review a forecasting model or pipeline, mentions ARIMA, Prophet, booking curves, or MAPE, or wants forecast accuracy audited."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

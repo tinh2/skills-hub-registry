@@ -1,7 +1,7 @@
 ---
 name: extraction-optimization
-description: "Optimize mining extraction operations by analyzing ore grade control, processing plant throughput, metallurgical recovery rates, energy consumption, and water balance."
-version: "2.0.1"
+description: "Optimize mining extraction operations by analyzing ore grade control, processing plant throughput, metallurgical recovery rates, energy consumption, and water balance. Use when reviewing mine site or mineral processing software, or the user mentions 'ore grade control', 'mill throughput', 'recovery rate', or 'water balance'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

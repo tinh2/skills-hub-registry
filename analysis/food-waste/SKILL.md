@@ -1,7 +1,7 @@
 ---
 name: food-waste
-description: Analyze food supply chain systems for waste reduction opportunities including shelf life prediction models, FIFO and FEFO inventory rotation enforcement, demand forecasting accuracy and bias, donation logistics workflows, cold chain temperature monitoring, and sustainability reporting against EPA Food Recovery Hierarchy and UN SDG 12.3 targets.
-version: "2.0.0"
+description: Analyze food supply chain systems for waste reduction opportunities including shelf life prediction models, FIFO and FEFO inventory rotation enforcement, demand forecasting accuracy and bias, donation logistics workflows, cold chain temperature monitoring, and sustainability reporting against EPA Food Recovery Hierarchy and UN SDG 12.3 targets. Use when the user asks to review a grocery, restaurant or food distribution system for waste, or mentions shelf life, FEFO rotation, spoilage, cold chain alerts or food donation logistics.
+version: "2.0.1"
 category: analysis
 platforms:
   - CLAUDE_CODE

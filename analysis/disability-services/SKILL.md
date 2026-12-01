@@ -1,7 +1,7 @@
 ---
 name: disability-services
-description: "Analyze disability services software — IEP and ISP management, person-centered planning workflows, HCBS Settings Rule compliance, accommodation tracking, assistive technology integration, EVV (Electronic Visit Verification), caregiver and DSP scheduling, and outcome measurement."
-version: "2.0.1"
+description: "Analyze disability services software — IEP and ISP management, person-centered planning workflows, HCBS Settings Rule compliance, accommodation tracking, assistive technology integration, EVV (Electronic Visit Verification), caregiver and DSP scheduling, and outcome measurement. Use when the user asks to review IEP/ISP, HCBS, or EVV software, or mentions DSP scheduling or person-centered planning tools."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

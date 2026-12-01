@@ -1,7 +1,7 @@
 ---
 name: dropout-risk
-description: "Audit a student information system for dropout risk prediction. Analyzes attendance patterns, grade trajectories, behavioral indicators, early warning model accuracy, intervention tracking, equity in risk scoring, and socioeconomic factor integration.."
-version: "2.0.1"
+description: "Audit a student information system for dropout risk prediction. Analyzes attendance patterns, grade trajectories, behavioral indicators, early warning model accuracy, intervention tracking, equity in risk scoring, and socioeconomic factor integration. Use when the user asks to review an early warning or at-risk student model in an SIS, or mentions chronic absenteeism, dropout prediction, or bias in risk scores."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

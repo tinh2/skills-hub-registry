@@ -1,7 +1,7 @@
 ---
 name: donor-retention
-description: "Analyze donor retention and CRM systems — lapse risk scoring and prediction models, stewardship workflow automation, donor lifetime value (LTV) modeling, communication personalization engines, giving pattern analysis, and retention metric benchmarking."
-version: "2.0.1"
+description: "Analyze donor retention and CRM systems — lapse risk scoring and prediction models, stewardship workflow automation, donor lifetime value (LTV) modeling, communication personalization engines, giving pattern analysis, and retention metric benchmarking. Use when the user asks to review a nonprofit CRM, predict donor lapse, model donor lifetime value, or improve stewardship workflows."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

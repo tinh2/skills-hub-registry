@@ -1,7 +1,7 @@
 ---
 name: foia-tracker
-description: "Manage the full Freedom of Information Act (FOIA) and state public records request lifecycle — intake form generation, agency-specific portal routing (FOIA.gov, FBI eFOIA, USCIS, FOIAonline successor portals)."
-version: "1.0.1"
+description: "Manage the full Freedom of Information Act (FOIA) and state public records request lifecycle — intake form generation, agency-specific portal routing (FOIA.gov, FBI eFOIA, USCIS, FOIAonline successor portals). Use when the user wants to file or track a FOIA or public records request, asks 'which agency do I send this to', or needs to follow up on an overdue request or appeal a denial."
+version: "1.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

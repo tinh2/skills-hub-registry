@@ -1,7 +1,7 @@
 ---
 name: dependency-analysis
-description: Analyze project dependencies for health, security, and bloat — audit outdated, deprecated, vulnerable, duplicate, heavy, and unused packages across npm, pip, cargo, go mod, and more. Produce a dependency health score, CVE inventory, license compatibility matrix, bundle size impact assessment, and a prioritized update plan with migration paths.
-version: "2.0.0"
+description: Analyze project dependencies for health, security, and bloat — audit outdated, deprecated, vulnerable, duplicate, heavy, and unused packages across npm, pip, cargo, go mod, and more. Produce a dependency health score, CVE inventory, license compatibility matrix, bundle size impact assessment, and a prioritized update plan with migration paths. Use when the user asks to audit dependencies, find outdated, vulnerable or unused packages, check license compatibility, or says 'our node_modules is huge' or 'plan our dependency upgrades'.
+version: "2.0.1"
 category: analysis
 platforms:
   - CLAUDE_CODE

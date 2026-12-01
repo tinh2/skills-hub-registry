@@ -1,7 +1,7 @@
 ---
 name: facilities-energy
-description: "Audit commercial building energy performance including HVAC optimization, ENERGY STAR scoring, utility cost analysis, demand response readiness, and sustainability compliance."
-version: "2.0.1"
+description: "Audit commercial building energy performance including HVAC optimization, ENERGY STAR scoring, utility cost analysis, demand response readiness, and sustainability compliance. Use when reviewing building management or energy software, or the user asks 'why is our energy bill so high', 'improve our ENERGY STAR score', or 'are we ready for demand response'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: disaster-prediction
-description: "Analyze disaster prediction and early warning systems — model accuracy for flood, earthquake, wildfire, hurricane, and tsunami hazards, data pipeline reliability from sensor networks and satellite feeds, alert distribution latency and channel coverage."
-version: "2.0.1"
+description: "Analyze disaster prediction and early warning systems — model accuracy for flood, earthquake, wildfire, hurricane, and tsunami hazards, data pipeline reliability from sensor networks and satellite feeds, alert distribution latency and channel coverage. Use when the user asks to review a flood, wildfire, earthquake, or hurricane early warning system, or mentions alert latency, sensor feeds, or hazard model accuracy."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

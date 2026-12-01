@@ -1,7 +1,7 @@
 ---
 name: fleet-safety
-description: "Analyze fleet safety programs including driver behavior scoring, accident trend analysis, CSA BASIC score monitoring, DOT audit readiness, Hours of Service compliance, and drug and alcohol testing programs."
-version: "2.0.1"
+description: "Analyze fleet safety programs including driver behavior scoring, accident trend analysis, CSA BASIC score monitoring, DOT audit readiness, Hours of Service compliance, and drug and alcohol testing programs. Use when reviewing trucking or fleet management software, or when the user mentions driver scoring, CSA scores, DOT audits, ELD/Hours of Service, or drug and alcohol testing compliance."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

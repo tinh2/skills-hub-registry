@@ -1,7 +1,7 @@
 ---
 name: expansion-modeling
-description: "Analyze franchise expansion plans, model new market entry, score site selection candidates, map territory density, assess cannibalization risk, and build multi-year growth scenarios."
-version: "2.0.1"
+description: "Analyze franchise expansion plans, model new market entry, score site selection candidates, map territory density, assess cannibalization risk, and build multi-year growth scenarios. Use when the user asks where to open new franchise locations, wants to score candidate sites, or mentions territory mapping or cannibalization."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

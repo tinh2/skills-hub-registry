@@ -1,7 +1,7 @@
 ---
 name: fall-risk
-description: "Evaluate elder care fall risk prediction systems including wearable sensor integration, gait and balance analytics, risk scoring algorithms, environmental hazard detection, medication interaction flagging, mobility trend tracking, and alert/response workflow effectiveness."
-version: "2.0.1"
+description: "Evaluate elder care fall risk prediction systems including wearable sensor integration, gait and balance analytics, risk scoring algorithms, environmental hazard detection, medication interaction flagging, mobility trend tracking, and alert/response workflow effectiveness. Use when reviewing elder care, senior living, or remote patient monitoring code, or the user mentions fall detection, gait analytics, wearable alerts, or fall risk scores."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -15,6 +15,10 @@ codebase thoroughly.
 INPUT: $ARGUMENTS (optional)
 If provided, focus on specific subsystems (e.g., "sensors only", "risk model", "alerts").
 If not provided, perform a full fall risk system analysis.
+
+Prerequisites: read access to the platform codebase (sensor ingestion, ML model code, alert
+rules) and `git` plus `grep`/`rg` for discovery. Model evaluation claims need the training/eval
+scripts or notebooks in the repo; no live resident data or device access is required.
 
 ============================================================
 PHASE 1: SYSTEM DISCOVERY AND SENSOR LANDSCAPE

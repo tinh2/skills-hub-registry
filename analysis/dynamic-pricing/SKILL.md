@@ -1,7 +1,7 @@
 ---
 name: dynamic-pricing
-description: "Audit a dynamic pricing engine for revenue optimization and fairness. Evaluates price elasticity models, competitive intelligence feeds, promotional ROI, markdown optimization, price image management, and legal compliance including Robinson-Patman and price gouging regulations.."
-version: "2.0.1"
+description: "Audit a dynamic pricing engine for revenue optimization and fairness. Evaluates price elasticity models, competitive intelligence feeds, promotional ROI, markdown optimization, price image management, and legal compliance including Robinson-Patman and price gouging regulations. Use when reviewing pricing engine or e-commerce repricing code, or the user mentions 'price elasticity', 'markdown optimization', 'surge pricing', or 'price gouging rules'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

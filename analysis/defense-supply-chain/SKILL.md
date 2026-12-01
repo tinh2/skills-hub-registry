@@ -1,7 +1,7 @@
 ---
 name: defense-supply-chain
-description: "Analyze defense supply chain systems — DFARS compliance assessment, CMMC cybersecurity readiness, sole-source and DMSMS risk identification, counterfeit parts prevention per SAE AS6171, ITAR export control verification, and supplier tier mapping."
-version: "2.0.1"
+description: "Analyze defense supply chain systems — DFARS compliance assessment, CMMC cybersecurity readiness, sole-source and DMSMS risk identification, counterfeit parts prevention per SAE AS6171, ITAR export control verification, and supplier tier mapping. Use when the user asks to review a defense contractor system for DFARS, CMMC, or ITAR compliance, or mentions DMSMS, counterfeit parts, or supplier tier mapping."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

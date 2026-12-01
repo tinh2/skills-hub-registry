@@ -1,7 +1,7 @@
 ---
 name: defense-maintenance
-description: Analyze defense maintenance and readiness systems — MRO optimization, mission capable rate tracking, reliability-centered maintenance (RCM), condition-based maintenance (CBM+), depot-level analytics, configuration management, and workforce planning. Audit weapon system sustainment software per MIL-STD-3034, AR 750-1, and DoD CBM+ frameworks.
-version: "2.0.0"
+description: Analyze defense maintenance and readiness systems — MRO optimization, mission capable rate tracking, reliability-centered maintenance (RCM), condition-based maintenance (CBM+), depot-level analytics, configuration management, and workforce planning. Audit weapon system sustainment software per MIL-STD-3034, AR 750-1, and DoD CBM+ frameworks. Use when reviewing military or defense sustainment software, or when the user mentions mission capable rates, RCM, CBM+, depot maintenance, or weapon system readiness.
+version: "2.0.1"
 category: analysis
 platforms:
   - CLAUDE_CODE

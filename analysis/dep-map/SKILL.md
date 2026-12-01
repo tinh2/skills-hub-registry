@@ -1,7 +1,7 @@
 ---
 name: dep-map
-description: "Maps dependencies between stories, code modules, tickets, or specs. Computes optimal implementation order with parallel batches, cycle detection, and critical path analysis."
-version: "2.0.0"
+description: "Maps dependencies between stories, code modules, tickets, or specs. Computes optimal implementation order with parallel batches, cycle detection, and critical path analysis. Use when the user has a set of stories or tickets and asks 'what order should we build these in', 'what can run in parallel', or 'are there circular dependencies'."
+version: "2.0.1"
 category: analysis
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: experiment-tracking
-description: Audit ML experiment tracking infrastructure for reproducibility gaps, parameter logging completeness, metric capture, artifact management, and pipeline orchestration. Covers MLflow, Weights and Biases, DVC, Sacred, Neptune, Hydra configs, model registries, and produces a reproducibility scorecard (0-30) with actionable fixes for data science teams.
-version: "2.0.0"
+description: "Audit ML experiment tracking infrastructure for reproducibility gaps, parameter logging completeness, metric capture, artifact management, and pipeline orchestration. Covers MLflow, Weights and Biases, DVC, Sacred, Neptune, Hydra configs, model registries, and produces a reproducibility scorecard (0-30) with actionable fixes for data science teams. Use when the user asks why ML results cannot be reproduced, wants their MLflow, W&B, or DVC setup reviewed, or mentions experiment logging gaps."
+version: "2.0.1"
 category: analysis
 platforms:
   - CLAUDE_CODE
