@@ -1,7 +1,7 @@
 ---
 name: volunteer-coordination
-description: "Analyze volunteer management platforms for skill-based matching algorithms, shift scheduling optimization, availability tracking, and retention analysis."
-version: "2.0.1"
+description: "Analyze volunteer management platforms for skill-based matching algorithms, shift scheduling optimization, availability tracking, and retention analysis. Use when the user asks to review a volunteer management platform, or mentions volunteer matching, shift fill rates, no-shows or volunteer retention."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

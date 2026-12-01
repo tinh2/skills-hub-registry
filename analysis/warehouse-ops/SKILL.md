@@ -1,7 +1,7 @@
 ---
 name: warehouse-ops
-description: "Audit warehouse management system operations -- evaluate WMS platform architecture (Manhattan, Blue Yonder, SAP EWM, Korber, Infor), inbound receiving and ASN processing, putaway rules and cross-docking logic, picking strategy selection (discrete, batch, zone, wave, cluster."
-version: "2.0.1"
+description: "Audit warehouse management system operations -- evaluate WMS platform architecture (Manhattan, Blue Yonder, SAP EWM, Korber, Infor), inbound receiving and ASN processing, putaway rules and cross-docking logic, picking strategy selection (discrete, batch, zone, wave, cluster. Use when reviewing WMS code or configuration, or the user mentions receiving and putaway, pick strategies, wave planning, or warehouse throughput."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

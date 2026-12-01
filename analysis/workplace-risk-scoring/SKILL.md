@@ -1,7 +1,7 @@
 ---
 name: workplace-risk-scoring
-description: "Audit workplace risk scoring systems and occupational safety programs -- evaluate job hazard analysis (JHA/JSA) methodology and task-level hazard identification, risk matrix calibration for likelihood and consequence scales, exposure assessment accuracy for chemical, noise, vibration."
-version: "2.0.1"
+description: "Audit workplace risk scoring systems and occupational safety programs -- evaluate job hazard analysis (JHA/JSA) methodology and task-level hazard identification, risk matrix calibration for likelihood and consequence scales, exposure assessment accuracy for chemical, noise, vibration. Use when the user asks to review an occupational safety or EHS system, or mentions job hazard analysis, risk matrices, exposure monitoring or OSHA incident rates."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

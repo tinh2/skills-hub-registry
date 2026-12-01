@@ -1,7 +1,7 @@
 ---
 name: warehouse-flow
-description: "Audit warehouse flow design and material movement -- evaluate pick path optimization algorithms, ABC velocity-based slotting compliance, zone configuration and boundary balancing, conveyor merge point and sortation system capacity, wave planning logic."
-version: "2.0.1"
+description: "Audit warehouse flow design and material movement -- evaluate pick path optimization algorithms, ABC velocity-based slotting compliance, zone configuration and boundary balancing, conveyor merge point and sortation system capacity, wave planning logic. Use when auditing a WMS or warehouse control system, or the user asks 'optimize our pick paths', 'check our slotting', or 'why are our conveyors bottlenecking'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

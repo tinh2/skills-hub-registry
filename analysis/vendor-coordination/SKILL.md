@@ -1,7 +1,7 @@
 ---
 name: vendor-coordination
-description: "Analyze vendor and contractor coordination systems for performance scoring, competitive bid evaluation, SLA compliance tracking, and vendor risk assessment."
-version: "2.0.1"
+description: "Analyze vendor and contractor coordination systems for performance scoring, competitive bid evaluation, SLA compliance tracking, and vendor risk assessment. Use when the user asks to review vendor management or procurement software, or mentions contractor scorecards, bid comparison, or SLA tracking."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

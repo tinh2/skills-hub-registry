@@ -1,7 +1,7 @@
 ---
 name: yield-prediction
-description: "Audit pharmaceutical yield prediction systems and process analytical technology -- evaluate critical process parameter (CPP) to critical quality attribute (CQA) relationships, design space characterization per ICH Q8(R2) Quality by Design, PAT sensor readiness (NIR, Raman."
-version: "2.0.1"
+description: "Audit pharmaceutical yield prediction systems and process analytical technology -- evaluate critical process parameter (CPP) to critical quality attribute (CQA) relationships, design space characterization per ICH Q8(R2) Quality by Design, PAT sensor readiness (NIR, Raman. Use when reviewing pharma manufacturing analytics or PAT systems, or the user mentions batch yield prediction, CPP/CQA modeling, QbD design space, or NIR/Raman sensors."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

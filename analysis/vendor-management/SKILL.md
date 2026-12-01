@@ -1,7 +1,7 @@
 ---
 name: vendor-management
-description: "Analyze vendor management systems for performance scorecards, third-party risk assessment, SLA enforcement, vendor rationalization, and relationship governance."
-version: "2.0.1"
+description: "Analyze vendor management systems for performance scorecards, third-party risk assessment, SLA enforcement, vendor rationalization, and relationship governance. Use when the user asks to review vendor or supplier management software, mentions third-party risk, vendor scorecards, or SLA penalties."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
