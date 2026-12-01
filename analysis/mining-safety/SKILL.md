@@ -1,7 +1,7 @@
 ---
 name: mining-safety
-description: "Analyze mining safety management systems including incident investigation quality (ICAM, TapRooT, BowTie analysis), hazard identification and risk register completeness, critical control verification per ICMM framework, occupational health exposure monitoring (respirable dust, silica."
-version: "2.0.1"
+description: "Analyze mining safety management systems including incident investigation quality (ICAM, TapRooT, BowTie analysis), hazard identification and risk register completeness, critical control verification per ICMM framework, occupational health exposure monitoring (respirable dust, silica. Use when reviewing mine safety or EHS software, or the user mentions incident investigation, critical controls, silica or dust exposure monitoring, or MSHA reporting."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

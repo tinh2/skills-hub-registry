@@ -1,7 +1,7 @@
 ---
 name: nist-800-53
-description: "Map a cloud system against NIST SP 800-53 Rev. 5 + FedRAMP baselines to produce the documentation an authorization needs — System Security Plan (SSP), Control Implementation Summary (CIS), Plan of Action and Milestones (POA&M), Continuous Monitoring (ConMon) Plan.."
-version: "1.0.1"
+description: "Map a cloud system against NIST SP 800-53 Rev. 5 + FedRAMP baselines to produce the documentation an authorization needs — System Security Plan (SSP), Control Implementation Summary (CIS), Plan of Action and Milestones (POA&M), Continuous Monitoring (ConMon) Plan. Use when the user is pursuing FedRAMP or an agency ATO and asks to 'write our SSP', 'map controls to NIST 800-53', 'build a POA&M' or 'prepare for a 3PAO assessment'."
+version: "1.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -244,6 +244,15 @@ fedramp-package/
 Submit to FedRAMP via OMB Max + agency sponsor.
 
 VALIDATION: Package structure matches FedRAMP template. All required attachments present.
+
+============================================================
+=== IF A STEP FAILS ===
+============================================================
+
+- **CSP authorization package or CRM unavailable:** do not mark any control as inherited; mark it "customer-implemented, inheritance pending" and add a POA&M item to obtain the CRM.
+- **No evidence for a control:** set status to "Planned" or "Partially implemented", never "Implemented", and add a POA&M entry with the 30/90/180-day deadline that matches its severity.
+- **Certification class unclear:** draft against the higher class (the larger control set) and flag the class decision as an open question for the agency sponsor.
+- **Package fails the FedRAMP template structure check:** fix the missing attachment or folder and re-run the VALIDATION step before submitting; stop and report if a required artifact (e.g. 3PAO SAR) does not exist yet.
 
 ============================================================
 === SELF-REVIEW ===

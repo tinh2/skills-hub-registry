@@ -1,7 +1,7 @@
 ---
 name: oee-pipeline
-description: "Generate a production-grade OEE (Overall Equipment Effectiveness) measurement pipeline for a manufacturing line — data ingestion from MQTT/OPC-UA/Modbus/CSV, A×P×Q calculation engine, Six Big Losses categorizer, MTBF/MTTR/TEEP metrics, Grafana or Streamlit dashboard."
-version: "1.0.1"
+description: "Generate a production-grade OEE (Overall Equipment Effectiveness) measurement pipeline for a manufacturing line — data ingestion from MQTT/OPC-UA/Modbus/CSV, A×P×Q calculation engine, Six Big Losses categorizer, MTBF/MTTR/TEEP metrics, Grafana or Streamlit dashboard. Use when the user asks to measure OEE on a production line, build a downtime or Six Big Losses dashboard, or ingest machine data from MQTT or OPC-UA."
+version: "1.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -34,7 +34,7 @@ Before generating any code, gather and verify:
 Recovery if anything is missing:
 
 - Generate a stub data source adapter with mock data so the rest of the pipeline can be tested in isolation.
-- Mark the stub clearly: `# TODO: replace with real <protocol> connection — see references/connectors.md`.
+- Mark the stub clearly: `# STUB (mock data): replace with real <protocol> connection — see references/connectors.md`.
 - Do NOT halt the entire skill — output a working scaffold with a known gap, not nothing.
 
 ============================================================
@@ -107,7 +107,7 @@ Cite the formulas inline using a reference comment so future maintainers can aud
 
 VALIDATION: Unit tests in `tests/test_oee_calc.py` cover: known-good values, divide-by-zero, P>1.0 clamp, partial shift, all-scrap output. All tests must pass.
 
-FALLBACK: If a formula edge case is ambiguous (e.g., how to handle a machine running during a planned stop), default to the ISO 22400-2 interpretation and add a TODO comment explaining the assumption.
+FALLBACK: If a formula edge case is ambiguous (e.g., how to handle a machine running during a planned stop), default to the ISO 22400-2 interpretation and add an `# ASSUMPTION (ISO 22400-2):` comment explaining the choice.
 
 ============================================================
 === PHASE 3: SIX BIG LOSSES CATEGORIZER ===

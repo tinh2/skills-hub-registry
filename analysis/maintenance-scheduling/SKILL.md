@@ -1,7 +1,7 @@
 ---
 name: maintenance-scheduling
-description: "Analyze preventive and predictive maintenance scheduling systems including CMMS/EAM work order optimization, asset condition scoring with Facility Condition Index, PM compliance tracking, maintenance backlog reduction, reliability-centered maintenance strategy."
-version: "2.0.1"
+description: "Analyze preventive and predictive maintenance scheduling systems including CMMS/EAM work order optimization, asset condition scoring with Facility Condition Index, PM compliance tracking, maintenance backlog reduction, reliability-centered maintenance strategy. Use when the user asks to review a CMMS or EAM system, or mentions preventive maintenance compliance, work order backlog, Facility Condition Index or reliability-centered maintenance."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

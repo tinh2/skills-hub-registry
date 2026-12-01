@@ -1,7 +1,7 @@
 ---
 name: mobile-ux-patterns
-description: "Audit mobile UX implementation against platform conventions -- navigation patterns, gesture handling, pull-to-refresh, infinite scroll, skeleton screens, haptic feedback, adaptive layouts, deep linking, and accessibility.."
-version: "2.0.1"
+description: "Audit mobile UX implementation against platform conventions -- navigation patterns, gesture handling, pull-to-refresh, infinite scroll, skeleton screens, haptic feedback, adaptive layouts, deep linking, and accessibility. Use when the user asks if their mobile app feels native, wants navigation, gestures, or deep links reviewed, or mentions iOS HIG or Material conventions."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

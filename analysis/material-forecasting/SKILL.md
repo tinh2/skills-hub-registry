@@ -1,7 +1,7 @@
 ---
 name: material-forecasting
-description: "Analyze material forecasting and requirements planning systems including MRP/MRP II logic evaluation, BOM explosion accuracy, supplier lead time variability tracking, seasonal demand pattern detection, fabric yield and marker efficiency optimization, MOQ aggregation strategies."
-version: "2.0.1"
+description: "Analyze material forecasting and requirements planning systems including MRP/MRP II logic evaluation, BOM explosion accuracy, supplier lead time variability tracking, seasonal demand pattern detection, fabric yield and marker efficiency optimization, MOQ aggregation strategies. Use when the user asks to review MRP or apparel/manufacturing planning software, or mentions BOM explosion, supplier lead times, or MOQ."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

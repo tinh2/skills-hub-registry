@@ -1,7 +1,7 @@
 ---
 name: medication-adherence
-description: "Analyze medication adherence and management platforms including dose tracking accuracy (MPR, PDC metrics), drug-drug and drug-food interaction checking completeness, refill prediction algorithms, dosage schedule optimization with conflict detection."
-version: "2.0.1"
+description: "Analyze medication adherence and management platforms including dose tracking accuracy (MPR, PDC metrics), drug-drug and drug-food interaction checking completeness, refill prediction algorithms, dosage schedule optimization with conflict detection. Use when reviewing pill reminder, pharmacy, or medication management apps, or the user mentions PDC/MPR adherence metrics, drug interaction checks, or refill prediction."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

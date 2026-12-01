@@ -1,7 +1,7 @@
 ---
 name: mvp
-description: MVP analysis, product analysis, app teardown, analyze this app, what does this app do, product breakdown, feature analysis
-version: "2.0.0"
+description: MVP analysis, product analysis, app teardown, analyze this app, what does this app do, product breakdown, feature analysis. Use when the user shares an app, site, or screenshots and asks what it does, for a product teardown, or for the minimum feature set to build a competing version.
+version: "2.0.1"
 category: analysis
 platforms:
   - CLAUDE_CODE

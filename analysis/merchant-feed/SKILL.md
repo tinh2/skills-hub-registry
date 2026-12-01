@@ -1,7 +1,7 @@
 ---
 name: merchant-feed
-description: "Generate and maintain a multi-channel product feed across Google Merchant Center, Meta Catalog (Instagram + Facebook Shops), TikTok Shop, Pinterest Catalogs, Bing Shopping, and Snapchat Catalogs from a single product source of truth (Shopify, BigCommerce, WooCommerce, custom DB).."
-version: "1.0.1"
+description: "Generate and maintain a multi-channel product feed across Google Merchant Center, Meta Catalog (Instagram + Facebook Shops), TikTok Shop, Pinterest Catalogs, Bing Shopping, and Snapchat Catalogs from a single product source of truth (Shopify, BigCommerce, WooCommerce, custom DB). Use when the user asks to list products on Google Shopping, Meta, or TikTok Shop, has feed disapprovals, or mentions a product feed or Merchant Center."
+version: "1.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -217,6 +217,15 @@ merchant-feed/
 ```
 
 VALIDATION: Every channel feed validates and submits without disapproval.
+
+============================================================
+=== IF A STEP FAILS ===
+============================================================
+
+- If a channel API rejects the upload (GMC Content API, Meta Catalog Batch, TikTok Commerce API), retry once after checking auth scopes, then fall back to that channel's scheduled file feed (XML/TSV/CSV) and note it in the output package.
+- If the product source export fails or is partial (Shopify/BigCommerce rate limits, ERP timeout), paginate and resume from the last SKU cursor; never publish a feed with fewer than 95% of the prior run's SKUs without flagging it, since a short feed delists products.
+- If disapproval reports cannot be fetched for a channel, mark its Phase 5 audit "not run" with the reason instead of reporting zero disapprovals.
+- If title optimization would drop brand, size, or color attributes to fit a channel limit, keep the original title for that SKU and list it for manual review.
 
 ============================================================
 === SELF-REVIEW ===

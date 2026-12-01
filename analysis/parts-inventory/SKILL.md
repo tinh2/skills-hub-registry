@@ -1,7 +1,7 @@
 ---
 name: parts-inventory
-description: "Analyze MRO parts inventory systems for field service optimization -- truck stock composition, first-time fix rate improvement, reorder point calculation, safety stock sizing, obsolescence detection, and demand forecasting.."
-version: "2.0.1"
+description: "Analyze MRO parts inventory systems for field service optimization -- truck stock composition, first-time fix rate improvement, reorder point calculation, safety stock sizing, obsolescence detection, and demand forecasting. Use when the user asks to review field service parts or truck stock logic, mentions first-time fix rate or reorder points, or wants MRO inventory audited."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

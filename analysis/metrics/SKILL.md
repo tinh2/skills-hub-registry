@@ -1,7 +1,7 @@
 ---
 name: metrics
-description: "Computes development quality and velocity metrics from git history and tracks improvement over time. Measures fix ratios, rework hotspots, test coverage, DORA metrics, and code churn."
-version: "2.0.0"
+description: "Computes development quality and velocity metrics from git history and tracks improvement over time. Measures fix ratios, rework hotspots, test coverage, DORA metrics, and code churn. Use when the user asks 'how is our code quality trending', 'what is our fix ratio', 'show DORA metrics', or wants a baseline before or after a process change."
+version: "2.0.1"
 category: analysis
 platforms:
   - CLAUDE_CODE

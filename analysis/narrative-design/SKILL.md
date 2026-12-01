@@ -1,7 +1,7 @@
 ---
 name: narrative-design
-description: "Audit game narrative systems for technical quality -- branching dialogue trees, state/flag tracking, quest systems, choice-consequence mapping, localization pipelines, voice-over integration, and cinematic scripting.."
-version: "2.0.1"
+description: "Audit game narrative systems for technical quality -- branching dialogue trees, state/flag tracking, quest systems, choice-consequence mapping, localization pipelines, voice-over integration, and cinematic scripting. Use when the user asks to review dialogue trees, quest or flag systems, or story localization in a game codebase."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

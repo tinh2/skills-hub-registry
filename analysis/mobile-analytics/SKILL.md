@@ -1,7 +1,7 @@
 ---
 name: mobile-analytics
-description: "Analyze mobile app analytics implementation including event tracking completeness and naming conventions, SDK configuration audit (Firebase Analytics, Amplitude, Mixpanel, PostHog), attribution tracking with AppsFlyer/Adjust/Branch and SKAdNetwork conversion values."
-version: "2.0.1"
+description: "Analyze mobile app analytics implementation including event tracking completeness and naming conventions, SDK configuration audit (Firebase Analytics, Amplitude, Mixpanel, PostHog), attribution tracking with AppsFlyer/Adjust/Branch and SKAdNetwork conversion values. Use when the user asks to audit app event tracking, check Firebase/Amplitude/Mixpanel setup, or mentions SKAdNetwork or install attribution."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

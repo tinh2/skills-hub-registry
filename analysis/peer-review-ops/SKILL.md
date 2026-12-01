@@ -1,7 +1,7 @@
 ---
 name: peer-review-ops
-description: "Audit academic peer review operations -- reviewer matching algorithms, conflict of interest detection, turnaround time optimization, review quality scoring, and editorial workflow management.."
-version: "2.0.1"
+description: "Audit academic peer review operations -- reviewer matching algorithms, conflict of interest detection, turnaround time optimization, review quality scoring, and editorial workflow management. Use when reviewing journal or conference submission systems, or the user mentions 'reviewer assignment', 'conflict of interest checks', or 'review turnaround'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

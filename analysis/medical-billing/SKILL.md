@@ -1,7 +1,7 @@
 ---
 name: medical-billing
-description: "Analyze medical billing and revenue cycle management software including claims processing pipelines, EDI transaction handling (837P/837I/835/270/271/276/277), ICD-10 and CPT code validation with NCCI edit checking, payer rules engine configuration, denial management and appeal workflows."
-version: "2.0.1"
+description: "Analyze medical billing and revenue cycle management software including claims processing pipelines, EDI transaction handling (837P/837I/835/270/271/276/277), ICD-10 and CPT code validation with NCCI edit checking, payer rules engine configuration, denial management and appeal workflows. Use when auditing RCM or practice management software, or the user asks 'why are our claims denied', 'check our 837/835 handling', or 'validate our CPT/ICD-10 and NCCI edits'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

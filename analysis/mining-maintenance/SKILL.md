@@ -1,7 +1,7 @@
 ---
 name: mining-maintenance
-description: "Analyze mining equipment maintenance systems including heavy fleet condition monitoring (oil analysis, vibration per ISO 17359/10816, thermal imaging), predictive analytics with Weibull reliability modeling and remaining useful life estimation."
-version: "2.0.1"
+description: "Analyze mining equipment maintenance systems including heavy fleet condition monitoring (oil analysis, vibration per ISO 17359/10816, thermal imaging), predictive analytics with Weibull reliability modeling and remaining useful life estimation. Use when auditing mining CMMS or condition monitoring software, or the user asks 'review our predictive maintenance models', 'check vibration alarm thresholds', or 'estimate remaining useful life of our fleet'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

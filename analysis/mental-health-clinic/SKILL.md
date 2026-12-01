@@ -1,7 +1,7 @@
 ---
 name: mental-health-clinic
-description: "Analyze mental health clinic and therapy practice software including appointment scheduling optimization with no-show backfill, therapist-client matching algorithms (specialization, modality, caseload balance), session documentation workflows (SOAP, DAP, BIRP templates)."
-version: "2.0.1"
+description: "Analyze mental health clinic and therapy practice software including appointment scheduling optimization with no-show backfill, therapist-client matching algorithms (specialization, modality, caseload balance), session documentation workflows (SOAP, DAP, BIRP templates). Use when reviewing therapy practice or behavioral health clinic software, or when the user mentions no-show rates, therapist matching, progress note templates, or clinic scheduling."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

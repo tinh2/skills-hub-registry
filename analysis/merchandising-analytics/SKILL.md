@@ -1,7 +1,7 @@
 ---
 name: merchandising-analytics
-description: "Analyze retail merchandising systems including planogram optimization (space-to-sales alignment, fair share index, sales per linear foot), visual merchandising effectiveness for in-store displays and e-commerce product pages, market basket analysis with association rule mining (Apriori."
-version: "2.0.1"
+description: "Analyze retail merchandising systems including planogram optimization (space-to-sales alignment, fair share index, sales per linear foot), visual merchandising effectiveness for in-store displays and e-commerce product pages, market basket analysis with association rule mining (Apriori. Use when the user asks to review retail planogram, assortment, or market basket analysis code, or mentions sales per linear foot."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: mls-listing-craft
-description: "Generate MLS-compliant property listing copy in five length variants (tagline, MLS-short ≤250 char, MLS-long ≤4000 char, marketing description ~600-800 words, social caption) PLUS schema.org RealEstateListing JSON-LD for SEO/AEO syndication.."
-version: "1.0.1"
+description: "Generate MLS-compliant property listing copy in five length variants (tagline, MLS-short ≤250 char, MLS-long ≤4000 char, marketing description ~600-800 words, social caption) PLUS schema.org RealEstateListing JSON-LD for SEO/AEO syndication. Use when the user asks to write a property listing, MLS description, or real estate social post, or needs listing JSON-LD for a property page."
+version: "1.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
