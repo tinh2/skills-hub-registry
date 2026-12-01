@@ -1,7 +1,7 @@
 ---
 name: game-security
-description: "Game-specific security review covering cheat prevention, exploit surfaces, and server authority."
-version: "2.0.1"
+description: "Game-specific security review covering cheat prevention, exploit surfaces, and server authority. Use when the user asks how players could cheat in their game, wants multiplayer netcode or an economy checked for exploits, or mentions server authority or anti-cheat."
+version: "2.0.2"
 category: security
 platforms:
   - CLAUDE_CODE

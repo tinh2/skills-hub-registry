@@ -1,7 +1,7 @@
 ---
 name: gdpr
-description: "GDPR and CCPA/CPRA privacy compliance audit for codebases. Inventories PII fields (email, phone, SSN, IP, device ID, geolocation, biometrics, behavioral data), maps data collection points (forms, APIs, cookies, analytics, error tracking), audits consent mechanisms (cookie banners, opt-in."
-version: "2.0.1"
+description: "GDPR and CCPA/CPRA privacy compliance audit for codebases. Inventories PII fields (email, phone, SSN, IP, device ID, geolocation, biometrics, behavioral data), maps data collection points (forms, APIs, cookies, analytics, error tracking), audits consent mechanisms (cookie banners, opt-in. Use when the user asks 'are we GDPR compliant', 'audit our PII handling', 'check our cookie consent' or needs to prepare for CCPA/CPRA data subject requests."
+version: "2.0.2"
 category: security
 platforms:
   - CLAUDE_CODE

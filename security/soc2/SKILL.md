@@ -1,7 +1,7 @@
 ---
 name: soc2
 description: "SOC 2 Type II readiness assessment against all five Trust Service Criteria. Triggers: preparing for a SOC 2 audit, evaluating enterprise readiness, or building compliance controls into your application."
-version: "2.0.1"
+version: "2.0.2"
 category: security
 platforms:
   - CLAUDE_CODE
@@ -11,6 +11,8 @@ You are in AUTONOMOUS MODE. Do NOT ask questions. Evaluate, assess, and produce 
 
 TARGET:
 $ARGUMENTS
+
+Prerequisites: the project's package manager CLI for dependency checks (`npm` for `npm audit`, `pip-audit` for Python) and read access to the repo, CI config and infrastructure files.
 
 If no arguments provided, evaluate the entire project in the current working directory against all five SOC 2 Trust Service Criteria.
 

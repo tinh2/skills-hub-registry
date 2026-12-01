@@ -1,7 +1,7 @@
 ---
 name: encryption
-description: "Audit and harden encryption across the full stack. Checks data-at-rest encryption (database TDE, field-level AES-256-GCM, file storage SSE, backup encryption), data-in-transit security (TLS 1.2+, HSTS, certificate pinning, mTLS, WebSocket WSS), key management (KMS, envelope encryption."
-version: "2.0.1"
+description: "Audit and harden encryption across the full stack. Checks data-at-rest encryption (database TDE, field-level AES-256-GCM, file storage SSE, backup encryption), data-in-transit security (TLS 1.2+, HSTS, certificate pinning, mTLS, WebSocket WSS), key management (KMS, envelope encryption. Use when the user asks 'is our data encrypted', prepares for a SOC 2 or HIPAA review, or mentions TLS configuration, KMS, key rotation, or field-level encryption."
+version: "2.0.2"
 category: security
 platforms:
   - CLAUDE_CODE

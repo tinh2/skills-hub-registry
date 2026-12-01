@@ -1,7 +1,7 @@
 ---
 name: agent-authorization
 description: "Audits and implements authorization controls for production AI agent systems — policy definition, tool-call enforcement, immutable audit trails, least-privilege scoping, and MCP-layer governance. Use when shipping agents that touch production data or act on behalf of real users."
-version: "1.0.0"
+version: "1.0.1"
 category: security
 platforms:
   - CLAUDE_CODE
@@ -272,6 +272,15 @@ Verify the implementation against the production readiness checklist:
 - [ ] Agent authorization is independent of OAuth / user token scope
 
 If any item is unchecked, fix it before flagging the agent as production-ready.
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- No agent code or tool-call layer found in Phase 1: stop after the audit, report the system as CRITICAL (no enforcement boundary), and do not invent a wrapper for code you cannot see.
+- Enforcement wrapper breaks existing agent tests: keep the wrapper, fix the policy (a needed tool is missing from the allowlist) rather than loosening DENY ALL; if a call cannot be scoped, leave it denied and list it under Remaining Recommendations.
+- Audit log store is not append-only in this environment (no WORM bucket, no append-only table): write to a separate log the agent has no credentials for, and mark the Audit trail line as partial.
+- Policy needs IAM, SIEM, or security-review changes outside the repo: do not mark the agent production-ready; list the external action and owner in the report.
 
 ============================================================
 OUTPUT

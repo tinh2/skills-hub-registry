@@ -1,7 +1,7 @@
 ---
 name: benefits-fraud
-description: "Audit government benefits and entitlement systems for fraud prevention, detection, and recovery capabilities."
-version: "2.0.1"
+description: "Audit government benefits and entitlement systems for fraud prevention, detection, and recovery capabilities. Use when the user asks to review a benefits, unemployment, or entitlement system for improper payments, identity fraud controls, or overpayment recovery."
+version: "2.0.2"
 category: security
 platforms:
   - CLAUDE_CODE

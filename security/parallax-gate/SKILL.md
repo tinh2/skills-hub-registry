@@ -1,7 +1,7 @@
 ---
 name: parallax-gate
 description: "Legal and ethics gate for building your own product inspired by an existing app. Writes a signed-off gate record: allowed sources, the target's ToS and robots.txt findings, the clean-room rules, and hard stops (no auth, paywall or DRM bypass, no copied code, copy, assets, trademarks or logos). Every other Parallax skill refuses to run until it passes. Not legal advice. Triggers: 'can I clone this app', 'is it legal to copy X', 'clean room rules', 'before we reverse engineer X', 'parallax gate', or the first step of any Parallax study."
-version: "1.0.0"
+version: "1.0.1"
 category: security
 platforms:
   - CLAUDE_CODE
@@ -113,6 +113,13 @@ logo or look, meant to be mistaken for the original). PASS-RESTRICTED when
 some techniques are downgraded. Show the user the record and get a yes.
 
 Add `parallax/evidence/raw/` to `.gitignore` now.
+
+## If a step fails
+
+- **ToS or robots.txt will not load** (blocked, geo-walled, login-only): record the URL and error, treat every technique as at least **restricted**, and set status to PASS-RESTRICTED or FAIL. Never assume permissive terms.
+- **Terms are ambiguous** about reverse engineering or automation: pick the stricter row and add the clause verbatim under "Open legal questions".
+- **User cannot confirm their standing** (account ownership, employer, NDA): stop at Step 1 with status FAIL until they answer. Do not proceed on a guess.
+- **User declines to sign off on the record:** leave status unwritten. Every other Parallax skill stays blocked.
 
 ## Re-checks
 

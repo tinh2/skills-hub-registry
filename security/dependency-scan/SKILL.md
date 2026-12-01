@@ -1,7 +1,7 @@
 ---
 name: dependency-scan
-description: "Scan project dependencies for known vulnerabilities (CVEs), auto-fix safe patches, and generate SBOM."
-version: "2.0.1"
+description: "Scan project dependencies for known vulnerabilities (CVEs), auto-fix safe patches, and generate SBOM. Use when the user asks 'are our dependencies vulnerable', 'run a CVE scan', 'generate an SBOM', or before a release or after a security advisory lands."
+version: "2.0.2"
 category: security
 platforms:
   - CLAUDE_CODE

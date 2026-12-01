@@ -1,7 +1,7 @@
 ---
 name: cursor-agent-safety
-description: "Audits and hardens Cursor agent run mode settings for Cursor 3.6+. Reviews the current run mode, writes project-appropriate classifier instructions (agent-policy.md), builds a terminal allowlist from the project's actual command usage."
-version: "1.0.1"
+description: "Audits and hardens Cursor agent run mode settings for Cursor 3.6+. Reviews the current run mode, writes project-appropriate classifier instructions (agent-policy.md), builds a terminal allowlist from the project's actual command usage. Use when the user asks to audit or lock down Cursor agent permissions, or mentions Cursor auto-review, agent-policy.md or a terminal allowlist."
+version: "1.0.2"
 category: security
 platforms:
   - CURSOR
@@ -188,6 +188,12 @@ ACTION REQUIRED:
 [If run mode not yet set to auto-review, instruct user here.]
 [Any manual steps the user must take — settings UI changes, MCP reconfiguration, etc.]
 ```
+
+## If a step fails
+
+- Cursor settings file not found or unreadable: report the run mode as `unknown`, continue with the policy files, and tell the user where to check it in the UI.
+- A classifier testcase fails: tighten the matching policy entry and rerun only that testcase; after two failed attempts, mark it failed in the report instead of loosening other rules.
+- An MCP server's tools cannot be enumerated: list the server under "MCP coverage: gaps found" and default its tools to "ask", never "allow".
 
 ============================================================
 STRICT RULES

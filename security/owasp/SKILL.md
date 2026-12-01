@@ -1,7 +1,7 @@
 ---
 name: owasp
-description: "Systematic audit against the OWASP 2021 Top 10 web application security risks with severity-rated, file-level findings."
-version: "2.0.1"
+description: "Systematic audit against the OWASP 2021 Top 10 web application security risks with severity-rated, file-level findings. Use when the user asks for an OWASP or web security audit, or mentions injection, XSS, broken access control or SSRF in their app."
+version: "2.0.2"
 category: security
 platforms:
   - CLAUDE_CODE
