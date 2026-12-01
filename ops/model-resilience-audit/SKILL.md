@@ -1,7 +1,7 @@
 ---
 name: model-resilience-audit
-description: "Scans your codebase for hardcoded AI model references, identifies context-window assumption violations, assesses fallback coverage, and generates a compliance-risk report with a one-file model rotation config. Run after any model suspension event or before adopting a new frontier model."
-version: "1.0.1"
+description: "Scans your codebase for hardcoded AI model references, identifies context-window assumption violations, assesses fallback coverage, and generates a compliance-risk report with a one-file model rotation config. Run after any model suspension event or before adopting a new frontier model. Use when the user asks 'where do we hardcode model names', a provider deprecates or suspends a model, or they want a fallback plan for LLM outages."
+version: "1.0.2"
 category: ops
 platforms:
   - CLAUDE_CODE

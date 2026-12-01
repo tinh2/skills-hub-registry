@@ -1,7 +1,7 @@
 ---
 name: mcp-connection-audit
-description: "Audits all connected MCP servers: auth type (OAuth vs static token), token expiry, available tools, and connection health. Flags servers that can migrate to claude mcp login OAuth flow and detects silent auth failures before they break agentic runs."
-version: 1.0.0
+description: "Audits all connected MCP servers: auth type (OAuth vs static token), token expiry, available tools, and connection health. Flags servers that can migrate to claude mcp login OAuth flow and detects silent auth failures before they break agentic runs. Use when the user says an MCP tool stopped working, asks which MCP servers are connected or expiring, or mentions MCP auth, tokens, or claude mcp login."
+version: 1.0.1
 category: ops
 platforms:
   - CLAUDE_CODE

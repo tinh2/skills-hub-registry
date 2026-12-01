@@ -1,7 +1,7 @@
 ---
 name: claude-agent-billing-audit
-description: "Audits your codebase for Claude Agent SDK usage affected by Anthropic's June 15 2026 billing split."
-version: "1.1.0"
+description: "Audits your codebase for Claude Agent SDK usage affected by Anthropic's June 15 2026 billing split. Use when the user asks 'will the June 2026 billing change affect us', 'find our Agent SDK usage', or 'audit our Claude billing exposure'."
+version: "1.1.1"
 category: ops
 platforms:
   - CLAUDE_CODE
@@ -180,6 +180,15 @@ If estimated monthly cost < 80% of plan credit pool:
 If estimated monthly cost is between 80–100% of pool:
 - Marginal — one heavy PR week could push over
 - Recommend either reducing model tier on one pipeline OR enabling overflow with a hard cap
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- Search returns zero invocations: re-run with case-insensitive patterns and include hidden dirs (`.github/`, `.husky/`, dotfile scripts) before reporting "not affected".
+- No usage logs or CI run history to estimate cost from: mark the estimate as "assumption-based", state the per-run token figure you assumed, and do not present it as measured spend.
+- A migration fix breaks a build or test (for example the `ClaudeCodeOptions` -> `ClaudeAgentOptions` rename): revert that single file, list it under Remaining Manual Steps with the error, and continue with the other fixes.
+- A CI secret or billing setting can only be changed in a dashboard: stop at that item and list it as a manual step; never edit secrets yourself.
 
 ============================================================
 OUTPUT FORMAT

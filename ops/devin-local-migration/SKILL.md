@@ -1,7 +1,7 @@
 ---
 name: devin-local-migration
-description: "Audits a repository for all Cascade (legacy Windsurf local agent) references and migrates them to Devin Local."
-version: "1.0.1"
+description: "Audits a repository for all Cascade (legacy Windsurf local agent) references and migrates them to Devin Local. Use when the user is moving from Windsurf Cascade to Devin Local, asks to find leftover Cascade config, or mentions '.windsurfrules' or migrating Cascade rules."
+version: "1.0.2"
 category: ops
 platforms:
   - CLAUDE_CODE
@@ -204,6 +204,15 @@ After applying all Bucket A changes:
    ```shell
    which devin-local 2>/dev/null || echo "devin-local not in PATH — install via Devin Desktop"
    ```
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- Tests fail after Bucket A replacements: `git diff` the failing workflow or script, revert that file with `git checkout -- <file>`, and move it to Bucket B (manual review) instead of guessing a fix.
+- A `cascade` match is a different meaning (CSS cascade, ON DELETE CASCADE, a library named cascade): leave it untouched and list it as a false positive in the report.
+- `devin-local` is not in PATH: complete the file migration anyway and flag install via Devin Desktop as a next step; do not mark the migration verified.
+- A Bucket B custom tool imports a `cascade` Python package with no Devin Local equivalent: stop patching that file and report it under Manual review required with the import line.
 
 ============================================================
 OUTPUT
