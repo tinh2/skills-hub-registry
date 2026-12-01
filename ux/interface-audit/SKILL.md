@@ -1,7 +1,7 @@
 ---
 name: interface-audit
-description: "Audits UI code against 90+ concrete accessibility and UX rules across ten groups (semantics/ARIA, keyboard navigation, focus management, color contrast, touch targets, motion and reduced-motion, forms, loading/empty/error states, responsive breakpoints, i18n readiness)."
-version: "2.0.1"
+description: "Audits UI code against 90+ concrete accessibility and UX rules across ten groups (semantics/ARIA, keyboard navigation, focus management, color contrast, touch targets, motion and reduced-motion, forms, loading/empty/error states, responsive breakpoints, i18n readiness). Use when the user asks for an accessibility or UX audit of UI code, e.g. 'check WCAG issues', 'audit keyboard navigation and focus' or 'review our forms and error states'."
+version: "2.0.2"
 category: ux
 platforms:
   - CLAUDE_CODE

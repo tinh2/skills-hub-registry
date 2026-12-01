@@ -1,7 +1,7 @@
 ---
 name: i18n
 description: "Set up internationalization by extracting all hardcoded user-facing strings to locale files. Triggers: you need to add multi-language support, extract hardcoded strings, set up locale files."
-version: "2.0.1"
+version: "2.0.2"
 category: ux
 platforms:
   - CLAUDE_CODE
@@ -331,6 +331,12 @@ STOP when:
 
 IF STILL FAILING after 3 iterations:
 - Document remaining issues with full context
+
+IF A STEP FAILS:
+- Installing the i18n library fails (peer dependency conflict, offline registry): report the conflicting versions and stop before extracting strings, so the code is never left calling a translation function that doesn't exist.
+- Code generation fails after extraction (e.g. `flutter gen-l10n` rejects an ARB file, or TypeScript can't find a key type): fix the named key or ICU syntax error in the base locale file and regenerate; if it still fails, revert the last batch of extracted files and continue with the rest.
+- A string can't be safely extracted (built by concatenation across lines, used in a regex, or sent to an API as a value): leave it in place and list it under intentionally skipped strings with the file:line and reason.
+- A target locale file is missing keys after Step 6.3 validation: add the missing keys with the base value and the `[TRANSLATE]` prefix, and report how many `[TRANSLATE]` entries remain per locale rather than inventing translations.
 
 ============================================================
 OUTPUT

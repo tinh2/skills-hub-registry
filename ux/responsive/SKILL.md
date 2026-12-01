@@ -1,13 +1,15 @@
 ---
 name: responsive
 description: "Audit and fix responsive design across breakpoints: fixed widths, overflow and horizontal scroll, non-responsive images, small touch targets, unreadable type, layouts that don't adapt. Triggers: 'fix mobile layout', 'responsive audit', 'horizontal scroll', 'breaks on mobile'."
-version: "2.1.0"
+version: "2.1.1"
 category: ux
 platforms:
   - CLAUDE_CODE
 ---
 
 Find and fix responsive layout problems so every screen works from a small phone to an ultra-wide monitor with no page-level horizontal scroll.
+
+**Prerequisites:** the project's own toolchain installed so it can run and build (Node + package manager for web, the Flutter SDK for `flutter analyze` on Flutter apps), plus a headless browser (Playwright with Chromium) for the breakpoint measurements. Without a browser, fall back to reading code and say the scroll checks were not measured.
 
 ## Input
 

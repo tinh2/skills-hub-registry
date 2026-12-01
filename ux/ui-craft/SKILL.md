@@ -1,7 +1,7 @@
 ---
 name: ui-craft
-description: "Polishes UI primitives one at a time using 2026 research-backed patterns — adds loading/icon states to buttons, replaces inline skeletons with primitives, adds secondary actions to errors, ensures 48px touch targets and visible focus indicators, applies a standard motion token ladder.."
-version: "1.0.1"
+description: "Polishes UI primitives one at a time using 2026 research-backed patterns — adds loading/icon states to buttons, replaces inline skeletons with primitives, adds secondary actions to errors, ensures 48px touch targets and visible focus indicators, applies a standard motion token ladder. Use when the user asks to polish buttons, skeletons, or error states, wants touch targets and focus rings fixed, or says the UI components feel unfinished."
+version: "1.0.2"
 category: ux
 platforms:
   - CLAUDE_CODE

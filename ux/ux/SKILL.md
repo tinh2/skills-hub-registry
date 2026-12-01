@@ -1,7 +1,7 @@
 ---
 name: ux
-description: Dual-mode UX quality skill — runs a heuristic/accessibility/motion audit on the current codebase, or validates implementation against design mockups. Fixes all issues found and commits.
-version: "2.1.0"
+description: Dual-mode UX quality skill — runs a heuristic/accessibility/motion audit on the current codebase, or validates implementation against design mockups. Fixes all issues found and commits. Use when the user asks for a UX or accessibility audit, says the UI feels off, or wants an implementation checked against design mockups.
+version: "2.1.1"
 category: ux
 platforms:
   - CLAUDE_CODE

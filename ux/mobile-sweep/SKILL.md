@@ -1,7 +1,7 @@
 ---
 name: mobile-sweep
-description: "Runtime sweep that catches mobile-layout bugs: content clipped off the edge of a phone screen, touch targets smaller than 44×44px, text inside a button or input that overflows its visible width, and modals that extend past the viewport.."
-version: "1.1.1"
+description: "Runtime sweep that catches mobile-layout bugs: content clipped off the edge of a phone screen, touch targets smaller than 44×44px, text inside a button or input that overflows its visible width, and modals that extend past the viewport. Use when the user asks if a page works on phones, reports content cut off or overflowing on mobile, or asks for a responsive or touch-target check."
+version: "1.1.2"
 category: ux
 platforms: [CLAUDE_CODE]
 ---
