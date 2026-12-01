@@ -1,7 +1,7 @@
 ---
 name: app-store-optimization
 description: "Analyzes App Store and Play Store listing optimization -- keyword research, title optimization, screenshot conversion analysis, A/B testing setup, review sentiment analysis, competitor gaps, and localization coverage. Use when the user asks to improve app store rankings or conversion, mentions 'ASO', 'app keywords', or 'store screenshots', or is preparing a store listing update."
-version: "2.0.2"
+version: "2.1.0"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -41,6 +41,21 @@ Record every element and its current state:
 - Feature graphic (Android, 1024x500)
 - Promotional text (iOS)
 - What's New / release notes
+
+Run the bundled auditor first; it does the counting in Steps 1.2, 1.3, 2.1-2.4 and 3.1 exactly:
+
+```bash
+python3 ~/.claude/skills/app-store-optimization/scripts/aso_audit.py fastlane/metadata --keyword "<primary keyword>" [--keyword ...] [--json]
+```
+
+Per locale it prints character usage vs. store limits (flagging over-limit and under-used subtitle,
+short description and keyword field), keyword-field words already in the title/subtitle, duplicate
+terms, spaces after commas, keyword density in the description, screenshot counts and pixel sizes,
+feature graphic size, and elements missing compared with the primary locale. It reads local files
+only. Judgment (keyword choice, messaging, competitors) stays with you. If the script is missing
+(the CLI installs only SKILL.md), download it to a file from
+https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/analysis/app-store-optimization/scripts/aso_audit.py
+or do the counts by hand as below.
 
 Step 1.3 -- Localization Inventory
 
