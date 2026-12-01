@@ -1,7 +1,7 @@
 ---
 name: tech-debt
 description: "Inventory and prioritize all technical debt in a codebase. Scans for TODO/FIXME/HACK markers and stale comments, outdated and deprecated dependencies with CVE detection, high-churn files and cyclomatic complexity hotspots, duplicated code blocks. Use when the user asks to 'find our tech debt', 'what should we refactor first', 'list the TODOs and hotspots' or plan a cleanup sprint."
-version: "2.0.2"
+version: "2.1.0"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -29,6 +29,22 @@ PHASE 1: STACK DETECTION & CODEBASE OVERVIEW
    - Number of contributors (from git shortlog).
    - Commit frequency (recent vs historical).
    - Test file count vs source file count.
+
+Run the bundled scanner once before Phases 2 and 4; it does their counting exactly:
+
+```bash
+python3 ~/.claude/skills/tech-debt/scripts/debt_scan.py [PATH] [--days 90] [--blame] [--json]
+```
+
+It reports source/test file and line counts, first commit date and contributors; every debt marker
+with its category (and author/age with `--blame`); every lint/type suppression; the top 20 files by
+commits in the window with author counts and max function complexity; functions with estimated
+cyclomatic complexity > 15 (exact AST count for Python, branch-keyword estimate elsewhere) and files
+averaging > 10; and duplicated blocks of 10+ identical lines. It runs read-only git and no network.
+Stale-comment judgment, dependency debt, missing tests and scoring stay manual. If the script is
+missing (the CLI installs only SKILL.md), download it to a file from
+https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/analysis/tech-debt/scripts/debt_scan.py
+or scan by hand as below.
 
 ============================================================
 PHASE 2: COMMENT-BASED DEBT
