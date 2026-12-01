@@ -1,7 +1,7 @@
 ---
 name: i18n
 description: "Set up internationalization by extracting all hardcoded user-facing strings to locale files. Triggers: you need to add multi-language support, extract hardcoded strings, set up locale files."
-version: "2.0.3"
+version: "2.1.0"
 category: ux
 platforms:
   - CLAUDE_CODE
@@ -53,6 +53,14 @@ Record: FRAMEWORK, I18N_LIBRARY, LOCALE_DIR, BASE_LOCALE, TARGET_LOCALES
 ## PHASE 2 -- STRING EXTRACTION SCAN
 
 Scan the entire source tree for hardcoded user-facing strings.
+
+Start with the bundled scanner, which lists candidate strings with file:line and context:
+
+```bash
+python3 ~/.claude/skills/i18n/scripts/i18n_check.py scan <PATH> [--json]
+```
+
+It covers JSX/HTML text nodes, user-visible attributes (placeholder, title, alt, aria-label, hintText, labelText, tooltip), Flutter `Text()` literals and toast/alert/snackbar messages, and skips tests, logs, URLs, paths, identifiers and lines already using `t()`. It is pattern-based: review its list against Steps 2.1-2.2 and search by hand for what it misses (error handlers, notification bodies, strings built across lines). If the script is missing (the CLI installs only SKILL.md), download it to a file from https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/ux/i18n/scripts/i18n_check.py (never pipe it to a shell), or scan by hand.
 
 Step 2.1 -- Identify User-Facing Strings
 
@@ -294,7 +302,8 @@ Re-scan the codebase for any remaining hardcoded user-facing strings:
 
 Step 6.3 -- Locale File Validation
 
-Verify locale files:
+Run `python3 ~/.claude/skills/i18n/scripts/i18n_check.py check <base.json|.arb> <target ...> --src <SRC>`. It reports keys missing or extra per locale, placeholder mismatches, unbalanced ICU braces, `[TRANSLATE]` entries still pending per locale and orphan keys, and exits 1 on missing keys, placeholder or ICU errors. Re-running `scan` after Phase 5 gives the remaining-strings count for Step 6.2. By hand, verify:
+
 - All keys present in base locale exist in every target locale
 - No orphaned keys (keys in locale file not used in code)
 - ICU message syntax is valid
