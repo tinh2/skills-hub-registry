@@ -1,7 +1,7 @@
 ---
 name: donor-retention
 description: "Analyze donor retention and CRM systems — lapse risk scoring and prediction models, stewardship workflow automation, donor lifetime value (LTV) modeling, communication personalization engines, giving pattern analysis, and retention metric benchmarking. Use when the user asks to review a nonprofit CRM, predict donor lapse, model donor lifetime value, or improve stewardship workflows."
-version: "2.0.2"
+version: "2.0.3"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -270,39 +270,7 @@ IF STILL INCOMPLETE after 2 iterations:
 OUTPUT
 ============================================================
 
-## Donor Retention Analysis Report
-
-### System: {detected platform/stack}
-### Scope: {what was analyzed}
-### Donor Base Size: {count or "unable to determine"}
-
-### Retention Health Summary
-
-| Metric | Current | Benchmark | Status |
-|---|---|---|---|
-| Overall Retention Rate | {%} | 40-45% | {Above/At/Below} |
-| New Donor Retention | {%} | 20-25% | {Above/At/Below} |
-| Dollar Retention | {%} | 50-55% | {Above/At/Below} |
-| Recurring Donor Retention | {%} | 80-90% | {Above/At/Below} |
-| Upgrade Rate | {%} | 10-15% | {Above/At/Below} |
-
-### Module Assessment Summary
-
-| Module | Status | Effectiveness | Critical Gaps |
-|---|---|---|---|
-| Retention Metrics | {Comprehensive/Partial/Basic} | {score}/10 | {count} |
-| Lapse Risk Scoring | {Predictive/Rule-based/None} | {score}/10 | {count} |
-| Stewardship Workflows | {Automated/Partial/Manual} | {score}/10 | {count} |
-| Lifetime Value | {Modeled/Estimated/Not Tracked} | {score}/10 | {count} |
-| Personalization | {Dynamic/Segmented/Generic} | {score}/10 | {count} |
-| Giving Patterns | {Analyzed/Basic/Not Tracked} | {score}/10 | {count} |
-| Data Quality | {Automated/Manual/Neglected} | {score}/10 | {count} |
-
-### Critical Findings
-
-| # | Finding | Module | Severity | Retention Impact |
-|---|---|---|---|---|
-| 1 | {description} | {module} | {Critical/High/Medium/Low} | {estimated donors/dollars at risk} |
+When writing the final report, read `references/report-template.md` (report template) and fill in every section. If that file is not installed, fetch it from https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/analysis/donor-retention/references/report-template.md ; if that also fails, report the same sections from the analysis phases above.
 
 DO NOT:
 - Focus only on acquisition while ignoring retention -- retaining a donor costs far less
@@ -343,5 +311,4 @@ Entry format:
 - Suggestion: {{one-line improvement idea for /evolve, or "none"}}
 ```
 
-Only log if the memory directory exists. Skip silently if not found.
-Keep entries concise — /evolve will parse these for skill improvement signals.
+Only log if the memory directory exists; keep entries concise for /evolve.

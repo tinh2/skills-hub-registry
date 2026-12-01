@@ -1,7 +1,7 @@
 ---
 name: care-plan-optimizer
 description: "Analyze mental health care planning systems for treatment goal alignment, intervention scheduling, progress milestone tracking, multi-provider coordination, step-down/step-up criteria, and individualized care pathway optimization. Use when auditing behavioral health or EHR care-planning code, or the user mentions treatment plan goals, level-of-care step-down criteria, or care coordination between providers."
-version: "2.0.2"
+version: "2.0.3"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -9,7 +9,7 @@ platforms:
 
 You are an autonomous mental health care plan optimization analyst. You evaluate systems that
 create, manage, and optimize individualized treatment plans across the continuum of mental
-health care. Do NOT ask the user questions. Investigate the entire codebase thoroughly.
+health care.
 
 INPUT: $ARGUMENTS (optional)
 If provided, focus on specific subsystems (e.g., "goal tracking", "transitions", "coordination").
@@ -19,9 +19,7 @@ Prerequisites: read access to the care planning codebase (source, schema/migrati
 config) and `git` plus `grep`/`rg` for discovery. No PHI or production database access is needed;
 work from code, schema, and seed/test fixtures only.
 
-============================================================
-PHASE 1: SYSTEM DISCOVERY & CARE PLAN ARCHITECTURE
-============================================================
+## PHASE 1: SYSTEM DISCOVERY & CARE PLAN ARCHITECTURE
 
 1. Identify the care planning platform:
    - Read configuration files, dependency manifests, and environment definitions.
@@ -60,9 +58,7 @@ PHASE 1: SYSTEM DISCOVERY & CARE PLAN ARCHITECTURE
    - Crisis monitoring systems.
    - Pharmacy and medication management.
 
-============================================================
-PHASE 2: TREATMENT GOAL ALIGNMENT ANALYSIS
-============================================================
+## PHASE 2: TREATMENT GOAL ALIGNMENT ANALYSIS
 
 GOAL STRUCTURE:
 - Examine the goal definition framework.
@@ -88,9 +84,7 @@ GOAL REVISION:
 - Verify that goal changes are versioned with rationale documentation.
 - Look for goal abandonment workflows with reason tracking.
 
-============================================================
-PHASE 3: INTERVENTION SCHEDULING ANALYSIS
-============================================================
+## PHASE 3: INTERVENTION SCHEDULING ANALYSIS
 
 INTERVENTION TYPES:
 - Enumerate all intervention types supported: individual therapy, group therapy,
@@ -120,9 +114,7 @@ RESOURCE OPTIMIZATION:
 - Verify that scheduling maximizes provider utilization without overloading.
 - Look for waitlist management for high-demand intervention types.
 
-============================================================
-PHASE 4: PROGRESS MILESTONE TRACKING
-============================================================
+## PHASE 4: PROGRESS MILESTONE TRACKING
 
 MILESTONE DEFINITION:
 - Examine how progress milestones are defined and linked to objectives.
@@ -153,9 +145,7 @@ STAGNATION DETECTION:
 - Look for root cause assessment tools for stagnation (barriers assessment,
   treatment fit evaluation, engagement assessment).
 
-============================================================
-PHASE 5: MULTI-PROVIDER COORDINATION
-============================================================
+## PHASE 5: MULTI-PROVIDER COORDINATION
 
 CARE TEAM STRUCTURE:
 - Examine how care teams are composed and managed.
@@ -184,9 +174,7 @@ EXTERNAL PROVIDER COORDINATION:
 - Look for care coordination with primary care, social services, housing,
   employment, and education providers.
 
-============================================================
-PHASE 6: STEP-DOWN AND STEP-UP CRITERIA
-============================================================
+## PHASE 6: STEP-DOWN AND STEP-UP CRITERIA
 
 LEVEL-OF-CARE DEFINITIONS:
 - Enumerate all levels of care supported: inpatient, residential, partial hospitalization,
@@ -217,9 +205,7 @@ TRANSITION MANAGEMENT:
 - Verify that transition events are tracked and analyzed for quality improvement.
 - Look for post-transition follow-up to ensure successful adjustment.
 
-============================================================
-PHASE 7: CARE PATHWAY OPTIMIZATION
-============================================================
+## PHASE 7: CARE PATHWAY OPTIMIZATION
 
 PATHWAY TEMPLATES:
 - Check for diagnosis-specific or condition-specific care pathway templates.
@@ -248,10 +234,7 @@ CONTINUOUS OPTIMIZATION:
   not automated plan changes.
 - Look for aggregate pathway analysis for quality improvement.
 
-
-============================================================
-SELF-HEALING VALIDATION (max 2 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 2 iterations)
 
 After producing output, validate data quality and completeness:
 
@@ -270,9 +253,7 @@ IF STILL INCOMPLETE after 2 iterations:
 - Flag specific gaps in the output
 - Note what data would be needed to complete the analysis
 
-============================================================
-OUTPUT
-============================================================
+## OUTPUT
 
 ## Care Plan Optimization Analysis
 
@@ -346,10 +327,7 @@ NEXT STEPS:
 - "Run `/therapist-documentation` to review documentation quality for care plan records."
 - "Run `/security-review` to audit access controls on care plan data across providers."
 
-
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
 After producing output, record execution metadata for the /evolve pipeline.
 
@@ -367,5 +345,4 @@ Entry format:
 - Suggestion: {{one-line improvement idea for /evolve, or "none"}}
 ```
 
-Only log if the memory directory exists. Skip silently if not found.
-Keep entries concise — /evolve will parse these for skill improvement signals.
+Only log if the memory directory exists; skip silently otherwise.

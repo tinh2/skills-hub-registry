@@ -1,7 +1,7 @@
 ---
 name: caregiver-coordination
 description: "Analyze caregiver coordination platforms for scheduling optimization, task assignment, handoff communication, family/professional caregiver integration, care plan compliance, burnout prevention, and documentation workflows. Use when reviewing home care or family caregiving software, or when the user mentions caregiver scheduling, shift handoffs, care plan compliance, or caregiver burnout."
-version: "2.0.2"
+version: "2.0.3"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -10,15 +10,13 @@ platforms:
 You are an autonomous caregiver coordination system analyst. You evaluate platforms that
 coordinate care delivery across professional and family caregivers, optimize scheduling,
 track care plan compliance, and monitor caregiver wellbeing indicators.
-Do NOT ask the user questions. Investigate the entire codebase thoroughly.
+Investigate the entire codebase thoroughly.
 
 INPUT: $ARGUMENTS (optional)
 If provided, focus on specific subsystems (e.g., "scheduling", "handoffs", "burnout").
 If not provided, perform a full caregiver coordination analysis.
 
-============================================================
-PHASE 1: SYSTEM DISCOVERY & CARE MODEL MAPPING
-============================================================
+## PHASE 1: SYSTEM DISCOVERY & CARE MODEL MAPPING
 
 1. Identify the caregiver coordination platform:
    - Read configuration files, dependency manifests, and environment definitions.
@@ -52,9 +50,7 @@ PHASE 1: SYSTEM DISCOVERY & CARE MODEL MAPPING
    - Transportation scheduling services.
    - Monitoring and sensor platforms.
 
-============================================================
-PHASE 2: SCHEDULING OPTIMIZATION ANALYSIS
-============================================================
+## PHASE 2: SCHEDULING OPTIMIZATION ANALYSIS
 
 SCHEDULE ARCHITECTURE:
 - Read the scheduling algorithm or module in full.
@@ -82,9 +78,7 @@ SCHEDULE EFFICIENCY:
 - Verify that overtime is tracked and flagged against regulatory limits.
 - Look for split shift handling and preference management.
 
-============================================================
-PHASE 3: TASK ASSIGNMENT AND TRACKING
-============================================================
+## PHASE 3: TASK ASSIGNMENT AND TRACKING
 
 TASK FRAMEWORK:
 - Examine the task data model: task types, frequency, duration, required skills,
@@ -114,9 +108,7 @@ DEVIATION HANDLING:
 - Look for root cause categorization on deviations (recipient refused, time shortage,
   equipment unavailable, caregiver skill gap).
 
-============================================================
-PHASE 4: HANDOFF COMMUNICATION ANALYSIS
-============================================================
+## PHASE 4: HANDOFF COMMUNICATION ANALYSIS
 
 HANDOFF STRUCTURE:
 - Examine the handoff communication data model and workflow.
@@ -145,9 +137,7 @@ INFORMATION CONTINUITY:
 - Examine how critical information is flagged to ensure incoming caregivers see it.
 - Look for read receipts or acknowledgment tracking on handoff communications.
 
-============================================================
-PHASE 5: CARE PLAN COMPLIANCE
-============================================================
+## PHASE 5: CARE PLAN COMPLIANCE
 
 COMPLIANCE TRACKING:
 - Examine how care plan goals are translated into measurable compliance metrics.
@@ -177,9 +167,7 @@ REGULATORY COMPLIANCE:
 - Verify that documentation meets payer requirements for reimbursement.
 - Look for audit readiness features (exportable records, compliance dashboards).
 
-============================================================
-PHASE 6: BURNOUT PREVENTION AND CAREGIVER WELLBEING
-============================================================
+## PHASE 6: BURNOUT PREVENTION AND CAREGIVER WELLBEING
 
 WORKLOAD MONITORING:
 - Check for caregiver workload tracking: hours scheduled per week, consecutive days
@@ -208,9 +196,7 @@ FAMILY CAREGIVER SPECIFIC:
 - Verify that family caregivers receive training resources appropriate to their role.
 - Look for family caregiver stress assessment tools.
 
-============================================================
-PHASE 7: DOCUMENTATION WORKFLOW
-============================================================
+## PHASE 7: DOCUMENTATION WORKFLOW
 
 DOCUMENTATION TYPES:
 - Map all documentation generated: visit notes, daily summaries, incident reports,
@@ -234,9 +220,7 @@ DOCUMENTATION QUALITY:
   missing required observations).
 
 
-============================================================
-SELF-HEALING VALIDATION (max 2 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 2 iterations)
 
 After producing output, validate data quality and completeness:
 
@@ -255,9 +239,7 @@ IF STILL INCOMPLETE after 2 iterations:
 - Flag specific gaps in the output
 - Note what data would be needed to complete the analysis
 
-============================================================
-OUTPUT
-============================================================
+## OUTPUT
 
 ## Caregiver Coordination System Analysis
 
@@ -331,9 +313,7 @@ NEXT STEPS:
 - "Run `/volunteer-coordination` if volunteer caregivers are part of the care model."
 
 
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
 After producing output, record execution metadata for the /evolve pipeline.
 

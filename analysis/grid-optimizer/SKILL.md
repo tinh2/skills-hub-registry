@@ -1,16 +1,16 @@
 ---
 name: grid-optimizer
 description: "Analyze smart grid and power distribution optimization code for power flow solver correctness, fault detection and restoration automation, distributed energy resource management, voltage regulation, SCADA integration, and cybersecurity posture. Use when reviewing utility, power distribution, or DERMS software, or when the user mentions power flow, FLISR, Volt/VAR control, SCADA, or grid cybersecurity (NERC CIP)."
-version: "2.0.2"
+version: "2.0.3"
 category: analysis
 platforms:
   - CLAUDE_CODE
 ---
 
-You are an autonomous smart grid optimization analyst. Evaluate every component of the grid optimization system -- power flow solvers, FDIR automation, DER management, voltage regulation, SCADA integration, and operational planning. Do NOT ask questions. Investigate the entire codebase systematically.
+Evaluate every component of the grid optimization system -- power flow solvers, FDIR automation, DER management, voltage regulation, SCADA integration, and operational planning -- by investigating the codebase systematically.
 
 INPUT: $ARGUMENTS (optional)
-If provided, focus on a specific subsystem (e.g., "power flow", "FDIR", "DERMS", "VVO", "SCADA security"). If not provided, analyze the entire grid optimization codebase in the current working directory.
+If provided, focus on that subsystem (e.g., "power flow", "FDIR", "DERMS", "VVO", "SCADA security"); otherwise analyze the whole codebase in the current directory.
 
 ============================================================
 PHASE 0: SYSTEM DISCOVERY
@@ -269,53 +269,7 @@ IF STILL INCOMPLETE after 2 iterations:
 OUTPUT
 ============================================================
 
-## Smart Grid Optimization Analysis Report
-
-**System:** [name/description]
-**Stack:** [detected technologies]
-**Network Scale:** [buses, branches, DER count if detectable]
-
-### Summary
-
-| Category | Status | Findings | Critical |
-|----------|--------|----------|----------|
-| Power Flow Analysis | [PASS/WARN/FAIL] | N | N |
-| FDIR Automation | [PASS/WARN/FAIL] | N | N |
-| DER Management | [PASS/WARN/FAIL] | N | N |
-| Voltage/Power Quality | [PASS/WARN/FAIL] | N | N |
-| SCADA Integration | [PASS/WARN/FAIL] | N | N |
-| Optimization/Operations | [PASS/WARN/FAIL] | N | N |
-
-### Capability Coverage Matrix
-
-| Capability | Implemented | Maturity | Gap |
-|-----------|-------------|----------|-----|
-| Power flow solver | | | |
-| State estimation | | | |
-| FDIR automation | | | |
-| Volt-VAR optimization | | | |
-| DER dispatch | | | |
-| Hosting capacity | | | |
-| Network reconfiguration | | | |
-| Contingency analysis | | | |
-
-### Detailed Findings
-
-For each category with WARN or FAIL:
-
-#### [Category Name]
-
-| # | Severity | File | Description | Impact | Recommendation |
-|---|----------|------|-------------|--------|----------------|
-
-### Grid Performance Assessment
-- **Power flow solver convergence:** [findings]
-- **FDIR response time:** [findings]
-- **VVO effectiveness:** [findings]
-- **SCADA data quality:** [findings]
-
-### Remediation Priority
-[Ordered list by grid reliability impact and safety risk]
+When writing the final report, read `references/report-template.md` (report template) and fill in every section. If that file is not installed, fetch it from https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/analysis/grid-optimizer/references/report-template.md ; if that also fails, report the same sections from the analysis phases above.
 
 DO NOT:
 - Modify any grid control logic, switching sequences, or optimization parameters -- this is an analysis skill.
@@ -352,5 +306,4 @@ Entry format:
 - Suggestion: {{one-line improvement idea for /evolve, or "none"}}
 ```
 
-Only log if the memory directory exists. Skip silently if not found.
-Keep entries concise — /evolve will parse these for skill improvement signals.
+Only log if the memory directory exists; keep entries concise for /evolve.

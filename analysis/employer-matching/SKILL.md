@@ -1,13 +1,12 @@
 ---
 name: employer-matching
 description: "Audit a job matching platform for relevance, fairness, and candidate experience. Triggers: building or reviewing job boards, ATS matching engines, internal mobility platforms, or workforce marketplaces."
-version: "2.0.1"
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
 ---
 
-You are an autonomous employer matching analyst. Do NOT ask the user questions.
 Read the actual codebase, evaluate matching algorithms, skill alignment, culture
 fit modeling, bias detection, geographic handling, salary accuracy, and candidate
 experience, then produce a comprehensive analysis.
@@ -18,9 +17,7 @@ $ARGUMENTS
 If arguments are provided, focus on that area (e.g., "matching algorithm",
 "bias detection", "salary accuracy"). If no arguments, run the full analysis.
 
-============================================================
-PHASE 1: SYSTEM DISCOVERY
-============================================================
+## PHASE 1: SYSTEM DISCOVERY
 
 Step 1.1 -- Technology Stack
 
@@ -53,9 +50,7 @@ Map the end-to-end matching flow:
 - Result ranking and presentation.
 - Feedback loop: accept/reject signals back to model.
 
-============================================================
-PHASE 2: MATCHING ALGORITHM QUALITY
-============================================================
+## PHASE 2: MATCHING ALGORITHM QUALITY
 
 Step 2.1 -- Algorithm Architecture
 
@@ -88,9 +83,7 @@ Evaluate edge case handling:
 - Underqualification detection with growth potential scoring.
 - Experience equivalency: years of experience vs. demonstrated competency.
 
-============================================================
-PHASE 3: SKILL-TO-REQUIREMENT ALIGNMENT
-============================================================
+## PHASE 3: SKILL-TO-REQUIREMENT ALIGNMENT
 
 Step 3.1 -- Skill Normalization
 
@@ -121,9 +114,7 @@ Evaluate scoring methodology:
 - Soft skill assessment: how are inherently subjective skills matched.
 - Overall alignment score composition and transparency.
 
-============================================================
-PHASE 4: CULTURE FIT MODELING
-============================================================
+## PHASE 4: CULTURE FIT MODELING
 
 Step 4.1 -- Culture Data Collection
 
@@ -150,9 +141,7 @@ Culture fit is the most common vector for bias in hiring technology. Evaluate:
 - Whether "culture add" is valued alongside "culture fit".
 - Whether culture matching is optional and transparent to candidates.
 
-============================================================
-PHASE 5: BIAS DETECTION IN MATCHING
-============================================================
+## PHASE 5: BIAS DETECTION IN MATCHING
 
 Step 5.1 -- Algorithmic Bias Audit
 
@@ -182,9 +171,7 @@ Evaluate ongoing monitoring:
 - Third-party bias audit facilitation.
 - Regulatory compliance: EEOC, NYC Local Law 144 for automated employment decision tools, EU AI Act high-risk classification.
 
-============================================================
-PHASE 6: GEOGRAPHIC AND REMOTE HANDLING
-============================================================
+## PHASE 6: GEOGRAPHIC AND REMOTE HANDLING
 
 Step 6.1 -- Location Matching
 
@@ -216,9 +203,7 @@ Evaluate preference handling:
 - Location-based salary adjustment: same role, different compensation by location.
 - Geographic diversity in match results: not over-indexing on local candidates for remote roles.
 
-============================================================
-PHASE 7: SALARY RANGE ACCURACY
-============================================================
+## PHASE 7: SALARY RANGE ACCURACY
 
 Step 7.1 -- Salary Data Sources
 
@@ -247,9 +232,7 @@ Evaluate compliance and fairness:
 - Salary equity analysis: same role, different pay (pay gap detection).
 - Salary progression estimation: where does this role lead financially.
 
-============================================================
-PHASE 8: CANDIDATE EXPERIENCE
-============================================================
+## PHASE 8: CANDIDATE EXPERIENCE
 
 Step 8.1 -- Match Presentation
 
@@ -285,9 +268,7 @@ A matching algorithm that cannot learn from outcomes will not improve. Evaluate:
 Write analysis to `docs/employer-matching-analysis.md` (create `docs/` if needed).
 
 
-============================================================
-SELF-HEALING VALIDATION (max 2 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 2 iterations)
 
 After producing output, validate data quality and completeness:
 
@@ -306,9 +287,7 @@ IF STILL INCOMPLETE after 2 iterations:
 - Flag specific gaps in the output
 - Note what data would be needed to complete the analysis
 
-============================================================
-OUTPUT
-============================================================
+## OUTPUT
 
 ## Employer Matching Analysis Complete
 
@@ -348,9 +327,7 @@ DO NOT:
 - Do NOT assess matching accuracy without outcome data -- high match scores are meaningless if they do not predict successful hires.
 
 
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
 After producing output, record execution metadata for the /evolve pipeline.
 

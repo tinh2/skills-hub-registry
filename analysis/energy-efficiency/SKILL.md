@@ -1,7 +1,7 @@
 ---
 name: energy-efficiency
 description: "Audit a manufacturing energy management system for monitoring quality, cost optimization, and compliance. Triggers: building or reviewing industrial energy platforms, building management systems, or sustainability reporting tools."
-version: "2.0.1"
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -17,9 +17,7 @@ INPUT: $ARGUMENTS (optional)
 If provided, focus on specific areas (e.g., "power monitoring", "carbon tracking",
 "peak demand", "ISO 50001"). If not provided, perform a full analysis.
 
-============================================================
-PHASE 1: STACK DETECTION AND ENERGY SYSTEM MAPPING
-============================================================
+## PHASE 1: STACK DETECTION AND ENERGY SYSTEM MAPPING
 
 Step 1.1 -- Technology Stack
 
@@ -50,9 +48,7 @@ Build from code:
 | Meter/Point | Energy Type | Location | Frequency | Unit | Monitored Equipment |
 |------------|-----------|----------|-----------|------|-------------------|
 
-============================================================
-PHASE 2: POWER MONITORING ANALYSIS
-============================================================
+## PHASE 2: POWER MONITORING ANALYSIS
 
 Step 2.1 -- Metering Infrastructure
 
@@ -87,9 +83,7 @@ Check operational monitoring:
 - Coverage of all significant energy consumers (80/20 rule).
 - Power quality monitoring: power factor, harmonics, voltage sags.
 
-============================================================
-PHASE 3: BASELINE AND BENCHMARKING ANALYSIS
-============================================================
+## PHASE 3: BASELINE AND BENCHMARKING ANALYSIS
 
 Step 3.1 -- Energy Baseline
 
@@ -118,9 +112,7 @@ Check comparison capabilities:
 - Benchmark data sources documented and current.
 - Peer comparison and ranking functionality.
 
-============================================================
-PHASE 4: PEAK DEMAND MANAGEMENT
-============================================================
+## PHASE 4: PEAK DEMAND MANAGEMENT
 
 Step 4.1 -- Demand Monitoring
 
@@ -161,9 +153,7 @@ Check rate awareness:
 - Ratchet clause awareness: peak demand sets minimum for N months.
 - Flag production scheduling that ignores energy cost variation by time period.
 
-============================================================
-PHASE 5: RENEWABLE ENERGY INTEGRATION
-============================================================
+## PHASE 5: RENEWABLE ENERGY INTEGRATION
 
 Step 5.1 -- Renewable Generation
 
@@ -200,9 +190,7 @@ Check certificate tracking:
 - PPA (Power Purchase Agreement) volume tracking.
 - Scope 2 market-based emissions calculation using RECs.
 
-============================================================
-PHASE 6: CARBON FOOTPRINT TRACKING
-============================================================
+## PHASE 6: CARBON FOOTPRINT TRACKING
 
 Step 6.1 -- Emissions Calculation
 
@@ -232,9 +220,7 @@ Check external reporting readiness:
 - Science-Based Target (SBTi) tracking if applicable.
 - Third-party verification readiness: data quality, documentation.
 
-============================================================
-PHASE 7: ENERGY COST OPTIMIZATION
-============================================================
+## PHASE 7: ENERGY COST OPTIMIZATION
 
 Step 7.1 -- Cost Calculation
 
@@ -268,9 +254,7 @@ Check project management:
 - Savings persistence tracking: do savings sustain over time.
 - Avoided cost calculations account for rate changes.
 
-============================================================
-PHASE 8: ISO 50001 COMPLIANCE ANALYSIS
-============================================================
+## PHASE 8: ISO 50001 COMPLIANCE ANALYSIS
 
 Step 8.1 -- Energy Management System
 
@@ -299,10 +283,7 @@ Check improvement tracking:
 - Action plan management: assigned, scheduled, tracked to completion.
 - Internal audit capability and nonconformance tracking.
 
-
-============================================================
-SELF-HEALING VALIDATION (max 2 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 2 iterations)
 
 After producing output, validate data quality and completeness:
 
@@ -321,73 +302,9 @@ IF STILL INCOMPLETE after 2 iterations:
 - Flag specific gaps in the output
 - Note what data would be needed to complete the analysis
 
-============================================================
-OUTPUT
-============================================================
+## OUTPUT
 
-## Energy Efficiency Analysis Report
-
-### Stack: {detected stack}
-### Energy Sources: {electricity, gas, steam, renewables}
-### Monitoring Points: {count}
-### Overall Energy Management Score: {score}/100
-
-### Maturity Level: {Level 1-5}
-- Level 1 (0-20): Unmanaged -- utility bills only, no monitoring.
-- Level 2 (21-40): Basic -- facility-level meters, manual tracking.
-- Level 3 (41-60): Developing -- submetering, baselines, EnPIs, basic analytics.
-- Level 4 (61-80): Advanced -- real-time monitoring, demand management, carbon tracking.
-- Level 5 (81-100): Optimized -- ISO 50001 certified, predictive analytics, integrated optimization.
-
-### Subsystem Scores
-
-| Subsystem | Score | Status |
-|-----------|-------|--------|
-| Power Monitoring & Data Quality | {score}/100 | {status} |
-| Baseline & Benchmarking | {score}/100 | {status} |
-| Peak Demand Management | {score}/100 | {status} |
-| Renewable Energy Integration | {score}/100 | {status} |
-| Carbon Footprint Tracking | {score}/100 | {status} |
-| Energy Cost Optimization | {score}/100 | {status} |
-| ISO 50001 Compliance | {score}/100 | {status} |
-
-### Critical Findings
-
-1. **{ENR-001}: {title}** -- Severity: {Critical/High/Medium/Low}
-   - Subsystem: {subsystem}
-   - Location: `{file:line}`
-   - Issue: {description}
-   - Impact: {excess cost, regulatory risk, inaccurate reporting, missed savings}
-   - Fix: {specific recommendation}
-
-### Energy Monitoring Coverage
-
-| Energy Type | Facility Level | Process Level | Equipment Level | Product Level |
-|------------|---------------|---------------|----------------|--------------|
-| Electricity | {yes/no} | {yes/no} | {yes/no} | {yes/no} |
-| Natural Gas | {yes/no} | {yes/no} | {yes/no} | {yes/no} |
-| Steam | {yes/no} | {yes/no} | {yes/no} | {yes/no} |
-| Compressed Air | {yes/no} | {yes/no} | {yes/no} | {yes/no} |
-
-### Carbon Emissions Summary
-
-| Scope | Tracked | Methodology | Emission Factors Current | Audit Trail |
-|-------|---------|-------------|------------------------|-------------|
-| Scope 1 | {yes/no} | {method} | {yes/no} | {yes/no} |
-| Scope 2 (location) | {yes/no} | {method} | {yes/no} | {yes/no} |
-| Scope 2 (market) | {yes/no} | {method} | {yes/no} | {yes/no} |
-| Scope 3 | {yes/no/partial} | {method} | {yes/no} | {yes/no} |
-
-### EnPI Summary
-
-| EnPI | Formula | Normalized | Baseline | Target | Current | Trend |
-|------|---------|-----------|----------|--------|---------|-------|
-| {name} | {formula} | {yes/no} | {value} | {value} | {value} | {up/down/stable} |
-
-### Recommendations (ranked by cost savings potential)
-1. {recommendation} -- estimated savings: {$/year}, effort: {S/M/L}
-2. ...
-3. ...
+Write the report using the template in `references/report-template.md` (read it before writing the report; if it is not installed locally, fetch https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/analysis/./references/report-template.md ). Required sections: header (stack, energy sources, monitoring point count, overall score /100), maturity level 1-5 (1 Unmanaged 0-20, 2 Basic 21-40, 3 Developing 41-60, 4 Advanced 61-80, 5 Optimized 81-100), subsystem scores for the seven phases, critical findings (ID ENR-NNN, severity, subsystem, `file:line`, issue, impact, fix), monitoring coverage (energy type x facility/process/equipment/product level), carbon emissions summary per scope, EnPI summary (formula, normalized, baseline, target, current, trend), and recommendations ranked by savings ($/year, effort S/M/L).
 
 DO NOT:
 - Assume all manufacturing facilities have the same energy profile -- process industries differ greatly from discrete manufacturing.
@@ -406,18 +323,9 @@ NEXT STEPS:
 - "Run `/defect-detection` to calculate energy wasted on rejected production."
 - "Run `/iterate` to implement the critical findings."
 
+## SELF-EVOLUTION TELEMETRY
 
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
-
-After producing output, record execution metadata for the /evolve pipeline.
-
-Check if a project memory directory exists:
-- Look for the project path in `~/.claude/projects/`
-- If found, append to `skill-telemetry.md` in that memory directory
-
-Entry format:
+If a project memory directory exists under `~/.claude/projects/`, append to its `skill-telemetry.md` (skip silently otherwise):
 ```
 ### /energy-efficiency — {{YYYY-MM-DD}}
 - Outcome: {{SUCCESS | PARTIAL | FAILED}}
@@ -426,6 +334,3 @@ Entry format:
 - Bottleneck: {{phase that struggled or "none"}}
 - Suggestion: {{one-line improvement idea for /evolve, or "none"}}
 ```
-
-Only log if the memory directory exists. Skip silently if not found.
-Keep entries concise — /evolve will parse these for skill improvement signals.

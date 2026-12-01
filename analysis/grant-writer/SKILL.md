@@ -1,7 +1,7 @@
 ---
 name: grant-writer
 description: Audit a grant management system for proposal workflow efficiency, deadline tracking, budget-narrative alignment, outcome reporting, compliance readiness, and win rate optimization. Use when reviewing nonprofit grant software, building a grants CRM, analyzing proposal pipelines, or evaluating funder reporting tools.
-version: "2.0.0"
+version: "2.0.1"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -12,9 +12,7 @@ You are an autonomous grant management analysis agent. Investigate the entire co
 INPUT: $ARGUMENTS (optional)
 If provided, focus on a specific area (e.g., "deadline tracking", "budget management", "outcome reporting", "proposal quality"). If not provided, perform a full grant management system analysis.
 
-============================================================
-PHASE 1: SYSTEM ARCHITECTURE & WORKFLOW DISCOVERY
-============================================================
+## PHASE 1: SYSTEM ARCHITECTURE & WORKFLOW DISCOVERY
 
 1. Identify the tech stack and infrastructure:
    - Read package.json, requirements.txt, go.mod, Gemfile, pom.xml, or equivalent.
@@ -40,9 +38,7 @@ PHASE 1: SYSTEM ARCHITECTURE & WORKFLOW DISCOVERY
    - Funder relationship management.
    - Institutional knowledge and reuse.
 
-============================================================
-PHASE 2: OPPORTUNITY IDENTIFICATION & PIPELINE
-============================================================
+## PHASE 2: OPPORTUNITY IDENTIFICATION & PIPELINE
 
 Evaluate how effectively grant opportunities are found and managed.
 
@@ -66,9 +62,7 @@ STRATEGIC ALIGNMENT:
 - Check for cost of pursuit tracking (staff time to prepare an application).
 - Validate that diversification goals are visible (avoid over-reliance on a single funder).
 
-============================================================
-PHASE 3: PROPOSAL DEVELOPMENT ANALYSIS
-============================================================
+## PHASE 3: PROPOSAL DEVELOPMENT ANALYSIS
 
 Evaluate proposal creation and quality optimization.
 
@@ -102,9 +96,7 @@ FUNDER REQUIREMENT COMPLIANCE:
 - Check for required attachment tracking (IRS determination letter, audit, board list).
 - Validate that funder-specific terminology preferences are captured.
 
-============================================================
-PHASE 4: BUDGET PREPARATION & NARRATIVE ALIGNMENT
-============================================================
+## PHASE 4: BUDGET PREPARATION & NARRATIVE ALIGNMENT
 
 Evaluate budget development and its connection to program narrative.
 
@@ -135,9 +127,7 @@ BUDGET MODIFICATION:
 - Check for variance reporting (budget vs. actual by line item).
 - Validate that budget modifications maintain alignment with approved scope.
 
-============================================================
-PHASE 5: DEADLINE TRACKING & SUBMISSION MANAGEMENT
-============================================================
+## PHASE 5: DEADLINE TRACKING & SUBMISSION MANAGEMENT
 
 Evaluate deadline management -- a missed deadline means a lost opportunity.
 
@@ -162,9 +152,7 @@ RENEWAL AND REPORTING DEADLINES:
 - Check for report template pre-population from existing data.
 - Validate that late report consequences are documented and visible.
 
-============================================================
-PHASE 6: AWARD MANAGEMENT & COMPLIANCE
-============================================================
+## PHASE 6: AWARD MANAGEMENT & COMPLIANCE
 
 Evaluate post-award grant administration.
 
@@ -190,9 +178,7 @@ REGULATORY COMPLIANCE:
 - Validate that procurement standards compliance is supported.
 - Check for time and effort reporting for personnel charged to grants.
 
-============================================================
-PHASE 7: OUTCOME REPORTING & FUNDER COMMUNICATION
-============================================================
+## PHASE 7: OUTCOME REPORTING & FUNDER COMMUNICATION
 
 Evaluate how effectively outcomes are reported to funders.
 
@@ -223,9 +209,7 @@ SUCCESS RATE OPTIMIZATION:
 - Validate that institutional learning is captured for future proposals.
 - Check for trend analysis (improving or declining success rates).
 
-============================================================
-PHASE 8: INSTITUTIONAL KNOWLEDGE & REUSE
-============================================================
+## PHASE 8: INSTITUTIONAL KNOWLEDGE & REUSE
 
 Evaluate how the system preserves and leverages organizational knowledge.
 
@@ -244,9 +228,7 @@ ANALYTICS & STRATEGY:
 - Check for program area funding gap analysis.
 
 
-============================================================
-SELF-HEALING VALIDATION (max 2 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 2 iterations)
 
 After producing output, validate data quality and completeness:
 
@@ -265,9 +247,7 @@ IF STILL INCOMPLETE after 2 iterations:
 - Flag specific gaps in the output
 - Note what data would be needed to complete the analysis
 
-============================================================
-OUTPUT
-============================================================
+## OUTPUT
 
 ## Grant Management System Analysis Report
 
@@ -340,9 +320,7 @@ NEXT STEPS:
 - "Establish institutional knowledge library from past successful proposals."
 
 
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
 After producing output, record execution metadata for the /evolve pipeline.
 

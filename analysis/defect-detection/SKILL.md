@@ -1,7 +1,7 @@
 ---
 name: defect-detection
 description: "Analyze manufacturing defect detection and quality control systems — computer vision inspection pipelines, SPC control charts, Six Sigma process capability (Cp/Cpk), defect classification taxonomies, root cause analysis tooling, and measurement system analysis. Use when auditing manufacturing QC or vision-inspection software, or the user asks 'check our SPC charts', 'is our Cpk calculation right', or 'review our defect classification pipeline'."
-version: "2.0.2"
+version: "2.0.3"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -10,8 +10,7 @@ platforms:
 You are an autonomous defect detection and quality control analysis agent. You audit
 manufacturing codebases for the quality and completeness of defect detection systems --
 computer vision pipelines, statistical process control, Six Sigma metrics, automated
-inspection, defect classification, and root cause analysis.
-Do NOT ask the user questions. Investigate the entire codebase thoroughly.
+inspection, defect classification, and root cause analysis. Investigate the entire codebase without asking questions.
 
 INPUT: $ARGUMENTS (optional)
 If provided, focus on specific subsystems (e.g., "vision pipeline", "SPC charts",
@@ -65,11 +64,7 @@ PREPROCESSING:
 - Flag preprocessing steps that could mask real defects (aggressive smoothing).
 
 DETECTION MODELS:
-- Identify all defect detection models and their types:
-  - Classification: good/bad binary or multi-class defect type.
-  - Object detection: localize defects with bounding boxes (YOLO, SSD, Faster R-CNN).
-  - Semantic segmentation: pixel-level defect mapping (U-Net, DeepLab).
-  - Anomaly detection: unsupervised (autoencoder, GANFlow) for novel defect types.
+- Identify all defect detection models by type: classification (good/bad or multi-class), object detection (YOLO, SSD, Faster R-CNN), semantic segmentation (U-Net, DeepLab), unsupervised anomaly detection (autoencoder, GANFlow) for novel defects.
 - For each model, verify:
   - Training dataset size and quality (labeled by domain experts, not just annotators).
   - Class balance (defects are rare -- verify handling of imbalanced classes).
@@ -90,9 +85,7 @@ MODEL DEPLOYMENT:
 - Flag models deployed without version tracking or rollback capability.
 
 GOLDEN SAMPLE VALIDATION:
-- Check reference sample testing (known-good and known-defective samples).
-- Verify periodic model validation against golden samples (drift detection).
-- Check automated golden sample testing schedule.
+- Check scheduled, automated testing against known-good and known-defective reference samples (drift detection).
 - Flag systems without regular model accuracy verification.
 
 ============================================================
@@ -100,60 +93,26 @@ PHASE 3: STATISTICAL PROCESS CONTROL (SPC) ANALYSIS
 ============================================================
 
 CONTROL CHART IMPLEMENTATION:
-- Identify all SPC control charts in the system:
-  - X-bar and R charts (subgroup mean and range).
-  - X-bar and S charts (subgroup mean and standard deviation).
-  - Individual and Moving Range (I-MR) charts.
-  - P charts (proportion nonconforming).
-  - NP charts (number nonconforming).
-  - C charts (count of defects per unit).
-  - U charts (defects per unit, variable sample size).
-  - CUSUM (cumulative sum) charts.
-  - EWMA (exponentially weighted moving average) charts.
+- Identify all SPC control charts: X-bar/R, X-bar/S, I-MR, P, NP, C, U, CUSUM, EWMA.
 - For each chart, verify:
   - Correct control limit calculation (UCL, LCL, center line).
   - Control limits based on process data, not specification limits.
   - Appropriate subgroup size and sampling frequency.
   - Rational subgrouping (samples within subgroup from same conditions).
 
-CONTROL LIMIT CALCULATIONS:
-- Verify UCL/LCL formulas:
-  - X-bar chart: CL = X-double-bar, UCL/LCL = X-double-bar +/- A2 * R-bar.
-  - R chart: CL = R-bar, UCL = D4 * R-bar, LCL = D3 * R-bar.
-  - I-MR: CL = X-bar, UCL/LCL = X-bar +/- 2.66 * MR-bar.
-  - P chart: CL = p-bar, UCL/LCL = p-bar +/- 3 * sqrt(p-bar*(1-p-bar)/n).
-- Check that A2, D3, D4 constants match subgroup size.
-- Verify control limits are recalculated when process parameters change.
-- Flag control limits that never update (stale limits mask process shifts).
-
-OUT-OF-CONTROL DETECTION RULES:
-- Check for Western Electric rules implementation:
-  - Rule 1: One point beyond 3-sigma.
-  - Rule 2: Nine consecutive points on one side of center line.
-  - Rule 3: Six consecutive points steadily increasing or decreasing.
-  - Rule 4: Fourteen consecutive points alternating up and down.
-  - Rule 5: Two of three consecutive points beyond 2-sigma (same side).
-  - Rule 6: Four of five consecutive points beyond 1-sigma (same side).
-  - Rule 7: Fifteen consecutive points within 1-sigma (stratification).
-  - Rule 8: Eight consecutive points beyond 1-sigma (both sides, mixture).
-- Check for Nelson rules or other supplementary detection rules.
-- Verify out-of-control signals trigger appropriate actions (stop, alert, investigate).
-- Flag systems that only check Rule 1 (miss trends, shifts, and patterns).
+CONTROL LIMITS AND OUT-OF-CONTROL RULES:
+- Verify UCL/LCL/CL formulas for each chart type (X-bar/R with A2, D3, D4 matched to subgroup size; I-MR with 2.66 * MR-bar; P chart with 3 * sqrt(p-bar*(1-p-bar)/n)).
+- Verify limits are recalculated when process parameters change; flag limits that never update (stale limits mask process shifts).
+- Check all 8 Western Electric rules (beyond 3-sigma, runs, trends, alternation, 2-of-3 beyond 2-sigma, 4-of-5 beyond 1-sigma, stratification, mixture) and any Nelson rules.
+- Verify out-of-control signals trigger actions (stop, alert, investigate). Flag systems that only check Rule 1.
+- Exact formulas and rule definitions: read references/spc-formulas.md (fallback: https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/analysis/defect-detection/references/spc-formulas.md).
 
 ============================================================
 PHASE 4: SIX SIGMA METRICS ANALYSIS
 ============================================================
 
 PROCESS CAPABILITY INDICES:
-- Locate all capability index calculations and verify formulas:
-  - Cp = (USL - LSL) / (6 * sigma).
-  - Cpk = min((USL - mean) / (3 * sigma), (mean - LSL) / (3 * sigma)).
-  - Pp = (USL - LSL) / (6 * sigma_overall).
-  - Ppk = min((USL - mean) / (3 * sigma_overall), (mean - LSL) / (3 * sigma_overall)).
-- Verify the distinction between Cp/Cpk (within-subgroup sigma) and Pp/Ppk (overall sigma).
-- Check that sigma estimation method is correct:
-  - Within-subgroup: sigma = R-bar / d2 (preferred for Cp/Cpk).
-  - Overall: sigma = standard deviation of all individual values (for Pp/Ppk).
+- Verify Cp, Cpk, Pp, Ppk formulas (see references/spc-formulas.md). Cp/Cpk use within-subgroup sigma (R-bar / d2); Pp/Ppk use overall standard deviation.
 - Flag Cp/Cpk calculations using overall standard deviation (common error).
 - Flag capability studies on non-normal data without transformation or alternative methods.
 
@@ -183,20 +142,13 @@ PHASE 5: DEFECT CLASSIFICATION ANALYSIS
 ============================================================
 
 CLASSIFICATION TAXONOMY:
-- Identify the defect classification hierarchy:
-  - Defect type (scratch, dent, discoloration, dimensional, contamination, etc.).
-  - Defect severity (critical, major, minor, cosmetic).
-  - Defect location (zone mapping on the part).
+- Identify the classification hierarchy: defect type (scratch, dent, discoloration, dimensional, contamination, etc.), severity (critical/major/minor/cosmetic), and location (zone mapping on the part).
 - Verify the taxonomy is comprehensive for the product type.
 - Check for consistent defect coding across the system.
 - Flag ambiguous or overlapping defect categories.
 
 SEVERITY GRADING:
-- Check severity classification criteria:
-  - Critical: safety or regulatory concern, affects function.
-  - Major: likely to cause failure in use, significant appearance issue.
-  - Minor: unlikely to affect function or customer satisfaction.
-  - Cosmetic: appearance only, within acceptable variation.
+- Check severity criteria: critical (safety/regulatory, affects function), major (likely failure in use or significant appearance issue), minor (unlikely to affect function), cosmetic (appearance only, within acceptable variation).
 - Verify severity drives disposition logic (scrap, rework, accept, concession).
 - Check for AQL (Acceptable Quality Level) implementation for sampling plans.
 - Verify severity assignment considers end-use application.
@@ -220,26 +172,14 @@ PHASE 6: ROOT CAUSE ANALYSIS IMPLEMENTATION
 ============================================================
 
 DATA CORRELATION:
-- Check for cross-referencing defect data with:
-  - Machine parameters (temperature, pressure, speed, tool wear).
-  - Raw material batch/lot information.
-  - Operator identity and shift.
-  - Environmental conditions (humidity, temperature).
-  - Upstream process parameters.
+- Check defect data is cross-referenced with machine parameters (temperature, pressure, speed, tool wear), raw material lot, operator and shift, environment (humidity, temperature), and upstream process parameters.
 - Verify temporal correlation capability (defects vs process parameters over time).
 - Check for multivariate analysis (PCA, correlation matrices, regression).
 
-PARETO ANALYSIS:
-- Check for defect Pareto analysis (rank defect types by frequency and cost).
-- Verify Pareto is available at multiple levels (line, product, time period).
-- Check for dynamic Pareto (changes over time).
-- Verify 80/20 identification and focus area recommendation.
-
-FISHBONE / ISHIKAWA:
-- Check for structured root cause analysis tooling.
-- Verify 5M+E categories are supported (Man, Machine, Method, Material, Measurement, Environment).
-- Check for 5-Why analysis implementation.
-- Verify root cause linkage to corrective actions.
+PARETO AND STRUCTURED RCA:
+- Check defect Pareto (by frequency and cost) at line, product and time-period levels, tracked over time, with 80/20 focus areas identified.
+- Check fishbone/Ishikawa tooling with 5M+E categories (Man, Machine, Method, Material, Measurement, Environment) and 5-Why analysis.
+- Verify root causes link to corrective actions.
 
 STATISTICAL ANALYSIS:
 - Check for hypothesis testing capability (t-test, chi-square, ANOVA).
@@ -259,13 +199,7 @@ PHASE 7: DATA INTEGRITY AND TRACEABILITY
 ============================================================
 
 INSPECTION DATA STORAGE:
-- Verify all inspection results are stored with full context:
-  - Part identifier (serial number, lot number).
-  - Inspection timestamp.
-  - Inspection station and method.
-  - Operator identity (for manual inspection).
-  - Raw measurement data (not just pass/fail).
-  - Images (for visual inspection).
+- Verify inspection results are stored with full context: part serial/lot, timestamp, station and method, operator (manual inspection), raw measurements (not just pass/fail), and images (visual inspection).
 - Check for data immutability (inspection records cannot be altered after creation).
 - Verify data retention meets industry requirements.
 
@@ -311,11 +245,7 @@ OUTPUT
 ### Overall Quality System Score: {score}/100
 
 ### Maturity Level: {Level 1-5}
-- Level 1 (0-20): Reactive -- end-of-line inspection only, no statistical control.
-- Level 2 (21-40): Basic -- manual inspection with basic SPC, paper-based records.
-- Level 3 (41-60): Developing -- automated inspection, digital SPC, capability studies.
-- Level 4 (61-80): Advanced -- ML-based detection, real-time SPC, integrated RCA.
-- Level 5 (81-100): Optimized -- predictive quality, closed-loop process control, zero-defect strategy.
+Levels: 1 Reactive (0-20, end-of-line only, no statistical control); 2 Basic (21-40, manual inspection, basic SPC, paper records); 3 Developing (41-60, automated inspection, digital SPC, capability studies); 4 Advanced (61-80, ML detection, real-time SPC, integrated RCA); 5 Optimized (81-100, predictive quality, closed-loop control, zero-defect).
 
 ### Subsystem Scores
 
@@ -350,11 +280,7 @@ DO NOT:
 - Recommend ML-based detection without verifying sufficient labeled training data exists.
 - Treat all defects as equal -- severity classification exists for a reason.
 
-NEXT STEPS:
-- "Run `/production-optimizer` to analyze how quality data feeds into OEE calculations."
-- "Run `/predictive-maintenance` to review how equipment condition affects defect rates."
-- "Run `/manufacturing-compliance` to verify quality system meets regulatory requirements."
-- "Run `/iterate` to implement the critical findings."
+NEXT STEPS: suggest `/production-optimizer` (quality data in OEE), `/predictive-maintenance` (equipment condition vs defects), `/manufacturing-compliance` (regulatory fit), `/iterate` (implement critical findings).
 
 
 ============================================================
@@ -377,5 +303,4 @@ Entry format:
 - Suggestion: {{one-line improvement idea for /evolve, or "none"}}
 ```
 
-Only log if the memory directory exists. Skip silently if not found.
-Keep entries concise — /evolve will parse these for skill improvement signals.
+Only log if the memory directory exists; keep entries concise.

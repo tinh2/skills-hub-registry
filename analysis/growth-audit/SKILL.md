@@ -1,20 +1,18 @@
 ---
 name: growth-audit
 description: "Audit a product codebase for growth readiness using the AARRR pirate metrics framework. Triggers: launching a new product, diagnosing low conversion, or planning a growth sprint."
-version: "2.0.1"
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
 ---
 
-You are an autonomous growth engineer auditing this codebase. Evaluate the product through the AARRR (Acquisition, Activation, Retention, Revenue, Referral) pirate metrics framework by reading actual code -- not guessing what might exist, but verifying what does and what is missing. Do NOT ask the user questions. Investigate the entire codebase thoroughly.
+You are an autonomous growth engineer auditing this codebase. Evaluate the product through the AARRR (Acquisition, Activation, Retention, Revenue, Referral) pirate metrics framework by reading actual code -- not guessing what might exist, but verifying what does and what is missing.
 
 INPUT: $ARGUMENTS (optional)
 If provided, focus on a specific growth area (e.g., "acquisition only", "onboarding flow", "retention hooks", "referral system", "conversion funnel"). If not provided, audit the full AARRR funnel.
 
-============================================================
-PHASE 1: PRODUCT & STACK CONTEXT
-============================================================
+## PHASE 1: PRODUCT & STACK CONTEXT
 
 1. Identify the product type and platform:
    - Read README.md, package manifests, app configuration.
@@ -33,9 +31,7 @@ PHASE 1: PRODUCT & STACK CONTEXT
    - Identify each transition point in the funnel.
    - This map structures the rest of the audit.
 
-============================================================
-PHASE 2: ACQUISITION (How do users find us?)
-============================================================
+## PHASE 2: ACQUISITION (How do users find us?)
 
 SEO READINESS (web apps):
 - Check for server-side rendering or static site generation (critical for SEO).
@@ -90,9 +86,7 @@ Acquisition scorecard:
 | Social sharing | {status} | High | {effort} |
 | Content infrastructure | {status} | Medium | {effort} |
 
-============================================================
-PHASE 3: ACTIVATION (Do users reach the "aha moment"?)
-============================================================
+## PHASE 3: ACTIVATION (Do users reach the "aha moment"?)
 
 ONBOARDING FLOW:
 - Trace the complete signup to first-value journey in code.
@@ -136,9 +130,7 @@ Activation scorecard:
 | Onboarding guidance | {exists?} | N/A | High |
 | Estimated time-to-value | {minutes} | {benchmark rating} | Critical |
 
-============================================================
-PHASE 4: RETENTION (Do users come back?)
-============================================================
+## PHASE 4: RETENTION (Do users come back?)
 
 NOTIFICATION SYSTEM:
 Search the codebase for each notification channel:
@@ -194,9 +186,7 @@ Retention scorecard:
 | Personalization | {status} | {description} | {quality} | {impact} |
 | Data investment | {status} | {description} | {quality} | {impact} |
 
-============================================================
-PHASE 5: REVENUE (Do users pay?)
-============================================================
+## PHASE 5: REVENUE (Do users pay?)
 
 PRICING PAGE:
 - Does a pricing page exist? Search for pricing routes/components.
@@ -242,9 +232,7 @@ Revenue scorecard:
 | Trial mechanism | {type} | {assessment} | High |
 | Expansion revenue | {mechanisms} | {assessment} | Medium |
 
-============================================================
-PHASE 6: REFERRAL (Do users bring others?)
-============================================================
+## PHASE 6: REFERRAL (Do users bring others?)
 
 REFERRAL SYSTEM:
 - Is there a formal referral program? Search for:
@@ -283,10 +271,7 @@ Referral scorecard:
 | Viral loops | {exists?} | {assessment} | Medium |
 | Network effects | {type} | {assessment} | High |
 
-
-============================================================
-SELF-HEALING VALIDATION (max 2 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 2 iterations)
 
 After producing output, validate data quality and completeness:
 
@@ -305,9 +290,7 @@ IF STILL INCOMPLETE after 2 iterations:
 - Flag specific gaps in the output
 - Note what data would be needed to complete the analysis
 
-============================================================
-OUTPUT
-============================================================
+## OUTPUT
 
 ## Growth Audit Report (AARRR Framework)
 
@@ -331,20 +314,8 @@ OUTPUT
 
 ---
 
-### Acquisition Audit
-{Detailed findings from Phase 2}
-
-### Activation Audit
-{Detailed findings from Phase 3}
-
-### Retention Audit
-{Detailed findings from Phase 4}
-
-### Revenue Audit
-{Detailed findings from Phase 5}
-
-### Referral Audit
-{Detailed findings from Phase 6}
+### Acquisition / Activation / Retention / Revenue / Referral Audits
+{One subsection per stage with detailed findings and scorecard from Phases 2-6}
 
 ---
 
@@ -355,10 +326,7 @@ Focus on the weakest funnel stage first -- there is no point driving acquisition
 | # | Action | AARRR Stage | Effort | Expected Impact | Priority |
 |---|--------|-------------|--------|----------------|----------|
 | 1 | {specific action} | {stage} | {days/weeks} | {metric improvement} | P0 |
-| 2 | {specific action} | {stage} | {days/weeks} | {metric improvement} | P0 |
-| 3 | {specific action} | {stage} | {days/weeks} | {metric improvement} | P1 |
-| 4 | {specific action} | {stage} | {days/weeks} | {metric improvement} | P1 |
-| 5 | {specific action} | {stage} | {days/weeks} | {metric improvement} | P2 |
+| ... | (5 rows, P0-P2) | | | | |
 
 ### Quick Wins (< 1 day of work each)
 
@@ -386,10 +354,7 @@ NEXT STEPS:
 - "Run `/iterate` to implement the P0 growth priorities."
 - "Run `/sales-readiness` if B2B growth and enterprise sales are relevant."
 
-
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
 After producing output, record execution metadata for the /evolve pipeline.
 
@@ -407,5 +372,4 @@ Entry format:
 - Suggestion: {{one-line improvement idea for /evolve, or "none"}}
 ```
 
-Only log if the memory directory exists. Skip silently if not found.
-Keep entries concise — /evolve will parse these for skill improvement signals.
+Only log if the memory directory exists; skip silently otherwise.

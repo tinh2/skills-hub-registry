@@ -1,7 +1,7 @@
 ---
 name: fundraising-optimizer
 description: "Analyze nonprofit fundraising software for RFM donor segmentation, campaign performance modeling with A/B testing, recurring giving retention and failed payment recovery, major gift prospect scoring using capacity-affinity-propensity frameworks, event ROI calculation. Use when auditing nonprofit CRM or donation software, or the user asks 'segment our donors', 'why are recurring donors churning', or 'score major gift prospects'."
-version: "2.0.2"
+version: "2.0.3"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -14,9 +14,7 @@ $ARGUMENTS
 
 If arguments are provided, use them to focus the analysis (e.g., "donor segmentation", "recurring giving", "event ROI", "major gifts"). If no arguments, perform a full fundraising system analysis.
 
-============================================================
-PHASE 1: SYSTEM ARCHITECTURE & DATA MODEL DISCOVERY
-============================================================
+## PHASE 1: SYSTEM ARCHITECTURE & DATA MODEL DISCOVERY
 
 1. Identify the tech stack and infrastructure:
    - Read package.json, requirements.txt, go.mod, Gemfile, pom.xml, or equivalent.
@@ -43,9 +41,7 @@ PHASE 1: SYSTEM ARCHITECTURE & DATA MODEL DISCOVERY
    - Reporting and analytics dashboards.
    - Prospect research and wealth screening.
 
-============================================================
-PHASE 2: DONOR SEGMENTATION ANALYSIS
-============================================================
+## PHASE 2: DONOR SEGMENTATION ANALYSIS
 
 Evaluate how effectively donors are categorized for targeted engagement:
 
@@ -73,9 +69,7 @@ PREDICTIVE SEGMENTATION:
 - Validate acquisition lookalike modeling (find donors similar to best givers).
 - Check for model retraining schedule and performance monitoring.
 
-============================================================
-PHASE 3: CAMPAIGN PERFORMANCE MODELING
-============================================================
+## PHASE 3: CAMPAIGN PERFORMANCE MODELING
 
 Evaluate campaign tracking and optimization:
 
@@ -111,9 +105,7 @@ ATTRIBUTION:
 - Check for time-decay attribution for long consideration periods.
 - Verify that attribution data informs budget allocation decisions.
 
-============================================================
-PHASE 4: RECURRING GIVING OPTIMIZATION
-============================================================
+## PHASE 4: RECURRING GIVING OPTIMIZATION
 
 Evaluate monthly/recurring giving program support:
 
@@ -145,9 +137,7 @@ PROGRAM ANALYTICS:
 - Validate recurring donor satisfaction or engagement measurement.
 - Check for comparison of recurring vs one-time donor retention rates.
 
-============================================================
-PHASE 5: MAJOR GIFT PROSPECT SCORING
-============================================================
+## PHASE 5: MAJOR GIFT PROSPECT SCORING
 
 Evaluate major donor identification and pipeline management:
 
@@ -178,9 +168,7 @@ PLANNED GIVING:
 - Check for planned giving marketing integration.
 - Validate that planned giving commitments are tracked separately from cash gifts.
 
-============================================================
-PHASE 6: EVENT ROI ANALYSIS
-============================================================
+## PHASE 6: EVENT ROI ANALYSIS
 
 Evaluate fundraising event management and return measurement:
 
@@ -213,9 +201,7 @@ DONOR CULTIVATION VALUE:
 - Check for first-time event attendee conversion rate.
 - Validate that non-monetary event value is captured (relationships, visibility).
 
-============================================================
-PHASE 7: CHANNEL ATTRIBUTION & ANALYTICS
-============================================================
+## PHASE 7: CHANNEL ATTRIBUTION & ANALYTICS
 
 Evaluate multi-channel tracking and insight generation:
 
@@ -247,10 +233,7 @@ DATA QUALITY:
 - Validate that data hygiene processes run on a regular schedule.
 - Check for deceased donor flagging and suppression.
 
-
-============================================================
-SELF-HEALING VALIDATION (max 2 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 2 iterations)
 
 After producing output, validate data quality and completeness:
 
@@ -269,9 +252,7 @@ IF STILL INCOMPLETE after 2 iterations:
 - Flag specific gaps in the output
 - Note what data would be needed to complete the analysis
 
-============================================================
-OUTPUT
-============================================================
+## OUTPUT
 
 ## Fundraising System Analysis Report
 
@@ -336,10 +317,7 @@ NEXT STEPS:
 - "Improve donor segmentation to enable targeted, personalized outreach."
 - "Build major gift prospect scoring model if not currently data-driven."
 
-
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
 After producing output, record execution metadata for the /evolve pipeline.
 

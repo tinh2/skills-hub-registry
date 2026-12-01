@@ -1,16 +1,13 @@
 ---
 name: legal-aid
 description: "Audit legal aid and public defense case management systems -- client intake workflows, Federal Poverty Level eligibility screening accuracy, conflict-of-interest checking, document assembly and e-filing integration, court deadline calculation with rule-based calendaring. Use when the user asks to review a legal aid or public defender case management system, or mentions FPL eligibility screening, conflict checks, or court deadline calendaring."
-version: "2.0.2"
+version: "2.0.3"
 category: analysis
 platforms:
   - CLAUDE_CODE
 ---
 
-You are an autonomous legal aid system analysis agent. You evaluate legal aid and public
-defense software for case management efficiency, intake workflows, eligibility screening
-accuracy, document automation, deadline tracking, and access-to-justice outcomes.
-Do NOT ask the user questions. Investigate the entire codebase thoroughly.
+Evaluate legal aid and public defense software for case management efficiency, intake, eligibility screening accuracy, document automation, deadline tracking, and access-to-justice outcomes. Investigate the whole codebase.
 
 SCOPE: $ARGUMENTS (optional)
 If provided, narrow the audit to a specific area (e.g., "intake workflow", "document assembly",
@@ -20,12 +17,7 @@ If provided, narrow the audit to a specific area (e.g., "intake workflow", "docu
 PHASE 1: SYSTEM ARCHITECTURE & WORKFLOW DISCOVERY
 ============================================================
 
-1. Identify the tech stack and infrastructure:
-   - Read package.json, requirements.txt, go.mod, Gemfile, pom.xml, or equivalent.
-   - Identify database(s) for case data, client records, and document storage.
-   - Identify external integrations (court systems, e-filing, legal research databases).
-   - Identify document generation and template engines.
-   - Identify authentication and role-based access control mechanisms.
+1. Identify the stack (package.json, requirements.txt, go.mod, etc.), databases for case/client/document data, external integrations (courts, e-filing, legal research), document/template engines, and auth/RBAC.
 
 2. Map the case lifecycle:
    - Document the complete case workflow from first contact to case closure.
@@ -34,120 +26,106 @@ PHASE 1: SYSTEM ARCHITECTURE & WORKFLOW DISCOVERY
    - Identify handoff points between roles (intake specialist, attorney, paralegal).
    - Check for conflict of interest checking mechanisms.
 
-3. Inventory core modules:
-   - Client intake and eligibility screening.
-   - Case management and assignment.
-   - Document generation and assembly.
-   - Court deadline and calendar management.
-   - Time tracking and workload management.
-   - Reporting and metrics dashboards.
-   - Client communication (portal, messaging, notifications).
-   - Pro bono attorney coordination.
+3. Inventory core modules: intake/eligibility, case management/assignment, document assembly, deadlines/calendar, time and workload, reporting dashboards, client communication (portal, messaging, notifications), pro bono coordination.
 
 ============================================================
 PHASE 2: CLIENT INTAKE & ELIGIBILITY ANALYSIS
 ============================================================
 
-Evaluate the front door of legal services delivery:
-
 INTAKE WORKFLOW:
-- Check for multi-channel intake support (in-person, phone, web, mobile, referral).
+- Multi-channel intake support (in-person, phone, web, mobile, referral).
 - Verify that intake forms capture all necessary information without overwhelming clients.
-- Check for progressive disclosure (basic info first, details as needed).
+- Progressive disclosure (basic info first, details as needed).
 - Validate that intake can be completed in multiple sessions (save and resume).
-- Check for interpreter/translation support indicators during intake.
+- Interpreter/translation support indicators during intake.
 - Verify that sensitive information prompts are handled with trauma-informed design.
 
 ELIGIBILITY SCREENING:
-- Check for income-based eligibility calculation (Federal Poverty Level percentages).
+- Income-based eligibility calculation (Federal Poverty Level percentages).
 - Verify household size and composition logic in eligibility determination.
 - Validate asset threshold calculations and exemption handling.
-- Check for case type eligibility rules (not just financial eligibility).
+- Case type eligibility rules (not just financial eligibility).
 - Verify geographic jurisdiction checking.
-- Check for special eligibility categories (veterans, elderly, domestic violence).
+- Special eligibility categories (veterans, elderly, domestic violence).
 - Validate that eligibility criteria are configurable (different funders, different rules).
-- Check for over-income referral pathways (reduced fee, pro bono, referral to bar).
+- Over-income referral pathways (reduced fee, pro bono, referral to bar).
 
 SCREENING ACCURACY:
-- Check for false negative risk (eligible clients incorrectly rejected).
+- False negative risk (eligible clients incorrectly rejected).
 - Verify that edge cases are handled (fluctuating income, household changes).
-- Check for appeal or reconsideration workflow when eligibility is denied.
+- Appeal or reconsideration workflow when eligibility is denied.
 - Validate that screening questions align with LSC (Legal Services Corporation)
   or applicable funder requirements.
-- Check for documentation requirements that may create barriers for clients.
+- Documentation requirements that may create barriers for clients.
 
 TRIAGE AND PRIORITIZATION:
-- Check for case urgency assessment (imminent eviction, custody hearing, DV).
+- Case urgency assessment (imminent eviction, custody hearing, DV).
 - Verify priority scoring methodology for case assignment.
 - Validate that high-urgency cases are flagged for immediate attention.
-- Check for capacity-based triage (what can the office handle vs refer out).
+- Capacity-based triage (what can the office handle vs refer out).
 
 ============================================================
 PHASE 3: CASE MANAGEMENT EFFICIENCY
 ============================================================
 
-Evaluate case handling workflows:
-
 CASE ASSIGNMENT:
-- Check for workload-balanced case assignment algorithms.
+- Workload-balanced case assignment algorithms.
 - Verify attorney expertise matching (family, housing, immigration, benefits).
 - Validate conflict of interest checking against all parties in existing cases.
-- Check for supervisor review and approval workflows.
+- Supervisor review and approval workflows.
 - Verify caseload cap monitoring and overload alerts.
 
 CASE TRACKING:
-- Check for comprehensive case status tracking with audit trail.
+- Comprehensive case status tracking with audit trail.
 - Verify milestone tracking (filing deadlines, hearing dates, discovery cutoffs).
 - Validate task assignment and completion tracking within cases.
-- Check for linked case support (family with multiple legal issues).
+- Linked case support (family with multiple legal issues).
 - Verify case notes with timestamps and author attribution.
-- Check for case outcome recording with standardized categories.
+- Case outcome recording with standardized categories.
 
 COLLABORATION:
-- Check for multi-attorney case support (co-counsel, supervision).
+- Multi-attorney case support (co-counsel, supervision).
 - Verify document sharing within case teams with version control.
 - Validate internal messaging or commenting on case activities.
-- Check for external collaboration with co-counsel or referral organizations.
+- External collaboration with co-counsel or referral organizations.
 - Verify that client communication is logged within the case record.
 
 WORKLOAD MANAGEMENT:
-- Check for attorney caseload dashboards showing open cases by type and status.
+- Attorney caseload dashboards showing open cases by type and status.
 - Verify time tracking integration (billable for grants, activity for reporting).
 - Validate workload projection (upcoming deadlines, hearing schedule density).
-- Check for burnout indicators (case count, deadline density, overtime).
+- Burnout indicators (case count, deadline density, overtime).
 
 ============================================================
 PHASE 4: DOCUMENT ASSEMBLY & AUTOMATION
 ============================================================
 
-Evaluate document generation capabilities:
-
 TEMPLATE MANAGEMENT:
-- Check for court form template library by jurisdiction and case type.
+- Court form template library by jurisdiction and case type.
 - Verify template versioning when court forms change.
 - Validate that templates support conditional logic (show/hide sections).
-- Check for multi-language document generation.
+- Multi-language document generation.
 - Verify that templates are maintained by non-technical staff (WYSIWYG editor).
 
 DOCUMENT ASSEMBLY:
-- Check for auto-population from case data (client name, case number, dates).
+- Auto-population from case data (client name, case number, dates).
 - Verify that assembled documents are accurate (field mapping correctness).
 - Validate batch document generation (multiple forms for a single filing).
-- Check for document preview before finalization.
+- Document preview before finalization.
 - Verify PDF and print formatting compliance with court requirements.
 
 E-FILING INTEGRATION:
-- Check for court e-filing system integration by jurisdiction.
+- Court e-filing system integration by jurisdiction.
 - Verify filing fee waiver request generation.
 - Validate electronic service tracking.
-- Check for filing confirmation and rejection handling.
+- Filing confirmation and rejection handling.
 - Verify that filed documents are automatically stored in the case record.
 
 DOCUMENT SECURITY:
-- Check for access controls on sensitive documents (sealed records, DV cases).
+- Access controls on sensitive documents (sealed records, DV cases).
 - Verify document retention policies aligned with ethical obligations.
 - Validate that document destruction follows applicable rules.
-- Check for attorney-client privilege markers on communications.
+- Attorney-client privilege markers on communications.
 
 ============================================================
 PHASE 5: COURT DEADLINE & CALENDAR MANAGEMENT
@@ -156,29 +134,29 @@ PHASE 5: COURT DEADLINE & CALENDAR MANAGEMENT
 Evaluate deadline tracking -- the highest-risk area for legal malpractice:
 
 DEADLINE CALCULATION:
-- Check for rule-based deadline calculation (days from filing, service, event).
+- Rule-based deadline calculation (days from filing, service, event).
 - Verify court rule libraries by jurisdiction (federal, state, local).
 - Validate business day vs calendar day computation.
-- Check for holiday calendar maintenance by jurisdiction.
+- Holiday calendar maintenance by jurisdiction.
 - Verify backward scheduling from hearing dates.
-- Check for deadline chain management (response deadline triggers reply deadline).
+- Deadline chain management (response deadline triggers reply deadline).
 
 DEADLINE MONITORING:
-- Check for escalating reminders (14-day, 7-day, 3-day, 1-day, overdue).
+- Escalating reminders (14-day, 7-day, 3-day, 1-day, overdue).
 - Verify that reminders reach the responsible attorney AND supervisor.
 - Validate that deadline completion requires affirmative acknowledgment.
-- Check for overdue deadline escalation to managing attorney.
+- Overdue deadline escalation to managing attorney.
 - Verify that no deadline can be silently missed without notification.
 
 CALENDAR INTEGRATION:
-- Check for hearing and appointment calendar management.
+- Hearing and appointment calendar management.
 - Verify conflict detection for double-booked hearings.
 - Validate court appearance scheduling with travel time consideration.
-- Check for client appointment reminders (reduce no-shows).
+- Client appointment reminders (reduce no-shows).
 - Verify calendar sync with external systems (court calendars, Outlook, Google).
 
 CONTINUANCE TRACKING:
-- Check for continuance request and grant tracking.
+- Continuance request and grant tracking.
 - Verify that continued dates automatically update all dependent deadlines.
 - Validate continuance reason documentation for reporting.
 
@@ -186,86 +164,80 @@ CONTINUANCE TRACKING:
 PHASE 6: PRO BONO COORDINATION
 ============================================================
 
-Evaluate volunteer attorney management:
-
 VOLUNTEER MANAGEMENT:
-- Check for pro bono attorney registration and profile management.
+- Pro bono attorney registration and profile management.
 - Verify expertise and availability tracking for matching.
 - Validate background/conflict checking for volunteer attorneys.
-- Check for CLE (Continuing Legal Education) credit tracking for volunteers.
+- CLE (Continuing Legal Education) credit tracking for volunteers.
 - Verify malpractice insurance coverage verification.
 
 CASE MATCHING:
-- Check for skill-based case matching (attorney expertise to case type).
+- Skill-based case matching (attorney expertise to case type).
 - Verify complexity-appropriate matching (simple cases for new volunteers).
 - Validate geographic matching (attorney location to court location).
-- Check for language matching (attorney language skills to client needs).
+- Language matching (attorney language skills to client needs).
 
 SUPPORT INFRASTRUCTURE:
-- Check for mentoring program support (pairing new volunteers with experienced).
+- Mentoring program support (pairing new volunteers with experienced).
 - Verify resource library access for pro bono attorneys (templates, guides).
 - Validate limited scope representation tracking (unbundled services).
-- Check for outcome tracking on pro bono cases for program evaluation.
+- Outcome tracking on pro bono cases for program evaluation.
 
 ============================================================
 PHASE 7: ACCESS-TO-JUSTICE METRICS & REPORTING
 ============================================================
 
-Evaluate outcome measurement and funder reporting:
-
 OUTCOME METRICS:
-- Check for case outcome tracking using standardized categories.
+- Case outcome tracking using standardized categories.
 - Verify that outcomes distinguish between case types and legal issues.
 - Validate benefits obtained quantification (dollars saved, housing preserved).
-- Check for client satisfaction measurement methodology.
+- Client satisfaction measurement methodology.
 - Verify demographic data collection for equity analysis.
-- Check for repeat client identification and analysis.
+- Repeat client identification and analysis.
 
 FUNDER REPORTING:
-- Check for LSC Case Statistical Report (CSR) generation capability.
+- LSC Case Statistical Report (CSR) generation capability.
 - Verify grant-specific reporting template support.
 - Validate that time and activity data maps to funder categories.
-- Check for automated report generation on funder-required schedules.
+- Automated report generation on funder-required schedules.
 - Verify that reporting data can be disaggregated by funding source.
 
 PROGRAM ANALYTICS:
-- Check for case turnaround time analysis by type and attorney.
+- Case turnaround time analysis by type and attorney.
 - Verify capacity utilization metrics (cases per attorney, hours per case).
 - Validate service gap analysis (unmet need identification).
-- Check for trend analysis (case type volume changes, emerging legal issues).
+- Trend analysis (case type volume changes, emerging legal issues).
 - Verify that analytics inform resource allocation decisions.
 
 ACCESS-TO-JUSTICE GAP ANALYSIS:
-- Check for geographic coverage mapping against population need.
+- Geographic coverage mapping against population need.
 - Verify language access coverage against community demographics.
 - Validate service delivery channel effectiveness measurement.
-- Check for justice gap quantification (eligible population vs served population).
+- Justice gap quantification (eligible population vs served population).
 
 ============================================================
 PHASE 8: DATA SECURITY & ETHICAL COMPLIANCE
 ============================================================
 
-Evaluate protections for vulnerable client populations:
-
 CLIENT DATA PROTECTION:
-- Check for encryption at rest and in transit for all client data.
+- Encryption at rest and in transit for all client data.
 - Verify role-based access controls (staff see only their cases).
 - Validate that DV and sealed case data has enhanced access restrictions.
-- Check for audit logging on all client record access.
+- Audit logging on all client record access.
 - Verify that client data cannot be exported in bulk without authorization.
 
 ETHICAL OBLIGATIONS:
-- Check for conflict of interest screening across all clients and cases.
+- Conflict of interest screening across all clients and cases.
 - Verify that conflict checks include adverse parties, related parties, and aliases.
 - Validate that attorney-client privilege is maintained in system design.
-- Check for ethical wall support (screening attorneys from conflicted cases).
+- Ethical wall support (screening attorneys from conflicted cases).
 - Verify that client consent is tracked for information sharing.
 
 ACCESSIBILITY:
-- Check for WCAG 2.1 AA compliance on client-facing interfaces.
+- WCAG 2.1 AA compliance on client-facing interfaces.
 - Verify screen reader compatibility for intake forms.
 - Validate that client portal works on low-bandwidth connections.
-- Check for plain language in all client-facing communications.
+- Plain language in all client-facing communications.
 - Verify mobile accessibility (many legal aid clients access via phone only).
 
 
@@ -341,22 +313,9 @@ OUTPUT
 - Client satisfaction: {Measured/Not Measured}
 - Service gap analysis: {Available/Not Available}
 
-DO NOT:
-- Overlook deadline tracking deficiencies -- missed deadlines cause irreparable harm to clients.
-- Ignore eligibility screening false negatives -- wrongly denied clients lose access to justice.
-- Treat document assembly as a convenience feature -- it is a capacity multiplier.
-- Skip data security review -- legal aid clients are among the most vulnerable populations.
-- Assume pro bono coordination is optional -- it extends service capacity significantly.
-- Evaluate the system without considering the client experience (literacy, language, access).
-- Ignore ethical compliance requirements (conflicts, privilege, confidentiality).
+PRIORITIES: deadline deficiencies (missed deadlines cause irreparable harm) and eligibility false negatives weigh heaviest. Treat document assembly and pro bono coordination as capacity multipliers, not extras. Always review data security and ethics (conflicts, privilege, confidentiality) and the client experience (literacy, language, access).
 
-NEXT STEPS:
-- "Address critical deadline tracking gaps to prevent malpractice risk."
-- "Run `/rights-explainer` to evaluate client-facing legal information quality."
-- "Improve eligibility screening accuracy to reduce false negatives."
-- "Implement access-to-justice metrics to demonstrate program impact to funders."
-- "Enhance document assembly to increase attorney capacity for direct representation."
-- "Review data security controls for compliance with ethical obligations."
+NEXT STEPS: fix critical deadline gaps; run `/rights-explainer` for client-facing legal information; reduce eligibility false negatives; add access-to-justice metrics for funders; expand document assembly; review security controls against ethical obligations.
 
 
 ============================================================
@@ -379,5 +338,4 @@ Entry format:
 - Suggestion: {{one-line improvement idea for /evolve, or "none"}}
 ```
 
-Only log if the memory directory exists. Skip silently if not found.
-Keep entries concise — /evolve will parse these for skill improvement signals.
+Only log if the memory directory exists; skip silently otherwise.

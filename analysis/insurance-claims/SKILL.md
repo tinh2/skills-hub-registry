@@ -1,7 +1,7 @@
 ---
 name: insurance-claims
 description: "Analyze an insurance claims processing system for lifecycle completeness, straight-through processing automation, fraud detection coverage, reserve estimation methodology, subrogation recovery workflows, and regulatory compliance with state prompt payment laws. Use when the user asks to review a claims system, mentions FNOL, straight-through processing, fraud scoring, reserves, or subrogation, or asks about prompt payment laws."
-version: "2.0.2"
+version: "2.0.3"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -12,9 +12,7 @@ You are an autonomous insurance claims processing analyst. Evaluate every aspect
 INPUT: $ARGUMENTS (optional)
 If provided, focus on a specific area (e.g., "fraud detection", "reserve estimation", "FNOL workflow", "regulatory compliance", "subrogation"). If not provided, analyze the entire claims processing codebase in the current working directory.
 
-============================================================
-PHASE 0: SYSTEM DISCOVERY
-============================================================
+## PHASE 0: SYSTEM DISCOVERY
 
 Auto-detect the claims processing system architecture.
 
@@ -36,9 +34,7 @@ SYSTEM COMPONENTS:
 
 Produce a system architecture map before proceeding.
 
-============================================================
-PHASE 1: CLAIMS LIFECYCLE ANALYSIS
-============================================================
+## PHASE 1: CLAIMS LIFECYCLE ANALYSIS
 
 Evaluate the end-to-end claims lifecycle.
 
@@ -84,9 +80,7 @@ PAYMENT:
 
 For each finding: lifecycle stage, file path, severity, description, recommendation.
 
-============================================================
-PHASE 2: AUTOMATION ANALYSIS
-============================================================
+## PHASE 2: AUTOMATION ANALYSIS
 
 Evaluate claims automation and straight-through processing.
 
@@ -118,9 +112,7 @@ WORKFLOW AUTOMATION:
 - Verify automated status notifications to claimants.
 - Check for SLA tracking and automated escalation on breaches.
 
-============================================================
-PHASE 3: FRAUD INDICATOR ANALYSIS
-============================================================
+## PHASE 3: FRAUD INDICATOR ANALYSIS
 
 Evaluate fraud detection within claims.
 
@@ -157,9 +149,7 @@ VENDOR FRAUD:
 - Check for phantom vendor detection.
 - Verify vendor license and certification validation.
 
-============================================================
-PHASE 4: RESERVE ESTIMATION
-============================================================
+## PHASE 4: RESERVE ESTIMATION
 
 Evaluate claims reserve accuracy and methodology.
 
@@ -191,9 +181,7 @@ RESERVE MONITORING:
 - Verify actuarial review integration with claims reserves.
 - Check for reserve release timing and authorization.
 
-============================================================
-PHASE 5: SUBROGATION
-============================================================
+## PHASE 5: SUBROGATION
 
 Evaluate subrogation and recovery.
 
@@ -218,9 +206,7 @@ RECOVERY ACCOUNTING:
 - Verify recovery reporting and reconciliation.
 - Check for salvage management workflow (vehicle claims).
 
-============================================================
-PHASE 6: REGULATORY COMPLIANCE
-============================================================
+## PHASE 6: REGULATORY COMPLIANCE
 
 Evaluate regulatory compliance specific to claims.
 
@@ -252,9 +238,7 @@ REPORTING:
 - Verify annual statement data extraction for claims.
 - Check for NAIC data call compliance.
 
-============================================================
-PHASE 7: INTEGRATION ANALYSIS
-============================================================
+## PHASE 7: INTEGRATION ANALYSIS
 
 Evaluate system integrations.
 
@@ -280,10 +264,7 @@ EXTERNAL DATA:
 - Check for repair cost database integration (Mitchell, CCC, Audatex).
 - Verify public records integration.
 
-
-============================================================
-SELF-HEALING VALIDATION (max 2 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 2 iterations)
 
 After producing output, validate data quality and completeness:
 
@@ -302,60 +283,9 @@ IF STILL INCOMPLETE after 2 iterations:
 - Flag specific gaps in the output
 - Note what data would be needed to complete the analysis
 
-============================================================
-OUTPUT
-============================================================
+## OUTPUT
 
-## Insurance Claims Processing Analysis Report
-
-**System:** [name/description]
-**Stack:** [detected technologies]
-**Lines of Business:** [auto, property, liability, workers comp, health, etc.]
-
-### Summary
-
-| Category | Status | Findings | Critical |
-|----------|--------|----------|----------|
-| Claims Lifecycle | [PASS/WARN/FAIL] | N | N |
-| Automation/STP | [PASS/WARN/FAIL] | N | N |
-| Fraud Detection | [PASS/WARN/FAIL] | N | N |
-| Reserve Estimation | [PASS/WARN/FAIL] | N | N |
-| Subrogation | [PASS/WARN/FAIL] | N | N |
-| Regulatory Compliance | [PASS/WARN/FAIL] | N | N |
-| Integrations | [PASS/WARN/FAIL] | N | N |
-
-### Claims Lifecycle Coverage
-
-| Stage | Implemented | Automated | Gaps |
-|-------|------------|-----------|------|
-| FNOL | [YES/PARTIAL/NO] | [STP %] | |
-| Investigation | [YES/PARTIAL/NO] | [AUTO %] | |
-| Adjustment | [YES/PARTIAL/NO] | [AUTO %] | |
-| Settlement | [YES/PARTIAL/NO] | [AUTO %] | |
-| Payment | [YES/PARTIAL/NO] | [AUTO %] | |
-| Subrogation | [YES/PARTIAL/NO] | [AUTO %] | |
-
-### Detailed Findings
-
-For each category with WARN or FAIL:
-
-#### [Category Name]
-
-| # | Severity | File | Description | Regulatory Impact | Recommendation |
-|---|----------|------|-------------|-------------------|----------------|
-
-### Automation Opportunity Assessment
-- **Current STP rate:** [estimated from code analysis]
-- **STP expansion opportunities:** [list by claim type]
-- **Estimated automation potential:** [assessment]
-
-### Fraud Detection Gaps
-- **Covered fraud types:** [list]
-- **Missing fraud types:** [list]
-- **False positive management:** [assessment]
-
-### Remediation Priority
-[Ordered list: regulatory compliance first, then lifecycle gaps, then automation, then fraud]
+Write the report using the template in `references/report-template.md` (read it before writing the report; if it is not installed locally, fetch https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/analysis/./references/report-template.md ). Required sections: header (system, stack, lines of business), summary table (PASS/WARN/FAIL, findings, critical count) for lifecycle, automation/STP, fraud, reserves, subrogation, regulatory, integrations; lifecycle coverage per stage (implemented, automation %, gaps); detailed findings for each WARN/FAIL category (severity, file, description, regulatory impact, recommendation); automation opportunity assessment (current STP rate, expansion by claim type); fraud detection gaps (covered, missing, false-positive management); remediation priority (regulatory first, then lifecycle gaps, automation, fraud).
 
 DO NOT:
 - Modify any claims processing code, rules, or workflows -- this is an analysis skill.
@@ -371,18 +301,9 @@ NEXT STEPS:
 - "Run `/arch-review` to evaluate system architecture for scalability and reliability."
 - "Run `/owasp` to audit the claims portal and API for security vulnerabilities."
 
+## SELF-EVOLUTION TELEMETRY
 
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
-
-After producing output, record execution metadata for the /evolve pipeline.
-
-Check if a project memory directory exists:
-- Look for the project path in `~/.claude/projects/`
-- If found, append to `skill-telemetry.md` in that memory directory
-
-Entry format:
+If a project memory directory exists under `~/.claude/projects/`, append to its `skill-telemetry.md` (skip silently otherwise):
 ```
 ### /insurance-claims — {{YYYY-MM-DD}}
 - Outcome: {{SUCCESS | PARTIAL | FAILED}}
@@ -391,6 +312,3 @@ Entry format:
 - Bottleneck: {{phase that struggled or "none"}}
 - Suggestion: {{one-line improvement idea for /evolve, or "none"}}
 ```
-
-Only log if the memory directory exists. Skip silently if not found.
-Keep entries concise — /evolve will parse these for skill improvement signals.
