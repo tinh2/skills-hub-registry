@@ -1,7 +1,7 @@
 ---
 name: recall
 description: "Reconstructs the development cycle from git history, distills sequential/parallel patterns, and produces actionable insights for improving future iterations. Triggers: recall, retrospective, development analysis, what happened, dev cycle analysis."
-version: "2.0.0"
+version: "2.1.0"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -23,7 +23,21 @@ If a branch name, date range, or feature description is provided, scope the anal
 PHASE 1: TIMELINE RECONSTRUCTION
 ============================================================
 
-Mine the full development timeline from git:
+Mine the full development timeline from git. Start with the bundled script, which computes the
+timeline and every count used in Phases 1 and 2 exactly (totals, skill signatures per commit,
+rework %, first-time-right ratio, fix-after-fix chains, reverts, time gaps, sessions, active vs
+wall-clock time, longest rapid-fire stretch, rework hotspots):
+
+```bash
+python3 ~/.claude/skills/recall/scripts/git_recall.py --timeline [--rev <branch-or-range> | --all] [--since YYYY-MM-DD] [--until YYYY-MM-DD]
+```
+
+Add `--json` for machine-readable output. Treat its skill classification as a first pass and correct
+it where commit context says otherwise. If the script is missing (the CLI installs only SKILL.md),
+download it from https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/analysis/recall/scripts/git_recall.py
+or do the manual steps below.
+
+Manual steps:
 
 1. Run `git log --all --oneline --graph --decorate` to see the branch topology.
 2. Run `git log --all --format="%H|%ai|%an|%s" --reverse` to get every commit with timestamps.
