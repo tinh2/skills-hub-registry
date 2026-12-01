@@ -1,7 +1,7 @@
 ---
 name: changelog
 description: "Generate or update CHANGELOG.md from git history. Parses conventional commits, groups by version tags, categorizes into Added/Fixed/Changed/Breaking sections using keep-a-changelog format, and creates comparison links. Use when you need to create a changelog, update release notes, document version history, or prepare release documentation."
-version: "2.0.0"
+version: "2.1.0"
 category: docs
 platforms:
   - CLAUDE_CODE
@@ -22,6 +22,25 @@ Accepted arguments:
 ============================================================
 PHASE 1: GIT HISTORY EXTRACTION
 ============================================================
+
+Step 1.0 -- Run the Bundled Parser
+
+Run the bundled parser first; it does Steps 1.1-1.3, 2.3 (exact-duplicate collapse, merge and
+version-bump removal) and 2.4 deterministically:
+
+```bash
+python3 ~/.claude/skills/changelog/scripts/parse_commits.py [REPO] [--since vX.Y.Z | --unreleased] [--json]
+```
+
+It runs only read-only `git tag` / `git log` / `git remote get-url`, splits commits at tags with
+tag dates, maps conventional prefixes, `!` and `BREAKING CHANGE` to sections (keyword fallback for
+non-conventional messages, security and deprecation detection), extracts scope, PR and issue
+numbers, and prints a draft keep-a-changelog body with comparison links and the Version Summary
+counts. Your job is the judgment: merge fix-into-feature pairs, collapse typo-fix chains, rewrite
+terse messages into user-facing wording, and merge with any existing CHANGELOG.md (Step 2.1). If the
+script is missing (the CLI installs only SKILL.md), download it from
+https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/docs/changelog/scripts/parse_commits.py
+to a file, or follow the manual steps below.
 
 Step 1.1 -- Identify Version Boundaries
 
