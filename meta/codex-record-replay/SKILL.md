@@ -1,7 +1,7 @@
 ---
 name: codex-record-replay
-description: "Guide to capturing, refining, and publishing workflows using Codex Record & Replay (launched June 18 2026). Analyzes which workflows are worth recording, walks through the capture session, refines the generated SKILL.md for publication quality, and exports it to Claude Code, Cursor, or the skills-hub registry."
-version: 1.0.0
+description: "Guide to capturing, refining, and publishing workflows using Codex Record & Replay (launched June 18 2026). Analyzes which workflows are worth recording, walks through the capture session, refines the generated SKILL.md for publication quality, and exports it to Claude Code, Cursor, or the skills-hub registry. Use when the user asks how to record a workflow in Codex, wants to turn a recording into a SKILL.md, or mentions 'Record & Replay' or publishing a recorded skill."
+version: 1.0.1
 category: meta
 platforms:
   - CLAUDE_CODE

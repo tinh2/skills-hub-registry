@@ -1,7 +1,7 @@
 ---
 name: save-tokens
-description: "Token-efficient codebase navigation. Build a queryable knowledge graph of a repo (via graphify) ONCE — using NO LLM at all (pure local tree-sitter AST + graph algorithms, zero API cost) — then answer questions by querying the graph instead of grepping and reading dozens of files."
-version: "3.0.1"
+description: "Token-efficient codebase navigation. Build a queryable knowledge graph of a repo (via graphify) ONCE — using NO LLM at all (pure local tree-sitter AST + graph algorithms, zero API cost) — then answer questions by querying the graph instead of grepping and reading dozens of files. Use when working in a large unfamiliar repo, or the user asks 'map this codebase', 'save tokens', or 'what calls this function' and grepping would read too many files."
+version: "3.0.2"
 category: meta
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: evolve
-description: "Self-improving skill system. Reads /recall and /metrics output, identifies which skills need patching based on rework patterns and regression data, generates additive patches, and logs changes. Evolves skills based on learnings from any tech stack."
-version: "2.0.0"
+description: "Self-improving skill system. Reads /recall and /metrics output, identifies which skills need patching based on rework patterns and regression data, generates additive patches, and logs changes. Evolves skills based on learnings from any tech stack. Use when the user asks to improve or patch skills based on past runs, after /recall or /metrics shows recurring rework, or mentions skill evolution."
+version: "2.0.1"
 category: meta
 platforms:
   - CLAUDE_CODE

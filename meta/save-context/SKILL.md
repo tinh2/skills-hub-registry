@@ -1,7 +1,7 @@
 ---
 name: save-context
-description: "Save the current conversation context as a reloadable snapshot. Triggered by 'save context', 'save session', 'bookmark this', 'save progress', 'snapshot conversation', 'save my work', 'checkpoint this session'."
-version: "2.0.0"
+description: "Save the current conversation context as a reloadable snapshot. Triggered by 'save context', 'save session', 'bookmark this', 'save progress', 'snapshot conversation', 'save my work', 'checkpoint this session'. Use when the user wants to pause and resume this work later in another session."
+version: "2.0.1"
 category: meta
 platforms:
   - CLAUDE_CODE
@@ -75,21 +75,6 @@ Project: <primary project path>
 <where things stand -- what's done, what's working, what's broken>
 
 
-============================================================
-SELF-HEALING VALIDATION (max 2 iterations)
-============================================================
-
-After producing output, validate data quality and completeness:
-
-1. Verify the analysis consumed sufficient data.
-2. Verify all output sections have substantive content (not just headers).
-3. Verify recommendations are actionable and reference specific evidence.
-
-IF VALIDATION FAILS:
-- Identify data gaps and attempt alternative data sources
-- Re-generate incomplete sections with expanded analysis
-- Repeat up to 2 iterations
-
 ## Next Steps
 - <what to do next>
 
@@ -102,6 +87,11 @@ has nothing meaningful to report (except Goal and Current State, which are alway
 
 If a context file with the same name already exists, overwrite it -- the user is updating
 their save point.
+
+Verify the snapshot before moving on: read `CONTEXT_DIR/<name>.md` back and check that
+(1) the file exists and is non-empty, (2) the `Saved:` date is today and `Project:` is a real path,
+(3) Goal and Current State contain text, not placeholders, and (4) every path under Files Touched
+exists or is marked deleted. If any check fails, fix the file and re-read it before Phase 3.
 
 ============================================================
 PHASE 3: COMMIT AND PUSH (if inside a git repo)

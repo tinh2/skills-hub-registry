@@ -1,7 +1,7 @@
 ---
 name: youtube-research
-description: Research pipeline — search YouTube, ingest into NotebookLM, generate deliverables, organize in Obsidian vault
-version: "1.0.0"
+description: Research pipeline — search YouTube, ingest into NotebookLM, generate deliverables, organize in Obsidian vault. Use when the user asks to research a topic from YouTube videos, build a NotebookLM notebook, or produce a podcast or report saved to Obsidian.
+version: "1.0.1"
 category: meta
 platforms:
   - CLAUDE_CODE
@@ -134,6 +134,21 @@ Organize everything into the vault at `~/personal/research-vault/`:
 3. **Artifacts** — Save generated files to `artifacts/` with topic-prefixed names
 
 4. **Index** — Update or create `research/INDEX.md` linking all research topics
+
+### Phase 6: Verify
+
+1. Run `notebooklm source list` and confirm every collected URL shows as indexed (none failed or processing).
+2. Confirm each requested artifact exists and is non-empty in `artifacts/` (e.g. `ls -l artifacts/`).
+3. Confirm every `[[wikilink]]` in `research/{topic-slug}.md` points to a file that exists in the vault, and that `research/INDEX.md` links the new topic.
+
+Pass = all three hold. Report any source or artifact that did not make it.
+
+## If a step fails
+
+- **Auth error from `notebooklm`**: run `notebooklm login` and retry the failed command once.
+- **A YouTube source fails to index** (no transcript, private, or age-gated): drop it, add the next search result instead, and list the dropped URL in the research file.
+- **Audio generation times out or fails**: retry once without `--wait`, then poll later; if it still fails, deliver the written report alone and say audio is missing.
+- **Vault path missing**: stop before Phase 5 and ask for the vault location rather than creating a new vault.
 
 ## Notes
 

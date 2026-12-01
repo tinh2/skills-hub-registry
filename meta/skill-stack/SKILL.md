@@ -1,7 +1,7 @@
 ---
 name: skill-stack
-description: "Curated skill bundle installer keyed to project archetype. Classifies the repo as one of six archetypes (Next.js SaaS, Flutter app, API backend, CLI tool, data pipeline, mobile game), maps it to a 5-8 skill stack covering the whole lifecycle (build, test, review, deploy, docs)."
-version: "2.0.1"
+description: "Curated skill bundle installer keyed to project archetype. Classifies the repo as one of six archetypes (Next.js SaaS, Flutter app, API backend, CLI tool, data pipeline, mobile game), maps it to a 5-8 skill stack covering the whole lifecycle (build, test, review, deploy, docs). Use when the user asks which skills to install for a project, wants a starter skill bundle, or is setting up a new repo with agent skills."
+version: "2.0.2"
 category: meta
 platforms:
   - CLAUDE_CODE

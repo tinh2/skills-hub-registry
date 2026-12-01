@@ -1,7 +1,7 @@
 ---
 name: skill-test
-description: "Test a skill's quality before publishing — validate SKILL.md frontmatter schema, check instruction structure for phases and guardrails, score against the marketplace rubric out of 100, simulate a dry run to find failure points, and report a pass/fail verdict with specific fixes"
-version: "2.0.0"
+description: "Test a skill's quality before publishing — validate SKILL.md frontmatter schema, check instruction structure for phases and guardrails, score against the marketplace rubric out of 100, simulate a dry run to find failure points, and report a pass/fail verdict with specific fixes. Use when the user asks to test, lint, or score a SKILL.md before publishing, or wants to know why a skill would fail review."
+version: "2.0.1"
 category: meta
 platforms:
   - CLAUDE_CODE

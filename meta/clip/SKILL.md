@@ -2,7 +2,7 @@
 name: clip
 description: "Copy the snippet I recommended in my last response (a command, query, Slack or PR text) to the clipboard exactly, with no terminal wrap newlines. Use for '/clip', 'clip that', 'copy the command', 'put that on my clipboard'. /clip 2 picks the second snippet."
 user-invocable: true
-version: "1.0.0"
+version: "1.0.1"
 category: meta
 platforms:
   - CLAUDE_CODE
@@ -40,8 +40,11 @@ cat <<'CLIP_EOF' | perl -pe 'chomp if eof' | pbcopy
 CLIP_EOF
 ```
 
-- Check it: `pbpaste | wc -l` must be 0 for a one-line snippet, or the snippet's real line count minus one for a multi-line one. `pbpaste | head -c 80` shows the start.
+## Step 4: Verify the clipboard
 
-## Step 4: Confirm in one line
+- Run `pbpaste | wc -l`: pass is 0 for a one-line snippet, or the snippet's real line count minus one for a multi-line one. A higher count means wrap newlines or a trailing newline got in; redo Step 3.
+- Run `pbpaste | head -c 80` and confirm it starts with the snippet's first characters (no `$ `, fence, or backtick).
+
+## Step 5: Confirm in one line
 
 Say what is on the clipboard (its first few words) and, if there were others, their numbers. Nothing else.

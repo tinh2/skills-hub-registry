@@ -1,7 +1,7 @@
 ---
 name: skill-scout
-description: "Project-aware skill discovery and installation. Scans the current repo for stack signals and pain points, searches the skills-hub registry and local ~/.claude/skills, scores candidates on relevance, quality, and maintenance, dedupes against what is already installed."
-version: "2.0.1"
+description: "Project-aware skill discovery and installation. Scans the current repo for stack signals and pain points, searches the skills-hub registry and local ~/.claude/skills, scores candidates on relevance, quality, and maintenance, dedupes against what is already installed. Use when the user asks 'what skills should I install for this project', 'find a skill for X', or 'recommend skills for this repo'."
+version: "2.0.2"
 category: meta
 platforms:
   - CLAUDE_CODE

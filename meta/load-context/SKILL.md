@@ -1,7 +1,7 @@
 ---
 name: load-context
-description: "Load a saved conversation context to resume previous work. Supports local files, git repos, and URLs. Triggered by 'load context', 'resume previous work', 'pick up where I left off', 'load saved session', 'reload context'."
-version: "2.0.0"
+description: "Load a saved conversation context to resume previous work. Supports local files, git repos, and URLs. Triggered by 'load context', 'resume previous work', 'pick up where I left off', 'load saved session', 'reload context'. Use when the user starts a session wanting to continue earlier work or names a saved context file, repo path, or URL."
+version: "2.0.1"
 category: meta
 platforms:
   - CLAUDE_CODE
@@ -14,6 +14,8 @@ Do NOT ask the user questions. Execute autonomously based on the arguments provi
 
 TARGET INPUT:
 $ARGUMENTS
+
+Prerequisites: the GitHub CLI (`gh`, authenticated via `gh auth login` with read access to the repo) for `user/repo:path` sources, and the WebFetch tool for URL sources. Local-file loading needs neither.
 
 ============================================================
 CONTEXT DIRECTORY RESOLUTION

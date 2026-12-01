@@ -1,7 +1,7 @@
 ---
 name: broadcast
-description: "Apply the same change across multiple repos simultaneously using parallel agent teams. Creates worktrees, applies changes, runs tests, commits, and creates PRs. For cross-repo consistency updates, dependency bumps, config changes, and refactors."
-version: "1.0.0"
+description: "Apply the same change across multiple repos simultaneously using parallel agent teams. Creates worktrees, applies changes, runs tests, commits, and creates PRs. For cross-repo consistency updates, dependency bumps, config changes, and refactors. Use when the user asks to make the same change in several repos, bump a dependency across all projects, or roll out a config update org-wide."
+version: "1.0.1"
 category: meta
 platforms:
   - CLAUDE_CODE

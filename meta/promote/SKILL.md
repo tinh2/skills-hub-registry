@@ -1,7 +1,7 @@
 ---
 name: promote
-description: Cross-project pattern detection — discovers recurring conventions, rework patterns, and pipeline patterns across all projects, de-duplicates against existing global conventions, and promotes validated patterns to ~/.claude/CLAUDE.md.
-version: "2.0.0"
+description: Cross-project pattern detection — discovers recurring conventions, rework patterns, and pipeline patterns across all projects, de-duplicates against existing global conventions, and promotes validated patterns to ~/.claude/CLAUDE.md. Use when the user asks to find patterns that repeat across projects, promote a lesson to global conventions, or update ~/.claude/CLAUDE.md from project memories.
+version: "2.0.1"
 category: meta
 platforms:
   - CLAUDE_CODE

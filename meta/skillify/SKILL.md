@@ -1,7 +1,7 @@
 ---
 name: skillify
 description: "Create a reusable, self-healing, self-evolving global skill — either from the current conversation context OR from a plain-language description of a workflow. Triggers: on: 'turn this into a skill', 'make a skill from this', 'skillify this', 'capture this as a skill'."
-version: "1.1.1"
+version: "1.1.2"
 category: meta
 platforms:
   - CLAUDE_CODE
@@ -66,11 +66,10 @@ Re-read the full conversation history and answer these internally:
 1. **Core workflow** — What is the repeatable thing that was just done? One sentence.
 2. **Trigger context** — What kind of user prompt would start this workflow?
 3. **Inputs** — What does the user provide? (a file, a URL, a description, nothing?)
-4. **Outputs** — What does the skill produce? (files, a report, code changes, a deployment?)
-5. **Key phases** — What are the 2-5 logical stages of the work?
-6. **Failure modes** — What went wrong (or could go wrong) during the conversation?
-7. **Decisions made** — What approaches were chosen and why?
-8. **Patterns that worked** — What steps consistently produced good results?
+4. **Outputs and key phases** — Same as Phase 0A items 4 and 5, answered from what was actually done.
+5. **Failure modes** — What went wrong (or could go wrong) during the conversation?
+6. **Decisions made** — What approaches were chosen and why?
+7. **Patterns that worked** — What steps consistently produced good results?
 
 If the conversation has no clear repeatable workflow, say so:
 "I can see we discussed X, but I didn't find a repeatable workflow. Can you describe the steps you'd want the skill to run?"
@@ -207,6 +206,15 @@ Then verify installation:
 1. Confirm the file exists and is readable.
 2. Confirm frontmatter is valid (name, description, version, category all present).
 3. Print the first 10 lines to confirm it looks right.
+
+---
+
+## IF A STEP FAILS
+
+- `~/.claude/skills/<skill-name>/` already exists: don't overwrite it. Pick a more specific name (or `<name>-2`) and mention the collision in the summary, unless the user explicitly asked to replace that skill.
+- The frontmatter check in Phase 4 fails (missing key, YAML parse error from an unescaped quote or colon in `description`): fix the YAML and re-run the Phase 4 checks; don't report success on an invalid file.
+- The skills directory isn't writable: write the SKILL.md and LEARNINGS.md to the current working directory instead and give the user the exact `mv` command to install them.
+- Phase 0B finds no repeatable workflow: stop after the message in Phase 0B; don't generate a placeholder skill.
 
 ---
 

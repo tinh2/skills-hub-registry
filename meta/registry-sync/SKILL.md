@@ -1,7 +1,7 @@
 ---
 name: registry-sync
-description: "Validate the entire skills registry — scan all SKILL.md files for frontmatter correctness, check category READMEs are current, detect duplicate skill names, find broken cross-references, compute per-skill quality scores, and optionally auto-fix mismatches and missing READMEs"
-version: "2.0.0"
+description: "Validate the entire skills registry — scan all SKILL.md files for frontmatter correctness, check category READMEs are current, detect duplicate skill names, find broken cross-references, compute per-skill quality scores, and optionally auto-fix mismatches and missing READMEs. Use when the user asks to 'validate the registry', 'check all skills for errors', or 'fix skill frontmatter', or before publishing registry changes."
+version: "2.0.1"
 category: meta
 platforms:
   - CLAUDE_CODE

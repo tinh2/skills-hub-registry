@@ -1,7 +1,7 @@
 ---
 name: bootstrap
-description: Scaffolds a new project from a saved template with CLAUDE.md, initial memory, recommended pipeline, known pitfalls, and foundation validation.
-version: "4.1.0"
+description: Scaffolds a new project from a saved template with CLAUDE.md, initial memory, recommended pipeline, known pitfalls, and foundation validation. Use when the user starts a new project and asks to 'bootstrap from a template', 'scaffold a new project like X' or 'set up CLAUDE.md for a new repo' from a previously extracted template.
+version: "4.1.1"
 category: meta
 platforms:
   - CLAUDE_CODE
