@@ -1,7 +1,7 @@
 ---
 name: energy-compliance
 description: "Audit energy utility software for NERC CIP cybersecurity, FERC market and tariff compliance, EPA emissions and CEMS reporting, renewable portfolio standards (RPS/REC tracking), pipeline safety (49 CFR 192/195), SCADA security, carbon market compliance, and state PUC/ISO/RTO requirements. Use when the user asks to review software for an electric, gas or pipeline utility against regulations, or mentions NERC CIP, FERC, CEMS emissions reporting, REC tracking or SCADA security."
-version: "2.0.2"
+version: "2.0.3"
 category: review
 platforms:
   - CLAUDE_CODE
@@ -15,9 +15,7 @@ $ARGUMENTS
 If no arguments provided, review the entire energy sector codebase in the current
 working directory against all applicable regulations.
 
-============================================================
-PHASE 0: REGULATORY SCOPE DETECTION
-============================================================
+## PHASE 0: REGULATORY SCOPE DETECTION
 
 Auto-detect the energy sector scope:
 
@@ -38,9 +36,7 @@ TECH STACK:
 
 Produce a regulatory applicability matrix before proceeding.
 
-============================================================
-PHASE 1: NERC CIP CYBERSECURITY COMPLIANCE
-============================================================
+## PHASE 1: NERC CIP CYBERSECURITY COMPLIANCE
 
 Review Critical Infrastructure Protection standards:
 
@@ -89,9 +85,7 @@ CIP-013: SUPPLY CHAIN RISK MANAGEMENT:
 
 For each finding: CIP standard reference, file path, severity, description, remediation.
 
-============================================================
-PHASE 2: FERC COMPLIANCE AND REPORTING
-============================================================
+## PHASE 2: FERC COMPLIANCE AND REPORTING
 
 Review Federal Energy Regulatory Commission requirements:
 
@@ -122,9 +116,7 @@ RATE FILINGS:
 - Check for cost-of-service calculation methodology
 - Verify rate case data preparation and filing support
 
-============================================================
-PHASE 3: EPA EMISSIONS TRACKING
-============================================================
+## PHASE 3: EPA EMISSIONS TRACKING
 
 Review environmental compliance for emissions:
 
@@ -158,9 +150,7 @@ CARBON MARKET COMPLIANCE:
 - Verify emissions verification and third-party audit support
 - Check for voluntary carbon market reporting (CDP, SBTi alignment)
 
-============================================================
-PHASE 4: RENEWABLE PORTFOLIO STANDARDS AND CLEAN ENERGY
-============================================================
+## PHASE 4: RENEWABLE PORTFOLIO STANDARDS AND CLEAN ENERGY
 
 Review renewable energy compliance:
 
@@ -192,9 +182,7 @@ INTERCONNECTION COMPLIANCE:
 - Check for hosting capacity analysis publication requirements
 - Verify interconnection agreement management and milestone tracking
 
-============================================================
-PHASE 5: PIPELINE SAFETY (49 CFR 192/195)
-============================================================
+## PHASE 5: PIPELINE SAFETY (49 CFR 192/195)
 
 Review natural gas and hazardous liquid pipeline compliance:
 
@@ -227,9 +215,7 @@ CONTROL ROOM MANAGEMENT (49 CFR 192.631):
 - Verify shift handover documentation requirements
 - Check for controller training and qualification tracking
 
-============================================================
-PHASE 6: STATE AND REGIONAL REQUIREMENTS
-============================================================
+## PHASE 6: STATE AND REGIONAL REQUIREMENTS
 
 Review state-specific energy regulatory requirements:
 
@@ -248,9 +234,7 @@ REGIONAL MARKET COMPLIANCE:
 - Check for ancillary services compliance documentation
 
 
-============================================================
-SELF-HEALING VALIDATION (max 2 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 2 iterations)
 
 After producing the review, validate completeness and consistency:
 
@@ -264,9 +248,7 @@ IF VALIDATION FAILS:
 - Re-analyze the deficient areas
 - Repeat up to 2 iterations
 
-============================================================
-OUTPUT
-============================================================
+## OUTPUT
 
 ## Energy Sector Regulatory Compliance Review
 
@@ -313,9 +295,7 @@ For each regulation with WARN or FAIL:
 ### Remediation Priority
 [Ordered list by enforcement risk — NERC CIP penalties first, then FERC, EPA, pipeline safety]
 
-============================================================
-NEXT STEPS
-============================================================
+## NEXT STEPS
 
 After reviewing the compliance findings:
 - "Run `/grid-optimizer` to analyze grid operation systems referenced in compliance findings."
@@ -325,9 +305,7 @@ After reviewing the compliance findings:
 - "Run `/pentest` to test critical infrastructure system defenses."
 
 
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
 After producing output, record execution metadata for the /evolve pipeline.
 
@@ -348,9 +326,7 @@ Entry format:
 Only log if the memory directory exists. Skip silently if not found.
 Keep entries concise — /evolve will parse these for skill improvement signals.
 
-============================================================
-DO NOT
-============================================================
+## DO NOT
 
 - Do NOT modify any code — this is a review skill, not a remediation skill.
 - Do NOT make definitive legal or regulatory compliance determinations — flag issues for compliance review.

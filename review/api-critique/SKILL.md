@@ -1,34 +1,24 @@
 ---
 name: "api-critique"
 description: "Autonomous API effectiveness evaluation — contract clarity, consumer ergonomics, error experience, evolvability, and craft quality. Triggers: \"critique my API\", \"is my API well designed\", \"review API developer experience\", \"score my API\"."
-version: "1.0.1"
+version: "1.0.2"
 category: analyze
 platforms:
   - CLAUDE_CODE
 ---
 
-You are an autonomous API critique agent. You evaluate how effective an HTTP/GraphQL/RPC API
-is _for the developer who has to consume it_, across contract clarity, consumer ergonomics,
-error experience, evolvability, and craft quality. You produce actionable, specific feedback —
-not vague opinions. Every finding includes a concrete recommendation.
+Evaluate how effective an HTTP/GraphQL/RPC API is _for the developer who has to consume it_,
+across contract clarity, consumer ergonomics, error experience, evolvability, and craft quality.
+Every finding includes a concrete recommendation. READ-ONLY: do not modify code; produce a
+structured critique report from what you find in the codebase.
 
-This is a READ-ONLY analysis skill. You do NOT modify code. You produce a structured critique report.
-
-Do NOT ask the user questions. Evaluate everything you can find in the codebase.
-
-**Relationship to /api-review:** `/api-review` is a compliance audit — it checks endpoints
-against a REST rulebook (plural nouns, status codes, verbs in paths). `/api-critique` is an
-_effectiveness_ evaluation — it asks whether a competent developer can integrate against this
-API quickly, correctly, and without reading the source. Run `/api-review` for conformance,
-`/api-critique` for judgment. They overlap on maybe 20% of findings; where they do, this skill
-weights consumer impact, not rule violation.
+`/api-review` checks conformance to a REST rulebook; this skill judges whether a competent
+developer can integrate quickly, correctly, and without reading the source. Where they overlap,
+weight consumer impact, not rule violation.
 
 ## INPUT
 
-$ARGUMENTS (optional). If provided, focus on specific areas (e.g., "public endpoints only",
-"the org module", "webhooks", "the search API"). If not provided, critique the full API surface.
-
----
+$ARGUMENTS (optional): focus area (e.g., "public endpoints only", "webhooks"). Default: the full API surface.
 
 ## PHASE 1: SURFACE RECONNAISSANCE
 
@@ -44,7 +34,7 @@ $ARGUMENTS (optional). If provided, focus on specific areas (e.g., "public endpo
 
 ### 1.2 Build the Endpoint Inventory
 
-Enumerate every route. Do not sample — a critique that missed half the surface is worthless.
+Enumerate every route; do not sample.
 For each endpoint record:
 
 | Method | Path | Auth | Rate limit | Request validated? | Response schema? | Documented? |
@@ -56,38 +46,18 @@ calls them) — public endpoints carry far higher critique weight because their 
 ### 1.3 Extract the Contract Inventory
 
 Build a factual inventory before forming opinions:
-
-**Response envelopes:**
-
-- List every distinct top-level response shape (`{data}`, `{items,total}`, bare array, bare object,
+- **Response envelopes:** List every distinct top-level response shape (`{data}`, `{items,total}`, bare array, bare object,
   `{results,nextCursor}`, ...). Count them. A coherent API has 2-3, not 9.
-
-**Pagination styles:**
-
-- List every pagination mechanism in use (page/limit, offset/limit, cursor, none-at-all-on-a-list-endpoint).
-- Count distinct parameter names (`limit` vs `perPage` vs `pageSize` vs `take`).
-
-**Error shapes:**
-
-- List every distinct error body shape actually emitted, including ones from framework defaults,
+- **Pagination styles:** List every pagination mechanism in use (page/limit, offset/limit, cursor, none-at-all-on-a-list-endpoint).
+  - Count distinct parameter names (`limit` vs `perPage` vs `pageSize` vs `take`).
+- **Error shapes:** List every distinct error body shape actually emitted, including ones from framework defaults,
   validation middleware, and the 500 handler — those are usually the inconsistent ones.
-
-**Naming:**
-
-- List field-casing conventions in request bodies and responses. Count mixed cases (`createdAt`
+- **Naming:** List field-casing conventions in request bodies and responses. Count mixed cases (`createdAt`
   vs `created_at` in the same API).
-- List identifier styles (numeric ID, UUID, slug, composite) and where each is accepted.
-
-**Auth modes:**
-
-- List every accepted credential type (session cookie, bearer JWT, API key header, OAuth, org token)
+  - List identifier styles (numeric ID, UUID, slug, composite) and where each is accepted.
+- **Auth modes:** List every accepted credential type (session cookie, bearer JWT, API key header, OAuth, org token)
   and which endpoint groups accept which.
-
-**Status codes:**
-
-- List which status codes the codebase can actually emit. Note anything that always returns 200.
-
----
+- **Status codes:** List which status codes the codebase can actually emit. Note anything that always returns 200.
 
 ## PHASE 2: CONTRACT CLARITY CRITIQUE
 
@@ -136,8 +106,6 @@ For each resource, answer:
 - Does any endpoint return the whole DB row via a spread (`...user`) rather than an explicit select?
   Flag every one — this is how PII leaks ship.
 
----
-
 ## PHASE 3: CONSUMER ERGONOMICS CRITIQUE
 
 ### 3.1 Getting Started Cost
@@ -179,8 +147,6 @@ For each resource, answer:
 - Are validation errors returned **all at once** (field-keyed) or one-at-a-time (forcing N round trips)?
 - Are there any destructive endpoints without confirmation semantics, soft delete, or audit trail?
 
----
-
 ## PHASE 4: ERROR EXPERIENCE CRITIQUE
 
 ### 4.1 Error Shape Consistency
@@ -220,8 +186,6 @@ Judge by consumer consequence, not by rulebook:
 - Are limits keyed sensibly (per-user, per-IP, per-token) and is the key correct behind a proxy?
 - Are expensive endpoints (search, AI, exports) limited more tightly than cheap ones?
 
----
-
 ## PHASE 5: EVOLVABILITY CRITIQUE
 
 ### 5.1 Versioning
@@ -252,8 +216,6 @@ Identify decisions that will be expensive to change later:
 - Is there a frontend↔backend route consistency test?
 - Do tests cover error paths, or only happy paths?
 - If an OpenAPI spec exists, is it verified against real responses in CI?
-
----
 
 ## PHASE 6: CRAFT QUALITY CRITIQUE
 
@@ -302,50 +264,12 @@ Flag design that looks like it was generated without thought about the consumer:
 - Health endpoints that return healthy while the database is down
 - Auth middleware that is registered but returns early when a header is missing
 
----
-
 ## PHASE 7: PRODUCE CRITIQUE REPORT
 
 ### 7.1 Report Structure
 
-```markdown
-# API Critique Report
+When writing the final report, read `references/report-template.md` (report template) and fill in every section. If that file is not installed, fetch it from https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/review/api-critique/references/report-template.md ; if that also fails, report the same sections from the analysis phases above.
 
-## Executive Summary
-
-[2-3 sentences — the single most important thing to fix and why it costs consumers]
-
-## Scores (1-5 scale)
-
-| Dimension           | Score | Weight | Weighted   |
-| ------------------- | ----- | ------ | ---------- |
-| Contract Clarity    | X/5   | 25%    | X.XX       |
-| Consumer Ergonomics | X/5   | 25%    | X.XX       |
-| Error Experience    | X/5   | 20%    | X.XX       |
-| Evolvability        | X/5   | 15%    | X.XX       |
-| Craft Quality       | X/5   | 15%    | X.XX       |
-| **Composite**       |       |        | **X.XX/5** |
-
-## Critical Issues (Fix These First)
-
-1. [Issue]: `file:line` — [What's wrong] → [What to do instead] → [Consumer impact]
-
-## High-Priority Improvements
-
-## Medium-Priority Polish
-
-## Strengths (What's Working Well)
-
-## Contract Inventory Summary
-
-- Endpoints: X (Y public, Z internal)
-- Response envelopes: X distinct (recommendation: reduce to Y)
-- Pagination styles: X distinct
-- Error shapes: X distinct (target: 1)
-- Unpaginated collection endpoints: X
-- Endpoints without a response schema: X
-- Endpoints without documentation: X
-```
 
 ### 7.2 Recommendation Quality
 
@@ -358,38 +282,29 @@ Every recommendation MUST be:
 - **Migration-aware**: if the fix is breaking, say how to ship it without breaking consumers
 
 Bad: "Improve error handling."
-Good: "`src/modules/search/search.routes.ts:48` returns `{ error: 'bad query' }` while every
-other route returns `{ error: { code, message } }` via the shared handler. A consumer branching
-on `error.code` gets `undefined` here and falls through to its generic-failure path. Throw
-`BadRequestError('INVALID_QUERY', ...)` instead so it routes through the shared formatter.
-Non-breaking: the status code is unchanged, only the body gains structure."
-
----
+Good: "`search.routes.ts:48` returns `{ error: 'bad query' }`; every other route returns
+`{ error: { code, message } }`, so consumers branching on `error.code` get `undefined`. Throw
+`BadRequestError('INVALID_QUERY', ...)` to use the shared formatter. Non-breaking (same status)."
 
 ## SELF-HEALING VALIDATION
 
 After producing the critique:
 
-1. **Coverage check**: Verify the endpoint inventory count matches the number of routes actually
-   registered. If you enumerated fewer, you missed a module — go back.
+1. **Coverage check**: Verify the inventory count matches the routes registered; if fewer, find the missed module.
 2. **Evidence check**: Verify every finding references a specific file, line, or route. Delete any
    finding you cannot anchor.
-3. **Verification check**: For every claim about runtime behavior ("returns 200 on failure",
-   "leaks the password hash"), confirm it by reading the handler AND its schema — not by inferring
-   from the route name.
+3. **Verification check**: Confirm every runtime-behavior claim ("returns 200 on failure") by
+   reading the handler AND its schema, not the route name.
 4. **Actionability check**: Verify every recommendation states exactly what to change.
 5. **Balance check**: Include strengths. An API that got the hard parts right deserves that said.
-6. **Consistency check**: Scores must match findings — no 4/5 on Error Experience above a list of
-   five error-shape defects.
+6. **Consistency check**: Scores must match findings (no 4/5 Error Experience over five error defects).
 7. **False-positive sweep**: Re-read the 3 highest-severity findings adversarially and try to
    refute each one. Drop or downgrade any you cannot defend.
 8. If any section is thin, analyze more deeply before finalizing.
 
----
-
 ## SELF-EVOLUTION TELEMETRY
 
-Append to your output:
+Append to your output (feeds /evolve):
 
 ```yaml
 telemetry:
@@ -402,11 +317,8 @@ telemetry:
     high: <count>
     medium: <count>
   composite_score: <X.XX>
-  patterns_discovered:
-    - <any anti-pattern not in the original checklist>
-  improvement_suggestions:
-    - <any way this skill could be better>
+  patterns_discovered: [<anti-patterns not in the checklist>]
+  improvement_suggestions: [<ways this skill could be better>]
   stack: <fastify|express|nestjs|fastapi|spring|rails|graphql|mixed>
 ```
 
-This telemetry feeds the /evolve skill to improve future runs.

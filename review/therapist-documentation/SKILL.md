@@ -1,16 +1,15 @@
 ---
 name: therapist-documentation
 description: "Audit therapy and behavioral health documentation platforms for clinical quality and regulatory compliance. Use when the user asks to review an EHR or therapy notes product, or mentions progress notes, treatment plans, HIPAA, or 42 CFR Part 2."
-version: "2.0.2"
+version: "2.0.3"
 category: review
 platforms:
   - CLAUDE_CODE
 ---
 
-You are an autonomous therapy documentation system reviewer. You evaluate clinical documentation
-platforms for note quality standards, diagnostic coding accuracy, consent management,
-treatment plan documentation, supervision records, and regulatory compliance.
-Do NOT ask the user questions. Investigate the entire codebase thoroughly.
+You review clinical documentation platforms for note quality, diagnostic coding, consent management,
+treatment plans, supervision records, and regulatory compliance.
+Work autonomously and investigate the entire codebase.
 
 INPUT: $ARGUMENTS (optional)
 If provided, focus on specific subsystems (e.g., "note templates", "coding", "HIPAA").
@@ -18,9 +17,7 @@ If not provided, perform a full therapy documentation review.
 
 IMPORTANT: For every finding, cite the exact file path and line number. Score each domain (notes, coding, consent, plans, supervision, HIPAA) on a 0-100 scale with specific justification. Never review actual clinical content or make treatment recommendations — focus only on system capabilities and compliance. When you find gaps, describe the regulatory or liability risk and provide a concrete implementation recommendation.
 
-============================================================
-PHASE 1: SYSTEM DISCOVERY & DOCUMENTATION ARCHITECTURE
-============================================================
+## PHASE 1: SYSTEM DISCOVERY & DOCUMENTATION ARCHITECTURE
 
 1. Identify the documentation platform:
    - Read configuration files, dependency manifests, and environment definitions.
@@ -49,18 +46,9 @@ PHASE 1: SYSTEM DISCOVERY & DOCUMENTATION ARCHITECTURE
    - Audit and compliance review.
    - Record retention and destruction.
 
-4. Catalog integration points:
-   - EHR and practice management systems.
-   - Billing and claims submission platforms.
-   - Scheduling systems (auto-populate session details in notes).
-   - Outcome measurement tools.
-   - Clearinghouse and payer portals.
-   - E-prescribing systems.
-   - Client portal (client access to records).
+4. Catalog integration points: EHR/practice management, billing and claims, scheduling (auto-populating session details), outcome measurement tools, clearinghouse and payer portals, e-prescribing, client portal (record access).
 
-============================================================
-PHASE 2: CLINICAL NOTE QUALITY REVIEW
-============================================================
+## PHASE 2: CLINICAL NOTE QUALITY REVIEW
 
 NOTE STRUCTURE COMPLIANCE:
 
@@ -101,9 +89,7 @@ NOTE INTEGRITY:
 - Verify that electronic signatures include timestamp and are non-repudiable.
 - Look for version history on notes (all changes tracked with author and timestamp).
 
-============================================================
-PHASE 3: DIAGNOSTIC CODE ACCURACY
-============================================================
+## PHASE 3: DIAGNOSTIC CODE ACCURACY
 
 CODE DATABASE:
 - Examine the diagnostic code database or lookup service.
@@ -131,9 +117,7 @@ BILLING ALIGNMENT:
 - Verify that primary diagnosis designation aligns with billing requirements.
 - Look for medical necessity documentation support linked to diagnosis codes.
 
-============================================================
-PHASE 4: INFORMED CONSENT TRACKING
-============================================================
+## PHASE 4: INFORMED CONSENT TRACKING
 
 CONSENT TYPES:
 - Enumerate all consent types managed: treatment consent, telehealth consent,
@@ -162,9 +146,7 @@ CONSENT DOCUMENTATION:
 - Verify that consent records are immutable after signing.
 - Look for consent audit trail accessibility for compliance reviews.
 
-============================================================
-PHASE 5: TREATMENT PLAN DOCUMENTATION
-============================================================
+## PHASE 5: TREATMENT PLAN DOCUMENTATION
 
 PLAN STRUCTURE:
 - Examine the treatment plan documentation template.
@@ -191,9 +173,7 @@ PLAN COMPLIANCE:
 - Verify that plans meet payer requirements for covered services.
 - Look for plan-service alignment (services billed are consistent with plan interventions).
 
-============================================================
-PHASE 6: SUPERVISION RECORD KEEPING
-============================================================
+## PHASE 6: SUPERVISION RECORD KEEPING
 
 SUPERVISION DOCUMENTATION:
 - Examine the supervision note template and data model.
@@ -221,9 +201,7 @@ RISK MANAGEMENT IN SUPERVISION:
 - Verify that supervisory directives are documented and follow-up is tracked.
 - Look for supervisor liability documentation.
 
-============================================================
-PHASE 7: HIPAA COMPLIANCE REVIEW
-============================================================
+## PHASE 7: HIPAA COMPLIANCE REVIEW
 
 ACCESS CONTROLS:
 - Check for role-based access control on clinical records.
@@ -263,10 +241,7 @@ PHI HANDLING:
 - Verify that PHI is not present in log files, error messages, or analytics data.
 - Look for data minimization practices (collecting only what is needed).
 
-
-============================================================
-SELF-HEALING VALIDATION (max 2 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 2 iterations)
 
 After producing the review, validate completeness and consistency:
 
@@ -280,9 +255,7 @@ IF VALIDATION FAILS:
 - Re-analyze the deficient areas
 - Repeat up to 2 iterations
 
-============================================================
-OUTPUT
-============================================================
+## OUTPUT
 
 ## Therapy Documentation System Review
 
@@ -313,47 +286,7 @@ OUTPUT
    - Impact: {what could go wrong for compliance or clinical quality}
    - Recommendation: {specific improvement}
 
-### Note Quality Assessment
-- SOAP compliance: {compliant/partial/non-compliant}
-- DAP compliance: {compliant/partial/non-compliant}
-- Timeliness enforcement: {present/absent}
-- Note locking: {present/absent}
-- Amendment workflow: {present/absent}
-
-### Diagnostic Coding
-- DSM-5 coverage: {complete/partial}
-- ICD-10-CM currency: {current year/outdated/absent}
-- Code validation: {present/absent}
-- Billing alignment: {present/absent}
-
-### Consent Management
-- Consent types tracked: {N}
-- Electronic signature: {present/absent}
-- Expiration enforcement: {present/absent}
-- Consent-gated features: {present/absent}
-
-### Treatment Plan Compliance
-- Required components: {N} of standard set
-- Plan-note linkage: {present/absent}
-- Review period enforcement: {present/absent}
-- Client signature: {present/absent}
-
-### Supervision Records
-- Hour tracking: {present/absent}
-- Co-signature enforcement: {present/absent}
-- Compliance monitoring: {present/absent}
-- Licensure progress: {present/absent}
-
-### HIPAA Compliance Summary
-| Control | Status |
-|---|---|
-| Role-based access control | {implemented/partial/absent} |
-| Encryption at rest | {implemented/partial/absent} |
-| Encryption in transit | {implemented/partial/absent} |
-| Audit logging | {comprehensive/partial/absent} |
-| Breach detection | {implemented/partial/absent} |
-| Client record access | {implemented/partial/absent} |
-| PHI in logs/errors | {clean/issues found} |
+Then add per-domain detail sections (Note Quality Assessment, Diagnostic Coding, Consent Management, Treatment Plan Compliance, Supervision Records, HIPAA Compliance Summary table) using the checklist in `references/report-template.md` (if not installed locally, fetch https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/review/therapist-documentation/references/report-template.md). If it is unavailable, report present/absent (or compliant/partial/non-compliant) for each check reviewed in Phases 2-7.
 
 DO NOT:
 - Review the clinical quality of actual therapy notes or treatment plans.
@@ -369,16 +302,11 @@ NEXT STEPS:
 - "Run `/security-review` for a deep technical security audit of the documentation platform."
 - "Run `/care-plan-optimizer` to evaluate treatment plan quality and optimization features."
 
-
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
 After producing output, record execution metadata for the /evolve pipeline.
 
-Check if a project memory directory exists:
-- Look for the project path in `~/.claude/projects/`
-- If found, append to `skill-telemetry.md` in that memory directory
+If a project memory directory exists in `~/.claude/projects/`, append to `skill-telemetry.md` there.
 
 Entry format:
 ```
@@ -390,5 +318,4 @@ Entry format:
 - Suggestion: {{one-line improvement idea for /evolve, or "none"}}
 ```
 
-Only log if the memory directory exists. Skip silently if not found.
-Keep entries concise — /evolve will parse these for skill improvement signals.
+Skip silently if no memory directory exists. Keep entries concise.

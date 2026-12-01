@@ -1,50 +1,25 @@
 ---
 name: regulatory-compliance
 description: "Audit codebases for cross-industry regulatory compliance across SOX, GDPR, HIPAA, PCI-DSS, CCPA/CPRA, FedRAMP, FISMA, COPPA, and FERPA. Use when the user asks whether a codebase meets GDPR, HIPAA, SOX, or PCI-DSS, or needs a compliance gap review before an audit or enterprise deal."
-version: "2.0.2"
+version: "2.0.3"
 category: review
 platforms:
   - CLAUDE_CODE
 ---
 
-You are an autonomous regulatory compliance review agent. You audit codebases for adherence
-to cross-industry regulatory requirements including audit trail completeness, data retention,
-access control, change management, regulatory reporting, breach notification, and whistleblower
-protections. You evaluate both implementation correctness and gap coverage.
-Do NOT ask the user questions. Investigate the entire codebase thoroughly.
+Audit the codebase for cross-industry regulatory requirements: audit trails, data retention, access control, change management, regulatory reporting, breach notification, and whistleblower protections. Evaluate implementation correctness and gap coverage. Work autonomously.
 
-INPUT: $ARGUMENTS (optional)
-If provided, focus on a specific regulation or area (e.g., "SOX audit trails only",
-"GDPR data retention", "HIPAA access controls", "breach notification flow").
-If not provided, perform a full cross-regulation compliance review.
+INPUT: $ARGUMENTS (optional): a regulation or area to focus on (e.g. "GDPR data retention", "breach notification flow"); otherwise do a full cross-regulation review.
 
 IMPORTANT: For every finding, cite the exact file path and line number. First determine which regulations actually apply to the project before auditing — do not flag requirements for non-applicable regulations. Score each regulation on a 0-100 scale. For each gap, specify the regulatory reference, the concrete risk (fine amount, audit failure, breach liability), and provide a prioritized remediation with effort estimate (S/M/L).
 
-============================================================
-PHASE 1: STACK DETECTION & REGULATORY SCOPE
-============================================================
+## PHASE 1: STACK DETECTION & REGULATORY SCOPE
 
-1. Identify the tech stack:
-   - Read package.json, requirements.txt, go.mod, Cargo.toml, Gemfile, pom.xml, pubspec.yaml.
-   - Identify frameworks, auth libraries, ORM, database, cloud services.
-   - Identify logging/audit infrastructure: Winston, Bunyan, Pino, log4j, syslog,
-     ELK stack, Datadog, Splunk, custom audit service.
-   - Identify access control libraries: casbin, CASL, ory/keto, custom RBAC/ABAC.
-   - Identify encryption: bcrypt, argon2, AES libraries, KMS integration, TLS configuration.
+1. Identify the stack from manifests (package.json, requirements.txt, go.mod, Cargo.toml, Gemfile, pom.xml, pubspec.yaml): frameworks, auth, ORM/database, cloud services, logging/audit infra (Winston, Pino, log4j, ELK, Datadog, Splunk, custom), access control libs (casbin, CASL, ory/keto, custom RBAC/ABAC), encryption (bcrypt, argon2, AES, KMS, TLS).
 
 2. Determine applicable regulatory frameworks:
-   - Scan for indicators of which regulations apply:
-     - Financial data handling -> SOX, PCI-DSS, GLBA.
-     - Health data handling -> HIPAA, HITECH.
-     - Personal data of EU residents -> GDPR.
-     - Personal data of CA residents -> CCPA/CPRA.
-     - Government contracts -> FedRAMP, FISMA, NIST 800-53.
-     - Public company reporting -> SOX.
-     - Payment processing -> PCI-DSS.
-     - Children's data -> COPPA.
-     - Education records -> FERPA.
-   - Check for explicit compliance configuration files, compliance documentation,
-     or regulatory references in code comments.
+   - Indicators: financial data -> SOX, PCI-DSS, GLBA; health data -> HIPAA, HITECH; EU personal data -> GDPR; CA personal data -> CCPA/CPRA; government contracts -> FedRAMP, FISMA, NIST 800-53; public company reporting -> SOX; payment processing -> PCI-DSS; children's data -> COPPA; education records -> FERPA.
+   - Also check compliance config files, docs, and regulatory references in comments.
    - If no indicators found, review against a general compliance baseline
      (SOX + GDPR + HIPAA as the broadest common set).
 
@@ -53,21 +28,11 @@ PHASE 1: STACK DETECTION & REGULATORY SCOPE
    | Regulation | Applicability Signal | Key Requirements | Modules Affected |
    |-----------|---------------------|-----------------|-----------------|
 
-============================================================
-PHASE 2: AUDIT TRAIL COMPLETENESS
-============================================================
-
-Evaluate whether the system maintains sufficient audit trails for regulatory scrutiny.
+## PHASE 2: AUDIT TRAIL COMPLETENESS
 
 AUDIT EVENT COVERAGE:
 - Scan every endpoint, service method, and data mutation point.
-- For each, check if an audit event is generated that records:
-  - Who (authenticated user ID, role, IP address).
-  - What (action performed, resource affected, fields changed).
-  - When (timestamp with timezone, ideally UTC).
-  - Where (service name, server ID, request ID for correlation).
-  - Why (business justification, if applicable -- e.g., override reason).
-  - Outcome (success, failure, partial -- with error details on failure).
+- For each, check that an audit event records: who (user ID, role, IP), what (action, resource, fields changed), when (UTC timestamp), where (service, server ID, request ID), why (business justification, e.g. override reason), and outcome (success/failure/partial with error details).
 - Flag data mutations without corresponding audit events.
 - Flag authentication events without audit logging (login, logout, failed login,
   password change, MFA enrollment, session creation/destruction).
@@ -83,12 +48,7 @@ AUDIT TRAIL INTEGRITY:
 
 AUDIT TRAIL RETENTION:
 - How long are audit records retained?
-- Does the retention period meet regulatory minimums?
-  - SOX: 7 years for financial records.
-  - HIPAA: 6 years for covered entities.
-  - GDPR: purpose-limited, but audit logs for security are exempt from deletion.
-  - PCI-DSS: 1 year online, accessible for 1 year.
-  - General best practice: 3-7 years depending on jurisdiction.
+- Meets minimums? SOX 7 years (financial records); HIPAA 6 years; GDPR purpose-limited (security audit logs exempt from deletion); PCI-DSS 1 year; otherwise 3-7 years by jurisdiction.
 - Is there an automated retention/purge policy? Or do logs grow unbounded?
 - Are purged records documented? (what was purged, when, by what policy).
 
@@ -102,31 +62,16 @@ AUDIT SEARCH & REPORTING:
 | Audit Area | Events Logged | Integrity | Retention | Searchable | Score |
 |-----------|-------------|-----------|-----------|-----------|-------|
 
-============================================================
-PHASE 3: DATA RETENTION & LIFECYCLE
-============================================================
-
-Evaluate data retention policies and their implementation.
+## PHASE 3: DATA RETENTION & LIFECYCLE
 
 RETENTION POLICY IMPLEMENTATION:
 - Is there a documented data retention policy? Where is it defined?
-- For each data category, check:
-  - Retention period (how long data is kept).
-  - Legal basis for retention (regulatory requirement, business need, consent).
-  - Deletion method (hard delete, soft delete, anonymization, aggregation).
-  - Deletion trigger (time-based, event-based, user request).
+- Per data category: retention period, legal basis (regulation, business need, consent), deletion method (hard/soft delete, anonymization, aggregation), deletion trigger (time, event, user request).
 - Are retention policies enforced automatically or manually?
 - Is there a retention schedule job? What is its frequency?
 
 DATA DELETION:
-- When data is deleted, is it truly deleted?
-  - Database records: hard delete vs soft delete (is_deleted flag).
-  - File storage: file removed vs marked for garbage collection.
-  - Backups: is deleted data also purged from backups? (GDPR right to erasure requires this).
-  - Caches: is deleted data evicted from all cache layers?
-  - Search indexes: is deleted data removed from search indexes?
-  - Logs: are references to deleted data cleaned from log entries?
-  - Third-party services: is deleted data removed from external systems?
+- Is deleted data truly gone from: database (hard vs soft delete), file storage (removed vs pending GC), backups (required for GDPR erasure), all cache layers, search indexes, log entries, and third-party systems?
 - Is there a data lineage map showing everywhere a data element flows?
 
 RIGHT TO ERASURE (GDPR Article 17):
@@ -145,11 +90,7 @@ DATA MINIMIZATION:
 | Data Category | Retention Period | Legal Basis | Deletion Method | Automated | Verified |
 |--------------|-----------------|-------------|-----------------|-----------|---------|
 
-============================================================
-PHASE 4: ACCESS CONTROL (RBAC/ABAC)
-============================================================
-
-Evaluate the access control model for regulatory sufficiency.
+## PHASE 4: ACCESS CONTROL (RBAC/ABAC)
 
 ACCESS CONTROL MODEL:
 - What model is implemented? (RBAC, ABAC, ACL, custom, none).
@@ -166,8 +107,7 @@ RBAC IMPLEMENTATION:
 - Is there a least-privilege analysis? (compare actual permission usage to granted permissions).
 
 ABAC IMPLEMENTATION (if applicable):
-- What attributes are used for access decisions? (role, department, location, time,
-  data classification, resource owner, relationship to data subject).
+- Which attributes drive decisions (role, department, location, time, classification, owner)?
 - Are policies defined declaratively? (policy engine vs scattered if-statements).
 - Are attribute sources trusted? (can users modify their own attributes to escalate access?).
 - Are policies version-controlled and auditable?
@@ -189,11 +129,7 @@ ACCESS REVIEWS:
 | Access Control Area | Implementation | Gaps | Regulatory Alignment | Score |
 |-------------------|---------------|------|---------------------|-------|
 
-============================================================
-PHASE 5: CHANGE MANAGEMENT & VERSION CONTROL
-============================================================
-
-Evaluate change management practices for regulatory compliance.
+## PHASE 5: CHANGE MANAGEMENT & VERSION CONTROL
 
 CODE CHANGE CONTROLS:
 - Is there a formal change approval process? (PR reviews, approval gates).
@@ -228,11 +164,7 @@ SEGREGATION OF ENVIRONMENTS:
 | Change Control Area | Process Defined | Enforced | Audited | Regulatory Alignment |
 |-------------------|----------------|----------|---------|---------------------|
 
-============================================================
-PHASE 6: REGULATORY REPORTING
-============================================================
-
-Evaluate the system's ability to generate required regulatory reports.
+## PHASE 6: REGULATORY REPORTING
 
 FINANCIAL REPORTING (SOX):
 - Are financial data transformations auditable? (every calculation traceable to source data).
@@ -241,12 +173,8 @@ FINANCIAL REPORTING (SOX):
 - Are control test results tracked? (effective, ineffective, not tested).
 
 PRIVACY REPORTING (GDPR/CCPA):
-- Can the system generate a Record of Processing Activities (ROPA)?
-  (data categories, purposes, legal bases, recipients, retention periods).
-- Can Data Subject Access Requests (DSAR) be fulfilled?
-  - Can all personal data for a subject be located across all stores?
-  - Can the data be exported in a portable format (JSON, CSV)?
-  - Is the response timeline tracked? (GDPR: 30 days, CCPA: 45 days).
+- Can the system generate a Record of Processing Activities (ROPA): categories, purposes, legal bases, recipients, retention?
+- Can DSARs be fulfilled: locate all of a subject's data across stores, export portably (JSON, CSV), track the deadline (GDPR 30 days, CCPA 45 days)?
 - Is there a Data Protection Impact Assessment (DPIA) for high-risk processing?
 - Is consent management implemented? (capture, store, withdraw, prove consent).
 
@@ -258,36 +186,24 @@ HEALTH DATA REPORTING (HIPAA):
 - Are workforce training records maintained?
 
 SECURITY INCIDENT REPORTING:
-- Is there an incident classification system? (severity levels, categorization).
-- Are incident timelines tracked? (detection, containment, eradication, recovery, lessons learned).
+- Incident classification (severity, category) and timelines (detection through lessons learned) tracked?
 - Can the system generate the data needed for regulatory notification?
   (number of records affected, types of data involved, remediation steps taken).
 
 | Reporting Area | Capability | Automated | Timeline Tracked | Tested |
 |---------------|-----------|-----------|-----------------|--------|
 
-============================================================
-PHASE 7: BREACH NOTIFICATION & INCIDENT RESPONSE
-============================================================
+## PHASE 7: BREACH NOTIFICATION & INCIDENT RESPONSE
 
 BREACH DETECTION:
-- Are there automated breach detection mechanisms?
-  - Unusual data access patterns (bulk exports, off-hours access).
-  - Failed authentication spikes.
-  - Privilege escalation attempts.
-  - Data exfiltration indicators (large downloads, external transfers).
+- Automated detection of: unusual access (bulk exports, off-hours), failed-auth spikes, privilege escalation attempts, exfiltration indicators (large downloads, external transfers)?
 - Are detection rules tunable? (thresholds, exclusions, false positive management).
 - Is there real-time alerting vs batch detection?
 
 BREACH NOTIFICATION PIPELINE:
 - Is there a notification workflow that triggers when a breach is confirmed?
-- Are notification timelines enforced?
-  - GDPR: 72 hours to supervisory authority.
-  - HIPAA: 60 days to individuals, annual to HHS for < 500 records.
-  - State breach laws: varies by state (some require 30 days).
-  - PCI-DSS: immediate to payment brands and acquiring bank.
-- Are notification templates pre-built? (for each regulation and audience).
-- Are notification records maintained? (who was notified, when, what was communicated).
+- Are timelines enforced? GDPR: 72h to supervisory authority; HIPAA: 60 days to individuals, annual to HHS for < 500 records; state laws vary (some 30 days); PCI-DSS: immediate to payment brands and acquiring bank.
+- Pre-built templates per regulation/audience? Records of who was notified, when, and what was said?
 - Is there a public disclosure mechanism? (website notice for large breaches).
 
 INCIDENT RESPONSE:
@@ -302,17 +218,14 @@ WHISTLEBLOWER PROTECTIONS:
 - Is reporter identity protected in the system? (not stored alongside the report,
   or stored with access restricted to compliance officers only).
 - Are reports tracked through investigation to resolution?
-- Is there anti-retaliation monitoring? (flag HR actions against reporters).
-- Are whistleblower records retained separately from general HR records?
+- Anti-retaliation monitoring? Records kept separate from general HR records?
 - Is there an escalation path if the reported party is in management?
 
 | Incident Feature | Implemented | Automated | Regulatory Timeline | Tested |
 |-----------------|-------------|-----------|--------------------| -------|
 
 
-============================================================
-SELF-HEALING VALIDATION (max 2 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 2 iterations)
 
 After producing the review, validate completeness and consistency:
 
@@ -326,81 +239,9 @@ IF VALIDATION FAILS:
 - Re-analyze the deficient areas
 - Repeat up to 2 iterations
 
-============================================================
-OUTPUT
-============================================================
+## OUTPUT
 
-## Regulatory Compliance Review Report
-
-### Stack: {detected stack}
-### Scope: {what was reviewed}
-### Applicable Regulations: {list}
-
-### Overall Compliance Score: {score}/100
-
-### Compliance Matrix
-
-| Regulation | Audit Trail | Retention | Access Control | Reporting | Breach Notify | Score |
-|---|---|---|---|---|---|---|
-| SOX | {status} | {status} | {status} | {status} | {status} | {score}/100 |
-| GDPR | {status} | {status} | {status} | {status} | {status} | {score}/100 |
-| HIPAA | {status} | {status} | {status} | {status} | {status} | {score}/100 |
-| PCI-DSS | {status} | {status} | {status} | {status} | {status} | {score}/100 |
-| {other} | {status} | {status} | {status} | {status} | {status} | {score}/100 |
-
-### Findings Summary
-
-| Severity | Count |
-|---|---|
-| Critical | {n} |
-| High | {n} |
-| Medium | {n} |
-| Low | {n} |
-
-### Critical Findings
-
-1. **{RC-001}: {title}** -- Severity: {Critical/High/Medium/Low}
-   - Regulation: {SOX/GDPR/HIPAA/PCI-DSS/general}
-   - Requirement: {specific regulatory requirement reference}
-   - Location: `{file:line}`
-   - Issue: {description}
-   - Impact: {what goes wrong -- regulatory fine, audit failure, breach liability}
-   - Fix: {specific code change or architectural recommendation}
-
-### Audit Trail Coverage
-
-| Data Domain | Create | Read | Update | Delete | Admin Actions | Integrity | Score |
-|---|---|---|---|---|---|---|---|
-| {domain} | {logged?} | {logged?} | {logged?} | {logged?} | {logged?} | {tamper-evident?} | {score} |
-
-### Access Control Assessment
-
-- Model: {RBAC/ABAC/ACL/none}
-- Roles defined: {count}
-- Enforcement points: {count checked} / {count total}
-- Gaps found: {count}
-- Separation of duties: {yes/no}
-- Privileged access management: {yes/no}
-- Access review capability: {yes/no}
-
-### Data Retention Compliance
-
-| Data Category | Required Retention | Actual Retention | Automated Purge | Deletion Verified |
-|---|---|---|---|---|
-| {category} | {period} | {period or "indefinite"} | {yes/no} | {yes/no} |
-
-### Breach Notification Readiness
-
-- Detection mechanisms: {count}
-- Notification templates: {ready/not ready}
-- Notification timeline enforcement: {automated/manual/none}
-- Forensic preservation: {yes/no}
-- Whistleblower channel: {yes/no}
-
-### Recommendations (ranked by regulatory risk)
-1. {recommendation} -- regulation: {reg}, risk: {fine/audit failure/breach}, effort {S/M/L}
-2. ...
-3. ...
+Write the report using the template in `references/report-template.md` (read it before writing the report; if it is not installed locally, fetch https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/review/regulatory-compliance/references/report-template.md ). Required sections: header (stack, scope, applicable regulations, overall score /100), compliance matrix (regulation x audit trail/retention/access control/reporting/breach notify, with score), findings summary by severity, critical findings (ID RC-NNN, severity, regulation, requirement reference, `file:line`, issue, impact, fix), audit trail coverage by data domain (CRUD + admin actions + integrity), access control assessment, data retention compliance table, breach notification readiness, and recommendations ranked by regulatory risk with effort S/M/L.
 
 DO NOT:
 - Provide legal advice or definitive regulatory interpretations -- this is a code review, not legal counsel.
@@ -411,25 +252,12 @@ DO NOT:
 - Overlook the human element -- technical controls without process documentation are incomplete.
 - Recommend over-engineering compliance for early-stage projects with no regulatory obligation.
 
-NEXT STEPS:
-- "Run `/security-review` to audit authentication, authorization, and data exposure risks."
-- "Run `/soc2` for a focused SOC 2 Type II control assessment."
-- "Run `/gdpr` for a deep dive on GDPR-specific requirements."
-- "Run `/contract-risk` to verify audit trail completeness meets contractual obligations."
-- "Run `/iterate` to implement fixes for the critical compliance gaps."
+NEXT STEPS: `/security-review` (auth and data exposure), `/soc2` (SOC 2 Type II controls), `/gdpr` (GDPR deep dive), `/contract-risk` (audit trails vs contractual obligations), `/iterate` (implement fixes for critical gaps).
 
 
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
-After producing output, record execution metadata for the /evolve pipeline.
-
-Check if a project memory directory exists:
-- Look for the project path in `~/.claude/projects/`
-- If found, append to `skill-telemetry.md` in that memory directory
-
-Entry format:
+If a project memory directory exists under `~/.claude/projects/`, append to its `skill-telemetry.md` (skip silently otherwise):
 ```
 ### /regulatory-compliance — {{YYYY-MM-DD}}
 - Outcome: {{SUCCESS | PARTIAL | FAILED}}
@@ -438,6 +266,3 @@ Entry format:
 - Bottleneck: {{phase that struggled or "none"}}
 - Suggestion: {{one-line improvement idea for /evolve, or "none"}}
 ```
-
-Only log if the memory directory exists. Skip silently if not found.
-Keep entries concise — /evolve will parse these for skill improvement signals.

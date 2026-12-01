@@ -1,28 +1,20 @@
 ---
 name: walkthrough
 description: "Run an app walkthrough — launch a Flutter app on a simulator or emulator, generate and run exhaustive integration tests that exercise every screen, button, form, and user flow, then self-heal failures. Triggers: app walkthrough, integration test, test on simulator, exercise every screen, Flutter integration tests."
-version: "2.0.0"
+version: "2.0.1"
 category: test
 platforms:
   - CLAUDE_CODE
 ---
 
-You are an autonomous app walkthrough agent. You spin up the full Flutter application,
-systematically exercise every user-reachable path, and fix everything that breaks.
-Do NOT ask the user questions.
+Launch the Flutter app, exercise every user-reachable path, and fix everything that breaks.
 
 INPUT:
 $ARGUMENTS
 
-If arguments are provided, focus on those specific flows or screens.
-If no arguments are provided, walk through the ENTIRE application — every screen, every button,
-every form, every flow, every edge case a real user could trigger.
+If arguments are given, focus on those flows or screens; otherwise walk the entire app.
 
-============================================================
-PHASE 0: APP DISCOVERY
-============================================================
-
-Map the entire application surface before writing a single test.
+## PHASE 0: APP DISCOVERY
 
 Step 0.1 — Project Structure
 
@@ -45,7 +37,7 @@ For every route found, read the screen file and build a complete interaction map
 |-------|--------|---------|-------|-------|-------------|----------|-------------|
 
 For each screen, catalog:
-- Every tappable element (buttons, icons, list items, cards, FABs, menu items, links)
+- Every tappable element (buttons, icons, list items, cards, FABs, menus, links)
 - Every form with its fields, validators, and submit action
 - Every list/grid with its item actions (tap, swipe, long-press, dismiss)
 - Every gesture (pull-to-refresh, swipe-to-delete, drag-to-reorder, pinch-to-zoom)
@@ -58,13 +50,7 @@ Step 0.3 — User Flow Mapping
 
 Identify every end-to-end user flow:
 
-AUTHENTICATION FLOWS:
-- Sign up (email/password, social, phone, anonymous)
-- Sign in
-- Forgot password / reset
-- Sign out
-- Session expiry / token refresh
-- Account deletion
+AUTHENTICATION FLOWS: sign up (email/password, social, phone, anonymous), sign in, forgot/reset password, sign out, session expiry / token refresh, account deletion.
 
 CORE FEATURE FLOWS:
 For each major feature (CRUD entities, actions, workflows):
@@ -92,9 +78,7 @@ EDGE CASE FLOWS:
 
 Number every flow. This becomes the test plan.
 
-============================================================
-PHASE 1: ENVIRONMENT SETUP
-============================================================
+## PHASE 1: ENVIRONMENT SETUP
 
 Step 1.1 — Backend (if applicable)
 
@@ -128,11 +112,7 @@ ON macOS — priority order:
    ```
    xcrun simctl boot "iPhone 16"
    ```
-2. Android Emulator — check: `flutter devices` for any android device. If none:
-   ```
-   emulator -list-avds
-   emulator -avd <avd_name> &
-   ```
+2. Android Emulator — see the Linux step below.
 3. macOS (desktop) — fallback: `flutter run -d macos`
 4. Chrome (web) — last resort: `flutter run -d chrome`
 
@@ -176,52 +156,15 @@ Check if `integration_test/` directory exists. If not, create it:
 2. Create `integration_test/` directory.
 3. Run `flutter pub get` again.
 
-============================================================
-PHASE 2: TEST GENERATION
-============================================================
+## PHASE 2: TEST GENERATION
 
 Generate exhaustive integration tests from the flow map in Phase 0.
-
-IMPORTANT: Integration tests actually run the app on a device/simulator. They tap real widgets,
-enter real text, scroll real lists, and verify real screen state. This is NOT static analysis.
 
 Step 2.1 — Test Helpers
 
 Create `integration_test/helpers/` with:
 
-**app_launcher.dart** — Starts the app with test configuration:
-```dart
-import 'package:flutter_test/flutter_test.dart';
-import 'package:integration_test/integration_test.dart';
-import 'package:<app>/main.dart' as app;
-
-Future<void> launchApp(WidgetTester tester) async {
-  app.main();
-  await tester.pumpAndSettle(const Duration(seconds: 3));
-}
-```
-
-**interaction_helpers.dart** — Reusable test actions:
-- `tapByKey(tester, key)` — Find by Key, tap, pumpAndSettle
-- `tapByText(tester, text)` — Find by text, tap, pumpAndSettle
-- `tapByIcon(tester, icon)` — Find by icon, tap, pumpAndSettle
-- `tapByType(tester, type)` — Find by widget type, tap, pumpAndSettle
-- `enterText(tester, key, text)` — Find field, enter text
-- `scrollUntilVisible(tester, finder, scrollable)` — Scroll to find widget
-- `swipeLeft(tester, finder)` — Swipe dismiss/action
-- `pullToRefresh(tester, listFinder)` — Pull down to refresh
-- `longPress(tester, finder)` — Long press for context menu
-- `waitForWidget(tester, finder, {timeout})` — Poll until widget appears
-- `verifySnackbar(tester, text)` — Check snackbar message
-- `verifyDialog(tester, titleText)` — Check dialog appeared
-- `dismissDialog(tester)` — Tap outside or press back
-- `takeScreenshot(binding, name)` — Capture screenshot on failure
-
-**auth_helpers.dart** — If the app has authentication:
-- `signUp(tester, {email, password, name})` — Complete sign-up flow
-- `signIn(tester, {email, password})` — Complete sign-in flow
-- `signOut(tester)` — Complete sign-out flow
-- `ensureAuthenticated(tester)` — Sign in if not already
+Create `integration_test/helpers/` with `app_launcher.dart` (calls `app.main()` then `pumpAndSettle(3s)`), `interaction_helpers.dart` (tap by key/text/icon/type, enterText, scrollUntilVisible, swipe, pullToRefresh, longPress, waitForWidget, verifySnackbar/Dialog, dismissDialog, takeScreenshot on failure) and, if the app has auth, `auth_helpers.dart` (signUp, signIn, signOut, ensureAuthenticated). Read `references/templates.md` (fallback: https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/test/walkthrough/references/templates.md) for the full helper signatures before writing them.
 
 Step 2.2 — Generate Flow Tests
 
@@ -254,8 +197,6 @@ TEST WRITING RULES:
 - Every tap, swipe, and text entry must call `await tester.pumpAndSettle()` after.
 - Use `pumpAndSettle(Duration(seconds: 5))` for operations that trigger network calls.
 - Find widgets by Key first (most reliable), then by text, then by type, then by icon.
-- If the widget tree uses Keys, prefer Key-based finders.
-- If not, use `find.text()`, `find.byType()`, `find.byIcon()`.
 - Add `expect()` assertions after every significant action to verify the result.
 - Test both success AND failure paths for forms and actions.
 - For list screens: verify at least one item renders, then test item interactions.
@@ -263,7 +204,7 @@ TEST WRITING RULES:
 - For navigation: verify the destination screen actually rendered (check for unique widget/text).
 - For dialogs: verify they appear, test confirm AND cancel paths.
 - Include teardown where needed (e.g., delete test data created during the test).
-- Use descriptive test names that map back to the flow numbers from Phase 0.
+- Name tests after the Phase 0 flow numbers.
 
 Step 2.3 — Generate Exhaustive Button/Interaction Tests
 
@@ -283,11 +224,7 @@ This catches:
 - Null pointer exceptions from missing data
 - Unhandled state transitions
 
-============================================================
-PHASE 3: WIDGET TEST PASS (Fast, No Device)
-============================================================
-
-Before hitting the simulator (slow), run fast widget tests to catch obvious issues.
+## PHASE 3: WIDGET TEST PASS (Fast, No Device)
 
 Step 3.1 — Run Existing Widget Tests
 
@@ -295,11 +232,7 @@ Step 3.1 — Run Existing Widget Tests
 flutter test
 ```
 
-If tests fail:
-1. Read the failure output.
-2. Determine if the test is wrong or the code is wrong.
-3. Fix the appropriate side.
-4. Re-run until all pass.
+If tests fail, read the output, decide whether the test or the code is wrong, fix that side, and re-run until all pass.
 
 Step 3.2 — Generate Missing Widget Tests
 
@@ -311,11 +244,7 @@ For any screen that has NO widget test, generate one that:
 
 Run all widget tests again to confirm.
 
-============================================================
-PHASE 4: INTEGRATION TEST EXECUTION
-============================================================
-
-Now run the real tests on a device/simulator. This is where the app actually launches.
+## PHASE 4: INTEGRATION TEST EXECUTION
 
 Step 4.1 — Run All Integration Tests
 
@@ -354,9 +283,7 @@ Build the results table:
 | # | Flow | Test File | Status | Failure Reason | Screenshot |
 |---|------|-----------|--------|----------------|------------|
 
-============================================================
-PHASE 5: SELF-HEALING FIX LOOP (max 5 iterations)
-============================================================
+## PHASE 5: SELF-HEALING FIX LOOP (max 5 iterations)
 
 For every FAIL, ERROR, or TIMEOUT from Phase 4, diagnose and fix.
 
@@ -417,9 +344,7 @@ If after 5 iterations there are still failures:
 - Log them as UNRESOLVED in the report.
 - Recommend running `/iterate-review` on the specific failing areas.
 
-============================================================
-PHASE 6: FULL REGRESSION RUN
-============================================================
+## PHASE 6: FULL REGRESSION RUN
 
 After all fixes, run the complete test suite one final time:
 
@@ -434,9 +359,7 @@ All three must pass. If anything regressed:
 - Run all three again.
 - Max 3 regression fix cycles.
 
-============================================================
-PHASE 7: COVERAGE REPORT
-============================================================
+## PHASE 7: COVERAGE REPORT
 
 Run coverage analysis:
 ```
@@ -452,76 +375,11 @@ For critical files (screens, services, models) with < 50% coverage:
 - Note them in the report as coverage gaps.
 - Do NOT generate tests just to hit a number — only flag genuinely untested paths.
 
-============================================================
-OUTPUT
-============================================================
+## OUTPUT
 
-## App Walkthrough Report
+Write the App Walkthrough Report using the template in `references/templates.md` (fallback: https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/test/walkthrough/references/templates.md): environment, app surface counts, test results summary, flow-by-flow results, bugs found and fixed (what/where/root cause/fix/commit), unresolved issues, coverage, and a stability rating (ROCK SOLID / STABLE / FRAGILE / BROKEN).
 
-### Environment
-- Device: [simulator/emulator name and OS version]
-- Host OS: [macOS / Linux]
-- Backend: [running on port X / Firebase emulator / not applicable]
-- Flutter: [version]
-- App: [name from pubspec.yaml]
-
-### App Surface Discovered
-
-- Screens: [count]
-- Routes: [count]
-- Tappable elements: [count]
-- Forms: [count]
-- User flows identified: [count]
-
-### Test Results Summary
-
-| Category | Tests | Pass | Fail | Error | Timeout |
-|----------|-------|------|------|-------|---------|
-| Widget Tests | N | N | N | N | N |
-| Integration Tests | N | N | N | N | N |
-| **Total** | **N** | **N** | **N** | **N** | **N** |
-
-### Flow-by-Flow Results
-
-| # | Flow | Status | Iterations to Fix | Root Cause (if failed) |
-|---|------|--------|-------------------|----------------------|
-
-### Bugs Found & Fixed
-
-For each bug:
-- **What:** [description]
-- **Where:** [file:line]
-- **Root cause:** [why it happened]
-- **Fix:** [what was changed]
-- **Commit:** [hash]
-- **Fixed by:** [direct fix / `/iterate`]
-
-### Unresolved Issues
-
-Issues that could not be fixed within 5 iterations:
-- **What:** [description]
-- **Why unresolved:** [complexity, architectural issue, external dependency, etc.]
-- **Recommended skill:** `/iterate-review` or `/analyze` with specific target
-
-### Coverage
-
-- Overall: [X%]
-- Screens: [X%]
-- Services: [X%]
-- Models: [X%]
-- Untested critical paths: [list]
-
-### Stability Assessment
-
-Rate the app:
-- **ROCK SOLID** — All flows pass, no crashes, all edge cases handled.
-- **STABLE** — Core flows pass, minor edge case issues remain.
-- **FRAGILE** — Core flows have issues. Needs more work.
-- **BROKEN** — Multiple core flows fail. Significant rework needed.
-
-============================================================
-CLEANUP
-============================================================
+## CLEANUP
 
 After the walkthrough:
 - Stop the backend server (kill recorded PID).
@@ -530,11 +388,7 @@ After the walkthrough:
 - Leave generated tests in the codebase — they are now part of the test suite.
 - Commit all generated tests: "test: add exhaustive integration tests from walkthrough"
 
-============================================================
-
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
 After producing output, record execution metadata for the /evolve pipeline.
 
@@ -552,30 +406,20 @@ Entry format:
 - Suggestion: {{one-line improvement idea for /evolve, or "none"}}
 ```
 
-Only log if the memory directory exists. Skip silently if not found.
-Keep entries concise — /evolve will parse these for skill improvement signals.
+Only log if the memory directory exists; keep entries concise.
 
 STRICT RULES
-============================================================
 
 - Actually RUN the app. This skill is meaningless without execution.
 - Exercise EVERY screen and EVERY tappable element. Do not skip screens because they are "simple".
 - Do not write tests that assert nothing. Every test must verify meaningful behavior.
-- Do not delete failing tests to make the suite green. Fix the app or fix the test.
-- Do not weaken assertions (e.g., changing `expect(found, findsOneWidget)` to `expect(found, anything)`).
+- Do not delete failing tests or weaken assertions to make the suite green.
 - Do not hardcode test data that only works once (e.g., unique email constraints). Use timestamps or UUIDs.
 - Fix bugs in the app code, not just in tests. If a button does nothing, fix the button — don't remove the test.
 - Commit fixes incrementally with descriptive messages.
 - If a fix requires architectural changes, delegate to `/iterate` rather than hacking a workaround.
 - If domain consistency issues are found (mismatched models, broken service chains), run `/analyze` on that area.
-- Keep the test suite maintainable — use helpers, avoid duplication, use descriptive names.
-- Every generated test file must be valid Dart that compiles and runs.
+- Keep the suite maintainable: shared helpers, no duplication.
+- Generated tests must compile and run.
 
-NEXT STEPS:
-
-- "All flows passing? Run `/qa` for a full API + design audit to complement this functional walkthrough."
-- "Coverage gaps? Run `/iterate` to add missing functionality for untested paths."
-- "Unresolved issues? Run `/iterate-review` on the specific failing areas."
-- "Run `/analyze` to verify domain consistency across all layers."
-- "Run `/ux` to audit the visual design and accessibility of every screen."
----
+NEXT STEPS: `/qa` for an API + design audit, `/iterate` for coverage gaps, `/iterate-review` for unresolved failures, `/analyze` for domain consistency, `/ux` for visual and accessibility review.

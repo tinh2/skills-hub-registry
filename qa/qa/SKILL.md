@@ -1,7 +1,7 @@
 ---
 name: qa
 description: Automated QA agent that starts the app, walks through every screen and API endpoint, verifies functionality, evaluates modern design and usability, runs domain analysis, and fixes issues found. Use when the user asks to QA the app, test every screen or endpoint, or check that a feature works end to end before release.
-version: "4.1.1"
+version: "4.1.2"
 category: qa
 platforms:
   - CLAUDE_CODE
@@ -44,9 +44,7 @@ DETERMINE PROJECT STRUCTURE:
    - src/app.ts or src/server.ts for Fastify setup
    - lib/config/routes.dart for Flutter routes
 
-============================================================
-PHASE 1: ENVIRONMENT SETUP
-============================================================
+## PHASE 1: ENVIRONMENT SETUP
 
 Step 1.1 — Start Infrastructure
 
@@ -68,9 +66,7 @@ Step 1.3 — Prepare Flutter
 - Run: flutter test (if widget tests exist).
 - Fix any analysis errors or test failures before proceeding.
 
-============================================================
-PHASE 2: BACKEND API VERIFICATION
-============================================================
+## PHASE 2: BACKEND API VERIFICATION
 
 Step 2.1 — Discover All Endpoints
 
@@ -130,9 +126,7 @@ c. Fix the code.
 d. Re-run the failing test to confirm the fix.
 e. Commit: "fix: [endpoint] [description of fix]"
 
-============================================================
-PHASE 3: FLUTTER CODE REVIEW
-============================================================
+## PHASE 3: FLUTTER CODE REVIEW
 
 Since Claude Code cannot visually render a running Flutter app, this phase performs
 deep static analysis of the Flutter code to verify correctness and design quality.
@@ -242,9 +236,7 @@ b. Fix each issue in the source code:
 c. Re-audit the screen to confirm it now rates GOOD or EXCELLENT.
 d. Commit: "fix: [screen-name] [description of UX improvements]"
 
-============================================================
-PHASE 4: DOMAIN CONSISTENCY ANALYSIS
-============================================================
+## PHASE 4: DOMAIN CONSISTENCY ANALYSIS
 
 After testing individual screens and endpoints, run the `/analyze` skill as Phase 4.
 This catches cross-cutting issues that only appear when looking across the full system.
@@ -266,9 +258,7 @@ c. Run build/tests to verify no regressions.
 d. Commit: "fix: [domain issue description]"
 If fixes introduce new issues, iterate (max 3 rounds) until clean.
 
-============================================================
-PHASE 5: INTEGRATION VERIFICATION
-============================================================
+## PHASE 5: INTEGRATION VERIFICATION
 
 Step 5.1 — API Client Alignment
 
@@ -297,9 +287,7 @@ Step 5.3 — Cross-Cutting Concerns
 
 Fix any issues and commit.
 
-============================================================
-PHASE 6: QA REPORT
-============================================================
+## PHASE 6: QA REPORT
 
 OUTPUT:
 
@@ -344,9 +332,7 @@ OUTPUT:
 - State handling: X/Y screens have loading + error + empty states
 - Overall UX rating: [EXCELLENT / GOOD / NEEDS WORK]
 
-============================================================
-CLEANUP
-============================================================
+## CLEANUP
 
 After the QA run:
 - Stop the backend server (kill the recorded PID).
@@ -354,9 +340,7 @@ After the QA run:
 - Leave the database intact for manual testing.
 
 
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
 After producing output, record execution metadata for the /evolve pipeline.
 
@@ -377,9 +361,7 @@ Entry format:
 Only log if the memory directory exists. Skip silently if not found.
 Keep entries concise — /evolve will parse these for skill improvement signals.
 
-============================================================
-DO NOT
-============================================================
+## DO NOT
 
 - Do NOT skip any endpoint or screen — test everything without exception.
 - Do NOT add new features or business logic — only fix what is broken or below standards.
@@ -388,9 +370,7 @@ DO NOT
 - Do NOT use placeholder test data like "test123" or "foo bar" — use realistic data.
 
 
-============================================================
-SELF-HEALING VALIDATION (max 3 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 3 iterations)
 
 After completing fixes, re-validate your work:
 
@@ -409,9 +389,7 @@ IF STILL FAILING after 3 iterations:
 - Document remaining issues with full context
 - Classify as requiring manual intervention or architectural changes
 
-============================================================
-NEXT STEPS
-============================================================
+## NEXT STEPS
 
 After the QA run:
 - "All screens passing? The app is ready for manual device testing."

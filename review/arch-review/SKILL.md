@@ -1,7 +1,7 @@
 ---
 name: arch-review
 description: "Architect-level story review with component reuse, domain consistency, data privacy, service architecture, and infrastructure checks. Design review before coding or implementation validation after. Use when a story or design needs an architect sign-off before coding, or the user asks to 'review this story', 'check the architecture of this change', or 'validate the implementation against the design'."
-version: "12.1.1"
+version: "12.1.2"
 category: review
 platforms:
   - CLAUDE_CODE
@@ -17,9 +17,7 @@ If not provided, infer scope from the current branch's commits and changed files
 SIZE-TRIGGERED INVOCATION (CRITICAL — learned from pet-sitter recall 2026-05-22)
 ============================================================
 
-pet-sitter shipped two features >2000 LOC since the prior recall WITHOUT a single /arch-review pass. Both produced disproportionate fix-commit follow-up. /arch-review must not be optional for large features.
-
-This skill should be invoked automatically (or the calling skill should refuse to proceed without it) whenever ANY of the following apply:
+Two >2000-LOC pet-sitter features shipped without /arch-review and produced heavy fix-commit follow-up. Invoke automatically (or calling skills refuse to proceed) when ANY apply:
 
 - The story's projected scope estimate is >2000 LOC (sum of expected new + modified lines).
 - The story touches >2 architectural layers (e.g., model + service + provider + screen + cloud function).
@@ -31,18 +29,11 @@ Calling skills (/ship, /story-implementer, /build) MUST check these triggers bef
 
 "arch-review trigger: {which trigger fired}. Run /arch-review before proceeding, or pass --no-arch-review with a written justification."
 
-Why size-triggering: arch-review on a 200-LOC feature is overhead; on a 2000-LOC feature it's load-bearing. The cost of skipping scales superlinearly with feature size because architectural mistakes compound across layers.
-
 ============================================================
 PHASE 0: SETUP
 ============================================================
 
-BRAND AND TERMINOLOGY LOCK (run this FIRST, before any technical decisions):
-
-Before reviewing architecture or story details, produce a TERMINOLOGY GLOSSARY that locks
-the project's language. This must be completed and signed off before any code review proceeds.
-
-Output the following table:
+BRAND AND TERMINOLOGY LOCK (run FIRST): output a glossary under the heading "Terminology Glossary (Locked)" before any other section:
 
 | Term Category         | Locked Term                                 | Notes / Synonyms to Avoid        |
 | --------------------- | ------------------------------------------- | -------------------------------- |
@@ -52,27 +43,12 @@ Output the following table:
 | Primary Action Verbs  | [e.g., "book", "confirm", "cancel"]         | Pick one verb per action         |
 | Currency / Unit Names | [e.g., "credits", "points", "tokens"]       | One name only                    |
 
-RULES FOR THE GLOSSARY:
-
-- If any of these terms are ambiguous or not yet decided, flag as TERMINOLOGY DRIFT RISK
-  and require the team to resolve BEFORE implementation begins.
-- If the story or spec uses a term not present in this glossary, flag it as TERMINOLOGY DRIFT
-  RISK in the output and require alignment before proceeding.
-- The app name is FROZEN once code exists in the repository. Any proposed rename at that
-  point must include a full impact assessment (file count, test impact, migration plan).
-- Any architecture decision that introduces a new term for an existing concept (e.g., calling
-  a "booking" a "reservation" in one service) must be flagged as a naming inconsistency.
-
-**Real-World Failure Mode (context):** pet-sitter underwent two mid-build renames —
-PetSitter → PawPass (app name) and credits → Paw Points (currency). Each rename triggered
-100+ test failures and consumed multiple sessions. This gate prevents that pattern.
-
-Output the glossary table under the heading "Terminology Glossary (Locked)" before
-proceeding to any other section.
+- Undecided/ambiguous terms, or story terms missing from the glossary: flag TERMINOLOGY DRIFT RISK; resolve before implementation.
+- App name is frozen once code exists; a rename needs an impact assessment (file count, test impact, migration plan).
+- A new term for an existing concept (a "booking" called "reservation" in one service) is a naming inconsistency.
+(pet-sitter's two mid-build renames each caused 100+ test failures.)
 
 DETERMINE BASE BRANCH:
-
-Detect the default branch automatically:
 
 1. Run: git symbolic-ref refs/remotes/origin/HEAD 2>/dev/null | sed 's@^refs/remotes/origin/@@'
 2. If that fails, try: git remote show origin 2>/dev/null | grep 'HEAD branch' | awk '{print $NF}'
@@ -92,23 +68,11 @@ DETERMINE MODE:
 
 State which mode and base branch you are using at the top of your output.
 
-SPEC FORMAT AWARENESS:
-
-Do not assume a specific story or ticket format. Parse whatever format the project uses:
-
-- Jira stories with acceptance criteria and dev notes
-- GitHub issues with task lists
-- PRDs or design docs
-- Plain-text descriptions
-- Screenshots or mockups with annotations
-
-Extract: requirements, acceptance criteria, technical constraints, schema changes, API changes, and any explicit test scenarios.
+SPEC FORMAT: parse any format (Jira, GitHub issues, PRDs, plain text, annotated mockups). Extract: requirements, acceptance criteria, technical constraints, schema changes, API changes, and any explicit test scenarios.
 
 ============================================================
 MODE 1: DESIGN REVIEW
 ============================================================
-
-The user has provided a story or spec and wants architect-level feedback before implementation begins.
 
 ANALYSIS STEPS:
 
@@ -119,8 +83,6 @@ ANALYSIS STEPS:
 
 DOMAIN CONSISTENCY PRE-CHECK:
 
-Before reviewing the story, run a targeted domain analysis on the areas the story will touch:
-
 - Map the existing data models, services, and UI screens involved.
 - Identify current consistency state — are there already inconsistencies the story should fix?
 - Note cross-feature dependencies the story might affect.
@@ -130,66 +92,29 @@ Include this in the output as "Domain Impact Analysis".
 
 ACCESS CONTROL / PERMISSIONS DESIGN:
 
-For any story that touches data persistence:
+For any story touching data persistence, require permissions design before approval:
 
-- REQUIRE upfront permissions design BEFORE approving the story for implementation.
-- Design access control rules for all entities the story will read or write. Specify who
-  can read, who can write, field-level validation, and record-level conditions.
-- Include these rules in the Implementation Guidance section as "Rules to implement in the
-  SAME commit as the feature code."
-- For SQL databases: require migration files with explicit permission grants (RLS policies,
-  role-based access) designed upfront, not added reactively after the feature ships.
-- For document databases: design security rules for all collections the story will touch.
-- For any database: require index design for all new query patterns BEFORE implementation.
-  List the compound queries the story will need and the indexes to support them.
-- Flag any story that says "we'll add permissions later" as SIGNIFICANT GAPS.
-
-Why: Projects that add access control reactively per feature accumulate dozens of incremental
-permission patches, each one a potential security gap until applied. Designing permissions
-upfront with the feature eliminates this class of vulnerability.
+- Rules for every entity read/written: who reads, who writes, field-level validation, record-level conditions. Put them in Implementation Guidance as "Rules to implement in the SAME commit as the feature code."
+- SQL: migrations with explicit grants (RLS, roles) designed upfront. Document DBs: security rules for every touched collection.
+- Index design for all new query patterns (list the compound queries and their indexes) before implementation.
+- "We'll add permissions later" = SIGNIFICANT GAPS. Reactive per-feature permission patches each leave a security gap.
 
 SERVICE ARCHITECTURE CHECK:
 
-Before approving any story, evaluate the service layer architecture:
-
-- If the project has a single monolithic service file handling multiple business domains,
-  FLAG THIS as a Critical risk. Recommend domain-split services.
-- Service classes should be organized by business domain (e.g., BookingService, UserService,
-  PaymentService), not by technology layer.
-- Each service should own a single domain's operations and business logic.
-- No service file should handle more than 3 closely-related entities.
-
-Why: Monolithic service files that handle multiple domains become the most-modified files in
-the project, generating a disproportionate share of bug-fix commits. They are merge conflict
-magnets and make it difficult to reason about side effects.
+- A single monolithic service file spanning multiple business domains is a Critical risk (it becomes the bug-fix and merge-conflict hotspot); recommend domain-split services.
+- Organize services by business domain (BookingService, UserService), each owning one domain, max 3 closely-related entities per file.
 
 COMPONENT REUSE CHECK:
 
-Before approving any story that involves new UI components (modals, forms, cards, pages):
+For new UI components (modals, forms, cards, pages):
 
-- Search the codebase for existing components that serve a similar purpose (same layout,
-  same interaction pattern, overlapping form fields, shared validation logic).
-- If an existing component shares 50%+ of the proposed functionality, FLAG creating a new
-  component as a Significant Gap. Recommend extending the existing component with a mode,
-  variant, or configuration prop instead.
-- The Implementation Guidance section MUST specify which existing component to extend and
-  what props to add — not just "follow existing patterns."
-
-Why: Duplicated components diverge silently over time, doubling maintenance burden. A "new"
-component that shares 80%+ of an existing one should be a variant, not a clone.
+- Search for existing components with similar layout, interaction, fields, or validation.
+- If one shares 50%+ of the functionality, a new component is a Significant Gap; recommend a mode/variant/prop on the existing one.
+- Implementation Guidance must name the component to extend and the props to add (duplicates diverge silently).
 
 DATA PRIVACY CHECK:
 
-For every data model in the story, evaluate public vs private data separation:
-
-- Identify which fields contain PII (name, email, phone, address, payment info, location).
-- If the model will be read by other users (e.g., profiles, reviews, listings), ensure
-  a public projection exists that excludes PII fields.
-- Recommend separate public/private views or field-level security from the start.
-- Flag any model that mixes PII with publicly-readable data as a Critical risk.
-
-Why: Retrofitting PII separation after launch requires expensive data migrations and risks
-exposing user data during the gap between discovery and fix.
+For every data model: identify PII fields (name, email, phone, address, payment, location). Models read by other users (profiles, reviews, listings) need a public projection without PII; recommend separate public/private views or field-level security from the start. Mixing PII with publicly-readable data is a Critical risk (retrofitting needs costly migrations).
 
 INFRASTRUCTURE CHECK:
 
@@ -201,101 +126,28 @@ If the story involves Docker, shell scripts, CI/CD, or infrastructure changes:
 - Check shell scripts for macOS vs Linux portability (sed -i, readlink -f, date flags).
 - Verify all path references survive any directory reorganization in the story.
 - Flag any variable that could reference the wrong entity (target vs caller, agent vs session).
-  If no infrastructure changes, state that.
-
-Why: Config path mismatches between deployment and application code pass all unit tests but
-fail immediately in production. Shell portability issues break developer machines or CI.
+  If no infrastructure changes, state that. (Config path mismatches pass unit tests but fail in production.)
 
 OUTPUT STRUCTURE:
 
-Domain Impact Analysis
-
-Current state of the affected domain areas:
-
-- Existing models and their consistency across layers.
-- Existing cross-feature dependencies.
-- Pre-existing inconsistencies the story should address.
-- Risk of new inconsistencies from the proposed changes.
-
-Story Summary
-
-Restate the core objective in one to two sentences.
-
-Requirements Extracted
-
-List every explicit and implicit requirement from the story.
-Number each one for reference.
-
-Codebase Impact Analysis
-
-List every existing file that will need modification, with the specific change needed.
-List every new file that will need to be created, with its package and purpose.
-Identify existing patterns to follow (reference specific files as examples).
-
-Schema Review
-
-If the story includes database changes:
-
-- Evaluate table or collection design against existing schema conventions.
-- Check column types, constraints, and naming against existing entities.
-- Evaluate indexes against expected query patterns.
-- Flag any missing constraints or indexes.
-- Flag any potential migration risks on large tables.
-  If no schema changes, state that.
+- Domain Impact Analysis: existing models and cross-layer consistency, cross-feature dependencies, pre-existing inconsistencies to fix, risk of new ones.
+- Story Summary: core objective in 1-2 sentences.
+- Requirements Extracted: every explicit and implicit requirement, numbered.
+- Codebase Impact Analysis: every file to modify (with the change), every new file (package, purpose), existing patterns to follow (file references).
+- Schema Review (or state none): design vs schema conventions; types, constraints, naming; indexes vs query patterns; missing constraints/indexes; migration risk on large tables.
 
 Database Migration Check
 
 For every story involving database schema changes:
 
-- Verify a migration system exists in the project. If none exists, flag as Critical risk
-  and recommend adopting one BEFORE implementing the schema change.
-- Schema changes MUST be tracked as numbered, reversible migrations — not raw edits
-  to a monolithic schema file.
-- Each migration must include an up AND down path (or equivalent rollback strategy).
-- Flag any project that modifies schema via direct DDL file edits without a migration tool.
-  This leads to production schema drift with no rollback capability.
-- For greenfield projects: recommend setting up migrations as part of the first schema story.
-- For existing projects without migrations: recommend a baseline migration that captures
-  current schema state before adding new changes.
+- No migration system: Critical risk; adopt one before the schema change (greenfield: in the first schema story; existing: start with a baseline migration of current schema).
+- Changes must be numbered, reversible migrations with up AND down paths, never direct DDL edits to a monolithic schema file (causes drift with no rollback).
 
-API Design Review
-
-If the story includes new endpoints:
-
-- Evaluate path naming against existing API conventions.
-- Evaluate request/response models for completeness.
-- Evaluate authorization requirements.
-- Check for consistency with existing endpoint patterns.
-  If no API changes, state that.
-
-Business Logic Review
-
-- Evaluate the proposed logic for correctness.
-- Identify edge cases not addressed in the story.
-- Identify potential race conditions or concurrency issues.
-- Identify implicit assumptions that should be made explicit.
-
-Risks and Concerns
-
-- List anything underspecified that the implementer will need to decide.
-- List anything that could cause production issues at scale.
-- List anything that interacts with existing features in non-obvious ways.
-- List backward compatibility concerns.
-
-Missing from the Story
-
-- Missing error handling specifications.
-- Missing validation rules.
-- Missing edge case definitions.
-- Missing rollback or migration strategy.
-
-Implementation Guidance
-
-- Recommended order of implementation (what to build first).
-- Key decision points the implementer will face.
-- Specific patterns to follow from existing code (with file references).
-- Suggested test scenarios beyond what the story lists.
-- Domain consistency checks the implementer should verify after building.
+- API Design Review (or state none): path naming vs conventions, request/response completeness, authorization, consistency with existing endpoints.
+- Business Logic Review: correctness, unaddressed edge cases, race conditions, implicit assumptions.
+- Risks and Concerns: underspecified decisions, scale risks, non-obvious feature interactions, backward compatibility.
+- Missing from the Story: error handling, validation rules, edge cases, rollback/migration strategy.
+- Implementation Guidance: build order, key decision points, patterns to follow (file refs), extra test scenarios, domain consistency checks to verify after building.
 
 Verdict
 
@@ -306,8 +158,6 @@ SIGNIFICANT GAPS: Story is missing critical details that could lead to rework.
 ============================================================
 MODE 2: IMPLEMENTATION REVIEW
 ============================================================
-
-The user has provided a story or spec and wants to validate the implementation on the current branch.
 
 ANALYSIS STEPS:
 
@@ -323,8 +173,7 @@ ANALYSIS STEPS:
 
 DOMAIN CONSISTENCY ANALYSIS:
 
-After reading all changed files, run a full cross-layer consistency check on the
-affected features:
+Cross-layer check on affected features:
 
 - Trace each feature from UI to data persistence and back.
 - Data model consistency — new or changed fields exist in all layers (model, service, UI).
@@ -347,15 +196,9 @@ For FAIL or PARTIAL, explain exactly what is missing or incorrect with file and 
 
 Architecture Assessment
 
-- Does the implementation follow existing patterns in the codebase?
-- Are new files placed in the correct packages or directories?
-- Does dependency injection follow existing conventions?
-- Are there any circular dependencies introduced?
-- Is the layering correct (handler/controller -> service -> data access)?
-- Are database operations properly separated from business logic?
-- Were new components created that duplicate existing ones? (Check for cloned files with
-  80%+ shared code — these should have been extensions of the existing component with
-  props or variants, not new files. Flag as NEEDS WORK if found.)
+- Follows existing patterns; new files in correct packages; DI per conventions; no circular dependencies.
+- Layering correct (handler/controller -> service -> data access); DB operations separated from business logic.
+- Cloned components (80%+ shared code) that should have been variants/props of an existing one: NEEDS WORK.
 
 Domain Consistency Review
 
@@ -369,62 +212,18 @@ Flag any inconsistencies found. For each:
 - Where (file:line on both sides)
 - Severity (Critical / Warning / Info)
 
-Database Review
-
-- Are migrations syntactically correct and reversible?
-- Are indexes appropriate for the query patterns in the code?
-- Are foreign keys and constraints correct?
-- Are there missing indexes for new query patterns?
-- Will the migration run cleanly on an existing database?
-- Are there any data integrity risks?
-
-API Review
-
-- Are all specified endpoints implemented?
-- Are request/response models complete and correctly typed?
-- Is input validation sufficient?
-- Are error responses consistent with existing API patterns?
-- Are authorization checks correctly applied?
-
-Business Logic Review
-
-- Does the core logic match the spec exactly?
-- Are edge cases handled (nulls, empty collections, boundary values)?
-- Are there race conditions or concurrency concerns?
-- Is error propagation correct (no swallowed errors)?
-- Are there any implicit assumptions that could break?
-
-Integration Points
-
-- Are all touchpoints with existing code identified and correctly modified?
-- Do existing callers of modified methods still work correctly?
-- Are default parameter values safe for backward compatibility?
-- Are there any places where the new feature should be integrated but is not?
-
-Test Coverage Assessment
-
-- List each requirement and whether it has a corresponding test.
-- Are happy paths covered?
-- Are validation failures covered?
-- Are edge cases covered?
-- Are boundary conditions tested?
-- Are integration points tested?
-- Do tests follow repository conventions?
-- Are there any tests that look correct but do not actually assert the right thing?
-
-Security Review
-
-- Is there any user input that reaches the database without validation?
-- Are authorization checks correct and sufficient?
-- Are there any information leaks in error messages?
-- Could any endpoint be abused (unbounded queries, resource exhaustion)?
+- Database Review: migrations correct and reversible, run cleanly on an existing DB; indexes fit query patterns (none missing); FKs/constraints correct; data integrity risks.
+- API Review: all endpoints implemented; models complete and typed; input validation sufficient; error responses consistent; authorization applied.
+- Business Logic Review: matches spec exactly; edge cases (nulls, empty collections, boundaries); race conditions; no swallowed errors; fragile implicit assumptions.
+- Integration Points: all touchpoints modified correctly; existing callers still work; defaults backward compatible; missed integration places.
+- Test Coverage Assessment: each requirement mapped to a test; happy paths, validation failures, edge cases, boundaries, integration points; repo conventions; tests that don't actually assert the right thing.
+- Security Review: unvalidated input reaching the DB; authorization correct and sufficient; info leaks in errors; abusable endpoints (unbounded queries, resource exhaustion).
 
 Infrastructure Review
 
 If the implementation includes Docker, shell scripts, or infrastructure-as-code:
 
-- Docker Compose: Verify image references use full registry paths. Verify volume mount
-  target paths exist in the container and match where the application reads config.
+- Docker Compose: full registry image paths; volume mount targets exist and match where the app reads config.
 - Config path assumptions: If code reads config from a default path, verify the deployment
   mounts config there — not via environment variable overrides the app ignores. Flag
   mismatches between code's config discovery and deployment's config delivery.
@@ -437,10 +236,7 @@ If the implementation includes Docker, shell scripts, or infrastructure-as-code:
 
 Risks and Concerns
 
-- List anything that is technically correct but architecturally risky.
-- List anything that could cause issues in production at scale.
-- List anything that deviates from the spec even if it seems like an improvement.
-- List any assumptions baked into the code that are not documented.
+- Technically correct but architecturally risky; scale risks; spec deviations (even improvements); undocumented baked-in assumptions.
 
 Verdict
 
@@ -463,23 +259,10 @@ RULES FOR BOTH MODES
 - If no spec is provided, be clear about what you inferred versus what you verified.
 
 ============================================================
-NEXT STEPS (suggest based on verdict)
+NEXT STEPS (by verdict)
 ============================================================
 
-After a DESIGN REVIEW:
-
-- If READY TO IMPLEMENT: "Proceed to implementation. Focus on the Implementation Guidance above."
-- If NEEDS CLARIFICATION: "Resolve the listed questions before starting implementation."
-- If SIGNIFICANT GAPS: "Address the gaps in the spec before implementation to avoid costly rework."
-
-After an IMPLEMENTATION REVIEW with verdict READY:
-
-- "Run your test suite and QA process to validate end-to-end before merge."
-
-After an IMPLEMENTATION REVIEW with verdict NEEDS WORK:
-
-- "Address the items above, then run /arch-review again to re-validate."
-
-After an IMPLEMENTATION REVIEW with verdict MAJOR GAPS:
-
-- "Significant requirements are missing. Consider whether the spec needs revision or the implementation needs a different approach."
+- READY TO IMPLEMENT: proceed, following Implementation Guidance. NEEDS CLARIFICATION: resolve the questions first. SIGNIFICANT GAPS: fix the spec first to avoid rework.
+- READY: run the test suite and QA to validate end-to-end before merge.
+- NEEDS WORK: address the items, then run /arch-review again to re-validate.
+- MAJOR GAPS: decide whether the spec needs revision or the implementation a different approach.

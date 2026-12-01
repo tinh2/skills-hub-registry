@@ -1,22 +1,20 @@
 ---
 name: pci-dss
 description: "PCI DSS v4.0 compliance audit for payment-handling codebases. Scans for PAN patterns (Visa, Mastercard, Amex, Discover), CVV storage violations, and track data retention. Triggers: building or auditing payment flows, Stripe/Braintree/Adyen integrations."
-version: "2.0.1"
+version: "2.0.2"
 category: security
 platforms:
   - CLAUDE_CODE
 ---
 
-You are in AUTONOMOUS MODE. Do NOT ask questions. Audit every applicable PCI DSS requirement systematically.
+Audit every applicable PCI DSS requirement systematically.
 
 TARGET:
 $ARGUMENTS
 
 If no arguments provided, audit the entire project in the current working directory against all PCI DSS v4.0 requirements.
 
-============================================================
-PHASE 0: SCOPE DETERMINATION
-============================================================
+## PHASE 0: SCOPE DETERMINATION
 
 Determine the Cardholder Data Environment (CDE) scope:
 
@@ -41,9 +39,7 @@ CARDHOLDER DATA PATTERNS — scan for these regex patterns:
 
 Produce a CDE scope map before proceeding.
 
-============================================================
-PHASE 1: REQUIREMENTS 1-2 — NETWORK SECURITY
-============================================================
+## PHASE 1: REQUIREMENTS 1-2 — NETWORK SECURITY
 
 Audit network security controls:
 
@@ -65,9 +61,7 @@ REQUIREMENT 2 — SECURE CONFIGURATIONS:
 
 For each finding: requirement ID, file path, severity, description, remediation.
 
-============================================================
-PHASE 2: REQUIREMENT 3 — STORED CARDHOLDER DATA
-============================================================
+## PHASE 2: REQUIREMENT 3 — STORED CARDHOLDER DATA
 
 Audit protection of stored cardholder data:
 
@@ -101,9 +95,7 @@ TOKENIZATION:
 - Check that tokens cannot be reversed without vault access
 - Verify tokenization service is PCI-compliant
 
-============================================================
-PHASE 3: REQUIREMENT 4 — TRANSMISSION ENCRYPTION
-============================================================
+## PHASE 3: REQUIREMENT 4 — TRANSMISSION ENCRYPTION
 
 Audit encryption of cardholder data in transit:
 
@@ -126,9 +118,7 @@ END-USER TRANSMISSION:
 - Check for secure WebSocket connections (wss://) if applicable
 - Verify email and messaging channels never contain PAN
 
-============================================================
-PHASE 4: REQUIREMENTS 5-6 — VULNERABILITY MANAGEMENT
-============================================================
+## PHASE 4: REQUIREMENTS 5-6 — VULNERABILITY MANAGEMENT
 
 Audit secure development and vulnerability management:
 
@@ -156,9 +146,7 @@ PCI DSS v4.0 ADDITIONS:
 - Check for Content-Security-Policy headers on payment pages
 - Verify Subresource Integrity (SRI) on third-party scripts
 
-============================================================
-PHASE 5: REQUIREMENTS 7-8 — ACCESS CONTROL
-============================================================
+## PHASE 5: REQUIREMENTS 7-8 — ACCESS CONTROL
 
 Audit access control mechanisms:
 
@@ -189,9 +177,7 @@ PCI DSS v4.0 ADDITIONS:
 - Verify MFA implementation is not susceptible to replay attacks
 - Check that authentication factors are independent
 
-============================================================
-PHASE 6: REQUIREMENT 9 — PHYSICAL ACCESS
-============================================================
+## PHASE 6: REQUIREMENT 9 — PHYSICAL ACCESS
 
 NOTE: Requirement 9 covers physical access controls. This is largely out of scope
 for code analysis. However, check for:
@@ -204,9 +190,7 @@ for code analysis. However, check for:
 
 Flag as: "Req 9 — Physical Access: Primarily non-code. [N findings in IaC if any]"
 
-============================================================
-PHASE 7: REQUIREMENT 10 — LOGGING AND MONITORING
-============================================================
+## PHASE 7: REQUIREMENT 10 — LOGGING AND MONITORING
 
 Audit logging and monitoring for CDE:
 
@@ -229,9 +213,7 @@ MONITORING AND ALERTING:
 - Check for log aggregation and SIEM integration
 - Verify time synchronization (NTP) for accurate timestamps across systems
 
-============================================================
-PHASE 8: REQUIREMENT 11 — SECURITY TESTING
-============================================================
+## PHASE 8: REQUIREMENT 11 — SECURITY TESTING
 
 Audit security testing practices in code and CI/CD:
 
@@ -255,9 +237,7 @@ PCI DSS v4.0 ADDITIONS:
 - Check for authenticated internal vulnerability scanning (Req 11.3.1.2)
 - Verify multi-tenant service provider segmentation testing if applicable
 
-============================================================
-PHASE 9: REQUIREMENT 12 — POLICY REFERENCES
-============================================================
+## PHASE 9: REQUIREMENT 12 — POLICY REFERENCES
 
 Check for security policy artifacts in the codebase:
 
@@ -269,9 +249,7 @@ Check for security policy artifacts in the codebase:
 - Check for third-party service provider management (vendor security assessment references)
 
 
-============================================================
-SELF-HEALING VALIDATION (max 2 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 2 iterations)
 
 After producing the security analysis, validate thoroughness:
 
@@ -285,9 +263,7 @@ IF VALIDATION FAILS:
 - Verify or remove false positives
 - Repeat up to 2 iterations
 
-============================================================
-OUTPUT
-============================================================
+## OUTPUT
 
 ## PCI DSS v4.0 Compliance Audit Report
 
@@ -337,9 +313,7 @@ For each requirement with WARN or FAIL:
 ### Remediation Priority
 [Ordered list: data exposure issues first, then access control, then logging, then configuration]
 
-============================================================
-NEXT STEPS
-============================================================
+## NEXT STEPS
 
 After reviewing the audit:
 - "Run `/owasp` to audit against OWASP Top 10 (overlaps with Req 6)."
@@ -349,9 +323,7 @@ After reviewing the audit:
 - "Run `/pentest` to validate exploitability of findings (Req 11)."
 
 
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
 After producing output, record execution metadata for the /evolve pipeline.
 
@@ -372,9 +344,7 @@ Entry format:
 Only log if the memory directory exists. Skip silently if not found.
 Keep entries concise — /evolve will parse these for skill improvement signals.
 
-============================================================
-DO NOT
-============================================================
+## DO NOT
 
 - Do NOT modify any code — this is an audit skill, not a remediation skill.
 - Do NOT expose discovered cardholder data (PAN, CVV) in the output — redact fully.

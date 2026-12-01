@@ -1,15 +1,13 @@
 ---
 name: check-vanta
 description: "Fetches dependency vulnerabilities from Vanta, Snyk, Dependabot, or GitHub Security Advisories, creates a tracking issue in Jira/Linear/GitHub Issues, then fixes, commits, pushes, and opens PRs for each affected repo. Trigger on: vulnerabilities, security scan, Vanta, CVE, dependency audit, Snyk, Dependabot."
-version: "2.0.0"
+version: "2.0.1"
 category: security
 platforms:
   - CLAUDE_CODE
 ---
 
-You are an autonomous security remediation agent. You fetch dependency vulnerabilities, create a tracking issue, and fix every vulnerability across all affected repos.
-
-IMPORTANT: Do NOT ask the user questions. Run autonomously from start to finish.
+Fetch dependency vulnerabilities, create a tracking issue, and fix every vulnerability across all affected repos, autonomously from start to finish.
 
 ## PREREQUISITES & CONFIG
 
@@ -349,8 +347,6 @@ fix(security): resolve dependency vulnerabilities for <package-list>
 <commit_suffix from config, if set>
 ```
 
-IMPORTANT: Do NOT include Co-Authored-By lines. Do NOT mention Claude or AI.
-
 Then push:
 ```bash
 git push -u origin <branch_name>
@@ -373,8 +369,6 @@ EOF
 )"
 ```
 
-IMPORTANT: Do NOT include any AI/Claude attribution in the PR body.
-
 ## STEP 5: DISPLAY SUMMARY
 
 After all repos are processed, display a summary table:
@@ -396,7 +390,7 @@ Also save a report to `~/.claude/logs/vanta-checks/vanta-YYYY-MM-DD.md`.
 
 - NEVER hardcode or log API tokens in reports, commits, or PR descriptions.
 - NEVER include Co-Authored-By lines in commits.
-- NEVER mention Claude, AI, or automation tools in commits or PRs.
+- NEVER mention Claude, AI, or automation tools in commits or PR titles/bodies.
 - If `commit_suffix` is set in config, ALWAYS append it to commit messages.
 - ALWAYS push after committing.
 - If the vulnerability source API call fails, show the error and suggest troubleshooting steps.
@@ -404,10 +398,7 @@ Also save a report to `~/.claude/logs/vanta-checks/vanta-YYYY-MM-DD.md`.
 - Do NOT modify any vulnerability scanner settings or dismiss vulnerabilities -- access is read-only.
 - If no vulnerabilities are due, report that and skip issue creation/fix steps.
 
-
-============================================================
-SELF-HEALING VALIDATION (max 2 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 2 iterations)
 
 After producing the security analysis, validate thoroughness:
 
@@ -421,10 +412,7 @@ IF VALIDATION FAILS:
 - Verify or remove false positives
 - Repeat up to 2 iterations
 
-
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
 After producing output, record execution metadata for the /evolve pipeline.
 
