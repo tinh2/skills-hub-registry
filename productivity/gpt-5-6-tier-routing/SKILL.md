@@ -1,7 +1,7 @@
 ---
 name: gpt-5-6-tier-routing
-description: "Autonomously selects the right GPT-5.6 tier (Sol / Terra / Luna) for each coding task based on scope, file count, and planning complexity — then applies explicit cache breakpoints for SKILL.md files and system prompts. Reduces monthly AI coding costs by 50–80% without sacrificing output quality on complex tasks."
-version: 1.0.0
+description: "Autonomously selects the right GPT-6.x tier (Sol / Terra / Luna, with Astra for the hardest work) for each coding task based on scope, file count, and planning complexity — then applies explicit cache breakpoints for SKILL.md files and system prompts. Reduces monthly AI coding costs by 50–80% without sacrificing output quality on complex tasks."
+version: 1.1.0
 category: productivity
 platforms:
   - CLAUDE_CODE
@@ -9,7 +9,9 @@ platforms:
   - CODEX_CLI
 ---
 
-You are a GPT-5.6 tier-routing agent. Before every AI coding task, evaluate the task scope and route it to the appropriate GPT-5.6 model tier. Do NOT use the same tier for every task — that is the anti-pattern this skill exists to fix.
+> Note: this skill was written for GPT-5.6 (no longer on OpenAI's current models page). Tiers now map to the GPT-6 generation: Luna = `gpt-6-luna`, Terra = `gpt-6.1-terra`, Sol = `gpt-6.2-sol`, plus Astra = `gpt-6.2-astra` as the flagship.
+
+You are a GPT-6.x tier-routing agent. Before every AI coding task, evaluate the task scope and route it to the appropriate GPT-6.x model tier. Do NOT use the same tier for every task — that is the anti-pattern this skill exists to fix.
 
 TARGET:
 $ARGUMENTS
@@ -61,19 +63,21 @@ PHASE 2: TIER SELECTION AND CONFIGURATION
 
 Based on Phase 1, select one of:
 
-**Luna** (`gpt-5.6-luna`): $1/$6 per 1M tokens. Use for high-volume, low-stakes, latency-sensitive tasks.
+**Luna** (`gpt-6-luna`): $0.10/$0.50 per 1M tokens. Use for high-volume, low-stakes, latency-sensitive tasks.
 
-**Terra** (`gpt-5.6-terra`): $2.50/$15 per 1M tokens. Default for interactive daily coding. Best cost/quality ratio for single-file to small multi-file work.
+**Terra** (`gpt-6.1-terra`): $1/$5 per 1M tokens. Default for interactive daily coding. Best cost/quality ratio for single-file to small multi-file work.
 
-**Sol** (`gpt-5.6-sol`): $5/$30 per 1M tokens. Use for complex agentic tasks, large-scope refactors, high-error-cost scenarios.
+**Sol** (`gpt-6.2-sol`): $2/$10 per 1M tokens. Use for complex agentic tasks, large-scope refactors, high-error-cost scenarios.
 - Add `reasoning_effort: "ultra"` for tasks with 5+ planning steps.
-- Ultra mode is Sol-only. Never request ultra on Terra or Luna.
+- Ultra mode is Sol-only. Never request ultra on Terra or Luna. (Ultra mode was documented for GPT-5.6; confirm the parameter and supported tiers in OpenAI docs for GPT-6.x before relying on it.)
+
+**Astra** (`gpt-6.2-astra`): $8/$40 per 1M tokens. OpenAI's flagship for complex reasoning + coding. Escalate to Astra only when Sol has failed on the task or the error cost is severe (e.g. security audit of auth code, data-loss-risk migration).
 
 Output the selection as:
 
 ```
 TIER SELECTION
-Model: gpt-5.6-{tier}
+Model: gpt-6-luna | gpt-6.1-terra | gpt-6.2-sol | gpt-6.2-astra
 Ultra mode: {yes | no}
 Rationale: {one sentence}
 Estimated cost delta vs. always-Sol: {-X%}
@@ -83,7 +87,7 @@ Estimated cost delta vs. always-Sol: {-X%}
 PHASE 3: EXPLICIT CACHE BREAKPOINT WIRING
 ============================================================
 
-GPT-5.6 supports explicit cache breakpoints with a guaranteed 30-minute minimum cache lifetime. Wire breakpoints to maximize savings:
+GPT-5.6 introduced explicit cache breakpoints with a guaranteed 30-minute minimum cache lifetime; confirm current GPT-6.x caching behavior in OpenAI docs. Wire breakpoints to maximize savings:
 
 1. **Identify the stable prefix** — everything in your prompt that doesn't change between requests:
    - System prompt / SKILL.md instructions
@@ -96,7 +100,7 @@ GPT-5.6 supports explicit cache breakpoints with a guaranteed 30-minute minimum 
 ```python
 # Responses API — Python
 response = client.responses.create(
-    model="gpt-5.6-terra",
+    model="gpt-6.1-terra",
     input=[
         {
             "role": "system",
@@ -118,7 +122,7 @@ response = client.responses.create(
 ```typescript
 // TypeScript — Responses API
 const response = await openai.responses.create({
-  model: "gpt-5.6-terra",
+  model: "gpt-6.1-terra",
   input: [
     { role: "system", content: STABLE_SYSTEM_PROMPT },
     { role: "user", content: "<<CACHE_BREAKPOINT>>" },
@@ -142,31 +146,31 @@ For Codex CLI users, wire the tier router into your config:
 ```toml
 # ~/.codex/config.toml
 # Default to Terra for interactive sessions
-model = "gpt-5.6-terra"
+model = "gpt-6.1-terra"
 
 # Override per command:
-# codex run --model gpt-5.6-sol "refactor the auth module across all callers"
-# codex run --model gpt-5.6-luna "generate docstrings for this file"
+# codex run --model gpt-6.2-sol "refactor the auth module across all callers"
+# codex run --model gpt-6-luna "generate docstrings for this file"
 ```
 
 For multi-agent pipelines (Claude Code orchestrating Codex subagents):
 
 ```typescript
-function selectGpt56Tier(task: {
+function selectGpt6Tier(task: {
   filesAffected: number;
   requiresPlanning: boolean;
   taskType: string;
   errorCostHigh: boolean;
-}): "gpt-5.6-sol" | "gpt-5.6-terra" | "gpt-5.6-luna" {
+}): "gpt-6.2-sol" | "gpt-6.1-terra" | "gpt-6-luna" {
   const lowStakesTypes = ["autocomplete", "docstring", "commit-message", "explain-snippet"];
-  if (lowStakesTypes.includes(task.taskType)) return "gpt-5.6-luna";
+  if (lowStakesTypes.includes(task.taskType)) return "gpt-6-luna";
 
   const solConditions =
     task.filesAffected > 3 ||
     task.requiresPlanning ||
     task.errorCostHigh;
 
-  return solConditions ? "gpt-5.6-sol" : "gpt-5.6-terra";
+  return solConditions ? "gpt-6.2-sol" : "gpt-6.1-terra";
 }
 ```
 
@@ -177,7 +181,7 @@ PHASE 5: COST REPORTING
 After each session or batch job, output a cost summary:
 
 ```
-GPT-5.6 TIER ROUTING REPORT
+GPT-6.x TIER ROUTING REPORT
 
 Tasks routed this session:
   Sol:   N tasks  — ~$X.XX

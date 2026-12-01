@@ -1,7 +1,7 @@
 ---
 name: background-agent-pr-driver
 description: "Configures Claude Code's July 2026 async workflow: background agents that auto-commit, push, and open draft PRs when worktree tasks finish."
-version: "1.0.1"
+version: "1.0.2"
 category: productivity
 platforms:
   - CLAUDE_CODE
@@ -55,7 +55,7 @@ Read `.claude/settings.json` (or create it if absent). Merge in:
 ```json
 {
   "defaultMode": "manual",
-  "model": "claude-sonnet-5"
+  "model": "claude-sonnet-5-5"
 }
 ```
 
@@ -227,7 +227,7 @@ for TASK in "$@"; do
   claude agents \
     --task "$TASK" \
     --worktree \
-    --model claude-sonnet-5 \
+    --model claude-sonnet-5-5 \
     --permission-mode auto \
     --background \
     2>&1 | tail -1
@@ -287,7 +287,7 @@ BACKGROUND AGENT PR DRIVER — SETUP COMPLETE
 
 Configuration:
   ✓ defaultMode: manual
-  ✓ model: claude-sonnet-5
+  ✓ model: claude-sonnet-5-5
   ✓ Notification hook: agent_needs_input|agent_completed → notify.sh
 
 Files installed:

@@ -1,7 +1,7 @@
 ---
 name: claude-agent-billing-audit
 description: "Audits your codebase for Claude Agent SDK usage affected by Anthropic's June 15 2026 billing split."
-version: "1.0.1"
+version: "1.1.0"
 category: ops
 platforms:
   - CLAUDE_CODE
@@ -59,14 +59,20 @@ For each invocation found, record:
 PHASE 2: COST ESTIMATION
 ============================================================
 
-For each discovered invocation, estimate monthly token cost using these rates (June 2026 standard API pricing):
+For each discovered invocation, estimate monthly token cost using these rates (November 2026 standard API pricing):
 
 | Model | Input (per 1M tokens) | Output (per 1M tokens) |
 |---|---|---|
-| claude-opus-4-8 / claude-fable-5 | $15 | $75 |
-| claude-sonnet-4-6 | $3 | $15 |
-| claude-haiku-4-5 | $0.8 | $4 |
-| default (if unspecified) | assume Sonnet: $3 | $15 |
+| claude-fable-5-2 | $8 | $40 |
+| claude-opus-5-5 | $4 | $20 |
+| claude-sonnet-5-5 | $2 | $10 |
+| claude-haiku-5-5 | $0.10 (≤100K prompt; $0.50 beyond) | $0.50 ($2.50 beyond) |
+| claude-fable-5-1 (previous gen) | $10 | $50 |
+| claude-opus-5 / claude-opus-4-8 (previous gen) | $5 | $25 |
+| claude-sonnet-5 (previous gen) | $2 | $10 |
+| claude-sonnet-4-6 (previous gen) | $3 | $15 |
+| claude-haiku-4-5 (previous gen) | $1 | $5 |
+| default (if unspecified) | assume Sonnet 5.5: $2 | $10 |
 
 Estimation approach per invocation:
 1. Look for explicit token counts in code (max_tokens, maxTokens parameters)
@@ -98,7 +104,7 @@ MEDIUM RISK — monitor closely:
 
 LOW RISK — safe:
 - Pipelines consuming <20% of the monthly pool
-- Explicitly pinned to Haiku 4.5
+- Explicitly pinned to Haiku 5.5
 
 For each HIGH and MEDIUM risk item, suggest:
 - A model downgrade (if Opus or Sonnet is used for a task that Haiku handles well)
@@ -119,8 +125,8 @@ Apply these fixes directly to the codebase:
    In TypeScript source: replace `@anthropic-ai/claude-code` with `@anthropic-ai/claude-agent-sdk` in import paths
 
 2. PIN MODEL IN ALL claude -p INVOCATIONS
-   If a `claude -p` call lacks `--model`, add `--model claude-haiku-4-5` for lightweight tasks
-   or `--model claude-sonnet-4-6` for review/analysis tasks.
+   If a `claude -p` call lacks `--model`, add `--model claude-haiku-5-5` for lightweight tasks
+   or `--model claude-sonnet-5-5` for review/analysis tasks.
    Only keep Opus/Fable where the task genuinely requires it.
 
 3. ADD ERROR HANDLING FOR CREDIT EXHAUSTION
@@ -151,7 +157,7 @@ Apply these fixes directly to the codebase:
    For any github-action invocation without explicit model selection, add:
    ```yaml
    with:
-     model: claude-haiku-4-5  # or claude-sonnet-4-6 for review tasks
+     model: claude-haiku-5-5  # or claude-sonnet-5-5 for review tasks
    ```
 
 After applying fixes, run: `npm install` (if package.json changed) or `pip install -r requirements.txt`

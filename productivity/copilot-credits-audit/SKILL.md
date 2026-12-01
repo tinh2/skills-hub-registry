@@ -1,7 +1,7 @@
 ---
 name: copilot-credits-audit
 description: "Audits GitHub Copilot AI Credit usage patterns before the June 2026 flex-billing transition."
-version: "1.0.1"
+version: "1.0.2"
 category: productivity
 platforms:
   - CLAUDE_CODE
@@ -38,7 +38,7 @@ curl -H "Authorization: Bearer $GITHUB_TOKEN" \
 From the collected data, extract:
 - Total credits consumed this billing period
 - Credits by feature bucket: chat, agentic, cloud review, third-party agents
-- Credits by model (GPT-4o, Claude, Gemini, etc.)
+- Credits by model (GPT-6.x, Claude, Gemini, etc.)
 - Daily usage trend (flat vs accelerating vs spikey)
 - Per-user ranking (top-5 consumers by credit count)
 - Per-seat plan (Free / Pro / Pro+ / Max / Business / Enterprise)

@@ -1,7 +1,7 @@
 ---
 name: cursor-seat-optimizer
 description: "Audits your Cursor Teams usage data and produces a right-sized Standard vs Premium seat assignment plan, saving typical teams 20–40% vs blanket Premium upgrades."
-version: "1.0.1"
+version: "1.0.2"
 category: productivity
 platforms:
   - CLAUDE_CODE
@@ -195,14 +195,14 @@ For each Premium engineer, identify which pool they're most likely to stress:
 - Overnight background agent sessions
 
 **Third-Party API pool risks:**
-- Engineer routes most sessions through Claude Opus / GPT-5.5 / Gemini Ultra
+- Engineer routes most sessions through Claude Opus 5.5 / gpt-6.2-astra / Gemini 4
 - Long context windows (> 100K tokens per session)
 - Cursor used to proxy API calls for non-IDE workflows
 
 For each risk identified, output a mitigation:
 
 ```
-Alice — Third-Party API pool risk (80% of sessions use Claude Sonnet 4.6)
+Alice — Third-Party API pool risk (80% of sessions use Claude Sonnet 5.5)
   → Mitigation: Route light analysis sessions to Cursor Auto (first-party)
   → Reserve Claude for: code review, large refactors, security audits
   → Install skill: npx @skills-hub-ai/cli install claude-model-router

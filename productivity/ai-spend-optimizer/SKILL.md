@@ -1,7 +1,7 @@
 ---
 name: ai-spend-optimizer
 description: "Audits your AI coding tool costs across GitHub Copilot, Claude Code, Cursor, Windsurf, and other subscriptions. Analyzes usage patterns, calculates real monthly costs under token-based billing, flags budget risk, and generates a concrete optimization plan — including when switching tools makes financial sense."
-version: 1.0.0
+version: 1.1.0
 category: productivity
 platforms:
   - CLAUDE_CODE
@@ -84,10 +84,10 @@ Session cost = (input_tokens × input_rate) + (output_tokens × output_rate)
 Monthly cost = session_cost × sessions_per_day × working_days
 ```
 
-**Reference rates (June 2026):**
-- Claude Sonnet 4.6: $3.00/M input, $15.00/M output
-- Claude Haiku 4.5: $0.80/M input, $4.00/M output
-- GPT-5.5 (via Copilot): ~$10.00/M input, $30.00/M output (estimated)
+**Reference rates (November 2026 API list prices):**
+- Claude Sonnet 5.5: $2.00/M input, $10.00/M output
+- Claude Haiku 5.5: $0.10/M input, $0.50/M output (prompts ≤100K tokens)
+- GPT-6.2 Sol: $2.00/M input, $10.00/M output (Copilot bills via its own premium-request rates)
 
 **Typical session sizes:**
 - Autocomplete session: 2K–5K tokens total (negligible)
@@ -152,10 +152,10 @@ For each tool identified as overspending or at risk, recommend concrete fixes in
 
 8. **Run the switch math**
    Calculate: `(current_monthly_bill) vs (sessions_per_month × cost_per_session_on_alternative)`
-   A Claude Code user paying API-direct at $3/M input + $15/M output on 200 sessions/month with 80K avg context:
-   Input: 200 × 80K × $3/M = $48
-   Output: 200 × 5K × $15/M = $15
-   Total: $63/month — vs a Copilot Pro user in the same workflow paying $200+/month in overages.
+   A Claude Code user paying API-direct at $2/M input + $10/M output (Sonnet 5.5) on 200 sessions/month with 80K avg context:
+   Input: 200 × 80K × $2/M = $32
+   Output: 200 × 5K × $10/M = $10
+   Total: $42/month — vs a Copilot Pro user in the same workflow paying $200+/month in overages.
 
 ============================================================
 PHASE 5: DELIVERABLE

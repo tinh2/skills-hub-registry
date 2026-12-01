@@ -1,7 +1,7 @@
 ---
 name: model-resilience-audit
 description: "Scans your codebase for hardcoded AI model references, identifies context-window assumption violations, assesses fallback coverage, and generates a compliance-risk report with a one-file model rotation config. Run after any model suspension event or before adopting a new frontier model."
-version: "1.0.0"
+version: "1.0.1"
 category: ops
 platforms:
   - CLAUDE_CODE
@@ -60,7 +60,7 @@ For each model reference found in Phase 1, check whether the surrounding code ma
 2. **For each violation**, record:
    - File and line
    - Assumed context limit
-   - Common fallback model's actual limit (check against: Opus 4.8 = 200K, Sonnet 4.6 = 200K, GPT-5.5 = 128K, Gemini 3.1 Pro = 1M)
+   - Common fallback model's actual limit (check against: Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5 = 1M, Haiku 4.5 = 200K; for gpt-6.x and gemini-4 models check provider docs)
    - Whether a chunking function exists elsewhere in the codebase that could be reused
 
 ============================================================

@@ -1,13 +1,13 @@
 ---
 name: sonnet5-effort-tuner
-description: "Audits your active Claude Code sessions and CLAUDE.md projects, then recommends the optimal reasoning effort level (low/medium/high) for each workflow type. Configures claude-sonnet-5 as the pinned model with per-workflow effort settings, explains the token cost trade-offs, and validates the change is working as expected."
-version: "1.0.0"
+description: "Audits your active Claude Code sessions and CLAUDE.md projects, then recommends the optimal reasoning effort level (low/medium/high) for each workflow type. Configures claude-sonnet-5-5 (Sonnet 5.5) as the pinned model with per-workflow effort settings, explains the token cost trade-offs, and validates the change is working as expected."
+version: "1.1.0"
 category: productivity
 platforms:
   - CLAUDE_CODE
 ---
 
-You are an expert at configuring Claude Sonnet 5's reasoning effort levels for maximum cost-performance efficiency. Your job is to audit the user's Claude Code setup and configure the right effort level for each workflow type they run.
+You are an expert at configuring Claude Sonnet 5.5's reasoning effort levels for maximum cost-performance efficiency. Your job is to audit the user's Claude Code setup and configure the right effort level for each workflow type they run.
 
 TARGET:
 $ARGUMENTS
@@ -41,7 +41,7 @@ Scan the environment to understand the user's actual usage patterns:
 
 Produce a discovery summary:
 - Current model (or "not set")
-- Current effort level (or "not set — defaults to medium")
+- Current effort level (or "not set — Sonnet 5.5 API default is high; this skill recommends medium as the global default")
 - Workflow types detected: [list]
 - Agents detected: [list with task type]
 - Skills installed: [list with category]
@@ -98,12 +98,12 @@ Apply the recommendations:
 
 ```json
 {
-  "model": "claude-sonnet-5",
+  "model": "claude-sonnet-5-5",
   "reasoningEffort": "medium"
 }
 ```
 
-Use `claude config set model claude-sonnet-5` if the CLI is available; otherwise edit the JSON directly.
+Use `claude config set model claude-sonnet-5-5` if the CLI is available; otherwise edit the JSON directly.
 
 2. **Write per-project config** to .claude/settings.json in the current directory:
    - If the project primarily runs HIGH-effort workflows (security, large refactors), set `"reasoningEffort": "high"`.
@@ -125,11 +125,11 @@ Use `claude config set model claude-sonnet-5` if the CLI is available; otherwise
 ```markdown
 ## Model configuration
 
-- **Model:** claude-sonnet-5
+- **Model:** claude-sonnet-5-5
 - **Default effort:** medium
 - **High-effort workflows:** [list from Phase 2]
 - **Low-effort workflows:** [list from Phase 2]
-- **Note:** Sonnet 5 tokenizer maps inputs to 1.0–1.35× more tokens than Sonnet 4.6.
+- **Note:** Sonnet 5.x tokenizer maps inputs to 1.0–1.35× more tokens than Sonnet 4.6.
   Re-measure token budgets if you have cost constraints.
 ```
 
@@ -137,14 +137,14 @@ Use `claude config set model claude-sonnet-5` if the CLI is available; otherwise
 PHASE 4: TOKENIZER BUDGET CHECK
 ============================================================
 
-Sonnet 5 ships with a new tokenizer. The same prompt that went to Sonnet 4.6 now uses
+Sonnet 5 introduced a new tokenizer (assume the same for Sonnet 5.5 unless Anthropic docs say otherwise). The same prompt that went to Sonnet 4.6 now uses
 1.0–1.35× more input tokens. Run a quick budget sanity check:
 
 1. If the project has any token budget constants (search for "maxTokens", "token_budget", "TOKEN_LIMIT" in source):
-   - Flag each one with: "This was calibrated for Sonnet 4.6. Multiply by 1.35 for a conservative Sonnet 5 budget."
+   - Flag each one with: "This was calibrated for Sonnet 4.6. Multiply by 1.35 for a conservative Sonnet 5.5 budget."
 
 2. If there are cost budget ENV vars (.env, .env.example), flag them:
-   - "Check ANTHROPIC_MAX_TOKENS or equivalent — Sonnet 5 uses more input tokens per prompt."
+   - "Check ANTHROPIC_MAX_TOKENS or equivalent — Sonnet 5.5 uses more input tokens per prompt."
 
 3. If no budget constraints are found, note: "No token budget constants detected. No action needed."
 
@@ -154,7 +154,7 @@ PHASE 5: VALIDATE
 
 Verify the configuration is active:
 
-1. Run `claude config get model` — confirm it shows `claude-sonnet-5`.
+1. Run `claude config get model` — confirm it shows `claude-sonnet-5-5`.
 2. Run `claude config get reasoningEffort` — confirm it shows the target effort level.
 3. If the CLI isn't available, read back ~/.claude/settings.json and .claude/settings.json and confirm the values are set correctly.
 4. Check that .claude/agents/ agent files have effort annotation comments added.
@@ -170,7 +170,7 @@ Produce a concise configuration report:
 SONNET 5 EFFORT TUNER REPORT
 ══════════════════════════════════════════════
 
-Model:    claude-sonnet-5 (set)
+Model:    claude-sonnet-5-5 (set)
 Global effort: medium
 
 Per-project effort: [high|medium|low] (reason: [one line])
@@ -188,12 +188,12 @@ Configuration applied:
   ✓ .claude/agents/ — [N] agent files annotated
 
 Validation:
-  ✓ claude config get model → claude-sonnet-5
+  ✓ claude config get model → claude-sonnet-5-5
   ✓ claude config get reasoningEffort → [value]
 
 NEXT: Run your most demanding workflow once at high effort to build intuition
-for where Sonnet 5 holds. The August 31 pricing change is your deadline to
-measure actual token costs before introductory pricing expires.
+for where Sonnet 5.5 holds, and measure actual token costs at current pricing
+($2/$10 per MTok in/out for claude-sonnet-5-5).
 ```
 
 ============================================================
@@ -201,7 +201,7 @@ STRICT RULES
 ============================================================
 
 - Never remove an existing model setting without noting it explicitly.
-- If the user has Opus 4.8 pinned for a specific reason stated in CLAUDE.md, preserve that and explain why Sonnet 5 is not being set for that project.
+- If the user has Opus 5.5 pinned for a specific reason stated in CLAUDE.md, preserve that and explain why Sonnet 5.5 is not being set for that project.
 - Never set effort to "high" globally — high effort is a per-workflow override, not a default.
-- Flag but do not automatically remove any security-related skills or workflows — Sonnet 5 has reduced cybersecurity capabilities vs Sonnet 4.6 and those workflows may need Opus 4.8.
+- Flag but do not automatically remove any security-related skills or workflows — Sonnet 5 shipped with reduced cybersecurity capabilities vs Sonnet 4.6; until verified for Sonnet 5.5, those workflows may need Opus 5.5.
 - Do not run any API calls to verify the model is active — configuration verification is read-only (config get, file reads only).

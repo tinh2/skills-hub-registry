@@ -1,7 +1,7 @@
 ---
 name: claude-model-router
-description: "Auto-select the optimal Claude model tier (Haiku 4.5, Sonnet 4.6, or Opus 4.8) for each task based on complexity signals, latency requirements, and budget constraints — minimizes cost without sacrificing output quality."
-version: 1.0.0
+description: "Auto-select the optimal Claude model tier (Haiku 5.5, Sonnet 5.5, or Opus 5.5) for each task based on complexity signals, latency requirements, and budget constraints — minimizes cost without sacrificing output quality."
+version: 1.1.0
 category: productivity
 platforms:
   - CLAUDE_CODE
@@ -19,7 +19,7 @@ PHASE 1: TASK COMPLEXITY CLASSIFICATION
 
 Score the task against these signals (each present signal adds weight):
 
-**High-complexity signals → Opus 4.8**
+**High-complexity signals → Opus 5.5**
 - Multi-file refactor or migration touching > 5 files
 - Debugging a non-obvious regression with no clear stack trace
 - Novel algorithm design or architecture decision with nontrivial tradeoffs
@@ -29,7 +29,7 @@ Score the task against these signals (each present signal adds weight):
 - Extended agentic task expected to run > 10 tool calls
 - SWE-bench-class task: real GitHub issue with a failing test suite to fix
 
-**Medium-complexity signals → Sonnet 4.6**
+**Medium-complexity signals → Sonnet 5.5**
 - Single-file feature addition with a clear spec
 - Writing unit or integration tests for existing code
 - Code review of a focused PR (< 500 lines changed)
@@ -38,7 +38,7 @@ Score the task against these signals (each present signal adds weight):
 - Simple bug fix with a clear reproduction case
 - Straightforward API client implementation from an OpenAPI spec
 
-**Low-complexity signals → Haiku 4.5**
+**Low-complexity signals → Haiku 5.5**
 - Single-function completion
 - Format conversion (JSON ↔ YAML, CSV → SQL, etc.)
 - Rename / variable extraction refactor
@@ -57,7 +57,7 @@ After scoring complexity, apply overrides in this order:
 2. **Cost budget estimate:**
    - Small task (< 2K tokens total): any tier acceptable.
    - Medium task (2K–20K tokens): prefer Sonnet or Haiku unless 3+ high-complexity signals present.
-   - Large task (> 20K tokens): calculate Opus vs Sonnet cost delta; if delta > $0.50, recommend Sonnet unless complexity score is 3+ high signals.
+   - Large task (> 20K tokens): calculate Opus vs Sonnet cost delta (Opus 5.5 is 2× Sonnet 5.5 per token); if delta > $0.50, recommend Sonnet unless complexity score is 3+ high signals.
 
 3. **Parallelism multiplier** — if the task fans out to N parallel subagents:
    - N = 1–3: Opus is acceptable for each.
@@ -65,10 +65,10 @@ After scoring complexity, apply overrides in this order:
    - N > 10: default to Haiku for leaf-level agents; Sonnet or Opus only for the orchestrator.
 
 ============================================================
-PHASE 3: FAST MODE DECISION (Opus 4.8 only)
+PHASE 3: FAST MODE DECISION (Opus 5.5 only)
 ============================================================
 
-Opus 4.8 fast mode runs at 2.5× throughput for 2× the per-token rate (~$10/M input, $50/M output). Recommend fast mode when ALL of the following hold:
+Opus 5.5 fast mode (where available) trades a higher per-token rate for faster output; check current Anthropic pricing docs for the multiplier before estimating cost. Standard rates for reference: Opus 5.5 $4/$20, Sonnet 5.5 $2/$10, Haiku 5.5 $0.10/$0.50 per MTok (Haiku: prompts up to 100K; $0.50/$2.50 beyond). Recommend fast mode when ALL of the following hold:
 
 - Wall-clock latency is user-visible (CI feedback loop, interactive agent, live tool call)
 - The task is a single-pass generation, not iterative refinement with backtracking
@@ -89,7 +89,7 @@ MODEL ROUTING DECISION
 ─────────────────────
 Task: [one-line task description]
 
-Recommended model:   claude-[haiku/sonnet/opus]-4-[5/6/8]
+Recommended model:   claude-[haiku|sonnet|opus]-5-5
 Fast mode:           [yes | no | optional — explain when]
 
 Complexity signals
@@ -121,12 +121,12 @@ If the task description implies an agentic pipeline with multiple stages, output
 ```
 AGENT TOPOLOGY
 ──────────────
-Orchestrator: claude-opus-4-8     (routes, plans, merges results)
+Orchestrator: claude-opus-5-5     (routes, plans, merges results)
 Specialist agents:
-  - [task type]: claude-sonnet-4-6  (e.g., test generation, PR review)
-  - [task type]: claude-sonnet-4-6
+  - [task type]: claude-sonnet-5-5  (e.g., test generation, PR review)
+  - [task type]: claude-sonnet-5-5
 Leaf agents:
-  - [task type]: claude-haiku-4-5   (e.g., formatting, per-file summarization)
+  - [task type]: claude-haiku-5-5   (e.g., formatting, per-file summarization)
 
 Estimated pipeline cost: $[range] per run
 vs. all-Opus baseline:   $[range] per run (save ~[X]%)

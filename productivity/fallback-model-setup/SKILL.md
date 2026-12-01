@@ -1,7 +1,7 @@
 ---
 name: fallback-model-setup
 description: "Configures Claude Code's fallbackModel chain, --safe-mode troubleshooting protocol, and /cd workspace hygiene for production-resilient autonomous coding sessions. Audits current settings, installs the optimal three-model fallback chain, and documents a fast debugging loop. Requires Claude Code v2.1.166+."
-version: "1.0.0"
+version: "1.1.0"
 category: productivity
 platforms:
   - CLAUDE_CODE
@@ -52,30 +52,30 @@ PHASE 2: CONFIGURE FALLBACKMODEL CHAIN
 
 1. DETERMINE PRIMARY MODEL
    Read `model` from the effective settings.json. If unset, the runtime
-   default is claude-opus-4-8.
+   default is claude-opus-5-5.
 
 2. WRITE FALLBACK CHAIN
    Apply to the project-level .claude/settings.json (create if absent).
    Use descending capability — most capable first, Haiku as the budget
    safety net:
 
-   If primary is claude-opus-4-8:
+   If primary is claude-opus-5-5:
    ```json
    {
-     "model": "claude-opus-4-8",
+     "model": "claude-opus-5-5",
      "fallbackModel": [
-       "claude-sonnet-4-6",
-       "claude-haiku-4-5-20251001"
+       "claude-sonnet-5-5",
+       "claude-haiku-5-5"
      ]
    }
    ```
 
-   If primary is claude-sonnet-4-6:
+   If primary is claude-sonnet-5-5:
    ```json
    {
-     "model": "claude-sonnet-4-6",
+     "model": "claude-sonnet-5-5",
      "fallbackModel": [
-       "claude-haiku-4-5-20251001"
+       "claude-haiku-5-5"
      ]
    }
    ```
@@ -86,8 +86,11 @@ PHASE 2: CONFIGURE FALLBACKMODEL CHAIN
 
 3. VERIFY TOOL CAPABILITY ALIGNMENT
    Check whether the project uses tools that not all models support:
-   - Computer use: not supported on Haiku — remove from chain if present
-   - Extended thinking: not supported on Haiku — remove from chain if present
+   - Computer use and extended thinking: confirm current Haiku 5.5 support in
+     Anthropic model docs; remove Haiku from the chain if the project depends
+     on a capability it lacks
+   - Note: `budget_tokens` is rejected (400) on all Claude 5.x models;
+     control reasoning depth with `effort` instead
    - Agent tool (sub-agents): supported on all current models
 
    If a mismatch is found, remove the incompatible model from the chain
