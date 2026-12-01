@@ -1,7 +1,7 @@
 ---
 name: design-tokens
 description: "Extract, consolidate, and modernize design tokens — oklch color scales, fluid spacing with clamp(), typography scales, motion timing, and shadow depths. Triggers: 'extract design tokens', 'create design system tokens', 'consolidate styles', 'modernize CSS variables'."
-version: "1.0.1"
+version: "1.1.0"
 category: ux
 platforms:
   - CLAUDE_CODE
@@ -33,7 +33,15 @@ $ARGUMENTS (optional). If provided, focus on specific token categories or files 
 - Check for existing token files (tokens.css, theme.ts, colors.dart, etc.).
 
 ### 1.2 Harvest All Design Values
-Scan every style-containing file and extract:
+Run the bundled harvester first; it does the extraction and counting in Sections 1.2 and 1.3 deterministically:
+
+```bash
+python3 ~/.claude/skills/design-tokens/scripts/harvest_values.py <PATH> [--json]
+```
+
+It reports every unique color, spacing, font size/weight/line-height, radius, shadow, duration, easing, breakpoint and Tailwind class with its use count and first location, plus near-duplicate colors (merge candidates), single-use outliers and token coverage (share of declarations already using `var(--*)`, theme or Sass tokens). Your job is then the judgment: grouping by purpose and choosing scale steps. If the script is missing (the CLI installs only SKILL.md), download it from https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/ux/design-tokens/scripts/harvest_values.py or harvest by hand.
+
+Manual harvest: scan every style-containing file and extract:
 
 **Colors:**
 - All hex values (#fff, #1a1a1a, #3b82f6)
@@ -80,7 +88,7 @@ Scan every style-containing file and extract:
 - All container query breakpoints
 
 ### 1.3 Frequency Analysis
-- Count occurrences of each unique value.
+- Count occurrences of each unique value (the harvester's counts, or by hand).
 - Identify the "canonical" value for each scale step (most frequently used).
 - Flag outliers: values used only once or twice that do not fit the scale.
 - Calculate token coverage: what percentage of design values already reference tokens?
