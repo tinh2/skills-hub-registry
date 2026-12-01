@@ -1,7 +1,7 @@
 ---
 name: claude-code-101
 description: "Interactive tutorial teaching Claude Code fundamentals -- file ops, git, testing, context management, and advanced patterns. Use when: 'teach me claude code', 'how do I use claude code', 'claude code tutorial', 'learn claude code', 'getting started with claude code', 'claude code basics', 'how does claude code work'."
-version: 2
+version: "1.0.1"
 category: education
 platforms:
   - CLAUDE_CODE
