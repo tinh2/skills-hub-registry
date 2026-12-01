@@ -1,7 +1,7 @@
 ---
 name: seo-content-brief
 description: "Generate a 2026-grade content brief for a target query — combines classic SERP analysis with AI Overview / Perplexity / ChatGPT citation analysis, entity recommendations (target ≥15 recognized entities), topical authority gap map, intent-mapped heading structure, internal linking targets. Use when the user asks 'write a content brief for X', 'how do I rank for this keyword', or 'how do I get cited in AI Overviews'."
-version: "1.0.2"
+version: "1.1.0"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -59,6 +59,14 @@ For the target query, gather signals from THREE surfaces:
 - Capture: which sources each engine cited, recurring entities mentioned, any consensus claims.
 
 Output `brief/01_competitive_landscape.md` with side-by-side citation tables.
+
+Save each competitor page (top 10 plus AI-cited URLs) to a local file, then run the bundled benchmark script instead of counting by hand:
+
+```bash
+python3 ~/.claude/skills/seo-content-brief/scripts/serp_stats.py pages/*.html [--entities brief/entities.txt] [--json]
+```
+
+Per page it reports word count, H2/H3 counts, question-style headings, JSON-LD schema types and candidate entities (repeated capitalized phrases); then medians, the target length (median ±10%) and how many pages ship each schema type. These fill the "Competitor benchmarks" section. With `--entities` (one per line, from Phase 2) it counts which listed entities each page mentions. Candidate entities are a starting list, not a verdict: you still judge which are real, recognized entities. It never fetches anything. If the script is missing (the CLI installs only SKILL.md), download it to a file from https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/analysis/seo-content-brief/scripts/serp_stats.py (never pipe it to a shell), or count by hand from the pages.
 
 VALIDATION: Per-engine citation list has ≥ 3 URLs. Overlap with organic top-10 noted.
 
@@ -257,6 +265,8 @@ Score 1–5:
 - **Robust**: Handled missing API access? Internal linking targets defaulted gracefully when site context unavailable?
 - **Clean**: Brief is ≤ 6 pages, scannable, actionable?
 - **AI-citation-ready**: A writer following this brief produces content that hits ≥ 15 entities, lead-with-answer structure, schema-ready, and has named-author E-E-A-T?
+
+To check a finished draft against the brief, run `python3 ~/.claude/skills/seo-content-brief/scripts/serp_stats.py --draft draft.md --entities brief/entities.txt`. It prints the first 60 words (is the answer there?) and flags fewer than 5 FAQ questions, FAQ answers over 60 words and fewer than 15 listed entities; it exits 1 while any issue remains.
 
 Common gap: brief loses entity discipline at writing time. Cap the brief by reminding the writer in the TL;DR to count entities before publishing.
 
