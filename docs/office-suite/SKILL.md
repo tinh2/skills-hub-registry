@@ -1,7 +1,7 @@
 ---
 name: office-suite
 description: "Creates and edits Word (.docx), PowerPoint (.pptx), Excel (.xlsx), and PDF files programmatically: detects the available runtime and picks the right library per format (python-docx or docx.js, python-pptx, openpyxl or exceljs, reportlab or pdf-lib). Use when the user asks to create, fill, or edit a Word document, slide deck, spreadsheet, or PDF from code or data."
-version: "2.0.2"
+version: "2.1.0"
 category: docs
 platforms:
   - CLAUDE_CODE
@@ -71,6 +71,11 @@ FALLBACK: Library limitation (e.g. TOC auto-population in python-docx) -> use th
    - pptx: slide count matches the map; each slide's title matches; charts/tables present on the slides that specify them; notes present where planned.
    - xlsx: sheet names match schema; header cells match; formula cells contain formulas (cell.value startswith "=" via openpyxl with formulas preserved); number formats applied; row count matches source data.
    - pdf: page count as planned; text extraction finds the key headings; metadata title set.
+   Bundled inspector: for docx/pptx/xlsx/pdf, run it on every delivered file before (or as part of) your own verification script:
+   ```bash
+   python3 ~/.claude/skills/office-suite/scripts/office_inspect.py <FILE ...> [--json] [--expect expect.json]
+   ```
+   It needs only the Python standard library (reads the OOXML zip directly), reports headings, table sizes, word count, footer PAGE fields, TOC field; slide count, titles, charts, tables, notes, smallest font; sheet names, header row, formula count, number formats, frozen panes, autofilter, merged cells; PDF page count and title. `--expect` takes per-file expectations (`headings`, `tables`, `slides`, `titles`, `sheets`, `min_formulas`, `pages`) built from the Phase 1 structure and exits 1 on any mismatch. Assertions it cannot express (row count vs source data, preserved EDIT-mode content) still go in your own script. If the script is missing (the CLI installs only SKILL.md), download it from https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/docs/office-suite/scripts/office_inspect.py to a file, or write the assertions by hand as above.
 2. EDIT mode additionally asserts the preserved parts: original sheet/slide/section counts minus intended changes.
 3. Any assertion failure: fix the generator and regenerate; loop until green. Do not hand-wave a failing assertion.
 4. Where a desktop check is trivially possible (macOS: `open <file>` is NOT verification), rely on the programmatic assertions; optionally convert docx/pptx to PDF via libreoffice if installed for a visual spot-still, and note if skipped.
