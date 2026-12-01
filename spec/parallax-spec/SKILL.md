@@ -1,7 +1,7 @@
 ---
 name: parallax-spec
 description: "Turns a Parallax study into an original product spec and a build plan expressed as an obligation ledger: every obligation (parity, differentiator, quality, legal) has an owner, a source E-id or pain item, a testable acceptance check and a verification method, and nothing unknown is silently assumed. Optionally emits REA's formal reconstruction obligation ledger. Triggers: 'write the spec for my version of X', 'build plan from the study', 'obligation ledger', 'what do I need to build', 'parallax spec'."
-version: "1.0.0"
+version: "1.0.1"
 category: generate
 platforms:
   - CLAUDE_CODE
@@ -77,6 +77,13 @@ spec or ask for a new probe, never open the target's code or screenshots as a
 template.
 
 Hand-off summary: counts by kind, open critical unknowns, milestone list.
+
+## If a step fails
+
+- The study is missing or has no E-ids: stop and run parallax-study first; a spec without evidence ids cannot produce a valid ledger.
+- An obligation has no testable acceptance check: write it as a decision row (status open) and list it among open items rather than inventing a check.
+- `build_reconstruction_obligation_ledger` rejects the input: fix the CSV rows it names and retry; after two failed attempts keep the CSV as the source of truth and report the formal ledger as not built.
+- REA MCP is not connected: skip Step 4 entirely and say so in the hand-off summary.
 
 Credit: inspired by replica-architect and replica-build in the Replica pack by
 Jake Schincariol (MIT). Independent text.

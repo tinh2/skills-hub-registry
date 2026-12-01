@@ -1,7 +1,7 @@
 ---
 name: docs-grill
-description: "Documentation-grounded plan interrogation. Before asking you anything, it extracts every third-party dependency your plan touches, fetches and reads their real documentation (node_modules READMEs and type definitions, official docs URLs, OpenAPI specs in the repo)."
-version: "2.0.1"
+description: "Documentation-grounded plan interrogation. Before asking you anything, it extracts every third-party dependency your plan touches, fetches and reads their real documentation (node_modules READMEs and type definitions, official docs URLs, OpenAPI specs in the repo). Use when the user has a plan or design that relies on third-party libraries or APIs and asks to stress-test it, check it against the real docs, or 'grill my plan'."
+version: "2.0.2"
 category: spec
 platforms:
   - CLAUDE_CODE

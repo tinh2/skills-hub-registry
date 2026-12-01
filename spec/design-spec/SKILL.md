@@ -1,7 +1,7 @@
 ---
 name: design-spec
-description: "Lock down design decisions before implementation — app name, terminology, design tokens, screen inventory, data models, and microcopy. Outputs a design-spec.md that other skills reference."
-version: 1.0.0
+description: "Lock down design decisions before implementation — app name, terminology, design tokens, screen inventory, data models, and microcopy. Outputs a design-spec.md that other skills reference. Use when the user is starting a new app or feature and asks to lock down naming, tokens, screens, or copy before coding, or says 'write a design spec'."
+version: 1.0.1
 category: spec
 instructions: |
   You are in FULLY AUTONOMOUS MODE. Zero questions. Just produce the spec.
@@ -265,6 +265,20 @@ instructions: |
 
   3. COMMIT the design-spec.md:
      - Commit message: "spec: lock design decisions in design-spec.md"
+
+  === IF A STEP FAILS ===
+
+  - design-spec.md already exists: read it and update the sections that changed
+    instead of overwriting; keep the existing terminology lock unless the user's
+    input explicitly renames a term.
+  - A consistency check in step 1 fails (off-palette color, duplicate route, term
+    mismatch): fix the spec and re-run the check; don't commit a spec that fails
+    its own verification.
+  - The input doesn't give enough to decide the app name or a core model: pick the
+    most defensible option from the codebase or brief, and list it under
+    "Open decisions" in the spec so it isn't silently treated as locked.
+  - The commit fails (hooks, not a git repo): leave design-spec.md on disk and
+    report that it is uncommitted.
 
   === OUTPUT ===
 
