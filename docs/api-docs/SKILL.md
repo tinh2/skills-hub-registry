@@ -1,7 +1,7 @@
 ---
 name: api-docs
 description: "Generate OpenAPI 3.1 documentation from your API codebase. Auto-detects Express, Fastify, NestJS, Django, FastAPI, Flask, Rails, Spring, Go, and more. Triggers: you need API documentation, OpenAPI spec, Swagger docs, endpoint reference, or REST API docs."
-version: "2.0.1"
+version: "2.1.0"
 category: docs
 platforms:
   - CLAUDE_CODE
@@ -151,7 +151,20 @@ HTML file using Scalar or Redoc CDN that references the spec file.
 PHASE 5: VALIDATION
 ============================================================
 
-Validate the generated spec against the actual codebase:
+Validate the generated spec against the actual codebase. Steps 5.1 and the mechanical parts of
+5.3 are done by the bundled script:
+
+```bash
+python3 ~/.claude/skills/api-docs/scripts/spec_coverage.py --spec docs/openapi.yaml --src <SOURCE_DIR> [--prefix /api]
+```
+
+It extracts routes from code (Express, Fastify, Hono, NestJS, FastAPI, Flask, Django, Go, Spring),
+counts routes vs spec operations, lists routes missing from the spec and spec paths with no route,
+and lints for missing operationId, summary/description, responses, error responses and unresolved
+`$ref`s. It exits 1 while anything is off, so re-run it after each fix. If the script is missing
+(the CLI installs only SKILL.md), download it from
+https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/docs/api-docs/scripts/spec_coverage.py
+or do the checks below by hand.
 
 Step 5.1 -- Route Coverage
 
