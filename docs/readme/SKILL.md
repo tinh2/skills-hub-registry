@@ -1,7 +1,7 @@
 ---
 name: readme
 description: "Generate project documentation — README files, API docs, and changelogs. Triggers: README, documentation, generate docs, document this project, write README, API docs, changelog."
-version: "2.1.0"
+version: "2.1.1"
 category: docs
 platforms:
   - CLAUDE_CODE
@@ -46,9 +46,7 @@ Detect the project type and tech stack by reading config files:
 
 Store the detected stack as PROJECT_TYPE for all subsequent phases.
 
-============================================================
-PHASE 1: DEEP CODEBASE DISCOVERY
-============================================================
+## Phase 1: Deep Codebase Discovery
 
 Read the project thoroughly to extract documentation-worthy information.
 Do NOT guess — only document what you can confirm from the code.
@@ -68,13 +66,13 @@ Steps 1.1, 1.2, 1.4, 1.5 and 1.6, then read the code for everything it cannot kn
 download it from https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/docs/readme/scripts/project_facts.py
 or gather the same facts by hand with the steps below.
 
-Step 1.1 — Project Identity
+### Step 1.1 Project Identity
 
 - Read the primary config file (pubspec.yaml, package.json, Cargo.toml, pyproject.toml, go.mod).
 - Extract: project name, version, description, license, homepage/repository URL.
 - Read any existing README.md, CONTRIBUTING.md, or docs/ directory.
 
-Step 1.2 — Dependencies & Tech Stack
+### Step 1.2 Dependencies & Tech Stack
 
 - Extract key dependencies and categorize them:
   - Framework (e.g. Flutter, React, Express, Fastify, Django)
@@ -85,7 +83,7 @@ Step 1.2 — Dependencies & Tech Stack
   - Other notable libraries (routing, HTTP client, storage, logging)
 - Note minimum language/runtime versions (e.g. Dart SDK, Node.js, Python), taken from engines/sdk/requires-python fields.
 
-Step 1.3 — Architecture & Code Organization
+### Step 1.3 Architecture & Code Organization
 
 - Read the top-level directory structure.
 - For each major directory (e.g. lib/, src/, app/), read its subdirectories.
@@ -100,14 +98,14 @@ Step 1.3 — Architecture & Code Organization
 - Read the router/navigation config to understand the screen/page map.
 - Read the entry point (e.g. main.dart, index.ts, app.py) to understand initialization.
 
-Step 1.4 — Configuration & Environment
+### Step 1.4 Configuration & Environment
 
 - Look for .env.example, .env.template, or environment variable references.
 - Look for Firebase config (firebase.json, google-services.json references).
 - Look for API base URLs, feature flags, or build flavors.
 - Identify required external services (databases, APIs, cloud services).
 
-Step 1.5 — Build, Run & Deploy
+### Step 1.5 Build, Run & Deploy
 
 - Identify build commands from config files and scripts.
 - Look for Makefile, scripts/ directory, or package.json scripts.
@@ -115,166 +113,31 @@ Step 1.5 — Build, Run & Deploy
 - Look for deployment config (Dockerfile, serverless.yml, app.yaml, terraform/, fly.toml, vercel.json).
 - Look for platform-specific setup (ios/, android/, web/ directories for Flutter).
 
-Step 1.6 — Testing
+### Step 1.6 Testing
 
 - Identify test directories and test runner configuration.
 - Count test files to give a sense of coverage.
 - Note any test commands or scripts.
 
-============================================================
-PHASE 2: GENERATE README
-============================================================
+## Phase 2: Generate README
 
 Write a README.md to the project root with the following structure.
 Omit any section for which Phase 1 found no content in the codebase.
 Use one heading per section, paragraphs of at most 3 sentences, and bullet lists for 3+ parallel items.
 
---- BEGIN README STRUCTURE ---
+Read `references/readme-template.md` before writing; it has the full section-by-section structure (title and one-line summary, Overview, Screenshots, Tech Stack, Architecture, Project Structure, Getting Started with prerequisites/installation/configuration/running, Testing, Building for Production, Deployment, Key Features, Contributing, License) and what goes in each. Fallback: download https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/docs/readme/references/readme-template.md to a file and read it.
 
-# {Project Name}
-
-> One-line description of what the app does and who it is for.
-
-[Optional: badges for build status, version, license if info is available]
-
-## Overview
-
-2-4 sentences expanding on what the application does, its core value proposition,
-and the key problem it solves. Written for someone who has never seen the project.
-
-## Screenshots
-
-<!-- Add screenshots here -->
-_Screenshots coming soon._
-
-[Only include this section placeholder if it is a UI application.]
-
-## Tech Stack
-
-A two-column table (Layer | Technology) of the core technologies:
-| Layer | Technology |
-|-------|-----------|
-| Framework | Flutter 3.x |
-| State Management | Riverpod |
-| Backend | Firebase (Firestore, Auth, Functions, Storage) |
-| ... | ... |
-
-## Architecture
-
-Brief description of the architectural pattern and how the code is organized.
-Include:
-- The layering approach (e.g., screens -> providers -> services -> Firestore).
-- State management pattern and how data flows.
-- Navigation approach (e.g., GoRouter with bottom nav shell).
-- Key design decisions or patterns (e.g., "offline-first", "server-driven UI").
-
-Keep this to 1-2 short paragraphs plus a bullet list. Do not reproduce the code.
-
-## Project Structure
-
-A directory tree showing the important directories and what they contain:
-```
-lib/
-  config/         # Routes, constants, theme
-  models/         # Data models
-  providers/      # Riverpod providers (state management)
-  screens/        # UI screens
-  services/       # Firebase/API services
-  widgets/        # Reusable widget components
-```
-
-Only show directories that help understand the architecture.
-Add a one-line comment for each directory explaining its purpose.
-
-## Getting Started
-
-### Prerequisites
-
-Bullet list of what must be installed before setup:
-- Language runtime + version
-- Package manager
-- External tools (e.g. Firebase CLI, Docker)
-- Platform-specific requirements (e.g. Xcode, Android Studio)
-
-### Installation
-
-Step-by-step commands to clone and install:
-```bash
-git clone <repo-url>
-cd <project-name>
-<install command>
-```
-
-### Configuration
-
-Environment variables or config files that must be set up.
-Reference .env.example if it exists.
-List required API keys or service credentials (without actual values).
-
-### Running the App
-
-Commands to start the application in development mode.
-Include platform-specific instructions if applicable (iOS, Android, web).
-
-```bash
-<run command>
-```
-
-## Testing
-
-How to run the test suite:
-```bash
-<test command>
-```
-
-Brief note on test organization and what is covered.
-
-## Building for Production
-
-Commands and steps to create a production build.
-Include platform-specific build instructions if applicable.
-
-## Deployment
-
-[Only include if deployment config exists in the codebase.]
-Brief description of the deployment target and how to deploy.
-
-## Key Features
-
-Bullet list of the main features/screens, derived from the route map and screen files.
-Group logically (e.g., by user role or by feature area).
-
-## Contributing
-
-Brief guidelines:
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Run tests
-5. Submit a pull request
-
-[Reference CONTRIBUTING.md if it exists.]
-
-## License
-
-State the license if found in config files or LICENSE file.
-If no license is found, note: _License information not specified._
-
---- END README STRUCTURE ---
-
-============================================================
-PHASE 3: ADAPT & REFINE
-============================================================
+## Phase 3: Adapt & Refine
 
 After generating the initial README:
 
-Step 3.1 — Verify Accuracy
+### Step 3.1 Verify Accuracy
 
 Re-read the key config files and compare against what you wrote.
 Every command, path, and technology mentioned must be confirmed in the code.
 Remove anything you are not confident about.
 
-Step 3.2 — Adapt to Project Type
+### Step 3.2 Adapt to Project Type
 
 - **Flutter app**: Include iOS/Android/web platform setup, `flutter pub get`,
   `flutter run`, `flutter test`, `flutter build` commands.
@@ -287,7 +150,7 @@ Step 3.2 — Adapt to Project Type
   (e.g., "Firebase Setup" for a Firebase project, "Database Migrations" for
   a project with Prisma/Alembic).
 
-Step 3.3 — Tone & Readability Pass
+### Step 3.3 Tone & Readability Pass
 
 - Use active voice and present tense.
 - Keep sentences short (under 20 words where possible).
@@ -296,9 +159,7 @@ Step 3.3 — Tone & Readability Pass
 - Remove any filler phrases ("In order to", "It should be noted that").
 - Verify the markdown renders: every table row has the header's column count, every code fence is closed, and every relative link points to an existing file. `project_facts.py --check-tables README.md` checks the table rows.
 
-============================================================
-PHASE 4: WRITE FILE
-============================================================
+## Phase 4: Write File
 
 Write the final README.md to the project root directory.
 
@@ -309,13 +170,11 @@ If a README.md already exists:
 - Replace auto-generated sections with updated versions.
 - If unsure whether content was manual or generated, keep it and integrate.
 
-============================================================
-PHASE 5: API DOCUMENTATION (mode: api)
-============================================================
+## Phase 5: API Documentation (mode: api)
 
 Generate API reference documentation. Only runs when the user requests API docs.
 
-Step 5.1 — Discover Endpoints / Public Interface
+### Step 5.1 Discover Endpoints / Public Interface
 
 - For HTTP APIs: find route definitions, controller files, and handler functions.
   Extract method, path, parameters, request body schema, response schema, and
@@ -323,39 +182,22 @@ Step 5.1 — Discover Endpoints / Public Interface
 - For libraries/SDKs: find exported modules, public classes, and public functions.
   Extract signatures, parameter types, return types, and doc comments.
 
-Step 5.2 — Generate API Reference
+### Step 5.2 Generate API Reference
 
 Write an API.md (or docs/API.md if a docs/ directory exists) with this structure:
 
-# API Reference
+Use the template in `references/api-template.md` (authentication, then each endpoint or method with parameters, request/response and status codes). Fallback: download https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/docs/readme/references/api-template.md to a file and read it.
 
-## Authentication
-Describe auth mechanism (e.g. Bearer token, API key, session cookie) if detected.
-
-## Endpoints / Methods
-For each endpoint or public function, document:
-- **Method + Path** or **Function Signature**
-- **Description** (from doc comments or inferred from naming)
-- **Parameters** (name, type, required/optional, description)
-- **Request Body** (schema with field descriptions)
-- **Response** (schema with example)
-- **Error Codes** (status codes and meanings)
-
-Group endpoints by resource or domain (e.g., Users, Orders, Auth).
-Use tables for parameters and fenced code blocks for request/response examples.
-
-Step 5.3 — Verify and Write
+### Step 5.3 Verify and Write
 
 Cross-check every documented endpoint against the actual route definitions.
 Remove anything not confirmed in the code. Write the file.
 
-============================================================
-PHASE 6: CHANGELOG GENERATION (mode: changelog)
-============================================================
+## Phase 6: Changelog Generation (mode: changelog)
 
 Generate a changelog from git history. Only runs when the user requests a changelog.
 
-Step 6.1 — Read Git History
+### Step 6.1 Read Git History
 
 - Run `git log` to read commit history.
 - If a CHANGELOG.md exists, read it to find the last documented version/date.
@@ -363,7 +205,7 @@ Step 6.1 — Read Git History
 - If no CHANGELOG.md exists, generate from the full history (or last 100 commits
   for large repos).
 
-Step 6.2 — Categorize Commits
+### Step 6.2 Categorize Commits
 
 Group commits into categories based on commit message prefixes and content:
 - **Added** — new features, new files, new capabilities
@@ -376,10 +218,11 @@ Group commits into categories based on commit message prefixes and content:
 Use conventional commit prefixes (feat, fix, refactor, chore, docs, test, perf) when
 present. Fall back to analyzing the commit message content when prefixes are absent.
 
-Step 6.3 — Generate Changelog
+### Step 6.3 Generate Changelog
 
 Write a CHANGELOG.md following the Keep a Changelog format:
 
+```markdown
 # Changelog
 
 ## [Version or Date] - YYYY-MM-DD
@@ -392,21 +235,18 @@ Write a CHANGELOG.md following the Keep a Changelog format:
 
 ### Fixed
 - Description of fix (commit hash)
+```
 
 Group by version tag if tags exist, otherwise group by date (weekly or monthly
 depending on commit density). Include short commit hashes as references.
 Skip merge commits and trivial commits (typo fixes, formatting-only changes).
 
-Step 6.4 — Write File
+### Step 6.4 Write File
 
 Write CHANGELOG.md to the project root. If one exists, prepend new entries
 above existing content, preserving the old entries.
 
-============================================================
-
-============================================================
-SELF-HEALING VALIDATION (max 2 iterations)
-============================================================
+## Self-Healing Validation (Max 2 Iterations)
 
 After producing documentation, validate completeness:
 
@@ -420,10 +260,7 @@ IF VALIDATION FAILS:
 - Re-generate only the deficient sections
 - Repeat up to 2 iterations
 
-
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## Self-Evolution Telemetry
 
 After producing output, record execution metadata for the /evolve pipeline.
 
@@ -444,8 +281,7 @@ Entry format:
 Only log if the memory directory exists. Skip silently if not found.
 Keep entries concise — /evolve will parse these for skill improvement signals.
 
-STRICT RULES
-============================================================
+## Strict Rules
 
 - Do NOT guess. Only document what you can verify from the actual code.
 - Do NOT include placeholder URLs like "https://example.com" — use angle brackets
