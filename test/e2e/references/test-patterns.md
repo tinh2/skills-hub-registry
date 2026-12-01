@@ -283,3 +283,12 @@ If the app uses WebSocket, SSE, or real-time updates:
 - Verify User B's view updates without refresh.
 - Test reconnection after connection drop.
 - Test message ordering and delivery guarantees.
+
+## Test Authoring Rules (from SKILL.md Strict Rules)
+
+- Keep the test suite maintainable -- use helpers, avoid duplication, use descriptive names.
+- Every generated test file must compile/parse without errors before attempting to run.
+- Prefer data-testid attributes (web) or Key widgets (Flutter) for selectors. Fall back to
+  text/CSS selectors only when necessary.
+- Test data must be realistic but clearly identifiable as test data (e.g., "E2E Test User"
+  not "foo" or "test123").

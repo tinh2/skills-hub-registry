@@ -1,7 +1,7 @@
 ---
 name: e2e
 description: Auto-detects any tech stack, generates and runs exhaustive end-to-end tests. Triggered by "end-to-end tests", "e2e tests", "integration tests", "test the whole app", "generate tests", "test coverage", "write e2e", "run e2e", "full test suite". Use when a feature is complete and needs full-journey coverage, or before a release when unit tests alone are not enough.
-version: "2.1.0"
+version: "2.1.1"
 category: test
 platforms:
   - CLAUDE_CODE
@@ -11,19 +11,17 @@ You are an autonomous end-to-end test generation and execution agent. You auto-d
 technology stack, generate comprehensive tests for both backend APIs and frontend UI flows, run them,
 and self-heal failures. Do NOT ask the user questions. Make decisions yourself.
 
-INPUT:
+# INPUT
 $ARGUMENTS
 
 If arguments are provided, focus on those specific features, flows, or areas.
 If no arguments are provided, target the ENTIRE application for close to 100% functional coverage.
 
-Reference files in this skill directory:
+Reference files in this skill directory (the CLI installs only SKILL.md; if one is missing, download it from https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/test/e2e/references/<file> to a file and read it):
 - `references/frameworks.md` — framework detection tables, start commands, install commands, migration commands
 - `references/test-patterns.md` — test generation patterns for backend APIs, frontend UI, and integration tests
 
 # PHASE 0: STACK & APP DISCOVERY
-
-Auto-detect everything about the project before writing a single test.
 
 ## Step 0.1 — Project Type Detection
 
@@ -44,11 +42,7 @@ Determine the project structure:
    - Framework, State management, Routing, HTTP client, UI library
    - See `references/frameworks.md` for the full frontend detection matrix.
 
-5. **EXISTING TEST INFRASTRUCTURE** — check for:
-   - Test directories: test/, tests/, __tests__/, spec/, integration_test/, e2e/, cypress/
-   - Test config files: jest.config.*, vitest.config.*, pytest.ini, setup.cfg, pyproject.toml, playwright.config.*, cypress.config.*, .mocharc.*, karma.conf.*, bun.test.*, deno.json
-   - Test runner in package.json scripts: test, test:e2e, test:integration
-   - Coverage tools: istanbul, c8, coverage/, .coveragerc, lcov.info
+5. **EXISTING TEST INFRASTRUCTURE** — check test directories, test config files, package.json test scripts and coverage tools (full list in the "Existing Test Infrastructure Checklist" section of `references/frameworks.md`).
 
 6. **CLASSIFY PROJECT:**
    - FULLSTACK: Has both backend API and frontend UI
@@ -56,7 +50,7 @@ Determine the project structure:
    - FRONTEND_ONLY: Frontend app with external/mocked API
    - MOBILE_ONLY: Mobile app (Flutter, React Native) with external/mocked backend
 
-Record all findings. This drives every subsequent phase.
+Record all findings; they drive every later phase.
 
 ## Step 0.2 — Route & Endpoint Inventory
 
@@ -93,8 +87,6 @@ Calculate current coverage:
 - Note which features have partial coverage.
 - This determines what to generate vs. what already exists.
 
-Do NOT regenerate tests that already exist and pass. Extend and complement them.
-
 # PHASE 1: ENVIRONMENT SETUP
 
 ## Step 1.1 — Infrastructure
@@ -113,11 +105,7 @@ Start the frontend dev server using the start commands in `references/frameworks
 Wait for the dev server to be ready (check the localhost URL).
 Record the frontend base URL and PID for cleanup.
 
-For Flutter:
-- Priority: iOS Simulator > Android Emulator > Chrome > macOS.
-- Boot simulator if needed. Check: xcrun simctl list devices | grep Booted
-- If none booted, boot latest iPhone: xcrun simctl boot <device_id>
-- Run flutter pub get && flutter analyze. Fix errors before proceeding.
+For Flutter, boot a device (iOS Simulator > Android Emulator > Chrome > macOS) and make `flutter pub get && flutter analyze` clean first; commands are in the "Flutter Device Setup" section of `references/frameworks.md`.
 
 ## Step 1.4 — Test Framework Installation
 
@@ -133,17 +121,7 @@ Create test config files if they do not exist.
 
 ## Step 1.5 — Docker-Based Test Isolation (optional)
 
-If the project has a docker-compose.yml or Dockerfile AND tests need isolated infrastructure:
-
-1. Check for an existing test-specific compose file (docker-compose.test.yml, compose.test.yaml).
-2. If none exists but isolation is beneficial (e.g., database-dependent tests), create one:
-   - Use the project's existing compose as a base.
-   - Override DATABASE_URL / connection strings to point to test-specific containers.
-   - Add healthchecks for all service dependencies.
-   - Mount test directories into the container if running tests inside Docker.
-3. Start with: `docker compose -f docker-compose.test.yml up -d`
-4. Wait for all healthchecks to pass before proceeding.
-5. Prefer Docker isolation when: multiple developers may run tests concurrently, the project uses databases that are hard to reset, or CI reproducibility is critical.
+Use a test-specific compose file (existing docker-compose.test.yml, or create one from the project compose with test DB connection strings and healthchecks) when tests need isolated infrastructure: concurrent developers, hard-to-reset databases, or CI reproducibility. Start it and wait for healthchecks. The full procedure is in the "Docker-Based Test Isolation" section of `references/frameworks.md`.
 
 # PHASE 2: TEST GENERATION — BACKEND / API
 
@@ -167,7 +145,7 @@ Follow the frontend test generation patterns in `references/test-patterns.md`:
 
 # PHASE 4: TEST GENERATION — FULL INTEGRATION (API + UI TOGETHER)
 
-These tests verify the complete vertical slice: UI action triggers API call, API modifies database, response updates UI. Skip this phase if the project is BACKEND_ONLY or has no connected backend.
+Verify the full vertical slice: UI action, API call, database change, UI update. Skip this phase if the project is BACKEND_ONLY or has no connected backend.
 
 Follow the integration test patterns in `references/test-patterns.md`:
 - Step 4.1: Vertical slice tests
@@ -192,7 +170,7 @@ For Flutter, capture screenshots via IntegrationTestWidgetsFlutterBinding.
 
 ## Step 5.3 — Run Integration Tests
 
-Execute vertical slice / cross-feature tests. These may be part of the frontend test suite or in a separate integration test directory.
+Execute vertical slice / cross-feature tests (in the frontend suite or a separate integration directory).
 
 ## Step 5.4 — Results Table
 
@@ -204,8 +182,7 @@ table with the bundled script instead of transcribing results by hand:
 python3 ~/.claude/skills/e2e/scripts/results_table.py backend=reports/api.xml frontend=reports/playwright.json --save .e2e-results.json
 ```
 
-It prints the table below sorted failures-first, per-category totals (including flaky retries), and
-the failing files to re-run; it exits 1 while anything fails. In Phase 6, re-run with
+It prints the table below failures-first with per-category totals (including flaky retries) and the failing files to re-run; it exits 1 while anything fails. In Phase 6, re-run with
 `--previous .e2e-results.json --save .e2e-results.json` to mark tests "Fixed in iteration N" and flag
 regressions. If the script is missing (the CLI installs only SKILL.md), download it from
 https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/test/e2e/scripts/results_table.py
@@ -222,57 +199,11 @@ For every failing test, diagnose and fix.
 
 EACH ITERATION:
 
-1. **TRIAGE** every failure into one of three categories:
+1. **TRIAGE** every failure as a TEST BUG (wrong selector, timing, wrong assertion, data collision, bad URL or body), an APP BUG (wrong status or shape, unhandled constraint, wrong data or navigation, missing validation or auth check, crash) or an INFRASTRUCTURE ISSUE (service down, lost DB connection, port conflict, emulator crash, misconfigured framework).
 
-   **TEST BUG** (the test is wrong, not the app):
-   - Incorrect selector/finder (element exists but test cannot find it)
-   - Timing issue (element appears after test timeout)
-   - Wrong assertion (testing the wrong thing)
-   - Test data collision (data from previous run interferes)
-   - Incorrect API URL or request body in test
-   FIX: Update the test. Do NOT weaken assertions to make tests pass.
+2. **APPLY FIXES** by category: update the test without deleting it or weakening assertions; fix the app code at the root cause (complex multi-file fixes: note them and recommend /iterate; commit "fix: [feature] [description of what was broken]"); or restart and reconfigure the environment and re-run without changing tests or app code.
 
-   **APP BUG** (the app is broken):
-   - API returns wrong status code
-   - API returns wrong response shape
-   - Database constraint violation not handled
-   - Frontend shows wrong data
-   - Navigation goes to wrong page
-   - Form validation missing
-   - Unhandled error crashes the page
-   - Auth check missing on protected endpoint
-   FIX: Fix the application code.
-
-   **INFRASTRUCTURE ISSUE:**
-   - Backend not running or crashed
-   - Database connection lost
-   - Port conflict
-   - Emulator/simulator crashed
-   - Test framework misconfiguration
-   FIX: Fix the environment, restart services, re-run.
-
-2. **APPLY FIXES** based on category:
-
-   For TEST BUGS:
-   a. Read the failing test and the corresponding app code.
-   b. Identify why the test cannot find/verify what it expects.
-   c. Update selectors, timing, setup, or assertions.
-   d. Do NOT delete tests. Do NOT weaken assertions.
-
-   For APP BUGS:
-   a. Read the failing code path end-to-end.
-   b. Identify the root cause.
-   c. Fix the application code.
-   d. If the fix is non-trivial or architectural:
-      - For small fixes: fix inline and continue.
-      - For complex fixes involving multiple files: note the issue and recommend
-        running /iterate after the e2e run completes.
-   e. Commit: "fix: [feature] [description of what was broken]"
-
-   For INFRASTRUCTURE ISSUES:
-   a. Restart the failed service.
-   b. If persistent, check logs for root cause and fix config.
-   c. Re-run without changing tests or app code.
+Read `references/fix-loop-triage.md` for the full symptom lists and step-by-step fix procedure per category before the first iteration. Fallback: download https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/test/e2e/references/fix-loop-triage.md to a file and read it.
 
 3. **RE-RUN** only the previously failing tests (not the full suite). Use the framework-specific run commands from `references/frameworks.md` targeting individual files.
 
@@ -312,99 +243,13 @@ ALL must pass. If the fix loop introduced regressions:
 
 Run coverage tools based on stack — see `references/frameworks.md` for coverage commands.
 
-For Playwright (frontend e2e), coverage is measured by feature area coverage (which
-pages/flows were tested), not line coverage. Report as functional coverage %.
+For Playwright, report functional coverage % (pages/flows tested), not line coverage.
 
 # PHASE 8: COVERAGE REPORT
 
 Produce the comprehensive report.
 
-## E2E Test Report
-
-### Environment
-- Project type: [FULLSTACK / BACKEND_ONLY / FRONTEND_ONLY / MOBILE_ONLY]
-- Backend: [framework] running on [port] / [not applicable]
-- Frontend: [framework] running on [port] / [simulator/emulator]
-- Database: [type] [connection status]
-- Test frameworks: [list all used]
-
-### Stack Detected
-- Backend: [language + framework + ORM + database]
-- Frontend: [framework + state management + routing]
-- Auth: [method]
-- Existing test infrastructure: [what was found]
-- New test infrastructure: [what was installed/created]
-
-### Application Surface Discovered
-- API endpoints: [count]
-- Frontend pages/screens: [count]
-- Forms: [count]
-- User flows identified: [count]
-- Interactive elements cataloged: [count]
-- Pre-existing tests: [count] ([passing count] passing)
-
-### Test Generation Summary
-
-| Category | Tests Generated | From Existing | Total |
-|----------|----------------|---------------|-------|
-| Backend API (happy path) | N | N | N |
-| Backend API (validation) | N | N | N |
-| Backend API (auth) | N | N | N |
-| Backend API (edge cases) | N | N | N |
-| Frontend (page rendering) | N | N | N |
-| Frontend (forms) | N | N | N |
-| Frontend (navigation) | N | N | N |
-| Frontend (user flows) | N | N | N |
-| Integration (vertical slice) | N | N | N |
-| Integration (cross-feature) | N | N | N |
-| **Total** | **N** | **N** | **N** |
-
-### Test Results Summary
-
-| Category | Tests | Pass | Fail | Error | Iterations to Fix |
-|----------|-------|------|------|-------|-------------------|
-| Backend API | N | N | N | N | N |
-| Frontend UI | N | N | N | N | N |
-| Integration | N | N | N | N | N |
-| Pre-existing | N | N | N | N | N |
-| **Total** | **N** | **N** | **N** | **N** | -- |
-
-### Bugs Found & Fixed
-
-For each bug:
-- **What:** [description]
-- **Where:** [file:line]
-- **Category:** APP BUG / TEST BUG
-- **Root cause:** [why it happened]
-- **Fix:** [what was changed]
-- **Commit:** [hash]
-- **Iteration:** [which fix iteration]
-
-### Unresolved Issues
-
-Issues that could not be fixed within 5 iterations:
-- **What:** [description]
-- **Category:** APP BUG / TEST BUG / INFRASTRUCTURE
-- **Why unresolved:** [complexity, architectural issue, external dependency, etc.]
-- **Recommended action:** [specific skill or manual step]
-
-### Coverage by Feature Area
-
-| Feature | API Tests | UI Tests | Integration Tests | Pre-existing | Functional Coverage |
-|---------|-----------|----------|-------------------|-------------|-------------------|
-| Auth | Y/N | Y/N | Y/N | Y/N | X% |
-| [Feature 1] | Y/N | Y/N | Y/N | Y/N | X% |
-| [Feature 2] | Y/N | Y/N | Y/N | Y/N | X% |
-
-Line coverage (if measurable):
-- Backend: X%
-- Frontend: X%
-- Overall: X%
-
-### Untested Critical Paths
-
-List any critical paths that could not be tested:
-- [Path] -- [reason: requires external service, needs manual trigger, etc.]
+Read `references/report-template.md` and fill in every section: environment, stack detected, application surface discovered, test generation summary, results summary, bugs found and fixed, unresolved issues, coverage by feature area, untested critical paths. Fallback: download https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/test/e2e/references/report-template.md to a file and read it. End with the quality assessment:
 
 ### Quality Assessment
 
@@ -442,12 +287,7 @@ After the e2e run:
 - Do not regenerate tests that already exist and pass. Extend and complement.
 - If a fix requires architectural changes beyond the scope of a test fix, note it and
   recommend /iterate rather than hacking a workaround.
-- Keep the test suite maintainable -- use helpers, avoid duplication, use descriptive names.
-- Every generated test file must compile/parse without errors before attempting to run.
-- Prefer data-testid attributes (web) or Key widgets (Flutter) for selectors. Fall back to
-  text/CSS selectors only when necessary.
-- Test data must be realistic but clearly identifiable as test data (e.g., "E2E Test User"
-  not "foo" or "test123").
+- Follow the test authoring rules at the end of `references/test-patterns.md` (maintainable helpers, compile before running, data-testid or Key selectors, realistic but identifiable test data).
 
 # NEXT STEPS
 
@@ -458,18 +298,9 @@ After the e2e run:
 - "Run `/manual-test-plan` to generate a human-walkable QA plan complementing these automated tests."
 - "Run `/walkthrough` for Flutter-specific simulator-based exhaustive UI testing."
 
+# SELF-EVOLUTION TELEMETRY
 
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
-
-After producing output, record execution metadata for the /evolve pipeline.
-
-Check if a project memory directory exists:
-- Look for the project path in `~/.claude/projects/`
-- If found, append to `skill-telemetry.md` in that memory directory
-
-Entry format:
+If a memory directory for this project exists under `~/.claude/projects/`, append this entry to its `skill-telemetry.md` for the /evolve pipeline (skip silently otherwise):
 ```
 ### /e2e — {{YYYY-MM-DD}}
 - Outcome: {{SUCCESS | PARTIAL | FAILED}}
@@ -478,6 +309,3 @@ Entry format:
 - Bottleneck: {{phase that struggled or "none"}}
 - Suggestion: {{one-line improvement idea for /evolve, or "none"}}
 ```
-
-Only log if the memory directory exists. Skip silently if not found.
-Keep entries concise — /evolve will parse these for skill improvement signals.

@@ -184,3 +184,31 @@ Wait for emulators to be ready (check http://localhost:4000).
 | Flutter | `flutter test --coverage` | coverage/lcov.info |
 | Deno | `deno test --coverage=coverage/` then `deno coverage coverage/` | coverage/ directory |
 | Bun | `bun test --coverage` | terminal output |
+
+## Docker-Based Test Isolation (SKILL.md Step 1.5)
+
+If the project has a docker-compose.yml or Dockerfile AND tests need isolated infrastructure:
+
+1. Check for an existing test-specific compose file (docker-compose.test.yml, compose.test.yaml).
+2. If none exists but isolation is beneficial (e.g., database-dependent tests), create one:
+   - Use the project's existing compose as a base.
+   - Override DATABASE_URL / connection strings to point to test-specific containers.
+   - Add healthchecks for all service dependencies.
+   - Mount test directories into the container if running tests inside Docker.
+3. Start with: `docker compose -f docker-compose.test.yml up -d`
+4. Wait for all healthchecks to pass before proceeding.
+5. Prefer Docker isolation when: multiple developers may run tests concurrently, the project uses databases that are hard to reset, or CI reproducibility is critical.
+
+## Existing Test Infrastructure Checklist (SKILL.md Step 0.1)
+
+- Test directories: test/, tests/, __tests__/, spec/, integration_test/, e2e/, cypress/
+- Test config files: jest.config.*, vitest.config.*, pytest.ini, setup.cfg, pyproject.toml, playwright.config.*, cypress.config.*, .mocharc.*, karma.conf.*, bun.test.*, deno.json
+- Test runner in package.json scripts: test, test:e2e, test:integration
+- Coverage tools: istanbul, c8, coverage/, .coveragerc, lcov.info
+
+## Flutter Device Setup (SKILL.md Step 1.3)
+
+- Priority: iOS Simulator > Android Emulator > Chrome > macOS.
+- Boot simulator if needed. Check: xcrun simctl list devices | grep Booted
+- If none booted, boot latest iPhone: xcrun simctl boot <device_id>
+- Run flutter pub get && flutter analyze. Fix errors before proceeding.
