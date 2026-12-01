@@ -1,7 +1,7 @@
 ---
 name: franchise-benchmarking
-description: "Benchmark franchise locations by comparing top and bottom quartile performance across revenue, profitability, and operational scores."
-version: "2.0.1"
+description: "Benchmark franchise locations by comparing top and bottom quartile performance across revenue, profitability, and operational scores. Use when the user asks 'which locations are underperforming', 'compare our top and bottom stores', or 'benchmark our franchisees'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

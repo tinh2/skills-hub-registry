@@ -1,7 +1,7 @@
 ---
 name: fraud-detection
-description: Analyze fraud detection systems including rule engines, ML scoring models, real-time transaction monitoring, alert triage workflows, false positive management, SAR/CTR regulatory reporting, adversarial robustness testing, and adaptive retraining pipelines for payment fraud, account takeover, identity theft, and AML compliance.
-version: "2.0.0"
+description: Analyze fraud detection systems including rule engines, ML scoring models, real-time transaction monitoring, alert triage workflows, false positive management, SAR/CTR regulatory reporting, adversarial robustness testing, and adaptive retraining pipelines for payment fraud, account takeover, identity theft, and AML compliance. Use when reviewing payment, banking, or fintech fraud systems, or when the user mentions fraud rules, false positives, chargebacks, account takeover, SAR filing, or AML monitoring.
+version: "2.0.1"
 category: analysis
 platforms:
   - CLAUDE_CODE

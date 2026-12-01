@@ -1,7 +1,7 @@
 ---
 name: healthcare-compliance
-description: "Audit a healthcare software codebase for HIPAA Privacy and Security Rule compliance, HITECH breach notification readiness, 21st Century Cures Act interoperability requirements, and state-level regulatory gaps.."
-version: "2.0.1"
+description: "Audit a healthcare software codebase for HIPAA Privacy and Security Rule compliance, HITECH breach notification readiness, 21st Century Cures Act interoperability requirements, and state-level regulatory gaps. Use when reviewing software that stores or transmits patient data, or the user mentions 'HIPAA', 'PHI', 'BAA', 'breach notification', or 'information blocking'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

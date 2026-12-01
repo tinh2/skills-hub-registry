@@ -1,7 +1,7 @@
 ---
 name: gsc-pull
 description: "Pull and analyze Google Search Console data via the GSC API. Produces: weekly query × page performance with WoW/MoM/YoY deltas, top movers report (winners + losers ranked by absolute click change), click-loss attribution (lost rank? Triggers: \"GSC\", \"Google Search Console\"."
-version: "1.0.1"
+version: "1.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -246,6 +246,15 @@ Weekly summary structure:
 ```
 
 VALIDATION: Summary fits one screen. Recommended actions reference specific queries + pages.
+
+============================================================
+=== IF A STEP FAILS ===
+============================================================
+
+- `403 User does not have sufficient permission`: the service account email isn't added as a user on the GSC property, or `site_url` uses the wrong form (`sc-domain:example.com` vs `https://example.com/`). Fix the property user or URL, then retry; don't switch to OAuth user credentials silently.
+- `429` / quota exceeded: back off exponentially (start 30s, max 5 retries) and resume from the last fully stored date partition; the pull must be idempotent (upsert on date+query+page+country+device).
+- URL Inspection hits the 2,000/day cap: stop for the day, persist the remaining URL queue, and continue on the next cron run.
+- A date returns zero rows: GSC data lags 2-3 days. Retry that date on the next run instead of storing it as zero traffic.
 
 ============================================================
 === SELF-REVIEW ===

@@ -1,7 +1,7 @@
 ---
 name: humanizer
 description: "Rewrite AI-drafted content so it reads human: cut filler and hedging, vary sentence length, curb em dashes, add specifics and voice. Triggers: humanize this, remove AI tells, sounds like ChatGPT, make it sound human."
-version: "1.1.0"
+version: "1.1.1"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -45,6 +45,8 @@ Count these before rewriting so the user sees what changed:
 - Zero filler phrases from the list; at most one tricolon per 500 words.
 - Every quantitative claim is sourced or removed.
 - At least one clear opinion per 500 words.
+
+- Verify by diffing facts: list every number, name, quote and claim in the rewrite and confirm each appears in the original draft or the user's message. Pass = zero items without a match. If the text is in a file, also count with `grep -o '—' file | wc -l` and `wc -w file` to confirm the em-dash ratio.
 
 If a check fails, do another pass.
 

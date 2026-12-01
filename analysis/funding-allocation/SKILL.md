@@ -1,7 +1,7 @@
 ---
 name: funding-allocation
-description: "Analyze university and research institution funding allocation systems including RCM revenue attribution, performance-based budgeting, faculty startup package management, F&A indirect cost recovery distribution, equipment sharing and core facility recharge rates."
-version: "2.0.1"
+description: "Analyze university and research institution funding allocation systems including RCM revenue attribution, performance-based budgeting, faculty startup package management, F&A indirect cost recovery distribution, equipment sharing and core facility recharge rates. Use when the user asks to review a university or research institute budgeting system, or mentions RCM, F&A indirect cost recovery, startup packages or core facility recharge rates."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

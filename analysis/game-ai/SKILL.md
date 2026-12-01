@@ -1,7 +1,7 @@
 ---
 name: game-ai
-description: "Analyze game AI systems including behavior trees, finite state machines, GOAP planning, utility AI scoring, A-star and NavMesh pathfinding, steering and flocking behaviors, perception and awareness models, dynamic difficulty adjustment, NPC dialogue trees and scheduling, boss AI patterns."
-version: "2.0.1"
+description: "Analyze game AI systems including behavior trees, finite state machines, GOAP planning, utility AI scoring, A-star and NavMesh pathfinding, steering and flocking behaviors, perception and awareness models, dynamic difficulty adjustment, NPC dialogue trees and scheduling, boss AI patterns. Use when reviewing or debugging NPC or enemy AI code, or when the user mentions behavior trees, state machines, pathfinding, GOAP, or difficulty tuning."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

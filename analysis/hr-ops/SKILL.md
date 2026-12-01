@@ -1,7 +1,7 @@
 ---
 name: hr-ops
-description: "Analyze an HR operations system for headcount planning effectiveness, attrition pattern detection, compensation benchmarking accuracy, workforce analytics maturity, and onboarding process optimization.."
-version: "2.0.1"
+description: "Analyze an HR operations system for headcount planning effectiveness, attrition pattern detection, compensation benchmarking accuracy, workforce analytics maturity, and onboarding process optimization. Use when the user asks to review HRIS or people analytics software, or mentions headcount planning, attrition analysis, or comp benchmarking."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

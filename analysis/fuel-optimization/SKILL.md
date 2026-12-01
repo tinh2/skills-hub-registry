@@ -1,7 +1,7 @@
 ---
 name: fuel-optimization
-description: Analyze fleet fuel optimization systems including MPG consumption analytics, eco-driving behavior scoring, route fuel cost modeling, idling detection and anti-idle programs, IFTA tax compliance reporting, alternative fuel transition planning, EV charging infrastructure readiness, and EPA SmartWay partnership metrics for commercial vehicle fleets.
-version: "2.0.0"
+description: Analyze fleet fuel optimization systems including MPG consumption analytics, eco-driving behavior scoring, route fuel cost modeling, idling detection and anti-idle programs, IFTA tax compliance reporting, alternative fuel transition planning, EV charging infrastructure readiness, and EPA SmartWay partnership metrics for commercial vehicle fleets. Use when the user asks to review fleet telematics or fuel software, cut fleet fuel spend, or mentions IFTA reporting, idling, or SmartWay.
+version: "2.0.1"
 category: analysis
 platforms:
   - CLAUDE_CODE

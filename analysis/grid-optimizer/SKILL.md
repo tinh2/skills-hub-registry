@@ -1,7 +1,7 @@
 ---
 name: grid-optimizer
-description: "Analyze smart grid and power distribution optimization code for power flow solver correctness, fault detection and restoration automation, distributed energy resource management, voltage regulation, SCADA integration, and cybersecurity posture.."
-version: "2.0.1"
+description: "Analyze smart grid and power distribution optimization code for power flow solver correctness, fault detection and restoration automation, distributed energy resource management, voltage regulation, SCADA integration, and cybersecurity posture. Use when reviewing utility, power distribution, or DERMS software, or when the user mentions power flow, FLISR, Volt/VAR control, SCADA, or grid cybersecurity (NERC CIP)."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: game-performance
-description: "Analyze game code for performance bottlenecks including draw call batching and overdraw, shader complexity and LOD strategy, per-frame GC allocation pressure, object pooling gaps, physics timestep and collision matrix tuning, spatial partitioning for entity queries."
-version: "2.0.1"
+description: "Analyze game code for performance bottlenecks including draw call batching and overdraw, shader complexity and LOD strategy, per-frame GC allocation pressure, object pooling gaps, physics timestep and collision matrix tuning, spatial partitioning for entity queries. Use when a game has frame drops, stutter, GC spikes, or high draw calls, or when the user asks to profile or optimize Unity, Unreal, or Godot code."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

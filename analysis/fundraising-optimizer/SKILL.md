@@ -1,7 +1,7 @@
 ---
 name: fundraising-optimizer
-description: "Analyze nonprofit fundraising software for RFM donor segmentation, campaign performance modeling with A/B testing, recurring giving retention and failed payment recovery, major gift prospect scoring using capacity-affinity-propensity frameworks, event ROI calculation."
-version: "2.0.1"
+description: "Analyze nonprofit fundraising software for RFM donor segmentation, campaign performance modeling with A/B testing, recurring giving retention and failed payment recovery, major gift prospect scoring using capacity-affinity-propensity frameworks, event ROI calculation. Use when auditing nonprofit CRM or donation software, or the user asks 'segment our donors', 'why are recurring donors churning', or 'score major gift prospects'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

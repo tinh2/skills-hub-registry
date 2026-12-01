@@ -1,7 +1,7 @@
 ---
 name: grants-gov-monitor
-description: "Monitor federal grant opportunities across Grants.gov (Simpler.grants.gov is the modern UX), SAM.gov assistance listings (the post-CFDA replacement that preserves CFDA program numbers), and direct agency portals — NIH RePORTER + NIH Guide, NSF Funding, DOE OSTI, USDA NIFA, EPA Grants."
-version: "1.0.1"
+description: "Monitor federal grant opportunities across Grants.gov (Simpler.grants.gov is the modern UX), SAM.gov assistance listings (the post-CFDA replacement that preserves CFDA program numbers), and direct agency portals — NIH RePORTER + NIH Guide, NSF Funding, DOE OSTI, USDA NIFA, EPA Grants. Use when the user asks to find or track federal grant opportunities, set up funding alerts, or mentions Grants.gov, SAM.gov assistance listings, NIH, or NSF solicitations."
+version: "1.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

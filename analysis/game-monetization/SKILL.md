@@ -1,7 +1,7 @@
 ---
 name: game-monetization
-description: "Analyze game monetization implementations including IAP purchase flow and server-side receipt validation, ad mediation waterfall and rewarded video placement, subscription lifecycle and grace period handling, battle pass XP progression."
-version: "2.0.1"
+description: "Analyze game monetization implementations including IAP purchase flow and server-side receipt validation, ad mediation waterfall and rewarded video placement, subscription lifecycle and grace period handling, battle pass XP progression. Use when reviewing in-game purchase, ads, subscription, or battle pass code, or the user mentions receipt validation, rewarded ads, or IAP fraud."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

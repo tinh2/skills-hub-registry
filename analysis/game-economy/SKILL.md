@@ -1,7 +1,7 @@
 ---
 name: game-economy
-description: "Analyze in-game economy systems including soft and hard currency source-sink balance, inflation projection modeling, loot table drop rate fairness and pity system evaluation, gacha probability disclosure, player marketplace health and price manipulation risks."
-version: "2.0.1"
+description: "Analyze in-game economy systems including soft and hard currency source-sink balance, inflation projection modeling, loot table drop rate fairness and pity system evaluation, gacha probability disclosure, player marketplace health and price manipulation risks. Use when the user asks to balance or audit an in-game economy, or mentions currency inflation, sources and sinks, loot table odds, gacha pity systems or player marketplace exploits."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

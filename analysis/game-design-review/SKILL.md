@@ -1,7 +1,7 @@
 ---
 name: game-design-review
-description: "Analyze game design documents and implementations for core gameplay loop clarity and depth, XP leveling curves and unlock pacing, difficulty curve spikes and plateaus, skill tree viability, player motivation via Self-Determination Theory."
-version: "2.0.1"
+description: "Analyze game design documents and implementations for core gameplay loop clarity and depth, XP leveling curves and unlock pacing, difficulty curve spikes and plateaus, skill tree viability, player motivation via Self-Determination Theory. Use when the user shares a game design document or game code and asks about 'core loop', 'XP curve', 'difficulty spikes', or 'player retention'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

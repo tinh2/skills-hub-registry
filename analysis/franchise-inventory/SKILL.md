@@ -1,7 +1,7 @@
 ---
 name: franchise-inventory
-description: "Analyze franchise inventory management for par level optimization, waste tracking and root cause analysis, and theoretical vs. actual usage variance."
-version: "2.0.1"
+description: "Analyze franchise inventory management for par level optimization, waste tracking and root cause analysis, and theoretical vs. actual usage variance. Use when reviewing restaurant or franchise inventory code, or the user mentions par levels, food waste tracking, or theoretical vs actual food cost variance."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: gemini-deep-think
 description: "Whole-codebase analysis powered by Gemini 4 Carbon's large context window. Triggers: bounded per-module analysis misses inter-module patterns or when you need a full-graph view before a major refactor."
-version: "1.1.0"
+version: "1.1.1"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -188,6 +188,15 @@ Fix: <specific code change or pattern reference>
 Confidence: CONFIRMED | PLAUSIBLE
 Effort: XS | S | M | L | XL
 ```
+
+============================================================
+IF A STEP FAILS
+============================================================
+
+- API returns 429 or 503: retry up to 3 times with 30s, 60s, 120s backoff; if it still fails, stop and report the error rather than switching models silently.
+- Request rejected for size (input over the context limit): drop test files first, then the oldest-modified source files, rebuild the payload, and list the extra exclusions under Excluded Files.
+- Response has no `thought` parts: run Phase 3 on the answer only, mark Reasoning Confidence as "no thought summary returned", and treat findings as PLAUSIBLE until spot-checked.
+- A finding cites a file:line that does not exist or does not match: drop it from the report; never ship an uncheckable citation.
 
 ============================================================
 PHASE 5: OUTPUT REPORT

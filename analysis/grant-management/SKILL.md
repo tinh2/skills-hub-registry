@@ -1,7 +1,7 @@
 ---
 name: grant-management
-description: "Analyze grant management and sponsored research operations including proposal lifecycle tracking, pre-award routing and budget development, post-award expenditure monitoring and burn rate analysis, 2 CFR 200 Uniform Guidance cost allowability enforcement."
-version: "2.0.1"
+description: "Analyze grant management and sponsored research operations including proposal lifecycle tracking, pre-award routing and budget development, post-award expenditure monitoring and burn rate analysis, 2 CFR 200 Uniform Guidance cost allowability enforcement. Use when auditing research administration or grants software, or the user asks 'check our 2 CFR 200 cost allowability rules', 'review burn rate tracking', or 'audit our pre-award routing'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
