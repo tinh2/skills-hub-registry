@@ -1,7 +1,7 @@
 ---
 name: wedding-video
 description: "Create cinematic wedding montage videos from photos and songs using Remotion. Use when the user wants a wedding, anniversary, or love-story slideshow or montage made from their photos and music."
-version: "1.0.3"
+version: "1.0.4"
 category: build
 platforms:
   - CLAUDE_CODE
@@ -100,11 +100,11 @@ import { WeddingConfig } from './types';
 
 export const weddingConfig: WeddingConfig = {
   meta: {
-    personA: 'Gina',
-    personB: 'Tho',
+    personA: 'Maya',
+    personB: 'Sam',
     weddingDate: '2026-10-17',
     titleCard: {
-      headline: 'Gina & Tho',
+      headline: 'Maya & Sam',
       subheadline: 'October 17, 2026',
       durationSeconds: 6,
     },
@@ -124,7 +124,7 @@ export const weddingConfig: WeddingConfig = {
       durationSeconds: 60,
       scenes: [
         {
-          id: 'childhood-gina',
+          id: 'childhood-maya',
           type: 'photo',
           photos: [
             { src: 'photos/childhood-a/photo1.jpg' },
@@ -133,7 +133,7 @@ export const weddingConfig: WeddingConfig = {
           kenBurns: { motion: 'zoom-in' },
         },
         {
-          id: 'childhood-tho',
+          id: 'childhood-sam',
           type: 'split-screen',
           photos: [
             { src: 'photos/childhood-a/teen.jpg' },

@@ -9,8 +9,8 @@ interface AssetEntry {
   path: string;                    // relative path to file
   type: 'photo' | 'video';
   description: string;             // what's in this asset — Claude uses this for placement
-  tags: string[];                  // searchable tags: ['childhood', 'gina', 'kansas-city']
-  people: string[];                // who's in it: ['gina', 'tho', 'bear']
+  tags: string[];                  // searchable tags: ['childhood', 'maya', 'portland']
+  people: string[];                // who's in it: ['maya', 'sam', 'biscuit']
   weight: 1 | 2 | 3 | 4 | 5;     // importance: 1=filler, 3=good, 5=hero moment
   emotion: string;                 // emotional tone: 'nostalgic', 'joyful', 'intimate', 'triumphant'
   act?: string;                    // force into specific act: 'two-worlds', 'adventure', etc.
@@ -61,11 +61,11 @@ The skill uses tags, emotion, people, and description to auto-place assets:
 const assets: AssetManifest = {
   assets: [
     {
-      path: 'photos/gina-childhood-01.jpg',
+      path: 'photos/maya-childhood-01.jpg',
       type: 'photo',
-      description: 'Gina as a toddler in Kansas City backyard',
-      tags: ['childhood', 'kansas-city'],
-      people: ['gina'],
+      description: 'Maya as a toddler in Portland backyard',
+      tags: ['childhood', 'portland'],
+      people: ['maya'],
       weight: 3,
       emotion: 'nostalgic',
       act: 'two-worlds',
@@ -73,9 +73,9 @@ const assets: AssetManifest = {
     {
       path: 'photos/proposal-moment.jpg',
       type: 'photo',
-      description: 'The exact moment Tho proposed — Gina crying happy tears',
+      description: 'The exact moment Sam proposed — Maya crying happy tears',
       tags: ['proposal'],
-      people: ['gina', 'tho'],
+      people: ['maya', 'sam'],
       weight: 5,
       emotion: 'intimate',
       act: 'the-question',
@@ -83,11 +83,11 @@ const assets: AssetManifest = {
       notes: 'THE hero shot. Hold this for 7+ seconds at the act climax.',
     },
     {
-      path: 'photos/bear-hiking.jpg',
+      path: 'photos/biscuit-hiking.jpg',
       type: 'photo',
-      description: 'Bear on the hiking trail with mountains behind',
-      tags: ['adventure', 'bear', 'outdoors'],
-      people: ['bear'],
+      description: 'Biscuit on the hiking trail with mountains behind',
+      tags: ['adventure', 'biscuit', 'outdoors'],
+      people: ['biscuit'],
       weight: 2,
       emotion: 'joyful',
     },
@@ -96,7 +96,7 @@ const assets: AssetManifest = {
       type: 'video',
       description: '8 second clip of first dance practice in living room',
       tags: ['relationship', 'dancing'],
-      people: ['gina', 'tho'],
+      people: ['maya', 'sam'],
       weight: 4,
       emotion: 'intimate',
       duration: 5,
@@ -115,10 +115,10 @@ For users who don't want to write full manifest entries, support a shorthand CSV
 
 ```
 path,weight,tags,act,notes
-photos/gina-kid-01.jpg,3,childhood;gina,two-worlds,
+photos/maya-kid-01.jpg,3,childhood;maya,two-worlds,
 photos/proposal.jpg,5,proposal,the-question,THE moment
 photos/denver-cafe.jpg,4,relationship;early,denver,where they met
-videos/bear-park.mp4,2,adventure;bear,,
+videos/biscuit-park.mp4,2,adventure;biscuit,,
 ```
 
 Generate a starter manifest from existing photos using EXIF data and basic image analysis:
