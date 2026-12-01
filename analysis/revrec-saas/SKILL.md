@@ -1,7 +1,7 @@
 ---
 name: revrec-saas
-description: "Generate an ASC 606 / IFRS 15 revenue recognition engine for SaaS — the five-step model (identify contract, identify performance obligations, determine transaction price, allocate to performance obligations, recognize as POs are satisfied) applied to subscription contracts."
-version: "1.0.1"
+description: "Generate an ASC 606 / IFRS 15 revenue recognition engine for SaaS — the five-step model (identify contract, identify performance obligations, determine transaction price, allocate to performance obligations, recognize as POs are satisfied) applied to subscription contracts. Use when the user asks to build revenue recognition for subscriptions, mentions ASC 606, IFRS 15, deferred revenue, or performance obligations."
+version: "1.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -216,6 +216,15 @@ ASC 606 footnote requirements:
 Generate `disclosures.md` template with placeholders auto-filled from the engine's state.
 
 VALIDATION: Disclosures cover all five required categories.
+
+============================================================
+=== IF A STEP FAILS ===
+============================================================
+
+- If SSP cannot be established (no standalone sales history), use the adjusted market or expected cost-plus-margin approach, document which one per PO, and flag it as a significant judgment for Phase 8.
+- If billing events from Stripe/Chargebee/Zuora do not reconcile to contract terms (amount, dates, PO mix), stop recognition for that contract, put it in an exceptions queue, and report it; never recognize revenue from invoices alone.
+- If the waterfall's total recognized plus deferred does not equal total contract value for any contract, treat it as a bug: halt the run and report the contract ID and the difference.
+- If a modification cannot be classified into one of the three Phase 6 treatments from the data available, route it to human review rather than defaulting to prospective treatment.
 
 ============================================================
 === SELF-REVIEW ===

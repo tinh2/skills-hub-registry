@@ -1,7 +1,7 @@
 ---
 name: research-data-management
-description: "Audit research data management infrastructure -- score FAIR principles compliance (Findable, Accessible, Interoperable, Reusable) across all sub-principles, evaluate data governance frameworks and lifecycle management, assess metadata schema quality (Dublin Core, DataCite, DDI."
-version: "2.0.1"
+description: "Audit research data management infrastructure -- score FAIR principles compliance (Findable, Accessible, Interoperable, Reusable) across all sub-principles, evaluate data governance frameworks and lifecycle management, assess metadata schema quality (Dublin Core, DataCite, DDI. Use when the user asks to review a research data repository or lab data platform, or mentions FAIR principles, DataCite metadata, or data management plans."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

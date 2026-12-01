@@ -1,7 +1,7 @@
 ---
 name: route-optimizer
-description: "Generate a production-grade Vehicle Routing Problem (VRP) solver using Google OR-Tools — supports CVRP (capacity), VRPTW (time windows), VRPPD (pickup + delivery), multi-depot, multi-trip, heterogeneous fleet, driver hours-of-service (HOS) compliance."
-version: "1.0.1"
+description: "Generate a production-grade Vehicle Routing Problem (VRP) solver using Google OR-Tools — supports CVRP (capacity), VRPTW (time windows), VRPPD (pickup + delivery), multi-depot, multi-trip, heterogeneous fleet, driver hours-of-service (HOS) compliance. Use when the user asks to optimize delivery routes, build a VRP solver, or plan vehicles with capacity, time windows, or driver hours limits."
+version: "1.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

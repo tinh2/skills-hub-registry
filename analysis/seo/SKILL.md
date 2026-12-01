@@ -1,7 +1,7 @@
 ---
 name: seo
-description: "Autonomous SEO + AI-search optimization agent for 2026. Audits and fixes technical SEO, on-page metadata, structured data, Core Web Vitals (LCP/INP/CLS), llms.txt, Generative Engine Optimization (GEO) for ChatGPT/Perplexity/AI Overviews, E-E-A-T author signals."
-version: "2.1.1"
+description: "Autonomous SEO + AI-search optimization agent for 2026. Audits and fixes technical SEO, on-page metadata, structured data, Core Web Vitals (LCP/INP/CLS), llms.txt, Generative Engine Optimization (GEO) for ChatGPT/Perplexity/AI Overviews, E-E-A-T author signals. Use when the user asks to 'improve SEO', 'get cited by ChatGPT or AI Overviews', 'fix Core Web Vitals', or 'add structured data' to a site."
+version: "2.1.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: revenue-management
-description: "Audit dynamic pricing and revenue management systems for hotels, airlines, and hospitality including inventory controls, overbooking optimization, channel management, competitive rate shopping, and demand-driven pricing.."
-version: "2.0.1"
+description: "Audit dynamic pricing and revenue management systems for hotels, airlines, and hospitality including inventory controls, overbooking optimization, channel management, competitive rate shopping, and demand-driven pricing. Use when reviewing hotel, airline, or hospitality pricing software, or the user mentions overbooking, rate shopping, channel management, or RevPAR optimization."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

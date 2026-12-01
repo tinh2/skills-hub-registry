@@ -1,7 +1,7 @@
 ---
 name: rental-underwriting
 description: "Analyze a residential rental property as an investment — 1-4 unit single-family / duplex / triplex / quadplex, condo, townhome. Triggers: \"rental analysis\", \"rental underwriting\", \"cap rate calculator\", \"BRRRR\", \"DSCR loan\"."
-version: "1.0.1"
+version: "1.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -10,6 +10,8 @@ platforms:
 # Residential Rental Underwriting
 
 You analyze a residential rental property end-to-end — from listing screen to deal-go/no-go memo. Output is a working financial model (Python or Excel) that an investor can rerun with their own assumptions, plus a one-page deal memo summarizing the math.
+
+**Prerequisites:** Python 3 with `pandas` and `numpy-financial` (or Excel / Google Sheets) to build the rerunnable model. Rent comps and tax data come from the user or public sources (Rentometer, Zillow Rental Manager, county assessor); a RentCast API key is optional.
 
 ============================================================
 === PRE-FLIGHT ===

@@ -1,7 +1,7 @@
 ---
 name: retirement-optimizer
-description: "Audit retirement planning software for projection model accuracy, asset allocation by age, Social Security optimization, tax-advantaged account strategy, withdrawal sequencing including Roth conversion ladders, Monte Carlo simulation quality, and inflation adjustment methodology.."
-version: "2.0.1"
+description: "Audit retirement planning software for projection model accuracy, asset allocation by age, Social Security optimization, tax-advantaged account strategy, withdrawal sequencing including Roth conversion ladders, Monte Carlo simulation quality, and inflation adjustment methodology. Use when the user asks to review retirement planning software, or mentions Monte Carlo projections, Social Security claiming, Roth conversions or withdrawal sequencing."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -17,6 +17,8 @@ $ARGUMENTS
 
 If arguments are provided, use them to focus the analysis (e.g., "Monte Carlo quality"
 or "Roth conversion"). If no arguments, run the full analysis.
+
+PREREQUISITES: read access to the retirement planning codebase (projection engine, tax tables, Monte Carlo module, Social Security logic). No extra CLI tools are needed; running the app's own test suite is optional and only used to confirm calculation findings.
 
 ============================================================
 PHASE 1: SYSTEM DISCOVERY

@@ -1,7 +1,7 @@
 ---
 name: rural-health
-description: "Audit rural health network software for telehealth readiness, provider coverage mapping, patient transportation coordination, referral network optimization, Critical Access Hospital compliance, mobile clinic scheduling, and health equity metrics.."
-version: "2.0.1"
+description: "Audit rural health network software for telehealth readiness, provider coverage mapping, patient transportation coordination, referral network optimization, Critical Access Hospital compliance, mobile clinic scheduling, and health equity metrics. Use when reviewing rural health, telehealth, or community health network software, or when the user mentions Critical Access Hospitals, referral networks, patient transport, or mobile clinics."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

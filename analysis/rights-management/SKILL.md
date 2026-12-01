@@ -1,7 +1,7 @@
 ---
 name: rights-management
-description: "Audit content licensing and rights management systems for territory and window tracking, royalty calculation accuracy, rights clearance workflows, and contract compliance across music, film, television, and digital media.."
-version: "2.0.1"
+description: "Audit content licensing and rights management systems for territory and window tracking, royalty calculation accuracy, rights clearance workflows, and contract compliance across music, film, television, and digital media. Use when the user asks to review a content licensing or royalty system, or mentions territory and window tracking, royalty statements, rights clearance or license expiry."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

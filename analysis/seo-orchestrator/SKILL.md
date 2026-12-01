@@ -1,7 +1,7 @@
 ---
 name: seo-orchestrator
-description: "The full open SEO suite for 2026 — a single orchestrator that composes 10+ specialized sub-skills into a daily, weekly, and on-demand workflow that owns the SEO + GEO surface for a site.."
-version: "1.0.1"
+description: "The full open SEO suite for 2026 — a single orchestrator that composes 10+ specialized sub-skills into a daily, weekly, and on-demand workflow that owns the SEO + GEO surface for a site. Use when the user wants to run SEO for a whole site end to end, set up recurring SEO and AI-search (GEO) checks, or asks 'improve our search traffic'."
+version: "1.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

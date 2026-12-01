@@ -1,7 +1,7 @@
 ---
 name: seo-audit-2026
-description: "Comprehensive 2026 SEO audit covering classic technical SEO (crawl, render, index, Core Web Vitals with INP), on-page (titles, meta, headings, internal linking), content (topical authority, entity density)."
-version: "2.0.1"
+description: "Comprehensive 2026 SEO audit covering classic technical SEO (crawl, render, index, Core Web Vitals with INP), on-page (titles, meta, headings, internal linking), content (topical authority, entity density). Use when the user asks for an SEO audit, e.g. 'why is my site not ranking', 'check Core Web Vitals', 'audit titles and meta tags' or 'am I visible in AI search answers'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

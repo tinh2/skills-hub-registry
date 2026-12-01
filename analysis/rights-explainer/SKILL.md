@@ -1,7 +1,7 @@
 ---
 name: rights-explainer
-description: "Audit legal information systems that explain rights to the public, evaluating plain-language accuracy, jurisdiction-specific content correctness, reading level appropriateness targeting 5th-8th grade, multilingual support, WCAG accessibility compliance."
-version: "2.0.1"
+description: "Audit legal information systems that explain rights to the public, evaluating plain-language accuracy, jurisdiction-specific content correctness, reading level appropriateness targeting 5th-8th grade, multilingual support, WCAG accessibility compliance. Use when reviewing a legal aid or know-your-rights site or chatbot, or the user asks whether legal content is accurate, readable, or accessible for the public."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

@@ -1,7 +1,7 @@
 ---
 name: sam-gov-monitor
-description: "Monitor SAM.gov federal contract opportunities (and follow-on awards) by NAICS, PSC, agency, set-aside, and keyword — produces a daily pipeline report with pursue/no-pursue scoring, capture-management cadence."
-version: "1.0.1"
+description: "Monitor SAM.gov federal contract opportunities (and follow-on awards) by NAICS, PSC, agency, set-aside, and keyword — produces a daily pipeline report with pursue/no-pursue scoring, capture-management cadence. Use when the user asks to 'find federal contracts for my NAICS code', 'watch SAM.gov', or wants a daily government bid pipeline with go/no-go scoring."
+version: "1.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

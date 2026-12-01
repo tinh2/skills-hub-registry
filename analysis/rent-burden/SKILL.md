@@ -1,7 +1,7 @@
 ---
 name: rent-burden
-description: "Audit a housing affordability system -- evaluate rent burden calculation accuracy (30% and 50% thresholds), area median income modeling with HUD Income Limits and family size adjustments, Fair Market Rent and SAFMR tracking, payment standard administration, utility allowance schedules."
-version: "2.0.1"
+description: "Audit a housing affordability system -- evaluate rent burden calculation accuracy (30% and 50% thresholds), area median income modeling with HUD Income Limits and family size adjustments, Fair Market Rent and SAFMR tracking, payment standard administration, utility allowance schedules. Use when reviewing affordable housing, Section 8, or housing authority software, or the user mentions 'AMI', 'Fair Market Rent', 'payment standard', or 'utility allowance'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

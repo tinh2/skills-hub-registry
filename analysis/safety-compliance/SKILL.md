@@ -1,7 +1,7 @@
 ---
 name: safety-compliance
-description: "Audit workplace safety compliance systems for OSHA regulatory gap analysis, inspection readiness assessment, permit-to-work management, lockout/tagout program compliance, confined space entry procedures, and electrical safety evaluation.."
-version: "2.0.1"
+description: "Audit workplace safety compliance systems for OSHA regulatory gap analysis, inspection readiness assessment, permit-to-work management, lockout/tagout program compliance, confined space entry procedures, and electrical safety evaluation. Use when the user asks to review EHS or workplace safety software, prepare for an OSHA inspection, or mentions LOTO, permit-to-work, or confined space programs."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

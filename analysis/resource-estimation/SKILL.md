@@ -1,7 +1,7 @@
 ---
 name: resource-estimation
-description: "Audit a mineral resource estimation system -- evaluate drillhole database integrity and QA/QC (CRMs, blanks, duplicates, umpire checks), geological and domain modeling quality, variogram analysis and grade interpolation methods (ordinary kriging, indicator kriging, IDW."
-version: "2.0.1"
+description: "Audit a mineral resource estimation system -- evaluate drillhole database integrity and QA/QC (CRMs, blanks, duplicates, umpire checks), geological and domain modeling quality, variogram analysis and grade interpolation methods (ordinary kriging, indicator kriging, IDW. Use when the user asks to review geological or mining resource modeling software, or mentions kriging, drillhole QA/QC, or JORC/NI 43-101 reporting."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

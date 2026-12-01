@@ -1,7 +1,7 @@
 ---
 name: risk-simulation
-description: "Audit risk simulation and decision support systems for Monte Carlo modeling quality, wargaming analysis, threat assessment, mission planning support, and course-of-action decision analysis.."
-version: "2.0.1"
+description: "Audit risk simulation and decision support systems for Monte Carlo modeling quality, wargaming analysis, threat assessment, mission planning support, and course-of-action decision analysis. Use when auditing decision-support or defense simulation software, or the user asks 'review our Monte Carlo model', 'check our wargaming logic', or 'audit course-of-action analysis'."
+version: "2.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

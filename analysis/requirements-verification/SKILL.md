@@ -1,7 +1,7 @@
 ---
 name: requirements-verification
-description: "Autonomous requirements analysis agent. Parses a spec file (SPEC.md, requirements doc, or any plain-text specification) and runs a structured pass to surface logical contradictions, ambiguous requirements, and underdefined gaps — before any implementation begins."
-version: "1.0.1"
+description: "Autonomous requirements analysis agent. Parses a spec file (SPEC.md, requirements doc, or any plain-text specification) and runs a structured pass to surface logical contradictions, ambiguous requirements, and underdefined gaps — before any implementation begins. Use when the user has a spec or requirements doc and asks to check it for contradictions, ambiguity, or gaps before implementation starts."
+version: "1.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE

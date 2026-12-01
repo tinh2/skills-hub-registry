@@ -1,7 +1,7 @@
 ---
 name: seo-content-brief
-description: "Generate a 2026-grade content brief for a target query — combines classic SERP analysis with AI Overview / Perplexity / ChatGPT citation analysis, entity recommendations (target ≥15 recognized entities), topical authority gap map, intent-mapped heading structure, internal linking targets."
-version: "1.0.1"
+description: "Generate a 2026-grade content brief for a target query — combines classic SERP analysis with AI Overview / Perplexity / ChatGPT citation analysis, entity recommendations (target ≥15 recognized entities), topical authority gap map, intent-mapped heading structure, internal linking targets. Use when the user asks 'write a content brief for X', 'how do I rank for this keyword', or 'how do I get cited in AI Overviews'."
+version: "1.0.2"
 category: analysis
 platforms:
   - CLAUDE_CODE
