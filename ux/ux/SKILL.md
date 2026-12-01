@@ -1,7 +1,7 @@
 ---
 name: ux
 description: Dual-mode UX quality skill — runs a heuristic/accessibility/motion audit on the current codebase, or validates implementation against design mockups. Fixes all issues found and commits. Use when the user asks for a UX or accessibility audit, says the UI feels off, or wants an implementation checked against design mockups.
-version: "2.1.1"
+version: "2.2.0"
 category: ux
 platforms:
   - CLAUDE_CODE
@@ -173,7 +173,13 @@ PHASE 3: ACCESSIBILITY DEEP-DIVE (WCAG 2.1 AA)
 For every screen, evaluate:
 
 COLOR & CONTRAST:
-- Check every text color against its background using the contrast ratio formula.
+- Check every text color against its background. Compute ratios with the bundled script, not by eye:
+  `python3 ~/.claude/skills/ux/scripts/contrast.py --file pairs.txt` (one `fg bg label` per line;
+  hex, rgb()/rgba(), Flutter `0xAARRGGBB` all work; translucent colors are composited; `--large` for
+  large text; `--matrix FG1,FG2 BG1,BG2` for a whole palette; exits 1 if any pair fails AA).
+  If the script is missing (the CLI installs only SKILL.md), download it from
+  https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/ux/ux/scripts/contrast.py or use the
+  WCAG formula by hand: (L1 + 0.05) / (L2 + 0.05), where L is relative luminance.
 - Normal text (below 18sp or 14sp bold): minimum 4.5:1 contrast ratio.
 - Large text (18sp+ or 14sp+ bold): minimum 3:1 contrast ratio.
 - Non-text elements (icons, borders, focus indicators): minimum 3:1 against background.
