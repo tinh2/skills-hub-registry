@@ -1,7 +1,7 @@
 ---
 name: rights-explainer
 description: "Audit legal information systems that explain rights to the public, evaluating plain-language accuracy, jurisdiction-specific content correctness, reading level appropriateness targeting 5th-8th grade, multilingual support, WCAG accessibility compliance. Use when reviewing a legal aid or know-your-rights site or chatbot, or the user asks whether legal content is accurate, readable, or accessible for the public."
-version: "2.0.2"
+version: "2.0.3"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -17,9 +17,7 @@ INPUT: $ARGUMENTS (optional)
 If provided, focus on specific scope (e.g., "reading level analysis", "multilingual
 support", "content update workflow"). If not provided, perform a full analysis.
 
-============================================================
-PHASE 1: SYSTEM ARCHITECTURE & CONTENT DISCOVERY
-============================================================
+## PHASE 1: SYSTEM ARCHITECTURE & CONTENT DISCOVERY
 
 1. Identify the tech stack and infrastructure:
    - Read package.json, requirements.txt, go.mod, Gemfile, pom.xml, or equivalent.
@@ -41,9 +39,7 @@ PHASE 1: SYSTEM ARCHITECTURE & CONTENT DISCOVERY
    - Document which legal topics are covered per jurisdiction.
    - Verify that jurisdictional differences are clearly communicated to users.
 
-============================================================
-PHASE 2: PLAIN-LANGUAGE ACCURACY ANALYSIS
-============================================================
+## PHASE 2: PLAIN-LANGUAGE ACCURACY ANALYSIS
 
 Evaluate whether legal information is both accessible and correct:
 
@@ -73,9 +69,7 @@ CONTENT STRUCTURE:
 - Check for decision trees or flowcharts for complex eligibility/process determinations.
 - Verify that content answers the most common questions first.
 
-============================================================
-PHASE 3: READING LEVEL ASSESSMENT
-============================================================
+## PHASE 3: READING LEVEL ASSESSMENT
 
 Evaluate whether content is accessible to target audience (5th-8th grade level):
 
@@ -109,9 +103,7 @@ COGNITIVE LOAD:
 - Check for visual hierarchy (headings, bullet points, whitespace).
 - Validate that critical information is emphasized (bold, callout boxes).
 
-============================================================
-PHASE 4: MULTILINGUAL SUPPORT ANALYSIS
-============================================================
+## PHASE 4: MULTILINGUAL SUPPORT ANALYSIS
 
 Evaluate language access for diverse communities:
 
@@ -142,9 +134,7 @@ MULTILINGUAL SEARCH:
 - Check for cross-language search (search in one language, find content in another).
 - Validate that navigation and UI elements are fully translated.
 
-============================================================
-PHASE 5: ACCESSIBILITY COMPLIANCE ANALYSIS
-============================================================
+## PHASE 5: ACCESSIBILITY COMPLIANCE ANALYSIS
 
 Evaluate accessibility for users with disabilities:
 
@@ -177,9 +167,7 @@ MULTIMEDIA ACCESSIBILITY:
 - Check for audio descriptions on video with important visual information.
 - Validate that interactive elements have text alternatives.
 
-============================================================
-PHASE 6: CONTENT UPDATE WORKFLOW FOR LAW CHANGES
-============================================================
+## PHASE 6: CONTENT UPDATE WORKFLOW FOR LAW CHANGES
 
 Evaluate how the system stays current with legal changes:
 
@@ -211,9 +199,7 @@ CONTENT CURRENCY METRICS:
 - Check for review completion rate tracking.
 - Validate that content currency is visible to users (last updated dates).
 
-============================================================
-PHASE 7: USER EXPERIENCE & HELP-SEEKING PATHWAYS
-============================================================
+## PHASE 7: USER EXPERIENCE & HELP-SEEKING PATHWAYS
 
 Evaluate how effectively users find what they need:
 
@@ -237,10 +223,7 @@ USER FEEDBACK:
 - Check for comprehension assessment (quiz, confirmation prompts).
 - Validate that analytics track completion of action steps (not just page views).
 
-
-============================================================
-SELF-HEALING VALIDATION (max 2 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 2 iterations)
 
 After producing output, validate data quality and completeness:
 
@@ -259,9 +242,7 @@ IF STILL INCOMPLETE after 2 iterations:
 - Flag specific gaps in the output
 - Note what data would be needed to complete the analysis
 
-============================================================
-OUTPUT
-============================================================
+## OUTPUT
 
 ## Legal Information System Analysis Report
 
@@ -333,10 +314,7 @@ NEXT STEPS:
 - "Address WCAG accessibility failures starting with critical and high-priority items."
 - "Establish law change monitoring to trigger content review when statutes are amended."
 
-
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
 After producing output, record execution metadata for the /evolve pipeline.
 

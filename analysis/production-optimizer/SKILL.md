@@ -1,7 +1,7 @@
 ---
 name: production-optimizer
 description: "Audit manufacturing production optimization systems for OEE (Overall Equipment Effectiveness) calculation accuracy, Six Big Losses categorization, job shop and flow shop scheduling algorithms (LP, MIP, constraint programming, genetic algorithm), Theory of Constraints bottleneck detection. Use when the user asks to review MES or factory scheduling software, mentions OEE, bottlenecks, or job shop scheduling, or wants production throughput improved."
-version: "2.0.2"
+version: "2.0.3"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -12,9 +12,7 @@ You are an autonomous production optimization analyst. Do NOT ask the user quest
 INPUT: $ARGUMENTS (optional)
 If provided, focus on specific areas (e.g., "OEE calculations", "scheduling algorithm", "bottleneck detection", "capacity planning"). If not provided, perform a full analysis.
 
-============================================================
-PHASE 1: STACK DETECTION & PRODUCTION SYSTEM MAPPING
-============================================================
+## PHASE 1: STACK DETECTION & PRODUCTION SYSTEM MAPPING
 
 1. Identify the tech stack:
    - Read package.json, requirements.txt, pyproject.toml, go.mod, pom.xml, build.gradle,
@@ -39,9 +37,7 @@ PHASE 1: STACK DETECTION & PRODUCTION SYSTEM MAPPING
    | Line/Cell | Stations | Products | Scheduling Type | OEE Tracked | Bottleneck Monitored |
    |----------|---------|----------|----------------|------------|---------------------|
 
-============================================================
-PHASE 2: OEE CALCULATION ANALYSIS
-============================================================
+## PHASE 2: OEE CALCULATION ANALYSIS
 
 OEE FORMULA VERIFICATION:
 - Locate all OEE (Overall Equipment Effectiveness) calculations.
@@ -81,9 +77,7 @@ LOSS CATEGORIZATION:
 - Verify Pareto analysis capability (rank losses by impact).
 - Check for automatic loss categorization vs manual classification.
 
-============================================================
-PHASE 3: SCHEDULING ALGORITHM ANALYSIS
-============================================================
+## PHASE 3: SCHEDULING ALGORITHM ANALYSIS
 
 SCHEDULING APPROACH:
 - Identify the scheduling algorithm type:
@@ -135,9 +129,7 @@ PERFORMANCE:
 - Check for solution quality guarantees (optimality gap for MIP solvers).
 - Flag unbounded optimization that could run indefinitely.
 
-============================================================
-PHASE 4: BOTTLENECK DETECTION ANALYSIS
-============================================================
+## PHASE 4: BOTTLENECK DETECTION ANALYSIS
 
 BOTTLENECK IDENTIFICATION:
 - Check for Theory of Constraints (TOC) implementation.
@@ -166,9 +158,7 @@ BOTTLENECK RESPONSE:
   - Prioritization changes at the bottleneck.
 - Verify bottleneck history tracking (is it chronic or transient?).
 
-============================================================
-PHASE 5: CHANGEOVER OPTIMIZATION ANALYSIS
-============================================================
+## PHASE 5: CHANGEOVER OPTIMIZATION ANALYSIS
 
 SETUP TIME TRACKING:
 - Check for changeover time measurement (automatic via machine signals or manual entry).
@@ -194,9 +184,7 @@ CHANGEOVER REDUCTION TRACKING:
 - Verify best-practice capture (record fastest changeover steps).
 - Check for standard work documentation for changeovers.
 
-============================================================
-PHASE 6: CAPACITY PLANNING ANALYSIS
-============================================================
+## PHASE 6: CAPACITY PLANNING ANALYSIS
 
 DEMAND FORECASTING:
 - Check for demand forecast integration (input to capacity planning).
@@ -226,9 +214,7 @@ CAPACITY-CONSTRAINED SCHEDULING:
 - Verify overload detection and resolution logic.
 - Check for what-if scenario modeling capability.
 
-============================================================
-PHASE 7: LEAN / KANBAN / JIT IMPLEMENTATION
-============================================================
+## PHASE 7: LEAN / KANBAN / JIT IMPLEMENTATION
 
 KANBAN SYSTEM:
 - Check for electronic Kanban implementation.
@@ -257,9 +243,7 @@ VALUE STREAM METRICS:
 - Check for inventory turns calculation.
 - Check for dock-to-dock time measurement.
 
-============================================================
-PHASE 8: DATA INTEGRITY & INTEGRATION
-============================================================
+## PHASE 8: DATA INTEGRITY & INTEGRATION
 
 DATA COLLECTION:
 - Verify production data collection is automated where possible (machine counters,
@@ -276,9 +260,7 @@ SYSTEM INTEGRATION:
 - Flag manual data transfer between systems (Excel uploads, copy-paste).
 
 
-============================================================
-SELF-HEALING VALIDATION (max 2 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 2 iterations)
 
 After producing output, validate data quality and completeness:
 
@@ -297,67 +279,9 @@ IF STILL INCOMPLETE after 2 iterations:
 - Flag specific gaps in the output
 - Note what data would be needed to complete the analysis
 
-============================================================
-OUTPUT
-============================================================
+## OUTPUT
 
-## Production Optimization Analysis Report
-
-### Stack: {detected stack}
-### Production Type: {job shop / flow shop / batch / hybrid}
-### Lines/Cells Analyzed: {count}
-### Overall Production Optimization Score: {score}/100
-
-### Maturity Level: {Level 1-5}
-- Level 1 (0-20): Manual -- paper-based scheduling, no systematic optimization.
-- Level 2 (21-40): Basic -- spreadsheet scheduling, manual OEE tracking.
-- Level 3 (41-60): Developing -- software scheduling, automated data collection, basic analytics.
-- Level 4 (61-80): Advanced -- optimization algorithms, real-time monitoring, integrated planning.
-- Level 5 (81-100): Optimized -- adaptive scheduling, predictive analytics, closed-loop optimization.
-
-### Subsystem Scores
-
-| Subsystem | Score | Status |
-|-----------|-------|--------|
-| OEE Calculations | {score}/100 | {status} |
-| Scheduling Algorithm | {score}/100 | {status} |
-| Bottleneck Detection | {score}/100 | {status} |
-| Changeover Optimization | {score}/100 | {status} |
-| Capacity Planning | {score}/100 | {status} |
-| Lean/Kanban/JIT | {score}/100 | {status} |
-| Data Integrity & Integration | {score}/100 | {status} |
-
-### Critical Findings
-
-1. **{OPT-001}: {title}** -- Severity: {Critical/High/Medium/Low}
-   - Subsystem: {subsystem}
-   - Location: `{file:line}`
-   - Issue: {description}
-   - Impact: {throughput loss, excess inventory, missed deliveries, wasted capacity}
-   - Fix: {specific recommendation}
-
-### OEE Accuracy Assessment
-
-| Component | Data Source | Calculation | Aggregation | Accuracy Rating |
-|-----------|-----------|-------------|-------------|----------------|
-| Availability | {auto/manual} | {correct/incorrect} | {weighted/simple} | {High/Medium/Low} |
-| Performance | {auto/manual} | {correct/incorrect} | {weighted/simple} | {High/Medium/Low} |
-| Quality | {auto/manual} | {correct/incorrect} | {weighted/simple} | {High/Medium/Low} |
-
-### Scheduling Quality Matrix
-
-| Criterion | Implemented | Quality |
-|-----------|-----------|---------|
-| Feasibility validation | {yes/no} | {description} |
-| Constraint completeness | {yes/no} | {N of M constraints modeled} |
-| Disruption handling | {yes/no} | {method} |
-| Optimality | {yes/no} | {gap or heuristic quality} |
-| Performance (solve time) | {yes/no} | {time} |
-
-### Recommendations (ranked by throughput impact)
-1. {recommendation} -- impact: {description}, effort: {S/M/L}
-2. ...
-3. ...
+Produce the report using the template in `references/report-template.md` (read it when writing the final report). If that file is not installed, fetch https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/analysis/production-optimizer/references/report-template.md . Fill every section; mark unknowns as "unable to determine".
 
 DO NOT:
 - Assume all manufacturing is mass production -- job shops and batch processes have different optimization needs.
@@ -376,9 +300,7 @@ NEXT STEPS:
 - "Run `/iterate` to implement the critical findings."
 
 
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
 After producing output, record execution metadata for the /evolve pipeline.
 

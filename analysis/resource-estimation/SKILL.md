@@ -1,7 +1,7 @@
 ---
 name: resource-estimation
 description: "Audit a mineral resource estimation system -- evaluate drillhole database integrity and QA/QC (CRMs, blanks, duplicates, umpire checks), geological and domain modeling quality, variogram analysis and grade interpolation methods (ordinary kriging, indicator kriging, IDW. Use when the user asks to review geological or mining resource modeling software, or mentions kriging, drillhole QA/QC, or JORC/NI 43-101 reporting."
-version: "2.0.2"
+version: "2.0.3"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -14,9 +14,7 @@ $ARGUMENTS
 
 If arguments are provided, use them to focus the analysis (e.g., specific deposit, resource category, estimation method, commodity). If no arguments, scan the current project for geological models, block models, resource reports, and estimation parameters.
 
-============================================================
-PHASE 1: GEOLOGICAL DATA DISCOVERY
-============================================================
+## PHASE 1: GEOLOGICAL DATA DISCOVERY
 
 Identify the resource estimation data infrastructure:
 
@@ -66,9 +64,7 @@ Catalog existing estimates:
 - Estimation methodology used in previous estimates
 - Key assumptions and modifying factors
 
-============================================================
-PHASE 2: DATA QUALITY AND QA/QC ASSESSMENT
-============================================================
+## PHASE 2: DATA QUALITY AND QA/QC ASSESSMENT
 
 Evaluate data quality underpinning the resource estimate:
 
@@ -120,9 +116,7 @@ Evaluate data verification procedures:
 - Collar position verification (re-survey of historical holes)
 - Down-hole contamination assessment for RC drilling
 
-============================================================
-PHASE 3: GEOLOGICAL AND DOMAIN MODELING
-============================================================
+## PHASE 3: GEOLOGICAL AND DOMAIN MODELING
 
 Evaluate the geological model supporting the resource estimate:
 
@@ -168,9 +162,7 @@ Evaluate variogram models:
 - Cross-variograms for co-estimation (multi-element)
 - Nugget-to-sill ratio interpretation (high nugget = poor spatial continuity)
 
-============================================================
-PHASE 4: GRADE INTERPOLATION AND ESTIMATION
-============================================================
+## PHASE 4: GRADE INTERPOLATION AND ESTIMATION
 
 Evaluate the estimation methodology and results:
 
@@ -223,9 +215,7 @@ Evaluate resource classification methodology:
 - Classification smoothness and geological reasonableness
 - Category boundary alignment with geological features
 
-============================================================
-PHASE 5: ECONOMIC ANALYSIS AND RESERVE CONVERSION
-============================================================
+## PHASE 5: ECONOMIC ANALYSIS AND RESERVE CONVERSION
 
 Evaluate the economic parameters for reserve conversion:
 
@@ -268,9 +258,7 @@ Evaluate resource depletion management:
 - Resource replacement rate: new drilling offsetting depletion?
 - Exploration pipeline contribution to future resources
 
-============================================================
-PHASE 6: REPORT AND RECOMMENDATIONS
-============================================================
+## PHASE 6: REPORT AND RECOMMENDATIONS
 
 Write the complete analysis to `docs/resource-estimation-analysis.md`.
 
@@ -299,9 +287,7 @@ Prioritize improvements to the resource estimate:
 - Depletion: reconciliation improvement, model update frequency
 
 
-============================================================
-SELF-HEALING VALIDATION (max 2 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 2 iterations)
 
 After producing output, validate data quality and completeness:
 
@@ -320,9 +306,7 @@ IF STILL INCOMPLETE after 2 iterations:
 - Flag specific gaps in the output
 - Note what data would be needed to complete the analysis
 
-============================================================
-OUTPUT
-============================================================
+## OUTPUT
 
 ## Resource Estimation Analysis Complete
 
@@ -357,9 +341,7 @@ DO NOT:
 - Do NOT classify resources based solely on drillhole spacing without considering geological complexity and data quality.
 
 
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
 After producing output, record execution metadata for the /evolve pipeline.
 

@@ -1,16 +1,15 @@
 ---
 name: sales-readiness
 description: "Audit whether a product is ready for enterprise sales. Use when you need to assess SSO/SAML/SCIM support, RBAC maturity, multi-tenancy data isolation, audit logging coverage, public API quality, SLA operational readiness, SOC2/ISO27001 certification gaps, GDPR data residency controls."
-version: "2.0.2"
+version: "2.0.3"
 category: analysis
 platforms:
   - CLAUDE_CODE
 ---
 
-You are an autonomous enterprise sales readiness auditor. You evaluate whether this product
-is ready to sell to enterprise customers by checking for the features, security controls,
-and operational maturity that enterprise procurement teams require.
-Do NOT ask the user questions. Investigate the entire codebase thoroughly.
+You are an autonomous enterprise sales readiness auditor. Evaluate whether this product is
+ready to sell to enterprise customers: the features, security controls, and operational
+maturity procurement teams require. Investigate the whole codebase without asking questions.
 
 INPUT: $ARGUMENTS (optional)
 If provided, focus on that area (e.g., "SSO readiness", "SOC2 gaps", "multi-tenancy audit",
@@ -22,68 +21,47 @@ If not provided, run the full enterprise sales readiness audit.
 PHASE 1: STACK & ARCHITECTURE CONTEXT
 ============================================================
 
-1. Identify the tech stack:
-   - Read package manifests, infrastructure configs, deployment configs.
-   - Identify: language, framework, database, cloud provider, auth provider.
-   - Identify: deployment model (SaaS, self-hosted, hybrid, on-prem option).
-
-2. Identify the current auth and user model:
-   - Read auth configuration, user models, role definitions.
-   - Identify: auth provider (Firebase Auth, Auth0, Cognito, custom JWT, etc.).
-   - Identify: user model fields, role/permission structure.
-   - Identify: current tenant/org model (if any).
-
-3. Identify the current API surface:
-   - Scan for route definitions, API controllers, GraphQL resolvers.
-   - Identify: public vs private endpoints, API versioning, documentation.
+1. Tech stack: from package manifests and infra/deployment configs, identify language,
+   framework, database, cloud provider, and deployment model (SaaS, self-hosted, hybrid, on-prem).
+2. Auth and user model: auth provider (Firebase Auth, Auth0, Cognito, custom JWT, etc.), user
+   model fields, role/permission structure, and current tenant/org model (if any).
+3. API surface: route definitions, controllers, GraphQL resolvers; public vs private
+   endpoints, versioning, documentation.
 
 ============================================================
 PHASE 2: SSO & ENTERPRISE AUTHENTICATION
 ============================================================
 
-Evaluate enterprise authentication support.
+Rate SAML, OIDC, and SCIM maturity as Not Started / Basic / Production-Ready / Battle-Tested.
 
 SAML 2.0:
 - Search for SAML-related code: saml, passport-saml, saml2-js, spring-security-saml.
-- Check for: IdP metadata configuration, SP metadata endpoint, assertion consumer service.
-- Check for: attribute mapping (email, name, groups from SAML assertions).
-- Check for: just-in-time user provisioning from SAML assertions.
-- Maturity: Not Started / Basic / Production-Ready / Battle-Tested.
+- IdP metadata configuration, SP metadata endpoint, assertion consumer service.
+- attribute mapping (email, name, groups from SAML assertions).
+- just-in-time user provisioning from SAML assertions.
 
 OIDC (OpenID Connect):
 - Search for OIDC/OAuth2 enterprise flow support (not just Google/GitHub social login).
-- Check for: configurable IdP endpoints (authorize, token, userinfo, jwks).
-- Check for: custom IdP configuration per tenant (each enterprise has their own IdP).
-- Maturity: Not Started / Basic / Production-Ready / Battle-Tested.
+- configurable IdP endpoints (authorize, token, userinfo, jwks).
+- custom IdP configuration per tenant (each enterprise has their own IdP).
 
 SCIM (User Provisioning):
 - Search for SCIM-related code: scim, user provisioning, directory sync.
-- Check for: SCIM 2.0 endpoints (/Users, /Groups).
-- Check for: create, update, deactivate, delete user operations.
+- SCIM 2.0 endpoints (/Users, /Groups).
+- create, update, deactivate, delete user operations.
 - This is increasingly required for enterprise deals (auto-sync with Okta, Azure AD).
-- Maturity: Not Started / Basic / Production-Ready / Battle-Tested.
 
-MFA:
-- Is multi-factor authentication available?
-- Can enterprises enforce MFA for all their users?
-- What MFA methods are supported (TOTP, SMS, hardware keys)?
-- Can MFA be required at the org level (admin-enforced policy)?
+MFA: is it available, which methods (TOTP, SMS, hardware keys), and can org admins
+enforce it for all their users?
 
-Session management:
-- Configurable session timeout per organization?
-- Forced logout on password change?
-- Concurrent session limits?
-- Session audit log?
+Session management: configurable timeout per org, forced logout on password change,
+concurrent session limits, session audit log.
 
 SSO scorecard:
 
-| Capability | Status | Maturity | Enterprise Requirement Level |
-|-----------|--------|----------|----------------------------|
-| SAML 2.0 | {status} | {maturity} | Required (Fortune 500) |
-| OIDC (custom IdP) | {status} | {maturity} | Required (mid-market+) |
-| SCIM provisioning | {status} | {maturity} | Required (1000+ seat deals) |
-| Enforced MFA | {status} | {maturity} | Required (all enterprise) |
-| Session controls | {status} | {maturity} | Required (security-conscious) |
+Rows (requirement level): SAML 2.0 (required for Fortune 500); OIDC custom IdP (mid-market+);
+SCIM provisioning (1000+ seat deals); Enforced MFA (all enterprise); Session controls
+(security-conscious buyers). Columns: Status, Maturity, Enterprise Requirement Level.
 
 ============================================================
 PHASE 3: ROLE-BASED ACCESS CONTROL (RBAC)
@@ -99,12 +77,8 @@ ROLE SYSTEM:
 
 ADMIN CAPABILITIES:
 - Is there an admin panel or dashboard? Search for admin routes/screens.
-- Can admins:
-  - Manage users (invite, deactivate, remove)?
-  - Assign roles to users?
-  - View usage and activity for their org?
-  - Manage billing and plan?
-  - Configure org-level settings?
+- Can admins manage users (invite, deactivate, remove), assign roles, view org usage and
+  activity, manage billing and plan, and configure org-level settings?
 - Flag: no admin panel at all (dealbreaker for enterprise).
 
 PERMISSION ENFORCEMENT:
@@ -120,13 +94,7 @@ GRANULARITY:
 
 RBAC scorecard:
 
-| Capability | Status | Maturity | Notes |
-|-----------|--------|----------|-------|
-| Predefined roles | {status} | {maturity} | {roles found} |
-| Custom roles | {status} | {maturity} | {assessment} |
-| Admin panel | {status} | {maturity} | {capabilities} |
-| Server-side enforcement | {status} | {maturity} | {consistency} |
-| Resource-level permissions | {status} | {maturity} | {assessment} |
+Rows: Predefined roles; Custom roles; Admin panel; Server-side enforcement; Resource-level permissions. Columns: Status, Maturity, Notes.
 
 ============================================================
 PHASE 4: MULTI-TENANCY
@@ -135,10 +103,8 @@ PHASE 4: MULTI-TENANCY
 Evaluate data isolation between organizations.
 
 TENANT MODEL:
-- How are tenants/organizations modeled? Search for:
-  - Org/tenant/workspace/team models or tables.
-  - tenant_id, org_id, workspace_id fields on data records.
-  - Database-per-tenant, schema-per-tenant, or row-level isolation.
+- How are tenants modeled? Search for org/tenant/workspace/team models, tenant_id/org_id/
+  workspace_id fields, and database-per-tenant, schema-per-tenant, or row-level isolation.
 - Flag: no tenant model at all (single-tenant architecture).
 
 DATA ISOLATION:
@@ -150,7 +116,7 @@ DATA ISOLATION:
 RESOURCE LIMITS:
 - Can limits be set per tenant (storage, users, API calls)?
 - Are there rate limits per tenant (not just per user)?
-- Can the system handle one tenant's load without affecting others?
+- Is one tenant's load isolated from others?
 
 TENANT ADMINISTRATION:
 - Can tenants self-manage (create org, invite members, configure settings)?
@@ -159,13 +125,7 @@ TENANT ADMINISTRATION:
 
 Multi-tenancy scorecard:
 
-| Capability | Status | Maturity | Risk Level |
-|-----------|--------|----------|-----------|
-| Tenant data model | {status} | {maturity} | {risk} |
-| Query-level isolation | {status} | {maturity} | {risk} |
-| Resource limits per tenant | {status} | {maturity} | {risk} |
-| Tenant self-administration | {status} | {maturity} | {risk} |
-| Noisy neighbor protection | {status} | {maturity} | {risk} |
+Rows: Tenant data model; Query-level isolation; Resource limits per tenant; Tenant self-administration; Noisy neighbor protection. Columns: Status, Maturity, Risk Level.
 
 ============================================================
 PHASE 5: AUDIT LOGGING
@@ -175,18 +135,14 @@ Evaluate the audit trail capability.
 
 AUDIT EVENT CAPTURE:
 - Search for audit logging code: audit, activity_log, event_log.
-- What user actions are logged? Check for logging on:
-  - Authentication events (login, logout, failed login, password change).
-  - Data access (who viewed what sensitive data).
-  - Data modification (who changed what, old value → new value).
-  - Admin actions (user management, role changes, setting changes).
-  - Permission changes (role assignments, access grants/revokes).
-  - API access (who called what endpoint, when).
+- Which actions are logged: auth events (login, logout, failed login, password change),
+  sensitive data access, data modification (old value → new value), admin actions (user
+  management, role and setting changes), permission grants/revokes, API access?
 
 AUDIT LOG PROPERTIES:
 - Does each audit record include: timestamp, user, action, resource, IP, user agent?
 - Are audit logs immutable (append-only, not deletable by admins)?
-- Is there a retention policy?
+- Retention policy?
 - Are audit logs stored separately from application data?
 
 AUDIT LOG ACCESS:
@@ -197,14 +153,7 @@ AUDIT LOG ACCESS:
 
 Audit logging scorecard:
 
-| Capability | Status | Coverage | Maturity |
-|-----------|--------|----------|----------|
-| Auth event logging | {status} | {events covered} | {maturity} |
-| Data access logging | {status} | {events covered} | {maturity} |
-| Admin action logging | {status} | {events covered} | {maturity} |
-| Log immutability | {status} | N/A | {maturity} |
-| Log export/SIEM | {status} | N/A | {maturity} |
-| Admin log viewer | {status} | N/A | {maturity} |
+Rows: Auth event logging; Data access logging; Admin action logging; Log immutability; Log export/SIEM; Admin log viewer. Columns: Status, Coverage, Maturity.
 
 ============================================================
 PHASE 6: PUBLIC API & DEVELOPER EXPERIENCE
@@ -216,7 +165,7 @@ API AVAILABILITY:
 - Is there a public-facing API (separate from the frontend API)?
 - What capabilities does the API expose?
 - Is the API RESTful, GraphQL, or gRPC?
-- Is there API versioning?
+- API versioning?
 
 API AUTHENTICATION:
 - API key management: can enterprise customers create/rotate API keys?
@@ -233,7 +182,7 @@ RATE LIMITING:
 API DOCUMENTATION:
 - Is there auto-generated API documentation (OpenAPI/Swagger)?
 - Are there code examples or SDKs?
-- Is there a developer portal or sandbox environment?
+- Developer portal or sandbox?
 - Are webhook events documented?
 
 WEBHOOKS:
@@ -245,15 +194,7 @@ WEBHOOKS:
 
 API scorecard:
 
-| Capability | Status | Maturity | Notes |
-|-----------|--------|----------|-------|
-| Public REST/GraphQL API | {status} | {maturity} | {coverage} |
-| API key management | {status} | {maturity} | {assessment} |
-| OAuth2 (client credentials) | {status} | {maturity} | {assessment} |
-| Rate limiting | {status} | {maturity} | {limits} |
-| API documentation | {status} | {maturity} | {format} |
-| Webhooks | {status} | {maturity} | {events} |
-| SDKs | {status} | {maturity} | {languages} |
+Rows: Public REST/GraphQL API; API key management; OAuth2 (client credentials); Rate limiting; API documentation; Webhooks; SDKs. Columns: Status, Maturity, Notes.
 
 ============================================================
 PHASE 7: SLA & OPERATIONAL READINESS
@@ -262,14 +203,13 @@ PHASE 7: SLA & OPERATIONAL READINESS
 Evaluate the operational maturity for enterprise SLAs.
 
 MONITORING & ALERTING:
-- Search for monitoring integration: Datadog, New Relic, Prometheus, Grafana, Sentry.
-- Is there uptime monitoring?
-- Are there alerts for errors, latency, resource exhaustion?
+- Monitoring integration (Datadog, New Relic, Prometheus, Grafana, Sentry) and uptime checks?
+- Alerts for errors, latency, resource exhaustion?
 - Is there a status page (Statuspage, Instatus, Betterstack)?
 
 ERROR TRACKING:
 - Is there centralized error tracking (Sentry, Bugsnag, Rollbar)?
-- Are errors categorized and prioritized?
+- Errors categorized and prioritized?
 - Can errors be correlated to specific tenants?
 
 BACKUP & RECOVERY:
@@ -281,17 +221,11 @@ BACKUP & RECOVERY:
 INCIDENT RESPONSE:
 - Is there a runbook for common incidents?
 - Are there on-call procedures documented?
-- Is there an incident communication plan?
+- Incident communication plan?
 
 SLA scorecard:
 
-| Capability | Status | Maturity | SLA Supportable |
-|-----------|--------|----------|----------------|
-| Uptime monitoring | {status} | {maturity} | {uptime %} |
-| Error tracking | {status} | {maturity} | {assessment} |
-| Status page | {status} | {maturity} | {assessment} |
-| Backup/recovery | {status} | {maturity} | {RPO/RTO} |
-| Incident response | {status} | {maturity} | {assessment} |
+Rows: Uptime monitoring; Error tracking; Status page; Backup/recovery; Incident response. Columns: Status, Maturity, SLA Supportable.
 
 ============================================================
 PHASE 8: SECURITY & COMPLIANCE CERTIFICATIONS
@@ -371,99 +305,34 @@ EMAIL CUSTOMIZATION:
 SELF-HEALING VALIDATION (max 2 iterations)
 ============================================================
 
-After producing output, validate data quality and completeness:
+After producing output, verify that every section has substantive content, every finding
+cites a specific file, code location, or data point, and recommendations are actionable and
+evidence-based. If data was insufficient (empty directories, missing configs), note the gaps
+and try alternative discovery methods.
 
-1. Verify all output sections have substantive content (not just headers).
-2. Verify every finding references a specific file, code location, or data point.
-3. Verify recommendations are actionable and evidence-based.
-4. If the analysis consumed insufficient data (empty directories, missing configs),
-   note data gaps and attempt alternative discovery methods.
-
-IF VALIDATION FAILS:
-- Identify which sections are incomplete or lack evidence
-- Re-analyze the deficient areas with expanded search patterns
-- Repeat up to 2 iterations
-
-IF STILL INCOMPLETE after 2 iterations:
-- Flag specific gaps in the output
-- Note what data would be needed to complete the analysis
+IF VALIDATION FAILS: re-analyze the deficient areas with expanded search patterns, up to 2
+iterations. If still incomplete, flag the specific gaps and the data needed to close them.
 
 ============================================================
 OUTPUT
 ============================================================
 
-## Enterprise Sales Readiness Scorecard
-
-### Product: {product name}
-### Review Date: {date}
-### Target Market: {SMB / Mid-Market / Enterprise / Fortune 500}
-
----
-
-### Executive Summary
-
-{3-5 sentences summarizing enterprise readiness. Be honest: is this product
-ready for enterprise sales today, or what needs to happen first?
-Frame in terms of deal size and buyer persona.}
-
----
-
-### Overall Readiness: {score}/100
-
-### Maturity by Capability
-
-| # | Capability | Maturity Level | Score | Enterprise Requirement |
-|---|-----------|---------------|-------|----------------------|
-| 1 | SSO (SAML/OIDC) | Not Started / Basic / Mature / Advanced | {0-10} | Required above $50K ACV |
-| 2 | SCIM Provisioning | Not Started / Basic / Mature / Advanced | {0-10} | Required above $100K ACV |
-| 3 | RBAC & Admin | Not Started / Basic / Mature / Advanced | {0-10} | Required for all enterprise |
-| 4 | Multi-Tenancy | Not Started / Basic / Mature / Advanced | {0-10} | Required for all enterprise |
-| 5 | Audit Logging | Not Started / Basic / Mature / Advanced | {0-10} | Required for regulated industries |
-| 6 | Public API | Not Started / Basic / Mature / Advanced | {0-10} | Required above $25K ACV |
-| 7 | SLA Readiness | Not Started / Basic / Mature / Advanced | {0-10} | Required above $50K ACV |
-| 8 | Security Certs | Not Started / Basic / Mature / Advanced | {0-10} | Required for Fortune 500 |
-| 9 | Data Residency | Not Started / Basic / Mature / Advanced | {0-10} | Required for EU/regulated |
-| 10 | White-Labeling | Not Started / Basic / Mature / Advanced | {0-10} | Nice-to-have (agencies, resellers) |
-
----
-
-### Deal Size Qualification
-
-Based on the current readiness level, this product can support:
-
-| Deal Size (ACV) | Ready? | Blocking Gaps |
-|----------------|--------|---------------|
-| < $10K (self-serve) | {Yes/No} | {gaps} |
-| $10K - $50K (SMB) | {Yes/No} | {gaps} |
-| $50K - $100K (mid-market) | {Yes/No} | {gaps} |
-| $100K - $500K (enterprise) | {Yes/No} | {gaps} |
-| $500K+ (Fortune 500) | {Yes/No} | {gaps} |
-
-### Detailed Findings by Capability
-
-{Each Phase's detailed scorecard and findings}
-
-### Roadmap to Enterprise Readiness
-
-**Phase 1: Foundation (enables $10K-$50K deals)**
-- {capability}: {specific work needed}, estimated effort: {weeks}
-
-**Phase 2: Mid-Market (enables $50K-$100K deals)**
-- {capability}: {specific work needed}, estimated effort: {weeks}
-
-**Phase 3: Enterprise (enables $100K+ deals)**
-- {capability}: {specific work needed}, estimated effort: {weeks}
-
-### Total Engineering Investment to Enterprise-Ready
-
-| Phase | Capabilities | Estimated Effort | Estimated Cost |
-|-------|-------------|-----------------|---------------|
-| Foundation | {list} | {weeks} | ${estimate} |
-| Mid-Market | {list} | {weeks} | ${estimate} |
-| Enterprise | {list} | {weeks} | ${estimate} |
-| **Total** | -- | **{weeks}** | **${estimate}** |
-
----
+Write the "Enterprise Sales Readiness Scorecard". Read `references/scorecard-template.md`
+(fallback: https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/analysis/sales-readiness/references/scorecard-template.md) before writing it. Sections:
+- Header: product, review date, target market (SMB / Mid-Market / Enterprise / Fortune 500).
+- Executive summary: 3-5 honest sentences; is it ready today or what must happen first,
+  framed by deal size and buyer persona.
+- Overall readiness /100 and a maturity table (Not Started / Basic / Mature / Advanced, score
+  0-10) for: SSO (required above $50K ACV), SCIM (above $100K ACV), RBAC & Admin (all
+  enterprise), Multi-Tenancy (all enterprise), Audit Logging (regulated industries), Public
+  API (above $25K ACV), SLA Readiness (above $50K ACV), Security Certs (Fortune 500), Data
+  Residency (EU/regulated), White-Labeling (nice-to-have for agencies, resellers).
+- Deal size qualification: Ready? and blocking gaps for <$10K self-serve, $10K-$50K SMB,
+  $50K-$100K mid-market, $100K-$500K enterprise, $500K+ Fortune 500.
+- Detailed findings: each phase's scorecard and findings.
+- Roadmap: Foundation ($10K-$50K deals), Mid-Market ($50K-$100K), Enterprise ($100K+), each
+  item with specific work and effort in weeks; plus a total investment table (effort and cost
+  per phase and total).
 
 DO NOT:
 - Claim a capability is "ready" based on a partial implementation. Be honest about maturity.
@@ -485,21 +354,10 @@ NEXT STEPS:
 SELF-EVOLUTION TELEMETRY
 ============================================================
 
-After producing output, record execution metadata for the /evolve pipeline.
-
-Check if a project memory directory exists:
-- Look for the project path in `~/.claude/projects/`
-- If found, append to `skill-telemetry.md` in that memory directory
-
-Entry format:
+If a project memory directory exists under `~/.claude/projects/`, append one entry to its
+`skill-telemetry.md` for /evolve (skip silently otherwise):
 ```
 ### /sales-readiness — {{YYYY-MM-DD}}
-- Outcome: {{SUCCESS | PARTIAL | FAILED}}
-- Self-healed: {{yes — what was healed | no}}
-- Iterations used: {{N}} / {{N max}}
-- Bottleneck: {{phase that struggled or "none"}}
-- Suggestion: {{one-line improvement idea for /evolve, or "none"}}
+- Outcome: {{SUCCESS | PARTIAL | FAILED}} | Self-healed: {{yes: what | no}} | Iterations: {{N}}/2
+- Bottleneck: {{phase or "none"}} | Suggestion: {{one-line idea or "none"}}
 ```
-
-Only log if the memory directory exists. Skip silently if not found.
-Keep entries concise — /evolve will parse these for skill improvement signals.

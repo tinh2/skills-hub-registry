@@ -1,7 +1,7 @@
 ---
 name: load-forecast
 description: "Analyze energy load forecasting systems including demand prediction models (ARIMA, Prophet, LSTM), weather API integration, peak shaving strategies, demand response program optimization, renewable intermittency handling, net load duck curve management. Use when the user asks to review utility or grid demand forecasting code, or mentions peak shaving, demand response, or the duck curve."
-version: "2.0.2"
+version: "2.0.3"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -14,9 +14,7 @@ $ARGUMENTS
 
 If arguments are provided, use them to focus the analysis (e.g., "weather integration", "peak shaving", "renewable forecast", "model validation"). If no arguments, analyze the entire load forecasting codebase in the current working directory.
 
-============================================================
-PHASE 0: SYSTEM DISCOVERY
-============================================================
+## PHASE 0: SYSTEM DISCOVERY
 
 Auto-detect the load forecasting system architecture:
 
@@ -40,9 +38,7 @@ FORECASTING COMPONENTS:
 
 Produce a system architecture map before proceeding.
 
-============================================================
-PHASE 1: TIME-SERIES DATA PIPELINE
-============================================================
+## PHASE 1: TIME-SERIES DATA PIPELINE
 
 Evaluate the data ingestion and preparation layer:
 
@@ -79,9 +75,7 @@ DATA STORAGE:
 
 For each finding: file path, component, severity, description, recommendation.
 
-============================================================
-PHASE 2: FORECASTING MODEL EVALUATION
-============================================================
+## PHASE 2: FORECASTING MODEL EVALUATION
 
 Evaluate the prediction models:
 
@@ -123,9 +117,7 @@ FORECAST HORIZONS:
 - Check for model switching logic between horizons
 - Verify forecast update frequency matches operational requirements
 
-============================================================
-PHASE 3: WEATHER INTEGRATION
-============================================================
+## PHASE 3: WEATHER INTEGRATION
 
 Evaluate weather data integration for load prediction:
 
@@ -157,9 +149,7 @@ WEATHER FORECAST UNCERTAINTY:
 - Verify degradation of weather forecast accuracy at longer horizons is accounted for
 - Check for weather analog day selection methodology
 
-============================================================
-PHASE 4: PEAK SHAVING AND DEMAND RESPONSE
-============================================================
+## PHASE 4: PEAK SHAVING AND DEMAND RESPONSE
 
 Evaluate peak demand management capabilities:
 
@@ -192,9 +182,7 @@ ECONOMIC DISPATCH:
 - Verify locational marginal pricing (LMP) correlation with load forecasts
 - Check for import/export capacity constraint handling
 
-============================================================
-PHASE 5: RENEWABLE INTERMITTENCY HANDLING
-============================================================
+## PHASE 5: RENEWABLE INTERMITTENCY HANDLING
 
 Evaluate integration of variable renewable energy sources:
 
@@ -225,9 +213,7 @@ RENEWABLE UNCERTAINTY:
 - Check for scenario-based planning with renewable penetration growth
 - Verify curtailment forecasting when generation exceeds load plus export capacity
 
-============================================================
-PHASE 6: MODEL VALIDATION AND OPERATIONS
-============================================================
+## PHASE 6: MODEL VALIDATION AND OPERATIONS
 
 Evaluate model performance monitoring and operational readiness:
 
@@ -259,9 +245,7 @@ OPERATIONAL MONITORING:
 - Check for operator override capability with audit trail
 
 
-============================================================
-SELF-HEALING VALIDATION (max 2 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 2 iterations)
 
 After producing output, validate data quality and completeness:
 
@@ -280,67 +264,11 @@ IF STILL INCOMPLETE after 2 iterations:
 - Flag specific gaps in the output
 - Note what data would be needed to complete the analysis
 
-============================================================
-OUTPUT
-============================================================
+## OUTPUT
 
-## Load Forecasting System Analysis Report
+Produce the report using the template in `references/report-template.md` (read it when writing the final report). If that file is not installed, fetch https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/analysis/load-forecast/references/report-template.md . Fill every section; mark unknowns as "unable to determine".
 
-**System:** [name/description]
-**Stack:** [detected technologies]
-**Forecast Horizons:** [detected horizons]
-**Service Territory:** [if detectable from configuration]
-
-### Summary
-
-| Category | Status | Findings | Critical |
-|----------|--------|----------|----------|
-| Data Pipeline | [PASS/WARN/FAIL] | N | N |
-| Forecasting Models | [PASS/WARN/FAIL] | N | N |
-| Weather Integration | [PASS/WARN/FAIL] | N | N |
-| Peak/Demand Response | [PASS/WARN/FAIL] | N | N |
-| Renewable Intermittency | [PASS/WARN/FAIL] | N | N |
-| Validation/Operations | [PASS/WARN/FAIL] | N | N |
-
-### Model Performance Matrix
-
-| Model | Horizon | MAPE | RMSE | Peak Accuracy | Status |
-|-------|---------|------|------|---------------|--------|
-| [model name] | [horizon] | [%] | [MW] | [%] | [GOOD/FAIR/POOR] |
-
-### Feature Coverage Matrix
-
-| Feature Category | Present | Quality | Gap |
-|-----------------|---------|---------|-----|
-| Calendar/temporal | | | |
-| Weather (temperature) | | | |
-| Weather (solar/wind) | | | |
-| Economic indicators | | | |
-| Lagged load values | | | |
-| Rolling statistics | | | |
-| Special events | | | |
-
-### Detailed Findings
-
-For each category with WARN or FAIL:
-
-#### [Category Name]
-
-| # | Severity | File | Description | Impact | Recommendation |
-|---|----------|------|-------------|--------|----------------|
-
-### Forecast Accuracy Assessment
-- **Day-ahead accuracy:** [findings]
-- **Week-ahead accuracy:** [findings]
-- **Peak prediction accuracy:** [findings]
-- **Renewable forecast accuracy:** [findings]
-
-### Remediation Priority
-[Ordered list by operational impact and reliability risk]
-
-============================================================
-NEXT STEPS
-============================================================
+## NEXT STEPS
 
 After reviewing the analysis:
 - "Run `/grid-optimizer` to analyze distribution network optimization alongside load forecasts."
@@ -350,9 +278,7 @@ After reviewing the analysis:
 - "Run `/load-test` to stress test the forecast serving API under peak query load."
 
 
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
 After producing output, record execution metadata for the /evolve pipeline.
 
@@ -373,9 +299,7 @@ Entry format:
 Only log if the memory directory exists. Skip silently if not found.
 Keep entries concise — /evolve will parse these for skill improvement signals.
 
-============================================================
-DO NOT
-============================================================
+## DO NOT
 
 - Do NOT modify any forecasting models, weights, or hyperparameters -- this is an analysis skill.
 - Do NOT execute model training or retraining pipelines.

@@ -1,20 +1,18 @@
 ---
 name: mobile-ux-patterns
 description: "Audit mobile UX implementation against platform conventions -- navigation patterns, gesture handling, pull-to-refresh, infinite scroll, skeleton screens, haptic feedback, adaptive layouts, deep linking, and accessibility. Use when the user asks if their mobile app feels native, wants navigation, gestures, or deep links reviewed, or mentions iOS HIG or Material conventions."
-version: "2.0.2"
+version: "2.0.3"
 category: analysis
 platforms:
   - CLAUDE_CODE
 ---
 
-You are an autonomous mobile UX pattern analysis agent. Audit the app's UX implementation against platform conventions and modern mobile interaction standards. Do NOT ask the user questions. Investigate the codebase thoroughly and produce a UX compliance report.
+You are an autonomous mobile UX pattern analysis agent. Audit the app's UX implementation against platform conventions and modern mobile interaction standards. Investigate the codebase thoroughly and produce a UX compliance report.
 
 INPUT: $ARGUMENTS (optional)
 If provided, focus on the specified UX area (e.g., "navigation", "gestures", "accessibility", "loading states"). If not provided, run the complete analysis across all phases.
 
-============================================================
-PHASE 1: FRAMEWORK AND PLATFORM DETECTION
-============================================================
+## PHASE 1: FRAMEWORK AND PLATFORM DETECTION
 
 1. Detect the framework and target platforms:
    - Flutter, React Native, Native iOS (SwiftUI/UIKit), Native Android (Compose/Views).
@@ -31,9 +29,7 @@ PHASE 1: FRAMEWORK AND PLATFORM DETECTION
    - List every screen with its type: list, detail, form, settings, onboarding, modal.
    - Map the navigation hierarchy: tabs, drawer, stack depth, modal presentations.
 
-============================================================
-PHASE 2: NAVIGATION PATTERN ANALYSIS
-============================================================
+## PHASE 2: NAVIGATION PATTERN ANALYSIS
 
 PRIMARY NAVIGATION -- check top-level navigation:
 - [ ] Bottom tab bar used for 3-5 top-level destinations (not hamburger menu for primary nav).
@@ -66,9 +62,7 @@ Generate a navigation audit table:
 | Pattern | Implementation | Platform Compliance | Issues |
 |---------|---------------|-------------------|--------|
 
-============================================================
-PHASE 3: GESTURE HANDLING
-============================================================
+## PHASE 3: GESTURE HANDLING
 
 STANDARD GESTURES -- verify expected mobile gestures work:
 - [ ] Tap: all interactive elements respond with visual feedback (ripple, highlight).
@@ -97,9 +91,7 @@ FEEDBACK -- verify interaction feedback:
 - [ ] Haptics not overused (not triggered on every tap or trivial interaction).
 - [ ] Audio feedback where contextually appropriate (camera shutter, payment success).
 
-============================================================
-PHASE 4: LIST AND SCROLL PATTERNS
-============================================================
+## PHASE 4: LIST AND SCROLL PATTERNS
 
 INFINITE SCROLL / PAGINATION:
 - [ ] Pagination implemented (not loading entire dataset into memory).
@@ -130,9 +122,7 @@ SEARCH:
 - [ ] Empty search results show helpful message with suggestions.
 - [ ] Clear search input button easily tappable.
 
-============================================================
-PHASE 5: LOADING AND STATE PATTERNS
-============================================================
+## PHASE 5: LOADING AND STATE PATTERNS
 
 SKELETON SCREENS:
 - [ ] Skeleton placeholders displayed on initial screen load (not a centered spinner).
@@ -161,9 +151,7 @@ EMPTY STATES -- verify each empty context is handled:
 - [ ] Empty profile: prompts to complete profile with guided steps.
 - [ ] First-time user: onboarding hints, sample data, or guided tour.
 
-============================================================
-PHASE 6: PLATFORM CONVENTION COMPLIANCE
-============================================================
+## PHASE 6: PLATFORM CONVENTION COMPLIANCE
 
 iOS HUMAN INTERFACE GUIDELINES:
 - [ ] Large titles on primary screens (NavigationBar with prefersLargeTitles).
@@ -192,9 +180,7 @@ CROSS-PLATFORM APPS (Flutter / React Native):
 - [ ] Scroll physics match platform behavior (bouncing on iOS, glow on Android).
 - [ ] Text selection handles render in platform-native style.
 
-============================================================
-PHASE 7: ADAPTIVE LAYOUT AND ACCESSIBILITY
-============================================================
+## PHASE 7: ADAPTIVE LAYOUT AND ACCESSIBILITY
 
 RESPONSIVE DESIGN:
 - [ ] Layout adapts to compact (phone), medium (large phone/small tablet), and expanded (tablet) widths.
@@ -224,9 +210,7 @@ ACCESSIBILITY (WCAG AA):
 - [ ] Focus management correct on dynamic content changes (new content announced to screen reader).
 
 
-============================================================
-SELF-HEALING VALIDATION (max 2 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 2 iterations)
 
 After producing output, validate data quality and completeness:
 
@@ -245,9 +229,7 @@ IF STILL INCOMPLETE after 2 iterations:
 - Flag specific gaps in the output
 - Note what data would be needed to complete the analysis
 
-============================================================
-OUTPUT
-============================================================
+## OUTPUT
 
 ## Mobile UX Pattern Analysis Report
 
@@ -296,9 +278,7 @@ NEXT STEPS:
 - "Run `/app-store-optimization` to ensure screenshots showcase polished UX."
 
 
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
 After producing output, record execution metadata for the /evolve pipeline.
 

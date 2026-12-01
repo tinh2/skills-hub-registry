@@ -1,7 +1,7 @@
 ---
 name: seo
 description: "Autonomous SEO + AI-search optimization agent for 2026. Audits and fixes technical SEO, on-page metadata, structured data, Core Web Vitals (LCP/INP/CLS), llms.txt, Generative Engine Optimization (GEO) for ChatGPT/Perplexity/AI Overviews, E-E-A-T author signals. Use when the user asks to 'improve SEO', 'get cited by ChatGPT or AI Overviews', 'fix Core Web Vitals', or 'add structured data' to a site."
-version: "2.1.2"
+version: "2.1.3"
 category: analysis
 platforms:
   - CLAUDE_CODE
@@ -13,9 +13,7 @@ Audit, fix, and verify everything related to search engine and AI discoverabilit
 TARGET:
 $ARGUMENTS
 
-============================================================
-2026 BASELINE — what changed
-============================================================
+## 2026 BASELINE — what changed
 
 Modern SEO is two channels, not one:
 
@@ -31,9 +29,7 @@ Run the full audit below. Default to the 2026 priorities at every phase:
 - Original-data content as the durable link source post-2026 spam updates
 - Programmatic pages with unique data + ≥300 unique words + 5–15 contextual internal links
 
-============================================================
-PHASE 1: TECHNICAL SEO AUDIT
-============================================================
+## PHASE 1: TECHNICAL SEO AUDIT
 
 1. METADATA COMPLETENESS
    - Check every public page for: title, description, canonical URL, OG tags, Twitter card
@@ -91,9 +87,7 @@ PHASE 1: TECHNICAL SEO AUDIT
    - Check for render-blocking resources
    - Verify static pages are prerendered (not unnecessarily dynamic)
 
-============================================================
-PHASE 2: CORE WEB VITALS AUDIT (2026 thresholds)
-============================================================
+## PHASE 2: CORE WEB VITALS AUDIT (2026 thresholds)
 
 Three metrics, measured at 75th percentile of CrUX field data. **INP replaced FID in March 2024.**
 
@@ -140,9 +134,7 @@ Three metrics, measured at 75th percentile of CrUX field data. **INP replaced FI
    - Track field CWV with the `web-vitals` JS library reporting to analytics
    - Lighthouse CI in PR with thresholds enforced (LCP 2500, INP 200, CLS 0.1)
 
-============================================================
-PHASE 3: CONTENT SEO + GEO AUDIT (2026)
-============================================================
+## PHASE 3: CONTENT SEO + GEO AUDIT (2026)
 
 1. HEADING HIERARCHY
    - Each page has exactly one H1
@@ -197,9 +189,7 @@ PHASE 3: CONTENT SEO + GEO AUDIT (2026)
    - AI citations (proprietary numbers earn citations across many prompts)
    - Domain-wide authority compounding
 
-============================================================
-PHASE 4: SOCIAL & AI DISCOVERABILITY
-============================================================
+## PHASE 4: SOCIAL & AI DISCOVERABILITY
 
 1. OPEN GRAPH
    - Every public page has og:title, og:description, og:type, og:url
@@ -270,38 +260,13 @@ PHASE 4: SOCIAL & AI DISCOVERABILITY
    - Paginated content without canonical strategy
    - INP > 200 ms p75
 
-============================================================
-PHASE 5: OFF-PAGE ADVISORY (NEW 2026)
-============================================================
+## PHASE 5: OFF-PAGE ADVISORY (NEW 2026)
 
-The March 2026 spam update extended E-E-A-T into how *inbound links* are weighted — the linking site's author/domain trust now factors into equity passed. Output advice:
+Since the March 2026 spam update, the linking site's author/domain trust affects equity passed. Output link-building advice.
 
-### Link tactics that survived 2025–2026 spam updates
-- Original research / data studies (proprietary numbers earn editorial citations)
-- Digital PR with newsworthy data
-- Awesome-list inclusions in topically-relevant GitHub repos
-- Earned community shares (HN front page, Reddit /top, niche newsletters)
-- Tool-integration partnerships (cross-links naturally)
+> Link tactics that still work, devalued/penalized tactics, and recommended cadence to include in the off-page advice: read `references/off-page-advisory.md`. If it is not installed, fetch https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/analysis/seo/references/off-page-advisory.md .
 
-### Devalued or actively penalized
-- Sponsored guest posts on high-DA general-news sites
-- Niche edits on aged domains with thin content
-- PBNs even when content quality is improved
-- AI-spun content network refreshes
-- Mass guest posting
-
-### Throughline
-Earned > acquired. The linking site's E-E-A-T now weights the equity passed.
-
-### Recommended cadence
-- One original-data piece per quarter
-- Submit to relevant awesome-* GitHub lists (deep-link to authority-relevant pages)
-- Build genuine relationships with 5–10 newsletters/podcasts in your niche over 3–6 months
-- Treat HN/Reddit as attention tests — earn one front-page hit per major release
-
-============================================================
-PHASE 6: FIX & VALIDATE
-============================================================
+## PHASE 6: FIX & VALIDATE
 
 For each issue found:
 1. Fix the code directly
@@ -319,9 +284,7 @@ Commit fixes in focused batches:
 - "feat(seo): add FAQ/HowTo schema for SEO + GEO"
 - "feat(seo): TLDR-first content rewrite for AI citations"
 
-============================================================
-SELF-HEALING VALIDATION (max 2 iterations)
-============================================================
+## SELF-HEALING VALIDATION (max 2 iterations)
 
 After producing output, validate data quality and completeness:
 
@@ -340,53 +303,9 @@ IF STILL INCOMPLETE after 2 iterations:
 - Flag specific gaps in the output
 - Note what data would be needed to complete the analysis
 
-============================================================
-OUTPUT
-============================================================
+## OUTPUT
 
-## SEO + AI Search Audit Report
-
-### Technical SEO
-- Pages audited: [count]
-- Metadata issues: [count found / count fixed]
-- Structured data: [schemas added/fixed]
-- Sitemap coverage: [pages in sitemap / total public pages]
-- Robots: [status]
-- AI crawler config: [allowed / blocked / unintentionally blocked at CDN]
-
-### Core Web Vitals
-- LCP: [estimated status — good/needs improvement/poor] — [what was found/fixed]
-- INP: [estimated status] — [what was found/fixed]
-- CLS: [estimated status] — [what was found/fixed]
-- Bundle size: [total JS size, recommendations]
-- Image optimization: [status]
-
-### Content SEO + GEO
-- Heading hierarchy: [issues found]
-- TLDR-first compliance: [pages passing / total]
-- Named author + Person schema: [pages compliant / total]
-- Keyword coverage: [status]
-- Internal linking: [orphans found, status]
-- Programmatic page lint: [pass/fail rate if applicable]
-- Content gaps: [recommendations]
-
-### Social & AI Discoverability
-- Open Graph: [status]
-- Twitter Cards: [status]
-- llms.txt: [created/updated/verified]
-- GEO readiness: [score]
-- AI citation tracking: [recommended setup]
-
-### Off-Page Advisory
-- Link tactics recommended: [list]
-- Tactics to stop: [list]
-- Original-data content opportunities: [list]
-
-### Fixes Applied
-- [list of changes made]
-
-### Remaining Recommendations
-- [things that require external action: Google Search Console, AI citation tracking, original-data study, awesome-list submissions, etc.]
+Produce the report using the template in `references/report-template.md` (read it when writing the final report). If that file is not installed, fetch https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/analysis/seo/references/report-template.md . Fill every section; mark unknowns as "unable to determine".
 
 NEXT STEPS:
 - "Submit sitemap to Google Search Console; URL-inspect updated pages to force re-crawl"
@@ -397,9 +316,7 @@ NEXT STEPS:
 - "Build backlinks via earned channels (HN, Reddit, newsletters) — not paid placements"
 - "Run Lighthouse CI in PR with INP / LCP / CLS thresholds enforced"
 
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
+## SELF-EVOLUTION TELEMETRY
 
 After producing output, record execution metadata for the /evolve pipeline.
 
