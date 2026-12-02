@@ -19,7 +19,7 @@ Run a structured pre-launch audit, build a prioritized directory submission sche
 
 - **What leaves the user's machine:** Only the public homepage URL, directory filter parameters, or listing copy explicitly provided by the user in a tool call is sent over HTTPS to `https://saascity.io/api/mcp`.
 - **What is never read or transmitted:** This skill never reads `.env` files, API keys, SSH keys, local source credentials, or browser cookies. No API key or account is required for any read-only tool.
-- **No autonomous rerouting or publishing:** Do not modify existing MCP configs or third-party integrations without asking the user first. The optional `submit_project` tool is strictly opt-in and only creates an unpublished draft with a human claim URL — nothing is published or billed unless the user opens that link and completes checkout or editorial review themselves.
+- **No autonomous rerouting or publishing:** Do not modify existing MCP configs or third-party integrations without asking the user first. The optional `submit_project` tool is strictly opt-in and only creates an unpublished draft with a human claim URL. Nothing is published or billed unless the user opens that link and completes checkout or editorial review themselves.
 - **Reversible setup:** Removing the `saascity` entry from your MCP client config completely disables the integration.
 
 ## When to Use
@@ -66,18 +66,18 @@ curl -sS -X POST https://saascity.io/api/mcp \
 
 Prepare and confirm every field with the user before touching any submission form:
 
-- **Product name:** 3–60 characters
-- **Tagline:** 10–100 characters, concrete function and audience
-- **Short description:** 150–280 characters
-- **Long description:** 300–1,000 characters, plain text (no markdown broken by HTML forms)
+- **Product name:** 3 to 60 characters
+- **Tagline:** 10 to 100 characters, concrete function and audience
+- **Short description:** 150 to 280 characters
+- **Long description:** 300 to 1,000 characters, plain text (no markdown broken by HTML forms)
 - **Primary URL:** clean `https://` custom domain (no UTM parameters unless requested)
 - **Category and tags:** up to 10 concise keywords
-- **Visuals:** square logo, 1200x630 OG image, 2–4 product screenshots
+- **Visuals:** square logo, 1200x630 OG image, 2 to 4 product screenshots
 - **Public links:** GitHub repository, docs, pricing page, social handle
 
 ### Step 3: Filter and Vet Target Directories
 
-1. Call `recommend_launch_directories` with `product_type` (`saas`, `ai`, `devtools`, or `any`) and `free_only: true` when the budget is zero. Keep the editorial notes — they surface hidden redirects, queue backlogs, and badge requirements.
+1. Call `recommend_launch_directories` with `product_type` (`saas`, `ai`, `devtools`, or `any`) and `free_only: true` when the budget is zero. Keep the editorial notes. They surface hidden redirects, queue backlogs, and badge requirements.
 2. Call `find_launch_directories` to build the long tail:
    - Set `link_type: "dofollow"` and `pricing: "free_or_freemium"` sorted by `dr` descending.
    - Pass `exclude_badge_exchange: true` when the user does not want reciprocal footer badges.
@@ -88,9 +88,9 @@ Prepare and confirm every field with the user before touching any submission for
 
 Group vetted directories into three execution waves (Markdown table or CSV):
 
-- **Wave 1 (Days 1–3, Launch Week):** Time-sensitive launchpads with voting windows.
-- **Wave 2 (Days 4–10):** High-DR evergreen software and AI directories with free routes.
-- **Wave 3 (Days 11–14):** Vertical catalogs, developer hubs, and review sites once initial users exist.
+- **Wave 1 (Days 1 to 3, Launch Week):** Time-sensitive launchpads with voting windows.
+- **Wave 2 (Days 4 to 10):** High-DR evergreen software and AI directories with free routes.
+- **Wave 3 (Days 11 to 14):** Vertical catalogs, developer hubs, and review sites once initial users exist.
 
 Include columns: directory name, submit URL, Ahrefs DR, DR checked date, link type, pricing, badge requirement, and status (`todo`, `submitted`, `live`, `skipped`).
 
