@@ -6,7 +6,7 @@ Security scanning, penetration testing, compliance auditing, encryption, vulnera
 
 **[secure](secure/)** -- Comprehensive security posture scan covering dependencies, code patterns, config, auth, and data handling with risk scoring. Routes to sub-skills for detailed analysis.
 
-## Skills (12)
+## Skills (13)
 
 | Skill | Version | Description |
 |-------|---------|-------------|
@@ -22,6 +22,7 @@ Security scanning, penetration testing, compliance auditing, encryption, vulnera
 | [pci-dss](pci-dss/) | 1.0.0 | PCI DSS v4.0 audit -- network security, data protection, encryption, access controls, logging, and vulnerability management |
 | [benefits-fraud](benefits-fraud/) | 1.0.0 | Benefits fraud detection -- identity verification, duplicate detection, anomaly detection, overpayment recovery |
 | [game-security](game-security/) | 1.0.0 | Reviews game security including client-side authority vulnerabilities, memory manipulation, packet tampering, speed hacking, save tampering, API abuse, DDoS resilience, and anti-cheat architecture |
+| [mcp-config-guard](mcp-config-guard/) | 1.1.0 | Audit MCP client configurations and AI agent instruction files for hardcoded secrets, unpinned packages, insecure HTTP endpoints, missing timeouts, and prompt-injection patterns |
 
 ## Usage
 
