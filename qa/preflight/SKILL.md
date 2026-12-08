@@ -1,7 +1,7 @@
 ---
 name: preflight
 description: "Read-only pre-deploy gate: git state, build, tests, migrations, lock files, secrets and commit conventions, ending in READY or NOT READY. Triggers: preflight, pre-deploy check, ready to deploy, deployment checklist."
-version: "2.1.2"
+version: "2.1.3"
 category: qa
 platforms:
   - CLAUDE_CODE
@@ -25,7 +25,7 @@ A deploy flag (e.g. `deploy:prod`, `ship-it`) is required in the last commit mes
    - Behind remote: `git fetch origin` then compare; WARN if the remote has commits you lack.
    - Conflict markers: `git diff --check`.
    - Branch exists on the remote.
-2. **Build / static check.** Detect the stack and use its standard check: `sbt compile`, `flutter analyze` (warnings = WARN), `npx tsc --noEmit` or `npm run build`, `mypy`/`ruff`, `go build ./...`, `cargo check`, `mvn compile -q` / `./gradlew compileJava`, Rails `bin/rails assets:precompile` (skip if it needs a DB). Prefer the project's own script if one exists.
+2. **Build / static check.** Detect the stack and use its standard check: `sbt compile`, `flutter analyze` (warnings = WARN), `npx --no-install tsc --noEmit` or `npm run build`, `mypy`/`ruff`, `go build ./...`, `cargo check`, `mvn compile -q` / `./gradlew compileJava`, Rails `bin/rails assets:precompile` (skip if it needs a DB). Prefer the project's own script if one exists.
 3. **Tests.** Run the project's suite (`vitest run`, `jest`, `pytest`, `go test ./...`, `cargo test`, `flutter test`, `ENVIRONMENT=test sbt test`, `rspec`, `mvn test`...). List failures.
 4. **Pending migrations** (WARN, not FAIL; N/A if none detected): Prisma `npx prisma migrate status`, Django `showmigrations --plan | grep '\[ \]'`, Flyway / Alembic / Rails / Knex / Sequelize migration files new on this branch.
 5. **Lock files.** WARN if any of `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `pubspec.lock`, `Gemfile.lock`, `poetry.lock`, `uv.lock`, `Pipfile.lock`, `Cargo.lock`, `go.sum` have uncommitted changes.
