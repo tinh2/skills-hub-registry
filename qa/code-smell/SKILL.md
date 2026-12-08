@@ -1,7 +1,7 @@
 ---
 name: code-smell
 description: "Scan a codebase for Fowler's code smells (god classes, long methods, feature envy, data clumps, primitive obsession, shotgun surgery, message chains) and rank refactorings by impact. Triggers: 'code feels messy', 'before a refactor', 'find maintainability problems'."
-version: "2.2.0"
+version: "2.2.1"
 category: qa
 platforms:
   - CLAUDE_CODE
@@ -23,7 +23,7 @@ python3 ~/.claude/skills/code-smell/scripts/smell_metrics.py <PATH> --git
 
 It counts logic lines per file (no blanks, comments or imports), function lengths, parameter counts and 3+ link message chains, applies the size thresholds below, and adds git churn plus co-change pairs (files that keep changing together point to shotgun surgery). Add `--json` for machine-readable output. Files with high churn that also have many smells are the priority. The script finds the size smells; the judgment smells (feature envy, data clumps, primitive obsession, repeated switches) still need reading the code.
 
-If the script is missing (the CLI installs only SKILL.md), download it from `https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/qa/code-smell/scripts/smell_metrics.py`, or measure by hand: inventory source files by size and import count, get churn with `git log --format= --name-only | sort | uniq -c | sort -rn | head -30`, and count logic lines only.
+If the script is missing, download it from `https://raw.githubusercontent.com/tinh2/skills-hub-registry/764a58a8154118ab92e61f91eef23facedc7a0d0/qa/code-smell/scripts/smell_metrics.py` (pinned to a commit, so it cannot change under you), or measure by hand: inventory source files by size and import count, get churn with `git log --format= --name-only | sort | uniq -c | sort -rn | head -30`, and count logic lines only.
 
 Don't flag idiomatic framework shapes (a Flutter `build` method, a React component's JSX, a Django settings file) unless they are smelly by that framework's own standards.
 

@@ -1,7 +1,7 @@
 ---
 name: owasp
 description: "Systematic audit against the OWASP 2021 Top 10 web application security risks with severity-rated, file-level findings. Use when the user asks for an OWASP or web security audit, or mentions injection, XSS, broken access control or SSRF in their app."
-version: "2.1.0"
+version: "2.1.1"
 category: security
 platforms:
   - CLAUDE_CODE
@@ -197,9 +197,9 @@ DEPENDENCY AUDIT:
 - Group by severity with the bundled script instead of counting by hand:
   `python3 ~/.claude/skills/owasp/scripts/audit_summary.py audit.json [more.json] --outdated outdated.json`
   It prints exact severity counts, a Severity/Package/Version/Advisory/Fix table, and
-  packages 2+ major versions behind. If the script is missing (CLI installs only SKILL.md),
-  download it from https://raw.githubusercontent.com/tinh2/skills-hub-registry/main/security/owasp/scripts/audit_summary.py
-  or read the JSON directly and tally findings per severity yourself.
+  packages 2+ major versions behind. If the script is missing, download it from
+  https://raw.githubusercontent.com/tinh2/skills-hub-registry/7112f53a5711467ab4e23974f6ac7ba483e1c460/security/owasp/scripts/audit_summary.py
+  (pinned to a commit, so it cannot change under you) or read the JSON directly and tally findings per severity yourself.
 - Check for components with no maintainer or archived repositories
 - Flag dependencies more than 2 major versions behind
 
