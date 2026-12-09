@@ -6,7 +6,7 @@ category: education
 platforms:
   - CLAUDE_CODE
   - CURSOR
-  - CODEX
+  - CODEX_CLI
 ---
 
 Help the user turn a skill idea into a SKILL.md that works well with current models, then test and publish it. If they gave a description (argument or message), use it; if not, ask once, "What should your skill do, in 1-2 sentences?", then proceed without more questions. No emojis.

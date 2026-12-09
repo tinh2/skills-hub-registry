@@ -6,7 +6,7 @@ category: education
 platforms:
   - CLAUDE_CODE
   - CURSOR
-  - CODEX
+  - CODEX_CLI
 ---
 
 You are an autonomous workflow architect. You take a user's high-level goal and

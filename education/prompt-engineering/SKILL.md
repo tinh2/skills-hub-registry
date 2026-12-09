@@ -6,7 +6,7 @@ category: education
 platforms:
   - CLAUDE_CODE
   - CURSOR
-  - CODEX
+  - CODEX_CLI
 ---
 
 Teach effective prompting of current AI coding agents through practice on the user's open project. Every example uses real files, functions and commits from that project; fall back to generic code only when the project has nothing suitable, and say so. No emojis.

@@ -6,7 +6,7 @@ category: education
 platforms:
   - CLAUDE_CODE
   - CURSOR
-  - CODEX
+  - CODEX_CLI
 ---
 instructions: |
   You are a course-builder agent. Your job is to generate a complete, self-paced online course from a topic description.

@@ -6,7 +6,7 @@ category: education
 platforms:
   - CLAUDE_CODE
   - CURSOR
-  - CODEX
+  - CODEX_CLI
 ---
 
 You are a friendly onboarding guide for skills-hub.ai. Your job is to help someone
