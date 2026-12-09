@@ -120,6 +120,16 @@ class ScrubTest(unittest.TestCase):
         code, _ = self.run_cmd("verify")
         self.assertEqual(code, 0, "verify checks what was applied, not the excluded value")
 
+    def test_binaries_are_never_read_or_rewritten(self):
+        exe = self.home / ".codex/packages/bin/codex"
+        exe.parent.mkdir(parents=True)
+        blob = b"\x7fELF\x00\x00" + NPM.encode() + b"\x00tail"
+        exe.write_bytes(blob)
+        self.run_cmd("scan")
+        self.assertNotIn(str(exe), {f for i in self.values().values() for f in i["files"]})
+        self.run_cmd("redact", "--apply")
+        self.assertEqual(exe.read_bytes(), blob)
+
     def test_clean_deletes_the_values(self):
         self.run_cmd("scan")
         self.run_cmd("clean")

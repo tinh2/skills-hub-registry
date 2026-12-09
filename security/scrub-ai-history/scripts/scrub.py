@@ -108,7 +108,10 @@ def read_text(p: Path) -> str | None:
     try:
         if p.is_symlink() or not p.is_file() or p.stat().st_size > MAX_BYTES:
             return None
-        return p.read_bytes().decode("utf-8", "surrogateescape")
+        b = p.read_bytes()
+        if b"\x00" in b[:65536]:  # binaries (CLI executables, databases): never rewrite them
+            return None
+        return b.decode("utf-8", "surrogateescape")
     except OSError:
         return None
 

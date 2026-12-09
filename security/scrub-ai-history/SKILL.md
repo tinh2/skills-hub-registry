@@ -1,7 +1,7 @@
 ---
 name: scrub-ai-history
 description: "Find and redact API keys you pasted into AI coding tools. Claude Code, Codex CLI, Gemini CLI and your shell keep every prompt and transcript in plain text on disk, so a key you pasted once ('save this api key...') sits there for good. Scans prompt history, session transcripts and shell history, shows candidates masked for review, redacts exact values without corrupting the JSON, verifies none remain, and lists what to rotate. Triggers: 'scrub my AI history', 'did I paste secrets into Claude', 'remove API keys from history', 'leaked keys in transcripts', 'clean secrets from ~/.claude'."
-version: "1.0.0"
+version: "1.0.1"
 category: security
 platforms:
   - CLAUDE_CODE
