@@ -331,11 +331,6 @@ If Phase 5 found reverted fixes or new issues:
 3. Re-verify.
 4. Maximum 2 self-healing iterations. After that, mark remaining issues as MANUAL_REVIEW.
 
-Track fix patterns that worked for the /evolve pipeline:
-- "Renamed file X→Y, N references updated" (reusable pattern if more renames happen)
-- "Anchor slug algorithm: {algorithm}" (project-specific heading-to-slug rules)
-- "Import alias @ resolves to src/" (project-specific resolution)
-
 ============================================================
 PHASE 7: OUTPUT
 ============================================================
@@ -374,30 +369,6 @@ Print a structured report:
 - Iteration 1: {N} fixes applied, {N} verified, {N} reverted
 - Iteration 2: {N} refined fixes, {N} verified
 ```
-
-============================================================
-PHASE 8: TELEMETRY
-============================================================
-
-After producing output, record execution metadata for the /evolve pipeline.
-
-Check if a project memory directory exists:
-- Look for the project path in `~/.claude/projects/`
-- If found, append to `skill-telemetry.md`
-
-Entry format:
-### /broken-links -- {{YYYY-MM-DD}}
-- Outcome: {{SUCCESS | PARTIAL | FAILED}}
-- Files scanned: {{N}}
-- Links checked: {{N}}
-- Broken found: {{N}}
-- Auto-fixed: {{N}}
-- Manual review: {{N}}
-- Self-healed: {{yes/no}} — {{what was healed}}
-- Iterations used: {{N}} / 2
-- Fix methods used: {{git-rename, wayback, anchor-correct, fuzzy-match, import-resolve}}
-- Bottleneck: {{which phase was slowest or most error-prone}}
-- Suggestion: {{one-line improvement idea for /evolve}}
 
 ============================================================
 GUARDRAILS

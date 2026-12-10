@@ -67,16 +67,3 @@ A deploy flag (e.g. `deploy:prod`, `ship-it`) is required in the last commit mes
 ```
 
 If NOT READY, list each fix needed as a concrete action (e.g. "commit and push", "run `/hotfix` for the failing tests").
-
-## Telemetry
-
-If a memory directory for this project exists under `~/.claude/projects/`, append to its `skill-telemetry.md`:
-
-```
-### /preflight — YYYY-MM-DD
-- Outcome: SUCCESS | PARTIAL | FAILED
-- Bottleneck: <check that struggled, or none>
-- Suggestion: <one-line improvement for /evolve, or none>
-```
-
-Skip silently if the directory does not exist.
