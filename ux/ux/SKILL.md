@@ -227,18 +227,6 @@ Read `references/design-validation-report-template.md` and fill it in: design in
 - If a design decision is ambiguous (the mockup is unclear, or the heuristic allows
   multiple valid approaches), note it as a remaining item rather than guessing.
 
-## SELF-EVOLUTION TELEMETRY
-
-If a memory directory for this project exists under `~/.claude/projects/`, append this entry to its `skill-telemetry.md` for the /evolve pipeline (skip silently otherwise):
-```
-### /ux — {{YYYY-MM-DD}}
-- Outcome: {{SUCCESS | PARTIAL | FAILED}}
-- Self-healed: {{yes — what was healed | no}}
-- Iterations used: {{N}} / {{N max}}
-- Bottleneck: {{phase that struggled or "none"}}
-- Suggestion: {{one-line improvement idea for /evolve, or "none"}}
-```
-
 ## SELF-HEALING VALIDATION (max 3 iterations)
 
 After completing fixes, re-validate:
