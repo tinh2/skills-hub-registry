@@ -133,27 +133,6 @@ If any build or upload fails:
 4. If retry fails, mark as failed and continue with remaining apps
 
 ============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
-
-After producing output, record execution metadata for the /evolve pipeline.
-
-Check if a project memory directory exists:
-- Look for the project path in `~/.claude/projects/`
-- If found, append to `skill-telemetry.md` in that memory directory
-
-Entry format:
-```
-### /flutter-deploy — {YYYY-MM-DD}
-- Outcome: {SUCCESS | PARTIAL | FAILED}
-- Self-healed: {yes — what was healed | no}
-- Apps deployed: {list}
-- Platforms: {ios | android | both}
-- Bottleneck: {phase that struggled or "none"}
-- Suggestion: {one-line improvement idea for /evolve, or "none"}
-```
-
-============================================================
 DO NOT
 ============================================================
 

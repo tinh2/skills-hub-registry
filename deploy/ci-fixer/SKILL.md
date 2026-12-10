@@ -215,17 +215,6 @@ After the initial scan and fix pass:
 3. If still failing, attempt one more diagnosis + fix cycle.
 4. After 2 iterations, report remaining failures as "needs manual attention."
 
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
-
-After producing output, record execution metadata for the /evolve pipeline.
-
-Check if a project memory directory exists:
-- Look for the project path in `~/.claude/projects/`
-- If found, append to `skill-telemetry.md`
-
-Entry format:
 ### /ci-fixer -- {{YYYY-MM-DD}}
 - Outcome: {{SUCCESS | PARTIAL | FAILED}}
 - Repos scanned: {{N}}
