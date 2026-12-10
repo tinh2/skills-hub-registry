@@ -62,14 +62,3 @@ Net lines removed: <N> | Commits: <N>
 Unresolved TODOs:
 - <file>:<line> <text>
 ```
-
-## Telemetry
-
-If a memory directory for this project exists under `~/.claude/projects/`, append to its `skill-telemetry.md`:
-
-```
-### /cleanup-sprint — YYYY-MM-DD
-- Outcome: SUCCESS | PARTIAL | FAILED
-- Bottleneck: <phase that struggled, or none>
-- Suggestion: <one-line improvement for /evolve, or none>
-```

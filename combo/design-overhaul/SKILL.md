@@ -81,15 +81,3 @@ Commits: hash message
 
 Next: a fresh `/design-critique`, `/design-audit` again in a week, and real user feedback.
 
-## Telemetry
-
-If a memory directory for this project exists under `~/.claude/projects/`, append to its `skill-telemetry.md`:
-
-```
-### /design-overhaul — YYYY-MM-DD
-- Outcome: SUCCESS | PARTIAL | FAILED
-- Target / Phases completed N/6 / Skills chained
-- Token adoption: before% -> after%
-- Audit issues: found, fixed; quality delta: avg before -> after
-- Bottleneck / Suggestion for /evolve
-```

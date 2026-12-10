@@ -291,19 +291,6 @@ After the pipeline completes, print:
 - Deploy: {X} min
 ```
 
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
-
-After producing output, record execution metadata for the /evolve pipeline.
-
-Check if a project memory directory exists:
-
-- Look for the project path in `~/.claude/projects/`
-- If found, append to `skill-telemetry.md`
-
-Entry format:
-
 ### /ship-pipeline -- {{YYYY-MM-DD}}
 
 - Outcome: {{SUCCESS | PARTIAL | FAILED}}
