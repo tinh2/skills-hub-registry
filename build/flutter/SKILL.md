@@ -66,16 +66,3 @@ Then verify parity: launch with `flutter run -d chrome` (or a simulator), open e
 7. Known gaps and assumptions.
 
 Implement every observed screen; don't add unobserved features beyond essentials (error handling, accessibility). Suggest `/spec` for the backend stories the app will need, or `/mvp` if a product analysis should come first.
-
-## Telemetry
-
-If a project memory directory exists under `~/.claude/projects/`, append to its `skill-telemetry.md` (skip silently otherwise):
-
-```
-### /flutter — YYYY-MM-DD
-- Outcome: SUCCESS | PARTIAL | FAILED
-- Self-healed: yes (what) | no
-- Iterations used: N / 3
-- Bottleneck: phase that struggled, or none
-- Suggestion: one-line improvement, or none
-```

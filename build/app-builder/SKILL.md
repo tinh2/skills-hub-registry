@@ -222,19 +222,6 @@ IF STILL FAILING after 3 iterations:
 Tell the user the result in plain language (e.g. "I found a small issue with [thing] and fixed it. Everything is working now.").
 
 ============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
-
-If a project memory directory exists under `~/.claude/projects/`, append one entry to its `skill-telemetry.md` for /evolve (skip silently otherwise):
-
-```
-### /app-builder -- {{YYYY-MM-DD}}
-- Outcome: {{SUCCESS | PARTIAL | FAILED}} | Stack: {{stack summary}}
-- Self-healed: {{yes: what | no}} | Iterations: {{N}}/3
-- Bottleneck: {{phase or "none"}} | Suggestion: {{one-line idea or "none"}}
-```
-
-============================================================
 STRICT RULES
 ============================================================
 

@@ -63,16 +63,3 @@ Setup: npm install → npm run dev (http://localhost:5173) → npm run build
 ```
 
 Suggest follow-ups where useful: `/game-code-review`, `/game-performance`, `/game-ux`, `/game-qa`.
-
-## Telemetry
-
-If a project memory directory exists under `~/.claude/projects/`, append to its `skill-telemetry.md` (skip silently otherwise):
-
-```
-### /web-game — YYYY-MM-DD
-- Outcome: SUCCESS | PARTIAL | FAILED
-- Self-healed: yes (what) | no
-- Iterations used: N / 3
-- Bottleneck: phase that struggled, or none
-- Suggestion: one-line improvement, or none
-```

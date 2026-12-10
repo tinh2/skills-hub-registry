@@ -268,30 +268,6 @@ or
 > "I found a small issue with [thing] and fixed it. Everything is working now."
 
 ============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
-
-After producing output, record execution metadata for the /evolve pipeline.
-
-Check if a project memory directory exists:
-- Look for the project path in `~/.claude/projects/`
-- If found, append to `skill-telemetry.md` in that memory directory
-
-Entry format:
-```
-### /automation-builder -- {{YYYY-MM-DD}}
-- Outcome: {{SUCCESS | PARTIAL | FAILED}}
-- Trigger type: {{schedule | file-watch | webhook | manual}}
-- Tools used: {{cron, shell, curl, python, launchagent, systemd, etc.}}
-- Self-healed: {{yes -- what was healed | no}}
-- Iterations used: {{N}} / {{N max}}
-- Bottleneck: {{phase that struggled or "none"}}
-- Suggestion: {{one-line improvement idea for /evolve, or "none"}}
-```
-
-Only log if the memory directory exists. Skip silently if not found.
-
-============================================================
 COMMUNICATION STYLE
 ============================================================
 
