@@ -1,7 +1,7 @@
 ---
 name: experience-review
 description: "Holds AI-built features to a product bar, because passing tests isn't the same as finished. Three modes: brief (before building: the simplest interaction plus measurable acceptance criteria), check (a quick look mid-build, top 5 problems) and review (runs the app, drives it in a headless browser at phone, tablet and desktop sizes in light and dark, measures overflow, focus, contrast and motion, then scores it and says Ready, Needs improvement or Blocked). Works for CLIs and APIs too. Optional Claude Code hooks lint new UI code as it is written and nudge for a review. Triggers: 'experience review', 'is this finished', 'does this feel right', 'UX review this', 'review the feel of', 'design brief for'."
-version: "1.0.0"
+version: "1.1.0"
 category: ux
 platforms:
   - CLAUDE_CODE
@@ -89,14 +89,22 @@ sizes outside the tokens, two words for one thing.
    see what persists, Back and Forward, reduced motion on.
 6. **States:** make loading, empty and error show up (fail or slow requests at the network
    layer, or use fixtures). Try long text, many items, zero items.
-7. **Measure motion** instead of eyeballing it: `document.getAnimations()`, computed
+7. **Press twice:** a fast local server hides the worst bugs in lists. Mock every write with
+   80 to 150 ms of latency, then double click, double tap and double Enter every action
+   (especially row actions: decline, publish, delete, unfollow, Load more) and count the
+   requests: one gesture sends one. After the first press finishes, read
+   `document.elementFromPoint` at the pressed point (another row's button there means a
+   double click acts on that row), and read `document.activeElement` after every action
+   (`<body>` is a fail). Fail one request with a 500 and one with a dropped connection, and
+   repeat the flows in WebKit, where a clicked button doesn't take focus.
+8. **Measure motion** instead of eyeballing it: `document.getAnimations()`, computed
    `transition-duration` and `transition-timing-function`. Catch layout shift, flashes of
    empty content, UI responses over ~400 ms, linear easing on movement, animating
    width/height/top/left, motion that ignores reduced motion.
-8. **Measure the rest:** horizontal overflow (`scrollWidth > innerWidth`), touch targets
+9. **Measure the rest:** horizontal overflow (`scrollWidth > innerWidth`), touch targets
    under 44x44 at phone size, clipped labels with no ellipsis or tooltip, contrast (AA:
    4.5:1 body, 3:1 large text and UI), focus that disappears, console errors after each step.
-9. **Leave live systems alone:** no real messages, notifications, emails, purchases or data
+10. **Leave live systems alone:** no real messages, notifications, emails, purchases or data
    changes unless the environment is a sandbox. Fake things at the network layer.
 
 If you couldn't run or render something, say exactly what and why. **Never claim something
