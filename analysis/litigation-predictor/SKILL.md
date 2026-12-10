@@ -223,17 +223,3 @@ DO NOT:
 - Treat model accuracy in isolation -- calibration and reliability matter more than raw accuracy.
 
 NEXT STEPS: `/security-review` (PII handling, access controls on case data), `/load-test` (prediction latency under concurrency), `/test-suite` (accuracy on a held-out set), `/database-review` (case data schema, query performance).
-
-## SELF-EVOLUTION TELEMETRY
-
-If a project memory directory exists for this project under `~/.claude/projects/`, append an entry to its `skill-telemetry.md` for /evolve; skip silently otherwise.
-
-Entry format:
-```
-### /litigation-predictor — {{YYYY-MM-DD}}
-- Outcome: {{SUCCESS | PARTIAL | FAILED}}
-- Self-healed: {{yes — what was healed | no}}
-- Iterations used: {{N}} / {{N max}}
-- Bottleneck: {{phase that struggled or "none"}}
-- Suggestion: {{one-line improvement idea for /evolve, or "none"}}
-```

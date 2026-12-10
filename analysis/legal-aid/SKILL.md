@@ -316,26 +316,3 @@ OUTPUT
 PRIORITIES: deadline deficiencies (missed deadlines cause irreparable harm) and eligibility false negatives weigh heaviest. Treat document assembly and pro bono coordination as capacity multipliers, not extras. Always review data security and ethics (conflicts, privilege, confidentiality) and the client experience (literacy, language, access).
 
 NEXT STEPS: fix critical deadline gaps; run `/rights-explainer` for client-facing legal information; reduce eligibility false negatives; add access-to-justice metrics for funders; expand document assembly; review security controls against ethical obligations.
-
-
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
-
-After producing output, record execution metadata for the /evolve pipeline.
-
-Check if a project memory directory exists:
-- Look for the project path in `~/.claude/projects/`
-- If found, append to `skill-telemetry.md` in that memory directory
-
-Entry format:
-```
-### /legal-aid — {{YYYY-MM-DD}}
-- Outcome: {{SUCCESS | PARTIAL | FAILED}}
-- Self-healed: {{yes — what was healed | no}}
-- Iterations used: {{N}} / {{N max}}
-- Bottleneck: {{phase that struggled or "none"}}
-- Suggestion: {{one-line improvement idea for /evolve, or "none"}}
-```
-
-Only log if the memory directory exists; skip silently otherwise.

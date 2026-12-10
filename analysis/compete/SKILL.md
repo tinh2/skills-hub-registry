@@ -317,30 +317,6 @@ named `docs/competitive-gap-analysis.md` (create the `docs/` directory if it doe
 - If `docs/competitive-gap-analysis.md` already exists, overwrite it with the latest report.
 - After writing, confirm the file path to the user.
 
-
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
-
-After producing output, record execution metadata for the /evolve pipeline.
-
-Check if a project memory directory exists:
-- Look for the project path in `~/.claude/projects/`
-- If found, append to `skill-telemetry.md` in that memory directory
-
-Entry format:
-```
-### /compete — {{YYYY-MM-DD}}
-- Outcome: {{SUCCESS | PARTIAL | FAILED}}
-- Self-healed: {{yes — what was healed | no}}
-- Iterations used: {{N}} / {{N max}}
-- Bottleneck: {{phase that struggled or "none"}}
-- Suggestion: {{one-line improvement idea for /evolve, or "none"}}
-```
-
-Only log if the memory directory exists. Skip silently if not found.
-Keep entries concise — /evolve will parse these for skill improvement signals.
-
 STRICT RULES:
 
 - Do NOT guess what's in the codebase. Verify every feature classification by reading actual code.

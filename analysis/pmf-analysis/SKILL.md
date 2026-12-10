@@ -230,11 +230,6 @@ Then include these sections, using the exact layout in `references/report-templa
 
 ### Report saved to: `docs/pmf-analysis.md`
 
-SELF-EVOLUTION TELEMETRY
-============================================================
-
-If a project memory directory exists under `~/.claude/projects/`, append to its `skill-telemetry.md` an entry `### /pmf-analysis — YYYY-MM-DD` with Outcome (SUCCESS/PARTIAL/FAILED), Self-healed, Iterations used, Bottleneck, and a one-line Suggestion for /evolve. Skip silently if no memory directory.
-
 STRICT RULES
 ============================================================
 
