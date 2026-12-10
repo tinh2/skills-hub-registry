@@ -238,17 +238,6 @@ After writing the post, verify:
 
 IF ANY CHECK FAILS: fix the issue inline before outputting. Do not flag it — just fix it.
 
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
-
-After producing output, record execution metadata for the /evolve pipeline.
-
-Check if a project memory directory exists:
-- Look for the project path in `~/.claude/projects/`
-- If found, append to `skill-telemetry.md`
-
-Entry format:
 ### /blog-writer -- {{YYYY-MM-DD}}
 - Outcome: {{SUCCESS | PARTIAL | FAILED}}
 - Style: {{style used}}

@@ -186,25 +186,6 @@ OUTPUT
 - [Missing relationships that could not be determined]
 
 ============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
-
-After producing output, record execution metadata for the /evolve pipeline.
-
-Check if a project memory directory exists at `~/.claude/projects/<project>/`. If found, append to `skill-telemetry.md`:
-
-```
-### /excalidraw — {{YYYY-MM-DD}}
-- Outcome: {{SUCCESS | PARTIAL | FAILED}}
-- Self-healed: {{yes — what was healed | no}}
-- Iterations used: {{N}} / 2 max
-- Bottleneck: {{phase that struggled or "none"}}
-- Suggestion: {{one-line improvement idea for /evolve, or "none"}}
-```
-
-Skip silently if the memory directory does not exist.
-
-============================================================
 DO NOT
 ============================================================
 
