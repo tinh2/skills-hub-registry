@@ -303,8 +303,3 @@ After completing the integration, validate:
 IF STILL FAILING after 3 iterations:
 - Document the integration state and what's blocking
 - Include error output and attempted fixes
-
-
-## SELF-EVOLUTION TELEMETRY
-
-If a project memory directory exists under `~/.claude/projects/`, append to its `skill-telemetry.md` an entry `### /realtime — YYYY-MM-DD` with Outcome (SUCCESS/PARTIAL/FAILED), Self-healed, Iterations used, Bottleneck, and a one-line Suggestion for /evolve. Skip silently if no memory directory.
