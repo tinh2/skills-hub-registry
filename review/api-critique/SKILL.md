@@ -301,24 +301,3 @@ After producing the critique:
 7. **False-positive sweep**: Re-read the 3 highest-severity findings adversarially and try to
    refute each one. Drop or downgrade any you cannot defend.
 8. If any section is thin, analyze more deeply before finalizing.
-
-## SELF-EVOLUTION TELEMETRY
-
-Append to your output (feeds /evolve):
-
-```yaml
-telemetry:
-  skill: api-critique
-  version: "1.0.0"
-  endpoints_analyzed: <count>
-  modules_analyzed: <count>
-  issues_found:
-    critical: <count>
-    high: <count>
-    medium: <count>
-  composite_score: <X.XX>
-  patterns_discovered: [<anti-patterns not in the checklist>]
-  improvement_suggestions: [<ways this skill could be better>]
-  stack: <fastify|express|nestjs|fastapi|spring|rails|graphql|mixed>
-```
-

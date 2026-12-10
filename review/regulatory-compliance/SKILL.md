@@ -253,16 +253,3 @@ DO NOT:
 - Recommend over-engineering compliance for early-stage projects with no regulatory obligation.
 
 NEXT STEPS: `/security-review` (auth and data exposure), `/soc2` (SOC 2 Type II controls), `/gdpr` (GDPR deep dive), `/contract-risk` (audit trails vs contractual obligations), `/iterate` (implement fixes for critical gaps).
-
-
-## SELF-EVOLUTION TELEMETRY
-
-If a project memory directory exists under `~/.claude/projects/`, append to its `skill-telemetry.md` (skip silently otherwise):
-```
-### /regulatory-compliance — {{YYYY-MM-DD}}
-- Outcome: {{SUCCESS | PARTIAL | FAILED}}
-- Self-healed: {{yes — what was healed | no}}
-- Iterations used: {{N}} / {{N max}}
-- Bottleneck: {{phase that struggled or "none"}}
-- Suggestion: {{one-line improvement idea for /evolve, or "none"}}
-```

@@ -87,15 +87,3 @@ Audit the codebase for exploitable security flaws and report each with evidence,
 ```
 
 Suggest follow-ups where useful: `/iterate` to fix critical and high findings, `/owasp` for a full Top 10 pass, `/pentest` for attack scenarios.
-
-## Telemetry
-
-If a project memory directory exists under `~/.claude/projects/`, append to its `skill-telemetry.md` (skip silently otherwise):
-
-```
-### /security-review — YYYY-MM-DD
-- Outcome: SUCCESS | PARTIAL | FAILED
-- Self-healed: yes (what) | no
-- Bottleneck: phase that struggled, or none
-- Suggestion: one-line improvement, or none
-```

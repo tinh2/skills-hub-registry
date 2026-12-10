@@ -168,17 +168,3 @@ DO NOT:
 - Treat compliance as binary -- partial compliance with a remediation plan is a valid state.
 
 NEXT STEPS: `/predictive-maintenance` (maintenance record traceability), `/defect-detection` (QC data integrity, SPC records), `/production-optimizer` (scheduling vs regulatory constraints), `/energy-efficiency` (environmental reporting), `/iterate` (remediate critical gaps).
-
-## SELF-EVOLUTION TELEMETRY
-
-If a project memory directory exists for this project under `~/.claude/projects/`, append an entry to its `skill-telemetry.md` for /evolve; skip silently otherwise.
-
-Entry format:
-```
-### /manufacturing-compliance — {{YYYY-MM-DD}}
-- Outcome: {{SUCCESS | PARTIAL | FAILED}}
-- Self-healed: {{yes — what was healed | no}}
-- Iterations used: {{N}} / {{N max}}
-- Bottleneck: {{phase that struggled or "none"}}
-- Suggestion: {{one-line improvement idea for /evolve, or "none"}}
-```

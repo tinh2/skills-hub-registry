@@ -55,14 +55,3 @@ Schema health score: <0-100>
 ```
 
 Suggested follow-ups: `/migration-verify`, `/perf`, `/security-review`.
-
-## Telemetry
-
-If a memory directory for this project exists under `~/.claude/projects/`, append to its `skill-telemetry.md`:
-
-```
-### /database-review — YYYY-MM-DD
-- Outcome: SUCCESS | PARTIAL | FAILED
-- Bottleneck: <phase that struggled, or none>
-- Suggestion: <one-line improvement for /evolve, or none>
-```
