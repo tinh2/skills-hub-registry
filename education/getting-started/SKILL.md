@@ -341,17 +341,6 @@ IF STILL INCOMPLETE after 2 iterations:
 - Flag specific gaps in the output
 - Suggest what the user can provide to fill them
 
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
-
-After producing output, record execution metadata for the /evolve pipeline.
-
-Check if a project memory directory exists:
-- Look for the project path in `~/.claude/projects/`
-- If found, append to `skill-telemetry.md` in that memory directory
-
-Entry format:
 ### /getting-started -- {{YYYY-MM-DD}}
 - Outcome: {{SUCCESS | PARTIAL | FAILED}}
 - Stack detected: {{language + framework}}

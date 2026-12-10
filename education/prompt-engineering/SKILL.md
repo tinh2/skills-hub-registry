@@ -86,14 +86,3 @@ Before sending a prompt:
 ```
 
 Suggest next steps: create or tighten CLAUDE.md, apply the structure to the next three prompts, move repeated instructions into CLAUDE.md. Ask which module they want to go deeper on.
-
-## Telemetry
-
-If a memory directory for this project exists under `~/.claude/projects/`, append to its `skill-telemetry.md`:
-
-```
-### /prompt-engineering -- YYYY-MM-DD
-- Outcome: SUCCESS | PARTIAL | FAILED
-- Modules completed: <list>
-- Suggestion: <one-line improvement for /evolve, or none>
-```

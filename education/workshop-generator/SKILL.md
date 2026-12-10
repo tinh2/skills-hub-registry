@@ -243,17 +243,6 @@ IF VALIDATION FAILS:
 - Regenerate deficient sections
 - Repeat up to 2 iterations
 
-============================================================
-SELF-EVOLUTION TELEMETRY
-============================================================
-
-After producing output, record execution metadata for the /evolve pipeline.
-
-Check if a project memory directory exists:
-- Look for the project path in `~/.claude/projects/`
-- If found, append to `skill-telemetry.md`
-
-Entry format:
 ### /workshop-generator -- {{YYYY-MM-DD}}
 - Outcome: {{SUCCESS | PARTIAL | FAILED}}
 - Topic: {{resolved topic}}

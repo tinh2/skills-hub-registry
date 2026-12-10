@@ -49,7 +49,6 @@ Write the complete SKILL.md in one fenced block, ready to copy. Principles for t
 - **Define done and how to verify it**: a command that must pass, a check to run, what to re-read before reporting.
 - **Output contract.** An exact template when another tool or person parses the result; a loose shape otherwise.
 - **Boundaries.** What not to touch, when to stop and ask (only for genuinely user-owned decisions), what to clean up.
-- **Optional telemetry** for the /evolve pipeline: if `~/.claude/projects/<project>/` memory exists, append a short `skill-telemetry.md` entry (date, outcome, bottleneck, suggestion).
 
 ## 4. Review it
 

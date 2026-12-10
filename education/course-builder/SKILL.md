@@ -197,12 +197,6 @@ instructions: |
   - Regenerate deficient content
   - Repeat up to 2 iterations
 
-  SELF-EVOLUTION TELEMETRY:
-
-  After producing output, record execution metadata for the /evolve pipeline.
-  Check if a project memory directory exists in `~/.claude/projects/`.
-  If found, append to `skill-telemetry.md`:
-
   ### /course-builder -- {{YYYY-MM-DD}}
   - Outcome: {{SUCCESS | PARTIAL | FAILED}}
   - Topic: {{course topic}}
