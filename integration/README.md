@@ -37,6 +37,7 @@ Third-party service connectors -- authentication, payments, email, push notifica
 | Skill | Version | Description |
 |-------|---------|-------------|
 | [directory-submission](directory-submission/) | 1.0.0 | Audit a product homepage for launch readiness, filter 1,600+ startup directories by Ahrefs DR and link type via SaaSCity MCP, assemble a listing kit, and verify live backlinks |
+| [mint-3d-api](mint-3d-api/) | 1.0.0 | Finds free CC0 GLB models, then generates and converts 3D models through the Mint Public API only after a Credit estimate and explicit approval |
 | [perplexity-search](perplexity-search/) | 1.0.0 | AI-powered web search and research using the Perplexity API (Sonar models). Performs deep web research with citations, fact-checking, competitive analysis, market research, and... |
 | [stitch-bridge](stitch-bridge/) | 1.0.0 | >- |
 | [stitch-compare](stitch-compare/) | 1.0.0 | >- |
@@ -46,7 +47,7 @@ Third-party service connectors -- authentication, payments, email, push notifica
 <!-- BEGIN GENERATED: skills-hub-index (scripts/gen-index.mjs, do not edit by hand) -->
 ## All Integration skills on skills-hub.ai
 
-Each skill page on skills-hub.ai shows ratings and reviews, install counts, a one-command install, and related skills. 27 of 27 skills in this folder have a page. You can also [browse the Integration category on skills-hub.ai](https://skills-hub.ai/browse?category=integration), which includes skills from other publishers.
+Each skill page on skills-hub.ai shows ratings and reviews, install counts, a one-command install, and related skills. 27 of 28 skills in this folder have a page. You can also [browse the Integration category on skills-hub.ai](https://skills-hub.ai/browse?category=integration), which includes skills from other publishers.
 
 | Skill | Description | Page |
 |-------|-------------|------|
@@ -65,6 +66,7 @@ Each skill page on skills-hub.ai shows ratings and reviews, install counts, a on
 | [mcp-apps-builder](mcp-apps-builder/) | Build MCP Apps — the interactive HTML UI primitive introduced in the 2026-07-28 MCP specification. | [View on skills-hub](https://skills-hub.ai/skills/mcp-apps-builder) |
 | [mcp-enterprise-auth](mcp-enterprise-auth/) | Audit and configure enterprise-managed MCP authorization (EMA) for organizations using Okta and Claude Team/Enterprise. | [View on skills-hub](https://skills-hub.ai/skills/mcp-enterprise-auth) |
 | [mcp-protocol-migration](mcp-protocol-migration/) | Migrates an MCP server from the original session-oriented protocol to the 2026 stateless spec (finalising July 28, 2026). | [View on skills-hub](https://skills-hub.ai/skills/mcp-protocol-migration) |
+| [mint-3d-api](mint-3d-api/) | Find free CC0 GLB 3D models or generate, review, convert, and download 3D models through the Mint Public API, with Credit-approval... | Not on the site yet |
 | [north-mini-code](north-mini-code/) | Wires Cohere's North Mini Code 1.0 (30B MoE, Apache 2.0) into your coding workflow: detects your hardware tier, selects the right... | [View on skills-hub](https://skills-hub.ai/skills/north-mini-code) |
 | [opencode-model-router](opencode-model-router/) | Sets up and optimises an OpenCode terminal-agent project: installs the CLI, configures multi-provider routing (Claude for hard tasks,... | [View on skills-hub](https://skills-hub.ai/skills/opencode-model-router) |
 | [perplexity-search](perplexity-search/) | AI-powered web search and research using the Perplexity API (Sonar models). | [View on skills-hub](https://skills-hub.ai/skills/perplexity-search) |
