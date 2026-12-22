@@ -6,19 +6,24 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   validate:
-    runs-on: self-hosted
+    # Public repo: pull requests run strangers' code, so never use a self-hosted runner
+    # here. Standard GitHub-hosted runners are free for public repos and thrown away
+    # after each job.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          persist-credentials: false
 
       - name: Run validation tests
         run: ./scripts/test-validate.sh
 
       - name: Validate SKILL.md files
         run: ./scripts/validate-skills.sh
-
-      - name: Cleanup build artifacts
-        if: always()
-        run: rm -rf build .dart_tool
