@@ -1,7 +1,7 @@
 ---
 name: skill-decay-audit
 description: "Semi-annual decay audit of AI scaffolding -- skills, CLAUDE.md, hooks, and memory -- deleting instructions written for older, weaker models while keeping incident post-mortems and environment facts. Triggers: 'audit my skills', 'skill decay', 'clean up CLAUDE.md'."
-version: "1.1.3"
+version: "1.2.0"
 category: meta
 platforms:
   - CLAUDE_CODE
@@ -70,6 +70,9 @@ Measure what actually enters the context window each session (not what sits on d
    wc -c ~/.claude/CLAUDE.md
    wc -c ~/.claude/projects/*/memory/MEMORY.md 2>/dev/null
    ```
+   Claude Code loads only the first 200 lines or 25KB of each `MEMORY.md`, whichever comes
+   first, and drops the rest. Report the headroom, and treat an index above ~22KB as the
+   top finding: the lines lost first are the ones at the bottom, usually the newest.
 2. **Enumerate every skill-contributing surface before measuring anything.** Skills reach
    the system prompt from at least three places, and duplication across them is invisible
    when each is counted alone:
@@ -83,6 +86,12 @@ Measure what actually enters the context window each session (not what sits on d
    files this way). Resolve every symlink, count only entries that load, and report the
    raw-vs-real gap (that run: 336 entries by `ls`, 171 real skills; the rest broken symlinks).
 
+   Also compare every name with Claude Code's built-in skills (`code-review`, `simplify`,
+   `security-review`, ...). A local skill of the same name hides the built-in one, so an old
+   generic checklist can silently replace a better feature. When a skill and a command share
+   a name, the skill wins: the command file is the one to delete, after checking that no
+   other tool reads `~/.claude/commands`.
+
 3. **Skill listing cost** — every installed skill contributes its `name` + `description`
    to the system prompt even when never invoked. Sum those, do not sum the bodies:
    ```bash
@@ -91,6 +100,9 @@ Measure what actually enters the context window each session (not what sits on d
    ```
    Extract each skill's `description` field and total its length. A skill with a
    200-word description costs ~40x one with a 5-word description, invoked or not.
+   The listing has a budget (1% of the context window by default). Over it, every name stays
+   but the least-used skills lose their descriptions, so the on-disk sum is an upper bound
+   and the fix for an oversized listing is fewer skills, not shorter descriptions.
 4. **Hook injection cost** — hooks that emit text into the transcript (`SessionStart`,
    `UserPromptSubmit`) are pure per-session or per-turn overhead:
    ```bash
@@ -150,6 +162,10 @@ state before compaction) are policy: keep them.
 Flag every hook that **contradicts CLAUDE.md** (e.g. an injected "stop and check before
 acting" next to a user rule to execute without asking): it causes hedging every turn.
 
+Confirm each hook can fire at all: check its `type` against the events the hooks docs allow
+it on (a `prompt` hook on `PreCompact` is not supported, so it never does its job), and pipe
+it a sample payload to see that it reads fields that exist. A hook that cannot run is DEAD.
+
 **2d. Memory.** For each memory file, resolve its factual claims. A memory naming a host,
 repo, secret ID, or deployed service is only useful if that thing still exists. Verify
 cheaply (`ls`, `git remote`, a DNS lookup, an `aws` describe) and mark unverifiable ones
@@ -198,6 +214,10 @@ summary rows with counts, and list individual rows only for KEEP-adjacent judgme
 2. **Apply in ascending order of risk** — compress descriptions, then modernize bodies,
    then remove orphans and duplicates, then edit CLAUDE.md, then hooks last. Hooks are last
    because a broken hook can prevent the next session from starting at all.
+
+   When shortening a memory index, assert that the set of linked files is identical before
+   and after, then read every changed line. Cutting at the last comma or semicolon drops
+   qualifiers ("fully remote only", "check power first") that were the point of the rule.
 
 3. **After editing `settings.json`, validate it parses** before moving on:
 
