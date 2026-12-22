@@ -1,7 +1,7 @@
 ---
 name: skills-hub-projects
 description: "Map what a repository actually does as features with acceptance criteria, verify features with real evidence (commands and test ids, never an agent's say-so), find which features a change can break, and find Skills Hub skills that fit the project. Everything stays local in .skills-hub/project.json unless you choose to connect. Triggers: 'analyze this project', 'map my app', 'what does this codebase do', 'verify this feature', 'is this really done', 'what could this change break', 'which skills should I use here'."
-version: "1.2.0"
+version: "1.2.1"
 category: analysis
 platforms:
   - CLAUDE_CODE
