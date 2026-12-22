@@ -27,6 +27,14 @@ Browse all 554 skills from this repo on [skills-hub.ai](https://skills-hub.ai/u/
 - [ux](ux/README.md): 32 skills, 32 with a skills-hub.ai page
 <!-- END GENERATED: skills-hub-index -->
 
+## Check what your agent built
+
+[Projects](https://skills-hub.ai/projects) maps your repository into features, runs your own tests and shows which features have passing checks, what is failing and what a change could break. It comes from the [`skills-hub-projects`](analysis/skills-hub-projects) skill in this repo:
+
+```bash
+npx @skills-hub-ai/cli install skills-hub-projects
+```
+
 ## Directory Structure
 
 ```
