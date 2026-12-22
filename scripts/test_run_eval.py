@@ -23,7 +23,8 @@ class TestFindProjectRoot(unittest.TestCase):
     """Tests for find_project_root() — locating project root via .claude/ directory."""
 
     def setUp(self):
-        self.tmpdir = tempfile.mkdtemp()
+        # Resolved: on macOS the temp dir is a symlink and Path.cwd() returns the real path
+        self.tmpdir = os.path.realpath(tempfile.mkdtemp())
         self.original_cwd = os.getcwd()
 
     def tearDown(self):

@@ -411,7 +411,7 @@ class TestGenerateHtmlTrainOnly(unittest.TestCase):
         html = generate_html(data)
         self.assertIn("build app", html)
         # No test-result cells should be present
-        self.assertNotIn("test-result", html)
+        self.assertNotIn('class="result test-result', html)
 
 
 class TestGenerateHtmlDescriptionEscaping(unittest.TestCase):

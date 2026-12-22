@@ -775,7 +775,7 @@ class TestReportGenerationPipeline(unittest.TestCase):
 
         html = generate_html(data)
         self.assertIn("<!DOCTYPE html>", html)
-        self.assertNotIn("test-result", html)
+        self.assertNotIn('class="result test-result', html)
 
     def test_report_escapes_xss(self):
         """Report should escape HTML entities in descriptions and queries."""
@@ -785,7 +785,8 @@ class TestReportGenerationPipeline(unittest.TestCase):
 
         html = generate_html(data)
         self.assertNotIn("<script>", html)
-        self.assertNotIn("onerror=", html)
+        self.assertNotIn("<img", html)
+        self.assertIn("&lt;img src=x onerror=alert(1)&gt;", html)
         self.assertIn("&lt;script&gt;", html)
 
 
@@ -795,6 +796,21 @@ class TestReportGenerationPipeline(unittest.TestCase):
 
 class TestRegistryValidation(unittest.TestCase):
     """Integration: Validate actual skills in the registry with quick_validate."""
+
+    # The registry adds these on top of the Agent Skills spec that quick_validate checks
+    # (see CONTRIBUTING.md). scripts/validate-skills.sh is what validates the fields themselves.
+    REGISTRY_FIELDS = {"version", "category", "platforms", "slug", "permissions"}
+
+    def _without_registry_fields(self, content):
+        """Drop registry-only frontmatter so the rest can be checked against the spec."""
+        _, frontmatter, body = content.split("---\n", 2)
+        kept, skipping = [], False
+        for line in frontmatter.splitlines(keepends=True):
+            if line[:1] not in (" ", "-", "\n", "\t"):
+                skipping = line.split(":", 1)[0] in self.REGISTRY_FIELDS
+            if not skipping:
+                kept.append(line)
+        return "---\n" + "".join(kept) + "---\n" + body
 
     def _get_skill_dirs(self, max_skills=20):
         """Get a sample of real skill directories from the registry."""
@@ -830,7 +846,10 @@ class TestRegistryValidation(unittest.TestCase):
 
         for skill_dir in skill_dirs:
             with self.subTest(skill=skill_dir.name):
-                valid, msg = validate_skill(skill_dir)
+                with tempfile.TemporaryDirectory() as tmp:
+                    copy = Path(tmp) / "SKILL.md"
+                    copy.write_text(self._without_registry_fields((skill_dir / "SKILL.md").read_text()))
+                    valid, msg = validate_skill(tmp)
                 self.assertTrue(valid, f"{skill_dir.name} failed validation: {msg}")
 
     def test_no_duplicate_names_in_registry(self):

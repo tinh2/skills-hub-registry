@@ -13,6 +13,13 @@ Run the checks locally. Both must pass:
 
 CI runs the same two scripts on every pull request.
 
+If you change anything under `scripts/` or `meta/skill-creator/`, run the Python tests too:
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r scripts/requirements-test.txt
+.venv/bin/python -m pytest scripts
+```
+
 ## Skill format
 
 One skill per directory: `<category>/<skill-name>/SKILL.md`.
