@@ -508,7 +508,7 @@ Duplicated names: `backend-spec` (analysis, docs), `design-to-code` (ux, combo).
 | [monorepo](productivity/monorepo/)           | 2.0.0   | Set up or migrate to a monorepo with Turborepo, Nx, or pnpm workspaces. Scaffolds apps and packages directory structure, configures task pipeline with dependency graph, enables...    |
 | [release](productivity/release/)             | 2.0.0   | Set up automated releases with semantic versioning, changelog generation, and package publishing. Configures semantic-release, changesets, release-please, goreleaser, or...           |
 
-### integration -- Third-Party Service Connectors (15 skills)
+### integration -- Third-Party Service Connectors (16 skills)
 
 | Skill                                                   | Version | Description                                                                                                                                                                            |
 | ------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -517,6 +517,7 @@ Duplicated names: `backend-spec` (analysis, docs), `design-to-code` (ux, combo).
 | [directory-submission](integration/directory-submission/) | 1.0.0   | Audit a product homepage for launch readiness, filter 1,600+ startup directories by Ahrefs DR and link type via SaaSCity MCP, assemble a listing kit, and verify live backlinks.       |
 | [email](integration/email/)                           | 2.0.0   | Add transactional email to my app — set up Resend, SendGrid, SES, Postmark, or Mailgun with HTML templates for welcome, password reset, and notification emails, delivery webhooks,... |
 | [integrate](integration/integrate/)                   | 2.0.0   | Audit my project's third-party integrations or set up multiple at once — scans for payments, auth, email, push, analytics, storage, search, and realtime, calculates a...              |
+| [martllm-media](integration/martllm-media/) | 1.0.0 | Find a picture, video, music or speech model on MartLLM, read the options it takes, and price one request with a keyless public MCP or REST lookup before anything paid runs. |
 | [perplexity-search](integration/perplexity-search/)   | 1.0.0   | AI-powered web search and research using the Perplexity API (Sonar models). Performs deep web research with citations, fact-checking, competitive analysis, market research, and...    |
 | [push-notifications](integration/push-notifications/) | 2.0.0   | Add push notifications to my app — set up FCM, APNs, or OneSignal for Flutter, React Native, Expo, or web with permission flows, foreground and background handlers, notification...   |
 | [realtime](integration/realtime/)                     | 2.0.0   | Add realtime features to my app — set up WebSockets or SSE with Socket.io, Pusher, Ably, Supabase Realtime, or Firebase using channels, presence tracking, typing indicators,...       |
