@@ -1,7 +1,7 @@
 ---
 name: skills-hub-projects
 description: "Map what a repository actually does as features with acceptance criteria, verify features with real evidence (commands and test ids, never an agent's say-so), find which features a change can break, and find Skills Hub skills that fit the project. Everything stays local in .skills-hub/project.json unless you choose to connect. Triggers: 'analyze this project', 'map my app', 'what does this codebase do', 'verify this feature', 'is this really done', 'what could this change break', 'which skills should I use here'."
-version: 1.9.0
+version: 1.10.0
 ---
 
 # Skills Hub Projects
@@ -18,7 +18,7 @@ node $P maintain [--apply]                        preview map drift or write una
 node $P impact [base] [--all | --json]             features a change touches, what could regress, checks to re-run (--all prints full lists, --json everything as data)
 node $P context <feature-id | changed | "task">    brief of ~600 tokens
 node $P record <feature-id | --all> [--criterion <id>]  run the feature's `verify` command (or its listed tests) and write the check
-node $P export agents-md [--write]                 project map section for AGENTS.md
+node $P export agents-md [--write]                 tell agents about the map, in the AGENTS.md or CLAUDE.md they read
 node $P sync [--dry-run | --install-hook]          send a summary to Skills Hub (asks first; only when the person asks)
 Any command: --manifest <file> (default .skills-hub/project.json at the repo root; git runs in the current directory's repo, so a worktree's changes count; only outside any repo does it use the repo holding the manifest, and `impact`/`check` print which repo they used). Exit codes: 0 ok, 1 problems or nothing matched, 2 usage error
 ```
@@ -135,7 +135,7 @@ For a task, features are ranked by the map's own words (names, summaries, criter
 
 Add any convention, decision or limitation you learn to the manifest before you finish.
 
-Switching agents: `export agents-md` prints a short project-map section for `AGENTS.md`; `--write` updates it between `<!-- skills-hub:start -->` and `<!-- skills-hub:end -->` and leaves the rest of the file alone.
+Agents use a map only when an instructions file tells them to. `check` says when none does. `export agents-md` prints a section for it: run `impact` before a commit and `context` before a task. `--write` puts it in the file agents read here, between `<!-- skills-hub:start -->` and `<!-- skills-hub:end -->`, and leaves the rest alone: `AGENTS.md` (with the feature list), or a short one in `CLAUDE.md` when the repo has that, because Claude Code then does not load `AGENTS.md`. It writes both when both exist and `CLAUDE.md` does not import `@AGENTS.md`. If its own section is damaged it writes nothing and names the line: fix that by hand. After a first analysis, offer this to the person; do not run `--write` unasked.
 
 ## Mode: recommend [task]
 
