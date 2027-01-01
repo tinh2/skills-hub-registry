@@ -6,12 +6,13 @@ Third-party service connectors -- authentication, payments, email, push notifica
 
 **[integrate](integrate/)** -- Master integration orchestrator that audits existing integrations, identifies gaps, routes to sub-skills, and produces an integration health score for production readiness.
 
-## Skills (15)
+## Skills (16)
 
 | Skill | Version | Description |
 |-------|---------|-------------|
 | [integrate](integrate/) | 1.0.0 | Main orchestrator. Audits existing integrations, routes to sub-skills, produces integration health score |
 | [auth-provider](auth-provider/) | 1.0.0 | Sets up complete OAuth/SSO authentication with provider configuration, session management, and login UI |
+| [martllm-media](martllm-media/) | 1.0.0 | Finds, inspects and prices MartLLM media models through a keyless public MCP endpoint before any paid generation |
 | [stripe](stripe/) | 1.0.0 | Sets up complete Stripe payment integration with checkout sessions, webhooks, and subscription billing |
 | [email](email/) | 1.0.0 | Sets up transactional email with provider SDK, templated messages, delivery tracking, and webhook handling |
 | [push-notifications](push-notifications/) | 1.0.0 | Sets up mobile and web push notifications with FCM, APNs, or OneSignal including deep linking |
