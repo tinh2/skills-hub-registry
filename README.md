@@ -15,7 +15,7 @@ Browse all 554 skills from this repo on [skills-hub.ai](https://skills-hub.ai/u/
 - [deploy](deploy/README.md): 18 skills, 18 with a skills-hub.ai page
 - [docs](docs/README.md): 16 skills, 16 with a skills-hub.ai page
 - [education](education/README.md): 9 skills, 9 with a skills-hub.ai page
-- [integration](integration/README.md): 27 skills, 27 with a skills-hub.ai page
+- [integration](integration/README.md): 28 skills, 27 with a skills-hub.ai page
 - [meta](meta/README.md): 20 skills, 20 with a skills-hub.ai page
 - [ops](ops/README.md): 4 skills, 4 with a skills-hub.ai page
 - [productivity](productivity/README.md): 30 skills, 30 with a skills-hub.ai page
